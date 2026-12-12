@@ -24,7 +24,7 @@ internal static class HostSettingsSync
 				return;
 			}
 			Settings.HostOverride = modSettings;
-			ModEntry.Info($"Using the host's settings (preset {modSettings.Preset}).");
+			ModEntry.Info($"Using the host's settings (gold per upgrade {modSettings.WorkshopGoldRate}).");
 		}
 	}
 

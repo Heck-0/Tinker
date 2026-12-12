@@ -303,7 +303,6 @@ Mostly special effects written for one card. Sorted by kind, then name.
 | Cards put on top of your draw pile | Selection | Recall |
 | Cards upgraded | Selection | Armaments |
 | Drawn cards you may replace | Selection | Scrawl |
-| Maximum Ethereal cards | Selection | SculptingStrike |
 | Options | Selection | Discovery |
 | Random Exhausts (up or down) | Selection | Cinder |
 | Retrievals per turn | Selection | Aggression |

@@ -528,15 +528,14 @@ internal static partial class ExpandedEffectPatches
 		{
 			return await CardSelectCmd.FromHand(context, player, prefs, filter, source);
 		}
-		IEnumerable<CardModel> enumerable = ((!(card is SculptingStrike)) ? (await SelectHand(context, player, prefs, filter, source, card)) : (await CardSelectCmd.FromHand(context, player, OptionalPrefs(prefs, prefs.MaxSelect + Delta(card, "extra:selection")), filter, source)));
-		foreach (CardModel item in enumerable)
+		foreach (CardModel item in await SelectHand(context, player, prefs, filter, source, card))
 		{
 			if (card is HandTrick)
 			{
 				CardCmd.ApplySingleTurnSly(item);
 				continue;
 			}
-			CardCmd.ApplyKeyword(item, (card is SculptingStrike) ? CardKeyword.Ethereal : CardKeyword.Retain);
+			CardCmd.ApplyKeyword(item, CardKeyword.Retain);
 		}
 		return Array.Empty<CardModel>();
 	}

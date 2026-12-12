@@ -14,61 +14,27 @@ namespace Tinker.Relic;
 
 public static class Store
 {
-	private sealed class PlayerState
-	{
-		public RunRulesSave Save = new RunRulesSave();
-	}
-
 	/// <summary>
-	/// Per player, saved under relicupgrader_roulette_v2 : the relic rules frozen into the run, so every
-	/// co-op player prices relic upgrades the same.
+	/// Up to 1.8.0, relicupgrader_roulette_v2 held each run's frozen relic settings (only the upgrade difficulty,
+	/// since removed). The key stays registered, always empty, so runs saved by either version keep loading;
+	/// what an older save has in it is ignored.
 	/// </summary>
-	public sealed class RunRulesSave
-	{
-		public int Version { get; set; } = 2;
-
-		public string? Rules { get; set; }
-	}
+	private const string EmptyRunRules = "{\"Version\":2}";
 
 	private static readonly ConditionalWeakTable<RelicModel, RelicState> Relics = new ConditionalWeakTable<RelicModel, RelicState>();
-
-	private static readonly ConditionalWeakTable<Player, PlayerState> Players = new ConditionalWeakTable<Player, PlayerState>();
 
 	public static RelicState For(RelicModel relic)
 	{
 		return Relics.GetValue(relic, (RelicModel _) => new RelicState());
 	}
 
-	public static string? SavedRules(Player p)
+	private static string SavePlayer(Player p)
 	{
-		return Players.GetOrCreateValue(p).Save.Rules;
+		return EmptyRunRules;
 	}
 
-	public static void SaveRules(Player p, string json)
+	private static void RestorePlayer(Player p, string? json)
 	{
-		Players.GetOrCreateValue(p).Save.Rules = json;
-	}
-
-	public static string SavePlayer(Player p)
-	{
-		return JsonSerializer.Serialize(Players.GetOrCreateValue(p).Save);
-	}
-
-	public static void RestorePlayer(Player p, string? json)
-	{
-		if (!string.IsNullOrEmpty(json))
-		{
-			RunRulesSave save = JsonSerializer.Deserialize<RunRulesSave>(json) ?? throw new FormatException("Empty relic save");
-			if (save.Version != 2)
-			{
-				throw new FormatException("Invalid relic save");
-			}
-			if (!string.IsNullOrEmpty(save.Rules))
-			{
-				ModSettings.FromJson(save.Rules);
-			}
-			Players.GetOrCreateValue(p).Save = save;
-		}
 	}
 
 	public static void Initialize()

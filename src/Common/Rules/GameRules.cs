@@ -337,6 +337,24 @@ public static class GameRules
 			{
 				x.Num = (lc.Groups[1].Value == "m1") ? -1 : int.Parse(lc.Groups[1].Value);
 			}
+			// Locals: ldloc.2 / stloc.2, or the .s / long forms with a local (or its index) as operand.
+			Match ll = Regex.Match(op.Name, "^(ld|st)loc\\.(\\d)$");
+			if (ll.Success)
+			{
+				x.Local = int.Parse(ll.Groups[2].Value);
+			}
+			else if (op.Name.StartsWith("ldloc", StringComparison.Ordinal) || op.Name.StartsWith("stloc", StringComparison.Ordinal))
+			{
+				if (ci.operand is LocalVariableInfo lv)
+				{
+					x.Local = lv.LocalIndex;
+				}
+				else if (x.Num.HasValue)
+				{
+					x.Local = (int)x.Num.Value;
+					x.Num = null;
+				}
+			}
 			int arg = -1;
 			Match la = Regex.Match(op.Name, "^ldarg\\.(\\d)$");
 			if (la.Success)

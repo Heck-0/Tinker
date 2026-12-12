@@ -2,12 +2,14 @@ kind	item	value	type	sign	why	category	tier
 relic	AdamantRune	Block	BlockVar	1	type		
 relic	AdaptiveCapacitorRune	OrbSlots	DynamicVar	1	name		triggerTurn
 relic	AdvanceToRetreatRune	Block	BlockVar	1	type		triggerConstant
+relic	AimForge	AimPower	DynamicVar	1	power amount (AimPower on self)		triggerTurn
 relic	AllForYouRune	SustainPercent	DynamicVar	0	not read		
 relic	AncientWineRune	HealPercent	DynamicVar	1	name		triggerConstant
 relic	AnthonyBiasRune	PercentPerCard	DynamicVar	1	name		
 relic	ArcanePunchRune	AttacksPerEnergy	DynamicVar	-1	name		
 relic	ArcanePunchRune	Energy	EnergyVar	1	type		
 relic	ArchmageRune	ChancePercent	DynamicVar	1	name		
+relic	ArrowForge	Arrows	DynamicVar	1	name		triggerCombat
 relic	ArtifactForge	ArtifactPower	PowerVar<ArtifactPower>	1	power (buff on self)		
 relic	AstralBodyRune	MaxHpPercent	DynamicVar	1	name		
 relic	AstralBodyRune	DamageMultiplier	DynamicVar	1	name		triggerConstant
@@ -54,7 +56,7 @@ relic	BrutalForceRune	StrengthPower	PowerVar<StrengthPower>	1	power (buff on sel
 relic	BrutalityRune	HpLoss	DynamicVar	-1	name		
 relic	BrutalityRune	Cards	CardsVar	1	type		
 relic	BufferForge	BufferPower	PowerVar<BufferPower>	1	power (buff on self)		
-relic	BurningInterestRune	HextechBurnPower	PowerVar<HextechBurnPower>	0	power (target unclear)		
+relic	BurningInterestRune	HextechBurnPower	PowerVar<HextechBurnPower>	1	power (debuff on enemy)		
 relic	BurningInterestRune	CountPerDamage	DynamicVar	1	name		triggerTurn
 relic	ByproductRune	Cards	CardsVar	1	type		triggerConstant
 relic	CantTouchThisRune	MinCost	DynamicVar	-1	name		triggerConstant
@@ -85,6 +87,7 @@ relic	CrystalBallRune	Cards	CardsVar	1	type
 relic	CurtainCallRune	Cards	CardsVar	0	only on pickup		
 relic	CuttingEdgeAlchemistRune	RarePotionCount	DynamicVar	1	name		
 relic	CuttingEdgeAlchemistRune	UncommonPotionCount	DynamicVar	1	name		
+relic	DarkEmbraceForge	DarkEmbracePower	PowerVar<DarkEmbracePower>	1	power (buff on self)		triggerOccasional
 relic	DawnbringersResolveRune	ThresholdPercent	DynamicVar	0	not read		
 relic	DeadeyeRune	AimMultiplier	DynamicVar	1	name		triggerConstant
 relic	DeathHarvestRune	HealPercent	DynamicVar	1	name		triggerConstant
@@ -112,9 +115,11 @@ relic	DuffsVintageRune	CostReduction	DynamicVar	1	name
 relic	EarthAwakensRune	CardsNeeded	DynamicVar	-1	name		
 relic	EarthAwakensRune	RollingBoulderPower	PowerVar<RollingBoulderPower>	1	power (buff on self)		triggerTurn
 relic	EasyDoesItRune	MayhemPower	PowerVar<MayhemPower>	1	power (buff on self)		triggerTurn
+relic	EchoForge	EchoFormPower	PowerVar<EchoFormPower>	1	power (buff on self)		triggerConstant
 relic	EightPennyGateRune	Replays	DynamicVar	1	name		triggerConstant
 relic	ElectricSurgeRune	OrbCount	DynamicVar	1	name		triggerTurn
 relic	ElectrodynamicsRune	OrbCount	DynamicVar	1	name		triggerTurn
+relic	ElegyRune	AimPower	DynamicVar	0	unknown		triggerConstant
 relic	EmergenceRune	OrbCount	DynamicVar	1	name		triggerCombat
 relic	EnergyForge	Energy	EnergyVar	1	type		triggerTurn
 relic	EscapePlanRune	ThresholdPercent	DynamicVar	0	not read		
@@ -186,10 +191,12 @@ relic	HailToTheKingRune	InitialForgeCount	DynamicVar	1	name
 relic	HailToTheKingRune	EliteForgeCount	DynamicVar	1	name		
 relic	HailToTheKingRune	BossForgeCount	DynamicVar	1	name		
 relic	HandOfBaronRune	DamageMultiplier	DynamicVar	1	name		triggerConstant
-relic	HandOfBaronRune	Shrink	DynamicVar	1	power amount (ShrinkPower on enemy)		triggerTurn
+relic	HandOfBaronRune	DamageTakenMultiplier	DynamicVar	-1	damage you take		triggerConstant
 relic	HandOfBaronRune	DamageBonusPercent	DynamicVar	0	not read		
+relic	HandOfBaronRune	DamageReductionPercent	DynamicVar	0	not read		
 relic	HappyAccidentRune	OrbCount	DynamicVar	1	name		triggerCombat
 relic	HardBonesRune	CalcifyPower	PowerVar<CalcifyPower>	1	power (buff on self)		triggerConstant
+relic	HeldShotRune	Block	BlockVar	1	type		
 relic	HextechBlackBloodPlus	Heal	HealVar	1	type		triggerCombat
 relic	HextechDivineDestinyPlus	Stars	StarsVar	0	subtracted (cost or discount?)		triggerCombat
 card	HextechDragonSoulCard	Energy	EnergyVar	1	type		
@@ -213,12 +220,12 @@ relic	InfiniteLoopRune	Energy	EnergyVar	1	type	persistentEnergy	triggerTurn
 relic	InfiniteLoopRune	StacksPerEnergy	DynamicVar	-1	every N / threshold		triggerTurn
 relic	JudicatorRune	DamageMultiplier	DynamicVar	1	name		triggerConstant
 relic	JudicatorRune	DamageBonusPercent	DynamicVar	0	not read		
+relic	JuggernautForge	JuggernautPower	PowerVar<JuggernautPower>	1	power (buff on self)		triggerConstant
 relic	KeystoneHunterRune	ToolsOfTheTradePower	PowerVar<ToolsOfTheTradePower>	1	power (buff on self)		triggerTurn
 relic	KeystoneHunterRune	MasterPlannerPower	PowerVar<MasterPlannerPower>	1	power (buff on self)		
-relic	KillerHunterRune	TemporaryStatLoss	DynamicVar	1	power amount (HextechTemporaryStrengthLossPower on enemy)		triggerConstant
+relic	KillerHunterRune	TemporaryStat	DynamicVar	1	power amount (HextechKillerHunterTemporaryStrengthPower on self)		triggerConstant
 relic	LethalTempoRune	StrengthPower	PowerVar<StrengthPower>	0	power (target unclear)		triggerConstant
 relic	LifeFlowRune	HealPercent	DynamicVar	1	name		triggerOccasional
-relic	LifeFlowRune	MaxProcsPerTurn	DynamicVar	0	unknown		triggerOccasional
 relic	LifeForge	MaxHp	MaxHpVar	0	only on pickup		
 relic	LightEmUpRune	Attacks	DynamicVar	0	not read		
 relic	LightEmUpRune	Missiles	DynamicVar	0	not read		
@@ -250,12 +257,12 @@ relic	MysteryRune	EntropyPower	PowerVar<EntropyPower>	1	power (buff on self)		tr
 relic	NearDeathFeastRune	StrengthPerNegativeHp	DynamicVar	1	name		
 relic	NecrobinderForge	Summon	SummonVar	1	type		triggerTurn
 relic	NeowsGrudgeRune	Cards	CardsVar	0	not read		
-relic	NeutralizeUpgradeRune	Repeats	DynamicVar	1	name		triggerOccasional
 relic	NightstalkingRune	CardsNeeded	DynamicVar	-1	name		
 relic	NightstalkingRune	IntangiblePower	PowerVar<IntangiblePower>	1	power (buff on self)		
 relic	NimbleRune	Cards	CardsVar	1	type	persistentDraw	triggerTurn
 relic	NineDragonPowerRune	RegenPower	PowerVar<RegenPower>	1	power (buff on self)		triggerTurn
 relic	NineDragonPowerRune	StackBonusPercent	DynamicVar	1	name		
+relic	NoxiousFumesForge	NoxiousFumesPower	PowerVar<NoxiousFumesPower>	1	power (buff on self)		triggerTurn
 card	OceanDragonSoulCard	Heal	HealVar	1	type		
 relic	OceanDragonSoulRune	Cards	CardsVar	1	type		
 card	OkBoomerangCard	Damage	DamageVar	1	upgrade		
@@ -291,11 +298,9 @@ relic	ProtectionForge	SustainBonusPercent	DynamicVar	0	not read
 relic	ProtectiveVeilRune	ArtifactPower	PowerVar<ArtifactPower>	1	power (buff on self)		
 relic	ProteinShakeRune	MaxHpPerStep	DynamicVar	-1	every N / threshold		
 relic	ProteinShakeRune	SustainPercentPerStep	DynamicVar	1	name		
-card	QuantumComputingCard	DamagePercent	DynamicVar	1	name		
-card	QuantumComputingCard	HealPercent	DynamicVar	1	upgrade		
-relic	QuantumComputingRune	Cards	CardsVar	0	only on pickup		
 relic	QueenRune	WeakPower	PowerVar<WeakPower>	0	power (target unclear)		
 relic	QueenRune	VulnerablePower	PowerVar<VulnerablePower>	0	power (target unclear)		
+relic	QuickShotUpgradeRune	Cards	CardsVar	1	type		triggerConstant
 relic	RandomForgeShopRelic	Price	DynamicVar	0	unknown		
 relic	RecoveryForge	Heal	HealVar	1	type		
 relic	RegenForge	RegenPower	PowerVar<RegenPower>	1	power (buff on self)		triggerTurn
@@ -314,15 +319,13 @@ relic	SacrificeRune	CountPerEnemy	DynamicVar	1	name		triggerTurn
 relic	SacrificeRune	SustainMultiplier	DynamicVar	1	name		
 relic	SacrificeRune	SustainBonusPercent	DynamicVar	0	not read		
 relic	ScissorsForge	Cards	CardsVar	0	only on pickup		
-card	SearingAttackCard	Damage	DamageVar	1	type		
-relic	SearingAttackRune	Cards	CardsVar	0	only on pickup		
 relic	SendThemInRune	Cards	CardsVar	0	not read		
-relic	SerpentsFangRune	PoisonPerHit	DynamicVar	0	unknown		triggerConstant
+relic	SerpentsFangRune	PoisonPerHit	DynamicVar	1	power amount (PoisonPower on enemy)		triggerConstant
 relic	ServantMasterRune	NecroMasteryPower	PowerVar<NecroMasteryPower>	1	power (buff on self)		triggerTurn
 relic	ServantMasterRune	Summon	SummonVar	1	type		triggerTurn
 relic	ShriekUpgradeRune	StrengthPower	PowerVar<StrengthPower>	0	power (target unclear)		triggerConstant
 relic	ShrinkForge	ShrinkPower	PowerVar<ShrinkPower>	1	power (debuff on enemy)		
-relic	ShrinkRayRune	ShrinkPower	PowerVar<ShrinkPower>	0	power (target unclear)		
+relic	ShrinkRayRune	ShrinkPower	PowerVar<ShrinkPower>	1	power (debuff on enemy)		
 relic	SilverAttackForge	DamageMultiplier	DynamicVar	1	name		
 relic	SilverAttackForge	DamageBonusPercent	DynamicVar	0	not read		
 relic	SilverHpForge	MaxHpPercent	DynamicVar	1	name		
@@ -358,6 +361,7 @@ relic	StatsOnStatsRune	ForgeCount	DynamicVar	1	name
 relic	StatsRune	ForgeCount	DynamicVar	1	name		
 relic	StrengthForge	StrengthPower	PowerVar<StrengthPower>	1	power (buff on self)		triggerConstant
 relic	StrengthToDexterityRune	DexterityPower	PowerVar<DexterityPower>	0	power (target unclear)		triggerConstant
+relic	StretchForge	StretchPower	DynamicVar	1	power amount (StretchPower on self)		triggerTurn
 relic	SturdyRune	HealPercent	DynamicVar	1	name		triggerTurn
 relic	SturdyRune	LowHpThresholdPercent	DynamicVar	0	unknown		triggerTurn
 relic	SturdyRune	LowHpHealPercent	DynamicVar	1	name		triggerTurn
@@ -394,6 +398,7 @@ relic	TrioRune	Replays	DynamicVar	1	name		triggerConstant
 relic	TwinFlamesRune	Missiles	DynamicVar	0	not read		
 relic	UltimateUnstoppableRune	MinCost	DynamicVar	-1	name		triggerConstant
 relic	UltimateUnstoppableRune	ArtifactPower	PowerVar<ArtifactPower>	1	power (buff on self)		
+relic	UnbrokenSongRune	StretchPower	DynamicVar	0	unknown		
 relic	UniversalScopeRune	ChancePercent	DynamicVar	1	name		
 relic	UnmovableMountainRune	BarricadePower	PowerVar<BarricadePower>	1	power (buff on self)		
 relic	UnmovableMountainRune	AfterimagePower	PowerVar<AfterimagePower>	1	power (buff on self)		triggerConstant

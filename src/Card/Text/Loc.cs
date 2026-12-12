@@ -13,7 +13,7 @@ public static class Loc
 			["relics"] = new Dictionary<string, string>
 			{
 				["TINKERERS_DIAL.title"] = "Tinkerer's Dial",
-				["TINKERERS_DIAL.description"] = "Click to open the [gold]Workshop[/gold]: buy upgrades for your cards and relics with gold. Not during combat.",
+				["TINKERERS_DIAL.description"] = "Click to open the [gold]Workshop[/gold]: buy upgrades for your cards and relics with gold, in or out of combat.",
 				["TINKERERS_DIAL.flavor"] = "Nobody remembers who calibrated it. Nobody dares to do it again."
 			},
 			["card_selection"] = new Dictionary<string, string>

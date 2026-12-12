@@ -380,7 +380,6 @@ card	FallingStar	VulnerablePower	PowerVar<VulnerablePower>	1	power (debuff on en
 card	FallingStar	WeakPower	PowerVar<WeakPower>	1	power (debuff on enemy)		
 card	FanOfKnives	Shivs	CardsVar	1	upgrade		
 card	Fasten	ExtraBlock	DynamicVar	1	upgrade		
-card	Fear	Damage	DamageVar	1	upgrade		
 card	Fear	VulnerablePower	PowerVar<VulnerablePower>	1	upgrade		
 card	Feed	Damage	DamageVar	1	upgrade		
 card	Feed	MaxHp	MaxHpVar	1	upgrade	permanentGrowth	
@@ -497,9 +496,10 @@ card	HandTrick	Block	BlockVar	1	upgrade
 card	Hang	Damage	DamageVar	1	upgrade		
 relic	HappyFlower	Energy	EnergyVar	1	type		
 relic	HappyFlower	Turns	DynamicVar	-1	every N / threshold		triggerCombat
-card	HarmonicShield	CalculationBase	CalculationBaseVar	1	upgrade		
-card	HarmonicShield	CalculationExtra	CalculationExtraVar	1	upgrade		
-card	HarmonicShield	CalculatedBlock	CalculatedBlockVar	0	derived		
+card	HarmonicShield	Block	BlockVar	1	upgrade		
+card	HarmonicShield	CalculationBase	CalculationBaseVar	1	type		
+card	HarmonicShield	CalculationExtra	CalculationExtraVar	1	type		
+card	HarmonicShield	CalculatedBlockGains	CalculatedVar	0	unknown		
 card	Haunt	HpLoss	HpLossVar	1	upgrade		
 card	Haze	PoisonPower	PowerVar<PoisonPower>	1	upgrade		
 card	Haze	WeakPower	PowerVar<WeakPower>	1	upgrade		
@@ -753,6 +753,7 @@ relic	OldCoin	Gold	GoldVar	0	only on pickup
 card	Omnislice	Damage	DamageVar	1	upgrade		
 card	OneForAll	OneForAllPower	PowerVar<OneForAllPower>	1	upgrade		triggerConstant
 card	OneTwoPunch	Attacks	DynamicVar	1	upgrade		
+card	Optimism	Cards	CardsVar	1	upgrade		
 relic	OrangeDough	Cards	CardsVar	1	type		triggerCombat
 card	Orbit	Energy	EnergyVar	1	type		
 relic	Orichalcum	Block	BlockVar	1	type		triggerTurn
@@ -944,6 +945,7 @@ card	Scrape	Damage	DamageVar	1	upgrade
 card	Scrape	Cards	CardsVar	1	upgrade		
 relic	ScreamingFlagon	Damage	DamageVar	1	type		triggerTurn
 card	SculptingStrike	Damage	DamageVar	1	upgrade		
+card	SculptingStrike	Cards	CardsVar	1	upgrade		
 relic	SeaGlass	Cards	CardsVar	0	only on pickup		
 relic	SealOfGold	Energy	EnergyVar	1	type		triggerTurn
 relic	SealOfGold	Gold	GoldVar	-1	hurts you		triggerTurn
@@ -1046,7 +1048,6 @@ card	Stack	CalculationExtra	CalculationExtraVar	1	type
 card	Stack	CalculatedBlock	CalculatedBlockVar	0	derived		
 card	Stampede	Power	DynamicVar	0	unknown		
 card	Stardust	Damage	DamageVar	1	upgrade		
-card	SteadyCadence	Damage	DamageVar	1	upgrade		
 card	SteadyCadence	CalculationBase	CalculationBaseVar	1	type		
 card	SteadyCadence	CalculationExtra	CalculationExtraVar	1	type		
 card	SteadyCadence	CalculatedCards	CalculatedVar	0	unknown		
@@ -1172,7 +1173,7 @@ relic	TriBoomerang	Cards	CardsVar	0	only on pickup
 card	TrickShot	Damage	DamageVar	1	upgrade		
 card	TrickShot	Cards	CardsVar	1	upgrade		
 card	TrueGrit	Block	BlockVar	1	upgrade		
-card	Tune	Cards	CardsVar	1	upgrade		
+card	Tune	TunePower	PowerVar<TunePower>	1	upgrade		triggerConstant
 relic	TungstenRod	HpLossReduction	DynamicVar	0	subtracted (cost or discount?)		triggerTurn
 relic	TuningFork	Cards	CardsVar	-1	every N / threshold		
 relic	TuningFork	Block	BlockVar	1	type		triggerConstant
@@ -1253,6 +1254,6 @@ card	WroughtInWar	Damage	DamageVar	1	upgrade
 card	WroughtInWar	Forge	ForgeVar	1	upgrade		
 relic	Wuppy	MaxHp	MaxHpVar	1	type		
 relic	Wuppy	CurrentHp	DynamicVar	0	unknown		
-card	Yah	Energy	EnergyVar	1	upgrade		
+card	Yah	Energy	EnergyVar	1	type		
 card	Yoga	StretchPower	PowerVar<StretchPower>	1	upgrade		triggerConstant
 relic	YummyCookie	Cards	CardsVar	0	only on pickup		

@@ -77,7 +77,6 @@ public static class ExpandedEffects
 		{
 			yield return E(card2, "vardown:PutBack", "variableSelection", null, 1, "drawback", "Required cards to put back", "");
 		}
-		yield return E("SculptingStrike", "extra:selection", "keywordHand", null, 1, "selection", "Maximum Ethereal cards", "You may give Ethereal to up to {0} additional cards.");
 		yield return E("Begone", "extra:selection", "transformHand", null, 1, "generation", "Maximum transformations", "You may transform up to {0} additional cards.");
 		yield return E("Cinder", "extradown:randomExhaust", "randomExhaust", null, 1, "drawback", "Random Exhausts", "Exhaust {0} fewer random cards.");
 		array = new string[5] { "Brand", "BurningPact", "Scavenge", "TrueGrit", "Cleanse" };

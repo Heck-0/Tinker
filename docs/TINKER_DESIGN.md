@@ -11,8 +11,9 @@ a Workshop mode in `MachineScreen` (one page: the deck in the grid, relics in a 
 
 1. **Every run starts with Tinkerer's Dial.** Runs that started without it get it as a relic reward after
    the next combat.
-2. **Click the Dial any time outside combat** (map, shops, events, rest sites, reward screens) to open the
-   Workshop. In combat, clicking it shows the relic as usual.
+2. **Click the Dial any time during a run**, in or out of combat, to open the Workshop. In combat, a card
+   upgrade or enchantment also applies to that card's copy in the fight (hand, draw, discard or exhaust
+   pile), so it counts from the next play; relic upgrades count from their next trigger.
 3. **Pick any card or relic, then the upgrade type** (Block, Damage, Healing…), **then how much gold to
    spend**. You get the biggest upgrade that amount buys; amounts that would buy nothing more than a smaller
    one are skipped. The centre shows gold you have / gold spent, green or red.
@@ -23,16 +24,31 @@ Co-op: the buyer's game applies each purchase and its gold cost, then sends it t
 (`WorkshopMessage`), whose games apply the same, so nobody waits for anyone's Workshop. Relics are sent by
 id and copy number, cards by deck position.
 
+In combat that would desync: co-op games compare a checksum of the whole combat state (gold, every card, every
+relic) after each action, and the host drops a player whose checksum differs. So in combat a purchase is a
+game action instead, which the host puts in order with everyone's other actions and every game applies at the
+same point. Mods can't add synced action types (the game's list is closed), but the game syncs networked
+console commands and loads them from mods, so the purchase is the hidden command `tinker-buy`
+(`WorkshopBuyCmd`). It runs after the action in progress; during the enemy turn the game holds it until the
+next player turn. The Workshop waits for it, then reopens. If the combat ends first, nothing is bought.
+
 ## Price
 
-    gold = max(1, round(rate × e^exponent))      exponent = weight · ratio^curve + strain
+    total(n) = max(1, round(rate × e^exponent(n)))     exponent = weight · ratio^curve + strain
+    price    = total(before + units) − total(before)   total(0) = 0, price at least 1
 
-*ratio* is the upgrade's size (plus earlier upgrades of the same value) next to the value's base, with the
-weight and curve of its cost category (`content/balance.jsonc`); *strain* comes from the card's or relic's
-upgrades in other values; the difficulty setting scales it; *rate* is the *Gold per upgrade* setting
-(default 25). So the smallest upgrade on a fresh card costs about 25 gold, while big upgrades, and upgrades
-on cards or relics that are already upgraded, cost more, with **no ceiling**: a value pushed to several
-times its base gets very expensive (Strength 2 → 10: the next +1 costs about 22,000 gold).
+*total(n)* is what it costs to take a value from its base to *n* units bought. *ratio* is those *n* units
+next to the value's base, with the weight and curve of its cost category (`content/balance.jsonc`); *strain*
+comes from the card's or relic's upgrades in other values; *rate* is the
+*Gold per upgrade* setting (default 25).
+
+Each purchase pays the difference between the totals, so the order doesn't matter: +4 damage on Claw costs
+42 gold at once, or 28 + 4 + 5 + 5 one at a time. The first upgrade of a value pays the entry price (about
+25 gold for a small one); later ones pay the curve's growth, which is slow for damage and block and steep
+for small values with a steep category. There is **no ceiling**: a value pushed to several times its base
+gets very expensive (Strength 2 → 10 costs about 9,800 gold in total; the next +1 about 12,600). A step too
+small to change the rounded total still costs 1 gold. (Up to 1.8.0 a purchase cost the whole total after
+it, so a big purchase cost as much as only its last +1, and buying in pieces cost far more.)
 
 The categories' numbers come from the original roulette, where the same curve set a success chance with a
 3 % floor. That chance, its floor and its cap are gone (1.6.0): prices come straight from the curve.
@@ -49,8 +65,7 @@ tell, cost categories that differ from the default, and fractional values, which
 ## Enchantments
 
 Bought directly in the Workshop's right-hand panel: all 22 of the game's enchantments, each with its own
-price and amount (`enchantments` in `content/balance.jsonc`, read by `ShopEnchantments`), the same on
-every preset. Only enchantments the card can take are shown
+price and amount (`enchantments` in `content/balance.jsonc`, read by `ShopEnchantments`). Only enchantments the card can take are shown
 (the game's `CanEnchant`), one per card as in the game. The amounts are the game's own: its shop list
 (Sharp 2, Nimble 3, Adroit 3, Steady 1, Swift 2, Vigorous 5) and the relics and events that give the rest. Prices are set by value: every-play
 effects and extra plays at the top, once-a-combat and situational ones lower, mixed blessings (Corrupted,

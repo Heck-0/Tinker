@@ -31,6 +31,9 @@ public sealed class Instr
 	/// <summary>Branch target, as an index into the same method's instructions.</summary>
 	public int? Target;
 
+	/// <summary>ldloc / stloc / ldloca: the local variable's index.</summary>
+	public int? Local;
+
 	/// <summary>Values popped and pushed (for finding a call's arguments).</summary>
 	public int Pops;
 
@@ -200,6 +203,11 @@ public static class RuleEngine
 					bool good = (kind == 1) == (on == "self");
 					return new Verdict(good ? 1 : -1, "power amount (" + applied + " on " + on + ")");
 				}
+			}
+			// The factor or bonus a damage hook returns for an enemy's hit (on you): smaller is better, whatever the name.
+			if (uses.Count > 0 && uses.All(r => IsDamageTaken(item, r)))
+			{
+				return new Verdict(-1, "damage you take");
 			}
 			int byName = NameSign(v.Name);
 			if (byName != 0)
@@ -863,6 +871,11 @@ public static class RuleEngine
 		}
 		(int s, int e) span = ArgSpan(b, i, arg);
 		string target = span.s < 0 ? "?" : Classify(b, span.s, span.e);
+		// A creature the method only gets past when it is on the enemy side (if (target.Side == CombatSide.Enemy)).
+		if (target == "?" && span.s >= 0 && CheckedEnemy(b, span.s, span.e, i))
+		{
+			target = "enemy";
+		}
 		// An unnamed loop variable (foreach (Creature item in ...HittableEnemies)): an enemy if the method walks an enemy list.
 		if (target == "?" && span.s >= 0 && span.s == span.e && b[span.s].Op.StartsWith("ldloc", StringComparison.Ordinal)
 			&& b.Any(y => y.IsCall && y.Method != null && y.Method.IndexOf("nem", StringComparison.Ordinal) >= 0))
@@ -870,6 +883,179 @@ public static class RuleEngine
 			target = "enemy";
 		}
 		return target;
+	}
+
+	/// <summary>CombatSide.Enemy (CombatSide: None 0, Player 1, Enemy 2).</summary>
+	private const int EnemySide = 2;
+
+	/// <summary>
+	/// True if the creature pushed by b[s..e] has its Side compared with the enemy side earlier in the method, and the
+	/// Apply call at <paramref name="apply"/> can only be reached when it is equal: the "not equal" branch jumps past
+	/// the call or straight out of the method (if (x.Side == Enemy) { Apply(x) }, or if (x.Side != Enemy) return).
+	/// </summary>
+	private static bool CheckedEnemy(List<Instr> b, int s, int e, int apply)
+	{
+		int length = e - s + 1;
+		for (int c = 0; c + length + 2 < apply; c++)
+		{
+			if (!SameCode(b, c, s, length))
+			{
+				continue;
+			}
+			int side = c + length;
+			Instr call = b[side];
+			Instr value = b[side + 1];
+			Instr branch = b[side + 2];
+			if (!call.IsCall || call.Method != "get_Side" || value.Num != EnemySide || !branch.Target.HasValue)
+			{
+				continue;
+			}
+			int to = branch.Target.Value;
+			if (branch.Op.StartsWith("bne", StringComparison.Ordinal) && (to > apply || Exits(b[to])))
+			{
+				return true;
+			}
+			if (branch.Op.StartsWith("beq", StringComparison.Ordinal) && to <= apply && side + 3 < b.Count && Exits(b[side + 3]))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/// <summary>Hooks that change a hit's damage: what they return is the factor (multiplicative) or the bonus (additive).</summary>
+	private static readonly HashSet<string> DamageHooks = new HashSet<string> { "ModifyDamageMultiplicative", "ModifyDamageAdditive" };
+
+	/// <summary>The damage hooks' dealer parameter, as the game's hook API names it.</summary>
+	private const string DealerParameter = "dealer";
+
+	/// <summary>
+	/// True if the read is what a damage hook (or a mod's …Compat wrapper of one) returns, on a path the hook only
+	/// reaches when the hit's dealer is an enemy: one of the checks leading there is dealer.Side == Enemy, or a call
+	/// to a helper of the item's own, given the dealer, that returns false unless that creature is an enemy
+	/// (if (!IsEnemyDamageToOwner(target, dealer)) return 1m; return DynamicVars["DamageTakenMultiplier"]...).
+	/// </summary>
+	private static bool IsDamageTaken(ItemCode item, Read r)
+	{
+		string hook = r.Method.Owner ?? r.Method.Name;
+		if (hook.EndsWith("Compat", StringComparison.Ordinal))
+		{
+			hook = hook.Substring(0, hook.Length - 6);
+		}
+		if (!DamageHooks.Contains(hook))
+		{
+			return false;
+		}
+		List<Instr> b = r.Method.Body;
+		int next = r.End + 1;
+		while (next < b.Count && IsConversion(b[next]))
+		{
+			next++;
+		}
+		if (next >= b.Count || b[next].Op != "ret")
+		{
+			return false;
+		}
+		// Walk back over the conditional branches that lead to the read (each one's other way leaves or skips it).
+		for (int j = r.Start - 1; j >= 0; j--)
+		{
+			Instr br = b[j];
+			if (!br.Target.HasValue || br.Op == "br" || br.Op == "br.s" || br.Op.StartsWith("leave", StringComparison.Ordinal))
+			{
+				continue;
+			}
+			int to = br.Target.Value;
+			bool takenReaches = to <= r.Start && to > j && !b.Skip(to).Take(r.Start - to).Any(Exits);
+			bool fallReaches = to > r.End && !b.Skip(j + 1).Take(r.Start - j - 1).Any(Exits);
+			if (!takenReaches && !fallReaches)
+			{
+				return false;
+			}
+			// Inline: dealer.Side == Enemy, with the "not equal" way skipping the read.
+			if (j >= 3 && b[j - 1].Num == EnemySide && b[j - 2].IsCall && b[j - 2].Method == "get_Side" && IsLoadOf(b[j - 3], DealerParameter)
+				&& ((br.Op.StartsWith("bne", StringComparison.Ordinal) && fallReaches) || (br.Op.StartsWith("beq", StringComparison.Ordinal) && takenReaches)))
+			{
+				return true;
+			}
+			// A helper's answer: the read is reached when it returns true, and it returns false unless the dealer is an enemy.
+			bool onTrue = br.Op.StartsWith("brtrue", StringComparison.Ordinal) || br.Op == "brinst" || br.Op == "brinst.s";
+			bool onFalse = br.Op.StartsWith("brfalse", StringComparison.Ordinal) || br.Op.StartsWith("brnull", StringComparison.Ordinal) || br.Op.StartsWith("brzero", StringComparison.Ordinal);
+			if (j >= 1 && b[j - 1].IsCall && ((onTrue && takenReaches) || (onFalse && fallReaches)) && HelperNeedsEnemyDealer(item, b, j - 1))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static bool IsLoadOf(Instr x, string parameter)
+	{
+		return x.Op.StartsWith("ldarg", StringComparison.Ordinal) && x.Str == parameter;
+	}
+
+	/// <summary>
+	/// The call at <paramref name="call"/> is to a helper of the item's own that is given the hook's dealer, and its body
+	/// returns false unless that argument is an enemy (dealer.Side != Enemy jumps to the "false" end).
+	/// </summary>
+	private static bool HelperNeedsEnemyDealer(ItemCode item, List<Instr> b, int call)
+	{
+		Instr x = b[call];
+		MethodCode helper = item.Methods.FirstOrDefault(m => m.Name == x.Method && m.Owner == x.Method);
+		if (helper == null)
+		{
+			return false;
+		}
+		bool instance = x.Op == "callvirt" || (x.Op == "call" && x.Pops > x.ParamTypes.Length);
+		for (int k = 0; k < x.ParamTypes.Length; k++)
+		{
+			(int s, int e) span = ArgSpan(b, call, k);
+			if (span.s < 0 || span.s != span.e || !IsLoadOf(b[span.s], DealerParameter))
+			{
+				continue;
+			}
+			string argOp = "ldarg." + (k + (instance ? 1 : 0));
+			List<Instr> h = helper.Body;
+			for (int i = 0; i + 3 < h.Count; i++)
+			{
+				bool dealerArg = h[i].Op == argOp || (h[i].Op.StartsWith("ldarg", StringComparison.Ordinal) && h[i].Str == DealerParameter);
+				if (dealerArg && h[i + 1].IsCall && h[i + 1].Method == "get_Side" && h[i + 2].Num == EnemySide
+					&& h[i + 3].Op.StartsWith("bne", StringComparison.Ordinal) && h[i + 3].Target.HasValue && ReturnsFalse(h, h[i + 3].Target.Value))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/// <summary>The code at <paramref name="at"/> returns false: ldc.i4.0; ret.</summary>
+	private static bool ReturnsFalse(List<Instr> b, int at)
+	{
+		return at + 1 < b.Count && b[at].Num == 0 && b[at].Op.StartsWith("ldc.i4", StringComparison.Ordinal) && b[at + 1].Op == "ret";
+	}
+
+	/// <summary>The instructions at <paramref name="a"/> and <paramref name="c"/> load the same thing, over <paramref name="length"/>.</summary>
+	private static bool SameCode(List<Instr> b, int a, int c, int length)
+	{
+		if (a == c)
+		{
+			return false;
+		}
+		for (int k = 0; k < length; k++)
+		{
+			Instr x = b[a + k];
+			Instr y = b[c + k];
+			if (x.IsCall || y.IsCall || x.Op != y.Op || x.Str != y.Str || x.Num != y.Num)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static bool Exits(Instr x)
+	{
+		return x.Op.StartsWith("leave", StringComparison.Ordinal) || x.Op == "ret" || x.Op == "throw";
 	}
 
 	private static string Classify(List<Instr> b, int s, int e)

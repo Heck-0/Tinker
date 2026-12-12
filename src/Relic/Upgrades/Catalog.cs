@@ -99,16 +99,19 @@ public static class Catalog
 
 	/// <summary>
 	/// A mod relic's fractional value (Hextech Runes: DamageMultiplier 1.2), bought in steps of 0.01 like the
-	/// Stepped overrides. A multiplier of 1 or more counts its price from ×1 (no effect), other fractions from 0.
+	/// Stepped overrides. A multiplier counts its price from ×1 (no effect), above or below it (a damage-taken ×0.7 is
+	/// 30 steps of reduction); other fractions from 0. A multiplier going down stops at ×0.1, like Undying Sigil, so
+	/// no purchase makes a factor zero (damage taken ×0 would be immunity).
 	/// </summary>
 	private static RelicAttribute Fraction(string key, int direction, decimal value)
 	{
-		decimal neutral = (value >= 1m && key.Contains("Multiplier")) ? 1m : 0m;
+		bool multiplier = key.Contains("Multiplier");
+		decimal neutral = multiplier ? 1m : 0m;
 		return new RelicAttribute(key, "percentage", direction, Math.Max(10m, value * 10m))
 		{
 			Step = 0.01m,
 			Neutral = neutral,
-			Minimum = (direction > 0) ? neutral : 0m
+			Minimum = (direction > 0) ? neutral : (multiplier ? 0.1m : 0m)
 		};
 	}
 
@@ -260,13 +263,21 @@ public static class Catalog
 		return Math.Min(999, attribute.Limit(relic));
 	}
 
-	/// <summary>The upgrade's cost exponent: its size next to the base value, plus the relic's other upgrades.</summary>
-	public static double Exponent(RelicModel relic, RelicAttribute attribute, int units)
+	/// <summary>
+	/// The cost exponents for the value before and after the purchase: its size next to the base value, plus the
+	/// relic's other upgrades. Before is null if the value isn't upgraded yet. The price is the difference
+	/// (<see cref="WorkshopPrice.Difference"/>).
+	/// </summary>
+	public static (double? Before, double After) Exponents(RelicModel relic, RelicAttribute attribute, int units)
 	{
 		RelicState relicState = Store.For(relic);
 		UpgradeLedger? own = relicState.Upgrades.GetValueOrDefault(attribute.Key);
 		double otherStrain = 0.8 * relicState.Upgrades.Where((KeyValuePair<string, UpgradeLedger> p) => p.Key != attribute.Key)
 			.Sum((KeyValuePair<string, UpgradeLedger> p) => Rules.Risk(p.Value.Family, Find(relic, p.Key)?.PriceReference(p.Value.Reference) ?? p.Value.Reference, p.Value.Gain));
-		return Rules.Exponent(attribute.Family, attribute.PriceReference(own?.Reference ?? attribute.Value(relic)), own?.Gain ?? 0, units, otherStrain);
+		decimal reference = attribute.PriceReference(own?.Reference ?? attribute.Value(relic));
+		int gained = own?.Gain ?? 0;
+		double after = Rules.Exponent(attribute.Family, reference, gained, units, otherStrain);
+		double? before = (gained > 0) ? Rules.Exponent(attribute.Family, reference, 0, gained, otherStrain) : null;
+		return (before, after);
 	}
 }

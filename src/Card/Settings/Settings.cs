@@ -1,43 +1,19 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
 namespace Tinker.Card;
 
 internal static class Settings
 {
-	private static CardSettings _hostOverride;
-
-	private static BalanceConfig _balance;
-
 	public static CardSettings Local { get; } = CardSettings.Default();
 
-	public static CardSettings HostOverride
-	{
-		get
-		{
-			return _hostOverride;
-		}
-		set
-		{
-			_hostOverride = value;
-			Invalidate();
-		}
-	}
+	/// <summary>Co-op: the host's settings while in their run, or null.</summary>
+	public static CardSettings HostOverride { get; set; }
 
-	public static CardSettings Active => _hostOverride ?? Local;
+	public static CardSettings Active => HostOverride ?? Local;
 
-	public static BalanceConfig Balance => _balance ?? (_balance = Active.ApplyTo(BalanceFile.Fresh()));
+	/// <summary>The price table (balance.jsonc).</summary>
+	public static BalanceConfig Balance => BalanceFile.Current;
 
 	public static void LocalChanged()
 	{
 		Local.Sanitize();
-		Local.Preset = Local.DetectPreset();
-		Invalidate();
-	}
-
-	public static void Invalidate()
-	{
-		_balance = null;
 	}
 }

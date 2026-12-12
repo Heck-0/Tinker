@@ -21,8 +21,32 @@ public static class UpgradeCost
 		{
 			throw new ArgumentOutOfRangeException("request", "ExistingGain must be >= 0");
 		}
+		return ExponentAt(request, request.ExistingGain + request.Units, config);
+	}
+
+	/// <summary>
+	/// The exponent for the value before this purchase (its earlier upgrades alone), or null if it has none.
+	/// The price is the difference between the two (<see cref="WorkshopPrice.Difference"/>).
+	/// </summary>
+	public static double? ExponentBefore(UpgradeRequest request, BalanceConfig config)
+	{
+		if (request.ExistingGain < 0)
+		{
+			throw new ArgumentOutOfRangeException("request", "ExistingGain must be >= 0");
+		}
+		return (request.ExistingGain == 0) ? null : ExponentAt(request, request.ExistingGain, config);
+	}
+
+	/// <summary>The gold price of the request: what the value costs after it, less what it cost before.</summary>
+	public static int Price(UpgradeRequest request, BalanceConfig config, int rate)
+	{
+		return WorkshopPrice.Difference(ExponentBefore(request, config), Exponent(request, config), rate);
+	}
+
+	private static double ExponentAt(UpgradeRequest request, int totalUnits, BalanceConfig config)
+	{
 		AttributeBalance family = config.For(request.Attribute, request.RiskFamily);
-		double risk = RiskCurve.Risk(family, request.Multiplier * (request.ExistingGain + (double)request.Units), request.ReferenceValue);
+		double risk = RiskCurve.Risk(family, request.Multiplier * totalUnits, request.ReferenceValue);
 		return risk + request.OtherStrain;
 	}
 

@@ -40,10 +40,12 @@ internal sealed partial class WorkshopScreen
 		gold.AddThemeConstantOverride("separation", 12);
 		gold.AddChild(new TextureRect
 		{
-			Texture = ResourceLoader.Load<Texture2D>("res://images/packed/sprite_fonts/gold_icon.png", null, ResourceLoader.CacheMode.Reuse),
+			// The top bar's gold icon (90×77) at its own size, so it stays sharp; the sprite-font one is 24×24.
+			Texture = ResourceLoader.Load<Texture2D>("res://images/packed/common_ui/top_bar/top_bar_gold.png", null, ResourceLoader.CacheMode.Reuse)
+				?? ResourceLoader.Load<Texture2D>("res://images/packed/sprite_fonts/gold_icon.png", null, ResourceLoader.CacheMode.Reuse),
 			ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
 			StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-			CustomMinimumSize = new Vector2(80f, 80f),
+			CustomMinimumSize = new Vector2(90f, 77f),
 			MouseFilter = Control.MouseFilterEnum.Ignore
 		}, forceReadableName: false, Node.InternalMode.Disabled);
 		Label amount = MakeLabel(60, GoldInk, _gold.ToString());
@@ -344,11 +346,10 @@ internal sealed partial class WorkshopScreen
 
 	private void BuildParchment()
 	{
-		ColorRect colorRect = BluePanel(new Vector2(80f, 31f), new Vector2(1330f, 569f), 6f, 30f);
+		// No rollers: a plain panel with the same rounded corners as the side panels.
+		ColorRect colorRect = BluePanel(new Vector2(80f, 31f), new Vector2(1330f, 569f), 16f);
 		colorRect.MouseFilter = Control.MouseFilterEnum.Stop;
 		_canvas.AddChild(colorRect, forceReadableName: false, Node.InternalMode.Disabled);
 		GoldOutline(_canvas, new Vector2(745f, 319f), new Vector2(1270f, 458f), 18f, 3f, 105f);
-		Roller(new Vector2(742f, 31f), 1404f, 3.7f);
-		Roller(new Vector2(748f, 600f), 1412f, 11.2f);
 	}
 }

@@ -6,6 +6,7 @@ using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.Entities.Gold;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
@@ -17,22 +18,17 @@ using Tinker.Relic;
 namespace Tinker.Card;
 
 /// <summary>
-/// A Workshop purchase, as sent to the other players in co-op:
-/// <list type="bullet">
-/// <item><see cref="WorkshopFlow.OpCard"/>: card upgrade. Index = deck position, Attribute = upgrade, Units = size.</item>
-/// <item><see cref="WorkshopFlow.OpRelic"/>: relic upgrade. Id = relic id, Index = copy, Attribute = upgrade, Units = size.</item>
-/// <item><see cref="WorkshopFlow.OpEnchant"/>: card enchantment. Index = deck position, Id = enchantment id, Units = amount.</item>
-/// </list>
-/// </summary>
-internal sealed record WorkshopPurchase(int Op, int Index, string Id, int Attribute, int Units);
-
-/// <summary>
-/// The Workshop, opened by clicking Tinkerer's Dial outside combat: buy card and relic upgrades, and the game's
-/// shop enchantments for cards (<see cref="ShopEnchantments"/>), with gold until you leave. Nothing is random:
-/// what you pick is what you get.
+/// The Workshop, opened by clicking Tinkerer's Dial at any time during a run: buy card and relic upgrades, and the
+/// game's shop enchantments for cards (<see cref="ShopEnchantments"/>), with gold until you leave. Nothing is
+/// random: what you pick is what you get.
 ///
-/// Co-op: the buyer's game applies each purchase, then sends it to the other players (<see cref="WorkshopMessage"/>),
-/// whose games apply the same purchase and gold loss. Nobody has to wait for the Workshop to close.
+/// Outside combat the buyer's game applies each purchase, then sends it to the other players
+/// (<see cref="WorkshopMessage"/>), whose games apply the same purchase and gold loss. Nobody has to wait for the
+/// Workshop to close.
+///
+/// In combat a purchase is a synced game action instead (<see cref="WorkshopBuyCmd"/>), so every game applies it
+/// between the same two actions, and a card upgrade also reaches the card's copies in the fight. The Workshop
+/// waits for the action before it reopens; during the enemy turn that is the start of the next player turn.
 /// </summary>
 internal static class WorkshopFlow
 {
@@ -50,10 +46,6 @@ internal static class WorkshopFlow
         if (player?.RunState == null || NRun.Instance == null)
         {
             return Lang.T("Only during a run.");
-        }
-        if (CombatManager.Instance.IsInProgress)
-        {
-            return Lang.T("The Workshop can't be used in combat.");
         }
         if (_busy || WorkshopScreen.Current != null)
         {
@@ -98,6 +90,11 @@ internal static class WorkshopFlow
                 }
                 lastCard = choice.Card;
                 lastRelic = choice.Relic;
+                if (CombatManager.Instance.IsInProgress)
+                {
+                    await EnqueueInCombat(player, purchase);
+                    continue;
+                }
                 await Apply(player, purchase, remote: false);
                 if (player.RunState.Players.Count > 1)
                 {
@@ -112,6 +109,58 @@ internal static class WorkshopFlow
         finally
         {
             _busy = false;
+        }
+    }
+
+    /// <summary>The local player's in-combat purchase that hasn't run yet; set when its action runs.</summary>
+    private static TaskCompletionSource<bool> _queued;
+
+    /// <summary>
+    /// Enqueues an in-combat purchase as a synced action (<see cref="WorkshopBuyCmd"/>) and waits until it has run,
+    /// so the Workshop reopens with the gold and card state after it. Stops waiting if the combat ends first
+    /// (the game drops combat actions that haven't run; nothing is bought).
+    /// </summary>
+    private static async Task EnqueueInCombat(Player player, WorkshopPurchase purchase)
+    {
+        string command = purchase.ToCommand();
+        if (command == null)
+        {
+            ModEntry.Error($"Workshop purchase with id '{purchase.Id}' can't be sent as a command; nothing bought.");
+            return;
+        }
+        TaskCompletionSource<bool> queued = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _queued = queued;
+        try
+        {
+            RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(new ConsoleCmdGameAction(player, command, inCombat: true));
+            while (!queued.Task.IsCompleted && CombatManager.Instance.IsInProgress && NRun.Instance != null)
+            {
+                await Task.WhenAny(queued.Task, Task.Delay(100));
+            }
+        }
+        finally
+        {
+            if (_queued == queued)
+            {
+                _queued = null;
+            }
+        }
+    }
+
+    /// <summary>A purchase run as a synced action (<see cref="WorkshopBuyCmd"/>), on every player's game.</summary>
+    internal static async Task ApplyQueued(Player player, WorkshopPurchase purchase)
+    {
+        bool local = LocalContext.IsMe(player);
+        try
+        {
+            await Apply(player, purchase, remote: !local);
+        }
+        finally
+        {
+            if (local)
+            {
+                _queued?.TrySetResult(true);
+            }
         }
     }
 
@@ -227,8 +276,36 @@ internal static class WorkshopFlow
         CardMachineState state = CardStateStore.GetOrCreate(card);
         CardAttributes.ApplyRaw(card, attribute, state.ApplySuccess(attribute, purchase.Units));
         CardStateStore.Set(card, state);
+        foreach (CardModel copy in CombatCopies(player, card))
+        {
+            try
+            {
+                CardMachineState copyState = CardStateStore.GetOrCreate(copy);
+                CardAttributes.ApplyRaw(copy, attribute, copyState.ApplySuccess(attribute, purchase.Units));
+                CardStateStore.Set(copy, copyState);
+            }
+            catch (Exception ex)
+            {
+                ModEntry.Error($"Workshop: could not upgrade the combat copy of {card.Id.Entry} ({attribute}); it changes from the next combat. {ex.Message}");
+            }
+        }
         Bought(player, what, price);
         return true;
+    }
+
+    /// <summary>
+    /// In combat, the cards in the fight that were copied from this deck card (hand, draw, discard, exhaust...),
+    /// still the same card. Cards transformed into another card in the fight are left alone.
+    /// </summary>
+    private static List<CardModel> CombatCopies(Player player, CardModel deckCard)
+    {
+        if (!CombatManager.Instance.IsInProgress || player.PlayerCombatState == null)
+        {
+            return new List<CardModel>();
+        }
+        return player.PlayerCombatState.AllCards
+            .Where((CardModel c) => c != deckCard && c.DeckVersion == deckCard && c.Id == deckCard.Id)
+            .ToList();
     }
 
     private static async Task<bool> BuyRelic(Player player, WorkshopPurchase purchase, bool remote)
@@ -283,6 +360,20 @@ internal static class WorkshopFlow
             return false;
         }
         CardCmd.Enchant(offer.Value.Model.ToMutable(), card, offer.Value.Amount);
+        foreach (CardModel copy in CombatCopies(player, card))
+        {
+            try
+            {
+                if (copy.Enchantment == null)
+                {
+                    CardCmd.Enchant(offer.Value.Model.ToMutable(), copy, offer.Value.Amount);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModEntry.Error($"Workshop: could not enchant the combat copy of {card.Id.Entry} ({purchase.Id}); it applies from the next combat. {ex.Message}");
+            }
+        }
         Bought(player, what, price);
         return true;
     }

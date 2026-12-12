@@ -2,9 +2,11 @@
 // This file is built into the DLL as the defaults. The copy next to the installed DLL is read on top of
 // them, so you can tune that copy without rebuilding; it only needs the values you change.
 //
-// Price in gold = gold per upgrade (setting) × e^(weight · ratio^curve + strain), no ceiling
-//   ratio  = (earlier upgrades + units) · hits / max(value before upgrades, referenceFloor)
+// Total for a value = gold per upgrade (setting) × e^(weight · ratio^curve + strain), no ceiling
+//   ratio  = units bought in that value · hits / max(value before upgrades, referenceFloor)
 //   strain = upgrades the card already has in OTHER values, each with its own family's parameters
+// A purchase costs the total after it minus the total before it (at least 1 gold), so buying +4 at once
+// costs the same as +1 four times; the first purchase on a value pays its whole total.
 // More weight or curve = pricier. Enchantments have their own fixed prices ("enchantments", at the end).
 {
   "version": 1,
@@ -66,7 +68,7 @@
   },
 
   // Enchantments the Workshop sells for cards: the game's own enchantments, one per card (the game only
-  // offers each on the cards it fits). price = gold (the same on every preset). amount = how strong it
+  // offers each on the cards it fits). price = gold. amount = how strong it
   // comes (the game's shop list and the relics and events that give it). "relic": only offered while you have that relic.
   // A price of 0 or less removes it from the Workshop.
   "enchantments": {

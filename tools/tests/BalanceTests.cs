@@ -100,14 +100,64 @@ public class BalanceTests
 		Assert.True(bigger > e && after > e);
 	}
 
+	private static UpgradeRequest Damage(int baseValue, int existing, int units) =>
+		new UpgradeRequest("var:Damage", baseValue, units, existingGain: existing, riskFamily: "damage");
+
 	[Fact]
-	public void DifficultyScalesEveryFamily()
+	public void FirstPurchasePaysTheWholeTotal()
 	{
-		BalanceConfig normal = CardSettings.ForPreset(SettingsPreset.Normal).ApplyTo(new BalanceConfig());
-		BalanceConfig hard = CardSettings.ForPreset(SettingsPreset.Hard).ApplyTo(new BalanceConfig());
-		foreach (string f in normal.Families.Keys)
-		{
-			Assert.Equal(normal.Families[f].Weight * 1.3, hard.Families[f].Weight, 9);
-		}
+		// Claw (3 damage, so the reference floor of 5): +4 at once is 25 × e^(0.65 × 4/5) = 42, as before.
+		Assert.Equal(42, UpgradeCost.Price(Damage(3, 0, 4), new BalanceConfig(), 25));
+		Assert.Equal(28, UpgradeCost.Price(Damage(3, 0, 1), new BalanceConfig(), 25));
+	}
+
+	[Fact]
+	public void LaterPurchasesPayOnlyTheDifference()
+	{
+		// +1 four times on Claw: 28, then the total's growth: 32 − 28, 37 − 32, 42 − 37.
+		BalanceConfig b = new BalanceConfig();
+		int[] steps = Enumerable.Range(0, 4).Select(existing => UpgradeCost.Price(Damage(3, existing, 1), b, 25)).ToArray();
+		Assert.Equal(new[] { 28, 4, 5, 5 }, steps);
+	}
+
+	[Theory]
+	[InlineData("damage", 3, 10)]
+	[InlineData("damage", 12, 7)]
+	[InlineData("draw", 2, 5)]
+	[InlineData("cost", 3, 3)]
+	[InlineData("triggerTurn", 1, 6)]
+	[InlineData("scaling", 2, 8)]
+	public void BuyingInPiecesCostsTheSameAsAtOnce(string family, int baseValue, int units)
+	{
+		BalanceConfig b = new BalanceConfig();
+		UpgradeRequest R(int existing, int n) => new UpgradeRequest("var:X", baseValue, n, existingGain: existing, riskFamily: family);
+		int atOnce = UpgradeCost.Price(R(0, units), b, 25);
+		int oneByOne = Enumerable.Range(0, units).Sum(existing => UpgradeCost.Price(R(existing, 1), b, 25));
+		int split = UpgradeCost.Price(R(0, units / 2), b, 25) + UpgradeCost.Price(R(units / 2, units - units / 2), b, 25);
+		Assert.Equal(atOnce, oneByOne);
+		Assert.Equal(atOnce, split);
+	}
+
+	[Fact]
+	public void TinyStepsCostAtLeastOneGold()
+	{
+		// A step too small to move the rounded total still costs 1, so buying in pieces is never free; it can cost
+		// at most 1 gold per such step more than buying at once.
+		BalanceConfig b = new BalanceConfig();
+		UpgradeRequest R(int existing, int n) => new UpgradeRequest("var:X", 25, n, existingGain: existing, riskFamily: "percentage");
+		int atOnce = UpgradeCost.Price(R(0, 25), b, 25);
+		int[] steps = Enumerable.Range(0, 25).Select(existing => UpgradeCost.Price(R(existing, 1), b, 25)).ToArray();
+		Assert.All(steps, p => Assert.True(p >= 1));
+		Assert.InRange(steps.Sum(), atOnce, atOnce + steps.Length);
+	}
+
+	[Theory]
+	[InlineData(null, 1.0, 25, 68)]   // not upgraded yet: the whole total
+	[InlineData(0.5, 1.0, 25, 27)]    // 68 − 41
+	[InlineData(1.0, 1.0, 25, 1)]     // no growth still costs 1
+	[InlineData(1.0, 1000.0, 25, int.MaxValue)]
+	public void PriceIsTheTotalsDifference(double? before, double after, int rate, int gold)
+	{
+		Assert.Equal(gold, WorkshopPrice.Difference(before, after, rate));
 	}
 }

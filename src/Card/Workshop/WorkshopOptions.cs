@@ -23,7 +23,7 @@ internal static class WorkshopOptions
     {
         try
         {
-            return WorkshopPrice.Gold(UpgradeCost.Exponent(CardCost.BuildRequest(card, attribute, units), CardCost.Balance), Rate);
+            return UpgradeCost.Price(CardCost.BuildRequest(card, attribute, units), CardCost.Balance, Rate);
         }
         catch (ArgumentOutOfRangeException)
         {
@@ -35,7 +35,8 @@ internal static class WorkshopOptions
     {
         try
         {
-            return WorkshopPrice.Gold(Catalog.Exponent(relic, attribute, units), Rate);
+            (double? before, double after) = Catalog.Exponents(relic, attribute, units);
+            return WorkshopPrice.Difference(before, after, Rate);
         }
         catch (ArgumentOutOfRangeException)
         {

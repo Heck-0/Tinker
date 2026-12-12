@@ -1,3 +1,3 @@
-// Lets both halves use the shared types (SettingsPreset, Lang, Patching)
+// Lets both halves use the shared types (Lang, Patching, the price code)
 // without per-file using directives.
 global using Tinker.Common;

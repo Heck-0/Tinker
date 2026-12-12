@@ -50,14 +50,26 @@ public class StateTests
 	}
 
 	[Fact]
-	public void SettingsRoundTripAndPresetsAreDetected()
+	public void SettingsRoundTrip()
 	{
-		CardSettings s = CardSettings.ForPreset(SettingsPreset.Hard);
+		CardSettings s = CardSettings.Default();
+		s.WorkshopGoldRate = 40;
+		s.EnchantmentsEnabled = false;
 		CardSettings back = CardSettings.FromJson(s.ToJson());
-		Assert.Equal(130, back.UpgradeDifficulty);
-		Assert.Equal(SettingsPreset.Hard, back.DetectPreset());
-		back.WorkshopGoldRate = 40;
-		Assert.Equal(SettingsPreset.Custom, back.DetectPreset());
+		Assert.Equal(40, back.WorkshopGoldRate);
+		Assert.False(back.EnchantmentsEnabled);
+	}
+
+	[Fact]
+	public void OldSettingsWithPresetAndDifficultyStillLoad()
+	{
+		// Host settings from 1.8.0 and earlier (co-op) carried Preset and UpgradeDifficulty; they are ignored now.
+		CardSettings s = CardSettings.FromJson("{\"Preset\":2,\"WorkshopGoldRate\":35,\"UpgradeDifficulty\":130,\"EnchantmentsEnabled\":false}");
+		Assert.NotNull(s);
+		Assert.Equal(35, s.WorkshopGoldRate);
+		Assert.False(s.EnchantmentsEnabled);
+		Assert.DoesNotContain("Difficulty", s.ToJson());
+		Assert.DoesNotContain("Preset", s.ToJson());
 	}
 
 	[Fact]

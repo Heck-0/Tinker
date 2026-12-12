@@ -610,6 +610,7 @@ public static class CardAttributes
 				if (ExpandedEffects.Find(card.GetType().Name, attribute) == null)
 				{
 					state.RemoveAttribute(attribute);
+					ModEntry.Warn($"{card.Id}: dropping attribute {attribute}, which this version no longer offers on this card.");
 					continue;
 				}
 				BidirectionalEffect bidirectionalEffect = BidirectionalEffects.Find(cardName, attribute);

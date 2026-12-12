@@ -9,15 +9,17 @@ This is a personal local build. Much of the code under `src/Card` and `src/Relic
 
 ## How it plays
 
-Every run starts with **Tinkerer's Dial**. Click it any time outside combat to open the **Workshop**:
+Every run starts with **Tinkerer's Dial**. Click it any time, in or out of combat, to open the **Workshop**:
 
 - pick a card from your deck or one of your relics;
 - the top selector picks the upgrade (Damage, Block, Healing…), the bottom one its size (+1, +3…);
 - the price is shown under it, green if you can afford it, red if not. Nothing in the Workshop is random.
 
-Bigger upgrades, and upgrades on cards or relics that are already upgraded, cost more (no ceiling). The panel
+Bigger upgrades, and upgrades on cards or relics that are already upgraded, cost more (no ceiling). Each
+purchase pays the difference in the value's total price, so buying +4 at once costs the same as +1 four times.
+The panel
 on the right sells the game's **enchantments** for cards (all 22: Instinct, Glam, Sharp…), each at its own
-price from `content/balance.jsonc` (80-400 gold, the same on every preset), one per card like in the game; a bought enchantment's amount can then be upgraded like any other value. In co-op every purchase is sent to the
+price from `content/balance.jsonc` (80-400 gold), one per card like in the game; a bought enchantment's amount can then be upgraded like any other value. In co-op every purchase is sent to the
 other players. Design: [docs/TINKER_DESIGN.md](docs/TINKER_DESIGN.md).
 
 ## Build
@@ -40,7 +42,8 @@ Needs the .NET 8 SDK, the game, and BaseLib (Workshop). Paths are set at the top
 - `tools/tests` - the tests: `dotnet test tools/tests`. They check the rule engine on the installed game against
   a baseline (`tools/tests/data/rules.tsv`: direction, rule, cost category and trigger tier for 1,269 card and
   relic values), the Chinese and Spanish tables against the code, `balance.jsonc`, saves and settings, and that no
-  Spanish is left in the code. After an intended rule change (or a game update that moves values on purpose),
+  Spanish is left in the code, and the in-combat purchase command (`tinker-buy`: its text reads back the same, and the
+  built DLL keeps it networked and not debug-only; build first). After an intended rule change (or a game update that moves values on purpose),
   accept the new results with `TINKER_UPDATE_BASELINE=1 dotnet test tools/tests`.
 - `tools/rulecheck` - prints what the rule engine decides on the game's compiled code, or the IL it sees for an
   item (usage at the top of its `Program.cs`).
@@ -49,8 +52,8 @@ Needs the .NET 8 SDK, the game, and BaseLib (Workshop). Paths are set at the top
 ## Layout
 
 - `src/Entry.cs` - the mod initializer; runs each half's initializer, then registers the settings menu.
-- `src/Config.cs`, `src/Settings.cs`, `src/Text.cs` - the settings menu (`Tinker.cfg`), the values shared by
-  both halves, and the menu's labels.
+- `src/Config.cs`, `src/Text.cs` - the settings menu (`Tinker.cfg`: gold per upgrade, enchantments on or off)
+  and the menu's labels. The values live in `CardSettings` (`src/Common/Settings/`).
 - `src/HostSettingsMessages.cs` - co-op: the host's settings, sent to the other players.
 - `src/Card/Workshop/` - the Workshop: page (`WorkshopScreen`: state and flow, `.Layout`, `.Paper` for the
   painted look, `.Enchantments` for the right-hand panel), purchases (`WorkshopFlow`), prices (`WorkshopOptions`,
@@ -62,7 +65,7 @@ Needs the .NET 8 SDK, the game, and BaseLib (Workshop). Paths are set at the top
   `VarDirections.cs`, fractional values in `SteppedValues.cs`; the expanded effects' IL patch in
   `ExpandedEffectPatches` with `.Transpiler`, `.Calls` and `.Text`), card state saves, card texts.
 - `src/Relic/` (`Tinker.Relic`) - relic upgrades (`Upgrades/Catalog.cs`: engine + overrides, cost categories,
-  fractional `Stepped` values; `PaperRelics.cs`), relic state saves, relic settings and texts.
+  fractional `Stepped` values; `PaperRelics.cs`), relic state saves and texts.
 - `src/Common/` (`Tinker.Common`) - shared rules: upgrade keys (`Upgrades/UpgradeKey.cs`: "var:Damage",
   "extra:hits"...), price curve (`Upgrades/RiskCurve.cs`, `UpgradeCost.cs`), balance (`BalanceConfig`, loaded from
   `content/balance.jsonc`), the Workshop price, card state, text system, `Patching`.
@@ -84,6 +87,20 @@ removes no code.
 
 ## History
 
+- **1.9.0** - The Workshop opens in combat too. A card upgrade or enchantment bought mid-fight also applies to
+  that card's copy in the fight; in co-op the purchase is a synced game action (the hidden console command
+  `tinker-buy`), so every player's game applies it at the same point (during the enemy turn it waits for your
+  next turn). Prices: each purchase now pays the difference between the value's total before and after it, so
+  buying +4 at once costs the same as +1 four times (before, a big purchase cost only as much as its last +1).
+  The Upgrade difficulty setting and the presets are gone (prices come from Gold per upgrade and
+  `balance.jsonc`), and with them the per-run relic settings (the save key stays, empty). Look: flat blue panels
+  without the rolled-paper rollers, and the top bar's sharper gold icon. Game v0.115 (now the minimum): Sculpting
+  Strike's own Cards value replaces Tinker's "Maximum Ethereal cards" effect (a bought one is dropped from saves,
+  logged). Mods, through the rule engine only: a power applied only after checking that its target is an enemy
+  goes on an enemy (Burning Interest, Shrink Ray, Serpent's Fang), a value a damage hook returns for an enemy's
+  hit is damage you take, so lower is better (Hand of Baron), and a mod's multiplier is priced from ×1 and stops
+  at ×0.1 when lowered. Tests: the in-combat command, the new prices, and the Hextech baseline now reads the
+  mod's build for the installed game version. Every co-op player needs 1.9.0.
 - **1.8.0** - Enchantments replace traits and boons. The Workshop's right-hand panel sells all 22 of the
   game's enchantments for cards, one per card, only on the cards each fits, each with its own price and amount
   (`enchantments` in `content/balance.jsonc`, the same on every preset). The mod's card traits (Inexhaustible, Echo, Awakening, Legacy, Venomous,

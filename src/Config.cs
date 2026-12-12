@@ -9,11 +9,9 @@ using MegaCrit.Sts2.addons.mega_text;
 namespace Tinker;
 
 /// <summary>
-/// The settings menu (BaseLib mod config, saved as Tinker.cfg): preset, upgrade difficulty, the Workshop's gold
-/// per upgrade, and the enchantments it sells for cards.
-///
-/// - Shared values (preset, difficulty) write to both halves through <see cref="Settings"/>.
-/// - The Workshop values read and write Card Upgrader's settings object (CardSettings).
+/// The settings menu (BaseLib mod config, saved as Tinker.cfg): the Workshop's gold per upgrade, and the
+/// enchantments it sells for cards. Both read and write the card side's settings object (CardSettings).
+/// A Tinker.cfg from an older version may still hold Preset and Difficulty; BaseLib ignores keys it doesn't know.
 /// </summary>
 internal sealed class Config : SimpleModConfig
 {
@@ -28,34 +26,7 @@ internal sealed class Config : SimpleModConfig
     public Config()
     {
         Instance = this;
-        Settings.CopySharedToRelic();
-        Settings.Refresh();
-    }
-
-
-    [ConfigSection("SectionGeneral")]
-    [ConfigHoverTip(true)]
-    public static SettingsPreset Preset
-    {
-        get => Settings.Preset;
-        set
-        {
-            if (value != SettingsPreset.Custom && value != Settings.Preset)
-            {
-                Settings.ApplyPreset(value);
-                Instance?.ConfigReloaded();
-            }
-        }
-    }
-
-    [ConfigSection("SectionPrices")]
-    [ConfigSlider(25.0, 300.0, 5.0)]
-    [SliderLabelFormat("{0} %")]
-    [ConfigHoverTip(true)]
-    public static int Difficulty
-    {
-        get => Settings.Difficulty;
-        set { Settings.Difficulty = value; Changed(); }
+        Changed();
     }
 
     // ---------------------------------------------------------------- the Workshop
@@ -124,20 +95,16 @@ internal sealed class Config : SimpleModConfig
         }
     }
 
-    /// <summary>After any value change: resync both halves and refresh the preset shown.</summary>
+    /// <summary>After any value change: keeps the values in range.</summary>
     private static void Changed()
     {
-        SettingsPreset before = Settings.Preset;
-        Settings.Refresh();
-        if (Settings.Preset != before)
-        {
-            Instance?.ConfigReloaded();
-        }
+        Tinker.Card.Settings.LocalChanged();
     }
 
     protected override void RestoreDefaultsNoConfirm()
     {
-        Settings.RestoreDefaults();
+        Card.CopyFrom(CardSettings.Default());
+        Changed();
         Save();
         ConfigReloaded();
     }
@@ -149,7 +116,7 @@ internal sealed class Config : SimpleModConfig
         _container = container;
 
         MegaRichTextLabel note = ModConfig.CreateRawLabelControl(Lang.T(
-            "Workshop prices come from the difficulty and the gold per upgrade. Relic rules are saved with each run, so changes to them apply to new runs. Co-op uses the host's settings."), 23);
+            "Workshop prices come from the gold per upgrade and the price table (balance.jsonc). Co-op uses the host's settings."), 23);
         note.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         note.CustomMinimumSize = new Vector2(700f, 80f);
         container.AddChild(note);

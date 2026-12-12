@@ -8,9 +8,8 @@ namespace Tinker.Common;
 ///   ratio = amount / max(|reference|, floor)     how big the upgrade is next to the base value
 ///   risk  = weight × ratio ^ curve                per cost category (balance.jsonc "families")
 ///
-/// The Workshop price is rate × e^(risk + strain) (see <see cref="WorkshopPrice"/>). Cards apply the difficulty
-/// setting by scaling the weights; relics multiply the exponent. Both read the same table (BalanceConfig,
-/// loaded from balance.jsonc).
+/// The Workshop price comes from rate × e^(risk + strain) (see <see cref="WorkshopPrice"/>). Cards and relics
+/// read the same table (BalanceConfig, loaded from balance.jsonc).
 /// </summary>
 public static class RiskCurve
 {

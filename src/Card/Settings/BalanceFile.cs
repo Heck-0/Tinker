@@ -9,21 +9,9 @@ internal static class BalanceFile
 {
 	public const string FileName = "balance.jsonc";
 
-	private static string _text;
-
 	public static BalanceConfig Current { get; private set; } = new BalanceConfig();
 
 	public static string Path => System.IO.Path.Combine(System.IO.Path.GetDirectoryName(typeof(BalanceFile).Assembly.Location) ?? ".", FileName);
-
-	public static BalanceConfig Fresh()
-	{
-		BalanceConfig balanceConfig = new BalanceConfig();
-		if (_text != null)
-		{
-			balanceConfig.ApplyOverrides(_text);
-		}
-		return balanceConfig;
-	}
 
 	public static string Reload()
 	{
@@ -38,20 +26,18 @@ internal static class BalanceFile
 		List<string> list;
 		try
 		{
-			_text = File.ReadAllText(path);
-			list = balanceConfig.ApplyOverrides(_text);
+			list = balanceConfig.ApplyOverrides(File.ReadAllText(path));
 		}
 		catch (Exception ex)
 		{
 			list = new List<string> { "could not be read: " + ex.Message };
 		}
 		Current = balanceConfig;
-		Settings.Invalidate();
 		foreach (string item in list)
 		{
 			ModEntry.Warn("balance.jsonc: " + item);
 		}
-		ModEntry.Info("Balance cargado:" + Environment.NewLine + Describe(balanceConfig));
+		ModEntry.Info("Balance loaded:" + Environment.NewLine + Describe(balanceConfig));
 		if (list.Count != 0)
 		{
 			return $"Balance reloaded with {list.Count} warning(s); bad values are ignored (see the log).";

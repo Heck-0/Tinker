@@ -21,14 +21,41 @@ public class RuleEngineTests
 {
 	private static readonly Regex TypeName = new Regex(@"^(\w+?)(?:<(\w+)>)?$");
 
-	/// <summary>The Hextech Runes mod's DLL for the installed game version, or null.</summary>
+	private const string HextechDir = @"C:\Program Files (x86)\Steam\steamapps\workshop\content\2868840\3747501308";
+
+	/// <summary>
+	/// The Hextech Runes mod's DLL for the installed game version (its lib/&lt;game version&gt;/ build, the one the game
+	/// loads), or null. HEXTECH_DLL overrides it. The mod drops builds for old game versions, so a fixed path goes stale.
+	/// </summary>
 	private static string HextechDll
 	{
 		get
 		{
-			string path = Environment.GetEnvironmentVariable("HEXTECH_DLL")
-				?? @"C:\Program Files (x86)\Steam\steamapps\workshop\content\2868840\3747501308\lib\0.113.0\HextechRunes.dll";
-			return File.Exists(path) ? path : null;
+			string path = Environment.GetEnvironmentVariable("HEXTECH_DLL");
+			if (path == null && GameVersion is string version)
+			{
+				path = Path.Combine(HextechDir, "lib", version, "HextechRunes.dll");
+			}
+			return (path != null && File.Exists(path)) ? path : null;
+		}
+	}
+
+	/// <summary>The installed game's version from its release_info.json ("v0.115.0" → "0.115.0"), or null.</summary>
+	private static string GameVersion
+	{
+		get
+		{
+			if (Repo.GameDll == null)
+			{
+				return null;
+			}
+			string info = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(Repo.GameDll)), "release_info.json");
+			if (!File.Exists(info))
+			{
+				return null;
+			}
+			Match m = Regex.Match(File.ReadAllText(info), "\"version\"\\s*:\\s*\"v?([0-9.]+)\"");
+			return m.Success ? m.Groups[1].Value : null;
 		}
 	}
 

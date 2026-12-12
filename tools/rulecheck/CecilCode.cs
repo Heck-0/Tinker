@@ -263,6 +263,7 @@ public sealed class CecilCode
 				case Instruction[] ts: x.Target = ts.Length > 0 ? index[ts[0]] : null; break;
 				case FieldReference f: x.Str = f.Name; x.Type = Clean(f.DeclaringType.Name); break;
 				case ParameterDefinition p: x.Str = p.Name; break;
+				case VariableDefinition v: x.Local = v.Index; break;
 				case MethodReference mr:
 					x.Type = Clean(mr.DeclaringType.Name);
 					x.Method = mr.Name;
@@ -278,6 +279,11 @@ public sealed class CecilCode
 			if (mm.Success)
 			{
 				x.Num = mm.Groups[1].Value == "m1" ? -1 : int.Parse(mm.Groups[1].Value);
+			}
+			Match lm = Regex.Match(ins.OpCode.Name, @"^(ld|st)loc\.(\d)$");
+			if (lm.Success)
+			{
+				x.Local = int.Parse(lm.Groups[2].Value);
 			}
 			Match am = Regex.Match(ins.OpCode.Name, @"^ldarg\.(\d)$");
 			if (am.Success)

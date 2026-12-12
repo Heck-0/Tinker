@@ -9,7 +9,7 @@ namespace Tinker.Card;
 
 /// <summary>
 /// Clicking Tinkerer's Dial in the relic bar opens the Workshop instead of the relic inspect screen.
-/// In combat it opens the inspect screen as usual, which explains why.
+/// Outside a run it opens the inspect screen as usual.
 /// </summary>
 [HarmonyPatch(typeof(NRelicInventory), "OnRelicClicked")]
 internal static class WorkshopRelicPatch
