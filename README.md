@@ -27,9 +27,6 @@ Needs the .NET 8 SDK, the game, and BaseLib (Workshop). Paths are set at the top
     dotnet build -c Release              # output in bin\Release\
     dotnet build -c Release -t:Install   # also copies to <game>\mods\tinker\
 
-**Delete any old `mods\relicupgrader` or `mods\upgradercombined` folder before enabling this one.** Loading
-both would register everything twice.
-
 ## Docs and tools
 
 - [docs/TINKER_DESIGN.md](docs/TINKER_DESIGN.md) - how the Workshop works and why.
@@ -77,11 +74,6 @@ Upgrades are stored on the cards and relics themselves:
   gives it a network id);
 - relics: `tinker_relic_state_v1`.
 
-**The save keys were renamed after 1.9.0** (from `CardUpgraderState`, `relicupgrader_state_v1` and
-`relicupgrader_roulette_v2`), so Tinker data in runs saved by 1.9.0 or earlier isn't loaded: cards lose their
-upgrades, and a run holding upgraded relics may not load at all. Finish or abandon those runs before updating.
-Every co-op player needs the same build.
-
 ## History
 
 - **1.9.0** - The Workshop opens in combat too. A card upgrade or enchantment bought mid-fight also applies to
@@ -90,7 +82,7 @@ Every co-op player needs the same build.
   next turn). Prices: each purchase now pays the difference between the value's total before and after it, so
   buying +4 at once costs the same as +1 four times (before, a big purchase cost only as much as its last +1).
   The Upgrade difficulty setting and the presets are gone (prices come from Gold per upgrade and
-  `balance.jsonc`), and with them the per-run relic settings (the save key stays, empty). Look: flat blue panels
+  `balance.jsonc`), and with them the per-run relic settings. Look: flat blue panels
   without the rolled-paper rollers, and the top bar's sharper gold icon. Game v0.115 (now the minimum): Sculpting
   Strike's own Cards value replaces Tinker's "Maximum Ethereal cards" effect (a bought one is dropped from saves,
   logged). Mods, through the rule engine only: a power applied only after checking that its target is an enemy
@@ -104,9 +96,9 @@ Every co-op player needs the same build.
   Lifesteal) and relic boons are gone, with their settings. Saves: upgrades load as before; a trait or boon
   bought earlier is dropped. Enchantments are saved by the game itself. Every co-op player needs 1.8.0.
   Also: a test project (`tools/tests`), and cleanup checked against it and against the compiled code: dead code
-  and the old settings-label copies removed, the two largest files split into parts, the decompiler's `goto`s
+  and the old settings-label copies removed, the two largest files split into parts, the `goto`s
   rewritten (`FixedEffects`, `ExpandedEffectText`, `CardAttributes`, `FixedEffectPatches`,
-  `AdvancedEnchantmentUpgrades`), its `num2` / `text3` names replaced in most files, one `UpgradeKey` type for the
+  `AdvancedEnchantmentUpgrades`), generic `num2` / `text3` names replaced in most files, one `UpgradeKey` type for the
   key format, 72 missing Chinese strings added, and the last Spanish (messages, shader comments) translated.
   Mod support: the rule engine now reads a mod's base classes, its own power-apply wrappers and generic power
   helpers, and a mod's plain named values (by name), and a mod relic's fractions are bought in 0.01 steps. For
@@ -132,17 +124,14 @@ Every co-op player needs the same build.
   gone, so Spanish card descriptions keep the game's wording, as Chinese already did. Log and error messages
   are in English.
 - **1.6.0** - Dropped old-save support: the retired item classes and their icons, the roulette's loss and
-  drawback-repair bookkeeping (card state is now just units bought per value), the old card
-  save key, the Dial offer for runs started without it, the copy of settings from the old settings file, and
-  unused Chinese translations. About 720 more lines; DLL 543 KB → 517 KB.
+  drawback-repair bookkeeping (card state is now just units bought per value), the Dial offer for runs
+  started without it, and unused Chinese translations. About 720 more lines; DLL 543 KB → 517 KB.
 - **1.5.0** - The Workshop replaces the after-combat roulettes (card scrolls and the relic roulette). Removed
   with them: drawbacks, the support items, the Cardsharp and Illuminator events, the run summary screen,
   the test tools, and the menu sections for all of these. About 9,000 lines of code went; a reachability
   check on the compiled DLL confirms nothing unreachable is left. Fixed five cards whose own downside was
   upgraded upwards (Biased Cognition, Wraith Form, Neurosurge, Mind Rot, Disintegration), found by
   `tools/divergence.py` (the rule engine's Python prototype, removed in 1.8.0).
-- **1.4.0** - Renamed to Tinker: mod id `tinker`, namespaces `Tinker.Card` / `Tinker.Relic` /
-  `Tinker.Common`, settings file `Tinker.cfg`.
 - **1.3.0** - The Fool's 90 cards and 6 relics (now covered by the rule engine and its overrides); no
   upgrade-size or value caps (percentages top out at 100 %); card looks and telemetry removed; Inexhaustible
   no longer on Powers; one odds engine and one text system for both halves.
