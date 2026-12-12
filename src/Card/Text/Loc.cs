@@ -19,8 +19,8 @@ public static class Loc
 			["card_selection"] = new Dictionary<string, string>
 			{
 				["TO_TINKER"] = "Choose a card to [gold]Tinker[/gold] with.",
-				["UPGRADER_GENERATED_CARDS"] = "Choose {Amount} cards.",
-				["UPGRADER_GENERATED_OPTIONAL"] = "Choose up to {Amount} cards."
+				["TINKER_GENERATED_CARDS"] = "Choose {Amount} cards.",
+				["TINKER_GENERATED_OPTIONAL"] = "Choose up to {Amount} cards."
 			}
 		};
 	}

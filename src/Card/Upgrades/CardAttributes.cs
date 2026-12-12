@@ -544,7 +544,7 @@ public static class CardAttributes
 				card.DynamicVars.RecalculateForUpgradeOrEnchant();
 				if (card is ShowOff showOff && varName == "BaseAim")
 				{
-					// Combined build: Show Off only recomputes its Aim (BaseAim + Aim gained from kills) on
+					// Show Off only recomputes its Aim (BaseAim + Aim gained from kills) on
 					// upgrade, downgrade or a kill, so recompute it now or the bet wouldn't show up until then.
 					HarmonyLib.AccessTools.Method(typeof(ShowOff), "UpdateAim")?.Invoke(showOff, null);
 				}

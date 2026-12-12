@@ -3,7 +3,7 @@ using System;
 namespace Tinker.Common;
 
 /// <summary>
-/// An upgrade's key: what the Workshop upgrades on a card, as saved in CardUpgraderState and used everywhere else.
+/// An upgrade's key: what the Workshop upgrades on a card, as saved in TinkerCardState and used everywhere else.
 /// Written "kind:name" ("var:Damage", "extra:hits", "effect:frost", "enchant:Sharp"), or just "cost". This is the
 /// one place that knows the format; tools/tests checks every key written in the code against it.
 /// </summary>

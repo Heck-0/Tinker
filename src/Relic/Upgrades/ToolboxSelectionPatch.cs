@@ -45,7 +45,7 @@ public static class ToolboxSelectionPatch
 		{
 			return;
 		}
-		LocString locString = new LocString("relics", "RELICUPGRADER_REWARD");
+		LocString locString = new LocString("relics", "TINKER_RELIC_REWARD");
 		locString.Add("label", Text.T("Choose a card to add to your hand."));
 		foreach (CardModel item in await CardSelectCmd.FromSimpleGrid(context, list, relic.Owner, new CardSelectorPrefs(locString, 1)))
 		{

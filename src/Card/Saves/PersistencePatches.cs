@@ -152,5 +152,5 @@ public static class PersistencePatches
 		}
 	}
 
-	public const string PropName = "CardUpgraderState";
+	public const string PropName = "TinkerCardState";
 }

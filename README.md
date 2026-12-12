@@ -73,14 +73,14 @@ both would register everything twice.
 
 Upgrades are stored on the cards and relics themselves:
 
-- cards: the `CardUpgraderState` saved property, card-state format 2 (declared on `TinkerersDial` so co-op
-  gives it a network id, see `Card/ModEntry.cs`);
-- relics: `relicupgrader_state_v1`; per-run relic rules: `relicupgrader_roulette_v2`.
+- cards: the `TinkerCardState` saved property, card-state format 2 (declared on `TinkerersDial` so co-op
+  gives it a network id);
+- relics: `tinker_relic_state_v1`.
 
-**Since 1.6.0, Tinker data from older saves isn't loaded.** Cards from older runs lose their upgrades (format 1
-is rejected and the card stays normal), and a run holding Seal of Fate, Oracle's Inkwell or Ink of Fortune
-may not load at all. Relic upgrades still load. The save key names stay as they are, since renaming them
-removes no code.
+**The save keys were renamed after 1.9.0** (from `CardUpgraderState`, `relicupgrader_state_v1` and
+`relicupgrader_roulette_v2`), so Tinker data in runs saved by 1.9.0 or earlier isn't loaded: cards lose their
+upgrades, and a run holding upgraded relics may not load at all. Finish or abandon those runs before updating.
+Every co-op player needs the same build.
 
 ## History
 

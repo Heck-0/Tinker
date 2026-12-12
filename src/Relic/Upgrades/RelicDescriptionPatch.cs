@@ -29,7 +29,7 @@ public static class RelicDescriptionPatch
 		}
 		string variable2 = string.Join("\n", (from p in relicState.Upgrades.OrderBy<KeyValuePair<string, UpgradeLedger>, string>((KeyValuePair<string, UpgradeLedger> p) => p.Key, StringComparer.Ordinal)
 			select "[green]" + (Catalog.Find(__instance, p.Key)?.Label ?? Text.Attribute(p.Key)) + " " + ((p.Value.Direction > 0) ? "+" : "−") + ((p.Value.Gain * (Catalog.Find(__instance, p.Key)?.Step ?? 1m)).ToString("0.##")) + "[/green]"));
-		LocString locString = new LocString("relics", "RELICUPGRADER_DESCRIPTION");
+		LocString locString = new LocString("relics", "TINKER_RELIC_DESCRIPTION");
 		locString.Add("original", variable);
 		locString.Add("details", variable2);
 		__result = locString;

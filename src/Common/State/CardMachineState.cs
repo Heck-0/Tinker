@@ -7,7 +7,7 @@ using System.Text.Json.Nodes;
 namespace Tinker.Common;
 
 /// <summary>
-/// A card's Workshop upgrades: units bought per attribute. Saved as JSON under CardUpgraderState:
+/// A card's Workshop upgrades: units bought per attribute. Saved as JSON under TinkerCardState:
 /// {"v":2,"a":{"var:Damage":3}}. Version 1 (the roulette's gain/loss ledgers) isn't read; a trait ("p", removed in
 /// 1.8.0) is ignored.
 /// </summary>

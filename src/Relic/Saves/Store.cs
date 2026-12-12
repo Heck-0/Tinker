@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using BaseLib.Patches.Saves;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
@@ -14,13 +13,6 @@ namespace Tinker.Relic;
 
 public static class Store
 {
-	/// <summary>
-	/// Up to 1.8.0, relicupgrader_roulette_v2 held each run's frozen relic settings (only the upgrade difficulty,
-	/// since removed). The key stays registered, always empty, so runs saved by either version keep loading;
-	/// what an older save has in it is ignored.
-	/// </summary>
-	private const string EmptyRunRules = "{\"Version\":2}";
-
 	private static readonly ConditionalWeakTable<RelicModel, RelicState> Relics = new ConditionalWeakTable<RelicModel, RelicState>();
 
 	public static RelicState For(RelicModel relic)
@@ -28,24 +20,12 @@ public static class Store
 		return Relics.GetValue(relic, (RelicModel _) => new RelicState());
 	}
 
-	private static string SavePlayer(Player p)
-	{
-		return EmptyRunRules;
-	}
-
-	private static void RestorePlayer(Player p, string? json)
-	{
-	}
-
 	public static void Initialize()
 	{
-		if (!ExtendedSaveTypes.RegisterSavedValue("relicupgrader_state_v1", (RelicModel r) => For(r).ToJson(), delegate(RelicModel r, string? json)
+		if (!ExtendedSaveTypes.RegisterSavedValue("tinker_relic_state_v1", (RelicModel r) => For(r).ToJson(), delegate(RelicModel r, string? json)
 		{
 			Restore(r, json);
 		}, delegate(string json, PacketWriter writer)
-		{
-			writer.WriteString(json);
-		}, (PacketReader reader) => reader.ReadString()) || !ExtendedSaveTypes.RegisterSavedValue<Player, string>("relicupgrader_roulette_v2", SavePlayer, RestorePlayer, delegate(string json, PacketWriter writer)
 		{
 			writer.WriteString(json);
 		}, (PacketReader reader) => reader.ReadString()))

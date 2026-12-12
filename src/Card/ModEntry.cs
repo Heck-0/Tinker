@@ -35,7 +35,7 @@ public static class ModEntry
 	{
 		try
 		{
-			// Combined build: the settings menu is Tinker.Config, registered by the combined entry.
+			// The settings menu is Tinker.Config, registered by Entry.
 			Settings.LocalChanged();
 			Info($"Settings loaded (gold per upgrade {Settings.Local.WorkshopGoldRate}).");
 		}

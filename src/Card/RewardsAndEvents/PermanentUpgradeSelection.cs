@@ -24,7 +24,7 @@ internal static class PermanentUpgradeSelection
 
 	internal static bool Applies(CardSelectorPrefs prefs)
 	{
-		if (prefs.Prompt?.LocEntryKey == "UPGRADER_PERMANENT_UPGRADE" && prefs.MinSelect == 0)
+		if (prefs.Prompt?.LocEntryKey == "TINKER_PERMANENT_UPGRADE" && prefs.MinSelect == 0)
 		{
 			return prefs.MaxSelect > 1;
 		}
@@ -52,7 +52,7 @@ internal static class PermanentUpgradeSelection
 		if (Applies(Prefs(__instance)))
 		{
 			NConfirmButton nConfirmButton = ResourceLoader.Load<PackedScene>("res://scenes/ui/confirm_button.tscn", null, ResourceLoader.CacheMode.Reuse).Instantiate<NConfirmButton>(PackedScene.GenEditState.Disabled);
-			nConfirmButton.Name = "UpgraderConfirmSelection";
+			nConfirmButton.Name = "TinkerConfirmSelection";
 			nConfirmButton.ZIndex = 100;
 			__instance.AddChild(nConfirmButton, forceReadableName: false, Node.InternalMode.Disabled);
 			nConfirmButton.Connect(NClickableControl.SignalName.Released, Callable.From<NButton>(delegate

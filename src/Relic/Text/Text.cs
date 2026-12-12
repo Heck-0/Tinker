@@ -27,8 +27,8 @@ public static class Text
 		{
 			manager.GetTable("relics").MergeWith(new Dictionary<string, string>
 			{
-				["RELICUPGRADER_REWARD"] = "{label}",
-				["RELICUPGRADER_DESCRIPTION"] = "{original}\n\n{details}"
+				["TINKER_RELIC_REWARD"] = "{label}",
+				["TINKER_RELIC_DESCRIPTION"] = "{original}\n\n{details}"
 			});
 		}
 	}

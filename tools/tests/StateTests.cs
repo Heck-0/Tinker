@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Tinker.Tests;
 
-/// <summary>What the mod saves: card upgrades (CardUpgraderState) and its settings.</summary>
+/// <summary>What the mod saves: card upgrades (TinkerCardState) and its settings.</summary>
 public class StateTests
 {
 	[Fact]

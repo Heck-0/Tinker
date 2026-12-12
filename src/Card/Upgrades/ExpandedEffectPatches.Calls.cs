@@ -406,7 +406,7 @@ internal static partial class ExpandedEffectPatches
 
 	private static CardSelectorPrefs GeneratedSelectionPrefs(int count, bool canSkip)
 	{
-		CardSelectorPrefs result = new CardSelectorPrefs(new LocString("card_selection", canSkip ? "UPGRADER_GENERATED_OPTIONAL" : "UPGRADER_GENERATED_CARDS"), (!canSkip) ? count : 0, count);
+		CardSelectorPrefs result = new CardSelectorPrefs(new LocString("card_selection", canSkip ? "TINKER_GENERATED_OPTIONAL" : "TINKER_GENERATED_CARDS"), (!canSkip) ? count : 0, count);
 		result = result with { Cancelable = canSkip };
 		result = result with { RequireManualConfirmation = true };
 		return result;

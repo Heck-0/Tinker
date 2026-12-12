@@ -109,7 +109,7 @@ internal static class FinalCardEffects
 				return;
 			}
 			{
-				foreach (CardModel item in await CardSelectCmd.FromHand(prefs: new CardSelectorPrefs(new LocString("card_selection", "UPGRADER_INITIAL_SLY"), 0, count), context: context, player: source.Owner, filter: Eligible, source: source))
+				foreach (CardModel item in await CardSelectCmd.FromHand(prefs: new CardSelectorPrefs(new LocString("card_selection", "TINKER_INITIAL_SLY"), 0, count), context: context, player: source.Owner, filter: Eligible, source: source))
 				{
 					if (Eligible(item))
 					{
@@ -124,7 +124,7 @@ internal static class FinalCardEffects
 		{
 			return;
 		}
-		CardSelectorPrefs upgradePrefs = new CardSelectorPrefs(new LocString("card_selection", "UPGRADER_PERMANENT_UPGRADE"), 0, Math.Min(count, cards))
+		CardSelectorPrefs upgradePrefs = new CardSelectorPrefs(new LocString("card_selection", "TINKER_PERMANENT_UPGRADE"), 0, Math.Min(count, cards))
 		{
 			Cancelable = true,
 			RequireManualConfirmation = true
@@ -189,7 +189,7 @@ internal static class FinalCardEffects
 		{
 			return drawn;
 		}
-		CardSelectorPrefs prefs = new CardSelectorPrefs(new LocString("card_selection", "UPGRADER_REDRAW"), 0, Math.Min(maximum, cards));
+		CardSelectorPrefs prefs = new CardSelectorPrefs(new LocString("card_selection", "TINKER_REDRAW"), 0, Math.Min(maximum, cards));
 		CardModel[] array = (await CardSelectCmd.FromHand(context, player, prefs, Eligible, source)).Distinct().Take(maximum).ToArray();
 		if (array.Length != 0)
 		{
@@ -494,8 +494,8 @@ internal static class FinalCardEffects
 
 	internal static void AddTexts(Dictionary<string, Dictionary<string, string>> tables)
 	{
-		tables["card_selection"]["UPGRADER_PERMANENT_UPGRADE"] = "Permanently Upgrade up to {Amount} cards.";
-		tables["card_selection"]["UPGRADER_INITIAL_SLY"] = "Give Sly to up to {Amount} Skills.";
-		tables["card_selection"]["UPGRADER_REDRAW"] = "Discard up to {Amount} cards to draw that many cards.";
+		tables["card_selection"]["TINKER_PERMANENT_UPGRADE"] = "Permanently Upgrade up to {Amount} cards.";
+		tables["card_selection"]["TINKER_INITIAL_SLY"] = "Give Sly to up to {Amount} Skills.";
+		tables["card_selection"]["TINKER_REDRAW"] = "Discard up to {Amount} cards to draw that many cards.";
 	}
 }

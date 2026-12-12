@@ -5,9 +5,9 @@ using MegaCrit.Sts2.Core.Modding;
 namespace Tinker;
 
 /// <summary>
-/// Single entry point for Tinker. The card and relic halves each keep their own initializer, save keys and RNG
-/// ids ("cardupgrader" / "relicupgrader": never rename them, saves use them). A failure in one half does not
-/// stop the other from loading.
+/// Single entry point for Tinker. The card and relic halves each keep their own initializer; a failure in one
+/// does not stop the other from loading. Save keys: TinkerCardState (cards), tinker_relic_state_v1 (relics);
+/// renaming either drops the Tinker data in existing saves.
 /// Since 1.2.0 the Harmony instance, settings menu and co-op settings messages are shared (see README).
 /// </summary>
 [ModInitializer("Initialize")]

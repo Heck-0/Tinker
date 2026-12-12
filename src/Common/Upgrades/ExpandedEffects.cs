@@ -236,7 +236,7 @@ public static class ExpandedEffects
 		yield return E("Cascade", "extra:x", "x", null, 0, "autoPlay", "Additional cards to X", "Play {0} additional cards.");
 		yield return E("Dirge", "extra:x", "x", null, 0, "groupResource", "Additional repetitions to X", "Repeat the summon and generate Souls {0} additional times.");
 		yield return E("Malaise", "extra:x", "x", null, 0, "power", "Additional Weak and Strength loss to X", "Apply {0} additional Weak and reduce Strength by {0} more.");
-		// Combined build: the Fool's cards that hard-code their amounts.
+		// The Fool's cards that hard-code their amounts.
 		yield return E("LockedIn", "extra:selection", "retrieve", null, 1, "selection", "Shoot cards retrieved", "Retrieve {0} additional Shoot cards.");
 		yield return E("WahKi", "extra:selection", "retrieveTop", null, 1, "selection", "Cards put on top of your draw pile", "Put {0} additional cards on top of your draw pile.");
 		yield return E("BlotOutTheSky", "extra:generation", "generate", null, 1, "generation", "Shoot cards created", "Create {0} additional free Shoot cards.");

@@ -13,7 +13,7 @@ internal static class PageButtonLayout
 	{
 		private static bool Prefix(NConfirmButton __instance)
 		{
-			if (!__instance.HasMeta("card_upgrader_local_position"))
+			if (!__instance.HasMeta("tinker_local_position"))
 			{
 				return true;
 			}
@@ -27,7 +27,7 @@ internal static class PageButtonLayout
 	{
 		private static bool Prefix(NBackButton __instance)
 		{
-			if (!__instance.HasMeta("card_upgrader_local_position"))
+			if (!__instance.HasMeta("tinker_local_position"))
 			{
 				return true;
 			}
@@ -38,15 +38,15 @@ internal static class PageButtonLayout
 
 	public static void Bind(NButton button, Vector2 position)
 	{
-		button.SetMeta("card_upgrader_local_position", position);
+		button.SetMeta("tinker_local_position", position);
 		button.SetAnchorsPreset(Control.LayoutPreset.TopLeft);
 	}
 
 	public static void Refresh(NButton button)
 	{
-		if (button != null && GodotObject.IsInstanceValid(button) && button.HasMeta("card_upgrader_local_position") && button.IsInsideTree())
+		if (button != null && GodotObject.IsInstanceValid(button) && button.HasMeta("tinker_local_position") && button.IsInsideTree())
 		{
-			Vector2 vector = button.GetMeta("card_upgrader_local_position").AsVector2();
+			Vector2 vector = button.GetMeta("tinker_local_position").AsVector2();
 			bool flag = button is NBackButton;
 			Vector2 vector2 = vector + new Vector2(flag ? (-180) : 180, 0f);
 			Transform2D globalTransform = ((Control)button.GetParent()).GetGlobalTransform();
