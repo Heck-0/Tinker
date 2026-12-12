@@ -1,0 +1,9 @@
+{
+  "title": "Tinker",
+  "description": "Upgrade your cards and relics with gold, and buy the game's enchantments.\n\nEvery run starts with [b]Tinkerer's Dial[/b]. Click it any time outside combat to open the [b]Workshop[/b]:\n[list]\n[*]pick a card from your deck or one of your relics;\n[*]choose the upgrade (Damage, Block, Healing...) and its size (+1, +3...);\n[*]pay the price shown. Nothing in the Workshop is random.\n[/list]\nBigger upgrades, and upgrades on cards or relics that are already upgraded, cost more. The right-hand panel sells all 22 of the game's enchantments for cards, each at its own price, one per card.\n\nWhich values can be upgraded, and in which direction, is read from the game's own code, so new cards and relics (including other mods' cards and relics) are mostly covered automatically.\n\n[b]Co-op:[/b] every player needs the same version of Tinker. Purchases are shared with the other players.\n\n[b]Requires BaseLib.[/b]\n\nSource: https://github.com/Heck-0/Tinker",
+  "visibility": "private",
+  "changeNote": "First Workshop release (1.8.0, game v0.114.0).",
+  "tags": [],
+  "dependencies": [ "3737335127" ],
+  "contentDescriptors": []
+}

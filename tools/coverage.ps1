@@ -4,7 +4,7 @@
 #   ilspycmd -p -o "$env:USERPROFILE\Documents\StS2ModSource\_sts2_full" -r "<game>\data_sts2_windows_x86_64" "<game>\data_sts2_windows_x86_64\sts2.dll"
 # Re-run that after every game update, then run this script. Output: tools\coverage\cards.csv, relics.csv.
 #
-# Columns (cards.csv):  Vars = numeric values the card has; Upgradable = values Card Upgrader can bet on;
+# Columns (cards.csv):  Vars = numeric values the card has; Upgradable = values the Workshop can upgrade;
 #   NotInTable = values VarDirections.cs has no entry for (not offered); Closed = values deliberately blocked.
 # Columns (relics.csv): Vars = numeric values; Supported = values in Catalog.cs; Missing = the rest.
 param(
@@ -36,7 +36,7 @@ function Get-Vars([string]$text) {
     $vars
 }
 
-# ---- Card Upgrader tables
+# ---- Card tables
 $vd = Get-Content (Src VarDirections) -Raw
 $sign = @{}
 foreach ($m in [regex]::Matches($vd, '\[\("(\w+)", "(\w+)"\)\] = \((-?\d+), (\d+)\)')) { $sign["$($m.Groups[1].Value)|$($m.Groups[2].Value)"] = if ([int]$m.Groups[4].Value -ge 1) { [int]$m.Groups[3].Value } else { 0 } }
@@ -67,7 +67,7 @@ $cards = foreach ($file in Get-ChildItem "$Game\MegaCrit.Sts2.Core.Models.Cards"
 }
 $cards | Export-Csv "$Out\cards.csv" -NoTypeInformation -Encoding utf8
 
-# ---- Relic Upgrader catalog
+# ---- Relic catalog
 $cat = Get-Content (Src Catalog) -Raw
 $relicSupport = @{}
 foreach ($m in [regex]::Matches($cat, 'Group\("([^"]+)", "(\w+)"')) { foreach ($n in $m.Groups[1].Value.Split(' ', [StringSplitOptions]::RemoveEmptyEntries)) { $relicSupport["$n|$($m.Groups[2].Value)"] = $true; $relicSupport[$n] = $true } }

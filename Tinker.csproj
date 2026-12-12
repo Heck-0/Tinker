@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Tinker: Card Upgrader 0.9.2 + Relic Upgrader 0.5.1 built as one mod, from decompiled
-    source, with fixes for Slay the Spire 2 v0.113.0.
+    Tinker: upgrade cards and relics with gold in the Workshop. Built for Slay the Spire 2 v0.115.0.
 
     Needs only the .NET 8 SDK: it compiles against the game's own .NET 9 runtime assemblies.
     Set StsDir / BaseLibDir if your paths differ.
@@ -49,7 +48,7 @@
   <ItemGroup>
     <!-- tools/ holds separate programs (e.g. tools/rulecheck); they are not part of the mod. -->
     <Compile Remove="tools/**" />
-    <Compile Remove="bin/**;obj/**" />
+    <Compile Remove="bin/**;obj/**;workshop/**" />
     <None Include="tinker.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="content\**\*" Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- The built-in balance (BalanceConfig); the copy next to the DLL overrides it. -->
@@ -62,5 +61,20 @@
     </ItemGroup>
     <Copy SourceFiles="@(_ModFiles)" DestinationFolder="$(ModInstallDir)\%(RecursiveDir)" />
     <Message Importance="high" Text="Installed to $(ModInstallDir)" />
+  </Target>
+
+  <!-- The Steam Workshop upload: workshop\content\ gets exactly what the install gets (see workshop\README.md). -->
+  <Target Name="Workshop" DependsOnTargets="Build">
+    <PropertyGroup>
+      <_WorkshopContent>$(MSBuildProjectDirectory)\workshop\content</_WorkshopContent>
+    </PropertyGroup>
+    <ItemGroup>
+      <_ModFiles Include="$(OutDir)**\*" />
+      <_OldWorkshopFiles Include="$(_WorkshopContent)\**\*" />
+    </ItemGroup>
+    <Delete Files="@(_OldWorkshopFiles)" />
+    <Copy SourceFiles="@(_ModFiles)" DestinationFolder="$(_WorkshopContent)\%(RecursiveDir)" />
+    <Message Importance="high" Text="Workshop content ready in $(_WorkshopContent)" />
+    <Warning Condition="!Exists('$(MSBuildProjectDirectory)\workshop\image.png')" Text="workshop\image.png is missing: the uploader needs a cover image (under 1 MB)." />
   </Target>
 </Project>

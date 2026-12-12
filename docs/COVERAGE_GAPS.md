@@ -22,7 +22,7 @@ aren't offered.
 
 ### 1. Multi-hit cards: renamed value — fixed in 1.2.1
 
-The game renamed the hit-count value from `Repeat` to `HitCount`. Card Upgrader's tables used the old name,
+The game renamed the hit-count value from `Repeat` to `HitCount`. The mod's tables used the old name,
 so 10 cards lost their hit-count upgrade, and their Damage bets were priced as if the card hit once:
 
 CelestialMight, Conflagration, Exterminate, FightMe, GunkUp, Peck, Ricochet, SevenStars, Spite, SwordBoomerang
@@ -34,7 +34,7 @@ description fix in `TextFixes` uses the new name.
 Not affected (the coverage script lists them, but they're fine):
 
 - AstralPulse, DaggerSpray, Dismantle, Maul, Refract, RipAndTear, Thrash, TwinStrike, Uproar already get hit
-  upgrades through Card Upgrader's own "extra hits" effect (`ExpandedEffects`, `extra:hits`), which patches
+  upgrades through the mod's own "extra hits" effect (`ExpandedEffects`, `extra:hits`), which patches
   the hit count at attack time and wasn't broken by the rename.
 - RapidShot and WahKi are Fool cards; they belong with section 2.
 

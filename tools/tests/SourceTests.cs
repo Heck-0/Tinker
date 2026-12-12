@@ -8,7 +8,7 @@ namespace Tinker.Tests;
 /// <summary>Rules for the code itself.</summary>
 public class SourceTests
 {
-	// Spanish left from the original mods: accented letters, or common Spanish words, in strings and comments.
+	// Leftover Spanish: accented letters, or common Spanish words, in strings and comments.
 	private static readonly Regex SpanishWord = new Regex(
 		@"[áéíóúñ¿¡«»]|\b(debe|ser|los|las|del|una|para|cuando|que|por|con|carta|cartas|reliquia|reliquias|turno|turnos|daño|oro|aviso|avisos|tensión|entre|mejora|mejoras|está|valor|valores|número|números|también|desde|hasta|según|ningún|ninguna|ajustes|cargados|preajuste|carga|guardado|partida|jugador|enemigo|enemigos)\b",
 		RegexOptions.IgnoreCase);

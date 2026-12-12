@@ -9,8 +9,6 @@ namespace Tinker.Card;
 
 public static class ModEntry
 {
-	public const string Version = "0.9.2";
-
 	public static void Initialize()
 	{
 		try
@@ -24,7 +22,7 @@ public static class ModEntry
 			AdvancedEnchantmentUpgrades.Install(Patching.Harmony);
 			RegisterConfig();
 			BalanceFile.Reload();
-			Log.Info("[Tinker Card] active, version 0.9.2.");
+			Log.Info("[Tinker Card] active.");
 		}
 		catch (Exception ex)
 		{

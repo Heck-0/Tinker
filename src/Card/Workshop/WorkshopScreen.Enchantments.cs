@@ -85,7 +85,8 @@ internal sealed partial class WorkshopScreen
 	{
 		_extrasLine.Text = line;
 		_extrasLine.AddThemeColorOverride("font_color", GoldInk);
-		_propertyDetail.Text = detail;
+		// A plain label: the game's text tags ([gold]Replay[/gold]) would show as written, so drop them.
+		_propertyDetail.Text = System.Text.RegularExpressions.Regex.Replace(detail ?? "", @"\[/?[a-z_]+(?:=[^\]]*)?\]", "");
 	}
 
 	/// <summary>One enchantment button: hover for what it does, click to buy (disabled if too expensive).</summary>

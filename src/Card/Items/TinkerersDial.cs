@@ -8,7 +8,7 @@ namespace Tinker.Card;
 /// <summary>
 /// The Workshop relic (clicking it opens the Workshop, see <see cref="WorkshopRelicPatch"/>). It also declares
 /// CardUpgraderState, the saved-property name card upgrades are stored under, so the game gives that name a
-/// network id for co-op (see ModEntry.RegisterNetwork). The Dial itself never sets it.
+/// network id for co-op (it does so for every [SavedProperty]). The Dial itself never sets it.
 /// </summary>
 public sealed class TinkerersDial : RelicModel
 {

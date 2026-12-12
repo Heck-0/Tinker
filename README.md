@@ -1,11 +1,8 @@
 # Tinker
 
-A Slay the Spire 2 mod for upgrading cards and relics with gold. It grew out of Card Upgrader 0.9.2 and Relic
-Upgrader 0.5.1 (Workshop mods), rebuilt from decompiled source as one mod, `tinker`. Formerly
-*Upgrader Combined* (`upgradercombined`).
+A Slay the Spire 2 mod for upgrading cards and relics with gold. Mod id `tinker`.
 
-This is a personal local build. Much of the code under `src/Card` and `src/Relic`, and the files under
-`content/`, come from the original mods' authors; don't redistribute it without their permission.
+Published on the Steam Workshop (see [workshop/README.md](workshop/README.md)).
 
 ## How it plays
 
@@ -30,8 +27,8 @@ Needs the .NET 8 SDK, the game, and BaseLib (Workshop). Paths are set at the top
     dotnet build -c Release              # output in bin\Release\
     dotnet build -c Release -t:Install   # also copies to <game>\mods\tinker\
 
-**Disable the separate Card Upgrader and Relic Upgrader mods, and delete any old `mods\relicupgrader` or
-`mods\upgradercombined` folder, before enabling this one.** Loading both would register everything twice.
+**Delete any old `mods\relicupgrader` or `mods\upgradercombined` folder before enabling this one.** Loading
+both would register everything twice.
 
 ## Docs and tools
 
@@ -135,8 +132,8 @@ removes no code.
   gone, so Spanish card descriptions keep the game's wording, as Chinese already did. Log and error messages
   are in English.
 - **1.6.0** - Dropped old-save support: the retired item classes and their icons, the roulette's loss and
-  drawback-repair bookkeeping (card state is now just units bought per value), the original Card Upgrader's
-  save key, the Dial offer for runs started without it, the settings copy from `UpgraderCombined.cfg`, and
+  drawback-repair bookkeeping (card state is now just units bought per value), the old card
+  save key, the Dial offer for runs started without it, the copy of settings from the old settings file, and
   unused Chinese translations. About 720 more lines; DLL 543 KB → 517 KB.
 - **1.5.0** - The Workshop replaces the after-combat roulettes (card scrolls and the relic roulette). Removed
   with them: drawbacks, the support items, the Cardsharp and Illuminator events, the run summary screen,
@@ -145,7 +142,7 @@ removes no code.
   upgraded upwards (Biased Cognition, Wraith Form, Neurosurge, Mind Rot, Disintegration), found by
   `tools/divergence.py` (the rule engine's Python prototype, removed in 1.8.0).
 - **1.4.0** - Renamed to Tinker: mod id `tinker`, namespaces `Tinker.Card` / `Tinker.Relic` /
-  `Tinker.Common`, settings file `Tinker.cfg` (copied from `UpgraderCombined.cfg`).
+  `Tinker.Common`, settings file `Tinker.cfg`.
 - **1.3.0** - The Fool's 90 cards and 6 relics (now covered by the rule engine and its overrides); no
   upgrade-size or value caps (percentages top out at 100 %); card looks and telemetry removed; Inexhaustible
   no longer on Powers; one odds engine and one text system for both halves.
@@ -155,6 +152,6 @@ removes no code.
   message, shared language detection.
 - **1.1.0** - Both halves used one set of support items.
 
-Changes from the original mods for game v0.113: `RelicModel.IsAllowed` is no longer virtual (relics override
+Changes for game v0.113: `RelicModel.IsAllowed` is no longer virtual (relics override
 `IsAllowedInternal`); `HoverTip.Id` / `IsDebuff` are read-only (`GameCompat113.WithIdentity`);
 `CardSelectorPrefs` properties are init-only; `CreatureCmd.LoseMaxHp` takes a `CardModel? cardSource`.

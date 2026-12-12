@@ -5,9 +5,9 @@ using MegaCrit.Sts2.Core.Modding;
 namespace Tinker;
 
 /// <summary>
-/// Single entry point for Tinker (formerly Upgrader Combined). Each half keeps its own initializer, save
-/// keys and RNG ids ("cardupgrader" / "relicupgrader"), so runs made with the separate mods or with
-/// Upgrader Combined carry over. A failure in one half does not stop the other from loading.
+/// Single entry point for Tinker. The card and relic halves each keep their own initializer, save keys and RNG
+/// ids ("cardupgrader" / "relicupgrader": never rename them, saves use them). A failure in one half does not
+/// stop the other from loading.
 /// Since 1.2.0 the Harmony instance, settings menu and co-op settings messages are shared (see README).
 /// </summary>
 [ModInitializer("Initialize")]
@@ -19,8 +19,8 @@ public static class Entry
 
     public static void Initialize()
     {
-        Run("Card Upgrader", Tinker.Card.ModEntry.Initialize);
-        Run("Relic Upgrader", Tinker.Relic.ModEntry.Initialize);
+        Run("Cards", Tinker.Card.ModEntry.Initialize);
+        Run("Relics", Tinker.Relic.ModEntry.Initialize);
         Run("Shared patches", () => Patching.PatchNamespace("Tinker", "[Tinker] ", "Tinker.Card", "Tinker.Relic"));
         Run("Settings menu", delegate
         {
@@ -28,7 +28,7 @@ public static class Entry
             Text.Install();
             Lang.OnLanguageSet(_ => Text.Install());
         });
-        GD.Print("[Tinker] Loaded ", Version, " (Card Upgrader ", Tinker.Card.ModEntry.Version, " + Relic Upgrader ", Tinker.Relic.ModEntry.Version, ").");
+        GD.Print("[Tinker] Loaded ", Version, ".");
     }
 
     private static void Run(string name, Action initialize)

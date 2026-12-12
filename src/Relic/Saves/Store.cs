@@ -50,7 +50,7 @@ public static class Store
 			writer.WriteString(json);
 		}, (PacketReader reader) => reader.ReadString()))
 		{
-			throw new InvalidOperationException("BaseLib could not register Relic Upgrader saves");
+			throw new InvalidOperationException("BaseLib could not register Tinker's relic saves");
 		}
 	}
 

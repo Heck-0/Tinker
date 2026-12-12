@@ -50,7 +50,7 @@ internal sealed class Config : SimpleModConfig
 
     // ---------------------------------------------------------------- plumbing
 
-    /// <summary>Card Upgrader's settings object (applied live; in co-op the host's copy is used instead).</summary>
+    /// <summary>The card half's settings object (applied live; in co-op the host's copy is used instead).</summary>
     private static CardSettings Card => Tinker.Card.Settings.Local;
 
     /// <summary>The font the menu uses, so the card graphs match it.</summary>

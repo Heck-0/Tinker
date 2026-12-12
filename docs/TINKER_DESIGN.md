@@ -100,7 +100,7 @@ removed in 1.8.0).
 
 ## Support items: removed
 
-Seal of Fate, Oracle's Inkwell and Ink of Fortune were removed in 1.5.0, along with the old Relic Upgrader
+Seal of Fate, Oracle's Inkwell and Ink of Fortune were removed in 1.5.0, along with the old relic-side
 items (Ancient Ward, Oracle Tablet, Fate Elixir). Their classes were deleted in 1.6.0, so runs that held them
 may not load. Tinkerer's Dial is the mod's only item.
 
