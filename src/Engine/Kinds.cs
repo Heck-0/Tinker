@@ -134,7 +134,7 @@ public static class Kinds
 			List<Read> uses = reads.Where(r => r.Var == v.Key && r.Method.Name != "OnUpgrade" && !r.Method.Name.StartsWith("get_", StringComparison.Ordinal)).ToList();
 			string power = info?.Power ?? (v.Feeds.EndsWith("Power", StringComparison.Ordinal) ? v.Feeds : null);
 			string kind = v.Sign < 0 ? (v.Kind == "threshold" ? "threshold" : "drawback")
-				: v.Kind is "threshold" or "repeat" or "selection" ? v.Kind
+				: v.Kind is "threshold" or "repeat" or "selection" or "multiplier" ? v.Kind
 				: info != null && UseKind(item, info, uses) is string use ? use
 				: power != null ? PowerKind(powerCode(power))
 				: info != null ? UseKind(item, info, uses) ?? TriggerKind(uses.Select(r => r.Method))

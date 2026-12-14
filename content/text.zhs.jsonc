@@ -1,0 +1,27 @@
+// 简体中文：Tinker 自己的文字，以及代表某个数字的词组（升级后改写）。
+{
+  "strings": {
+    "Tinker": "改造", "Buy": "购买", "Back": "返回", "Total": "合计", "Enchantments": "附魔",
+    "Gold": "{0}金币", "NotEnough": "金币不足", "NothingToUpgrade": "这里没有可以升级的东西。",
+    "GoldRate": "每次升级的金币", "EnchantmentsOn": "出售附魔", "Settings": "工坊",
+    "draw": "抽牌数", "choose": "可选牌数", "discard": "丢弃牌数", "repeat": "次数", "hits": "攻击次数",
+    "threshold": "所需数量", "damage": "伤害", "block": "格挡", "energy": "能量", "amount": "数量", "count": "数量",
+    "multiplier": "倍率"
+  },
+  // 数字旁边表明其用途的词，用于区分多个相同的数字。
+  "anchors": { "draw": ["抽"], "discard": ["丢弃"], "choose": ["选择", "消耗", "升级"], "repeat": ["次", "打出"], "block": ["格挡"], "damage": ["伤害"] },
+  "phrases": [
+    { "find": "顶部的牌", "value": 1, "replace": "顶部的{n}张牌" },
+    { "find": "一张", "value": 1, "replace": "{n}张" },
+    { "find": "一个", "value": 1, "replace": "{n}个" },
+    { "find": "一名", "value": 1, "replace": "{n}名" },
+    { "find": "下一张牌", "value": 1, "replace": "下{n}张牌" },
+    { "find": "两次", "value": 2, "replace": "{n}次" },
+    { "find": "翻倍", "value": 2, "replace": "变为{n}倍" },
+    { "find": "第二张", "value": 2, "replace": "第{n}张" },
+    { "find": "第三张", "value": 3, "replace": "第{n}张" },
+    { "find": "第四张", "value": 4, "replace": "第{n}张" },
+    { "find": "等量于", "value": 1, "replace": "相当于{p}%" },
+    { "find": "等量的", "value": 1, "replace": "{p}%的" }
+  ]
+}

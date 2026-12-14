@@ -20,12 +20,17 @@ public sealed class ValueDef
 	/// <summary>A display-only var that moves with this constant, and how (1: X, 100: X / 100, -100: 1 + X / 100).</summary>
 	public string PairedVar;
 	public int PairMode;
+	/// <summary>For a multiplier row: the class whose code makes the call, the call ("CreatureCmd.GainBlock"), its argument, and which such call (1st, 2nd...).</summary>
+	public MultiplierRow Row;
 	/// <summary>What the number feeds, for labels: a power class, "draw", "block"...</summary>
 	public string Feeds = "";
 	public string Why = "";
 	/// <summary>The value after <paramref name="units"/> bought; each unit moves it one step the good way.</summary>
 	public decimal After(int units) => Base + units * Step * Sign;
 }
+
+/// <summary>A multiplier the game doesn't have (multipliers.jsonc): multiply argument Arg of the Nth Call in class In's code, for Item; Phrase is the text it rewrites.</summary>
+public sealed record MultiplierRow(string Item, string In, string Call, string Arg, int Nth, string Phrase);
 
 /// <summary>A constant's place: the class that holds it (the item or a power), the method body, and its index among that body's constants.</summary>
 public readonly record struct Site(string Code, string Method, string Owner, int Index);
@@ -44,7 +49,7 @@ public static class Values
 	private static bool Skipped(MethodCode m) => m.Owner is ".ctor" or ".cctor" or "OnUpgrade" or "get_CanonicalVars" or "get_ExtraHoverTips"
 		|| m.Owner.Contains("Vfx") || m.Owner.Contains("Anim") || m.Owner.Contains("Sfx") || m.Owner.StartsWith("get_Portrait", StringComparison.Ordinal);
 
-	public static List<ValueDef> Discover(ItemCode item, Func<string, int> powerType, Func<string, ItemCode> powerCode, bool xCost, IReadOnlyDictionary<string, string> exceptions = null)
+	public static List<ValueDef> Discover(ItemCode item, Func<string, int> powerType, Func<string, ItemCode> powerCode, bool xCost, IReadOnlyDictionary<string, string> exceptions = null, IEnumerable<MultiplierRow> multipliers = null)
 	{
 		List<ValueDef> values = new List<ValueDef>();
 		List<Read> reads = Rules.Reads(item).ToList();
@@ -110,6 +115,10 @@ public static class Values
 		if (xCost && item.Methods.Any(m => XFeedsHits(m.Body)))
 		{
 			values.Add(new ValueDef { Key = "xhits", Sign = 1, Base = 0, Kind = "repeat", Feeds = "hits", Why = "X hits" });
+		}
+		foreach (MultiplierRow row in (multipliers ?? Enumerable.Empty<MultiplierRow>()).Where(r => r.Item == item.Name))
+		{
+			values.Add(new ValueDef { Key = "m:" + row.Call + "#" + row.Nth, Sign = 1, Base = 1, Step = 0.25m, Kind = "multiplier", Row = row, Feeds = row.Call, Why = "multiplier table" });
 		}
 		Kinds.Assign(item, values, powerCode, exceptions);
 		return values;

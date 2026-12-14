@@ -1,0 +1,12 @@
+// Multipliers the game doesn't have: an amount the card passes straight through ("equal to the damage dealt").
+// Each row multiplies one argument of one game call. item: the card or relic that sells it; in: the class whose code
+// makes the call (the item, or a power it applies); nth: which matching call in that class (1 = first);
+// phrase: the words in the description that stand for ×1, rewritten when it changes.
+[
+  { "item": "Fisticuffs",  "in": "Fisticuffs",   "call": "CreatureCmd.GainBlock",  "arg": "amount", "nth": 1, "phrase": "equal to" },
+  { "item": "Omnislice",   "in": "Omnislice",    "call": "CreatureCmd.Damage",     "arg": "amount", "nth": 2, "phrase": "equal to" },
+  { "item": "BlightStrike","in": "BlightStrike", "call": "PowerCmd.Apply",         "arg": "amount", "nth": 1, "phrase": "equal to" },
+  { "item": "Prolong",     "in": "Prolong",      "call": "PowerCmd.Apply",         "arg": "amount", "nth": 1, "phrase": "equal to" },
+  { "item": "Misery",      "in": "Misery",       "call": "PowerCmd.Apply",         "arg": "amount", "nth": 1, "phrase": "any debuffs" },
+  { "item": "Reflect",     "in": "ReflectPower", "call": "CreatureCmd.Damage",     "arg": "amount", "nth": 1, "phrase": "reflected" }
+]

@@ -1,0 +1,26 @@
+// English: Tinker's own words, and phrases that stand for a number (rewritten when that number is upgraded).
+{
+  "strings": {
+    "Tinker": "Tinker", "Buy": "Buy", "Back": "Back", "Total": "Total", "Enchantments": "Enchantments",
+    "Gold": "{0} gold", "NotEnough": "Not enough gold", "NothingToUpgrade": "Nothing here can be upgraded.",
+    "GoldRate": "Gold per upgrade", "EnchantmentsOn": "Sell enchantments", "Settings": "Workshop",
+    "draw": "Cards drawn", "choose": "Cards to choose", "discard": "Cards discarded", "repeat": "Times", "hits": "Hits",
+    "threshold": "Needed", "damage": "Damage", "block": "Block", "energy": "Energy", "amount": "Amount", "count": "Count",
+    "multiplier": "Multiplier"
+  },
+  // Words next to a number that tell what it feeds, to pick between several of the same number.
+  "anchors": { "draw": ["Draw"], "discard": ["Discard"], "choose": ["Choose", "Exhaust", "Upgrade"], "repeat": ["times", "Play"], "block": ["Block"], "damage": ["damage"] },
+  "phrases": [
+    { "find": "the top card", "value": 1, "replace": "the top {n} cards" },
+    { "find": "the next card", "value": 1, "replace": "the next {n} cards" },
+    { "find": "a card", "value": 1, "replace": "{n} cards" },
+    { "find": "a copy", "value": 1, "replace": "{n} copies" },
+    { "find": "a random", "value": 1, "replace": "{n} random" },
+    { "find": "twice", "value": 2, "replace": "{n} times" },
+    { "find": "double", "value": 2, "replace": "{n}×" },
+    { "find": "second", "value": 2, "replace": "#{n}" },
+    { "find": "third", "value": 3, "replace": "#{n}" },
+    { "find": "fourth", "value": 4, "replace": "#{n}" },
+    { "find": "equal to", "value": 1, "replace": "equal to {p}% of" }
+  ]
+}
