@@ -1,6 +1,7 @@
 // 简体中文：Tinker 自己的文字，以及代表某个数字的词组（升级后改写）。
 {
   "strings": {
+    "Workshop": "工坊", "Before": "升级前", "After": "升级后",
     "Tinker": "改造", "Buy": "购买", "Back": "返回", "Total": "合计", "Enchantments": "附魔",
     "Gold": "{0}金币", "NotEnough": "金币不足", "NothingToUpgrade": "这里没有可以升级的东西。",
     "GoldRate": "每次升级的金币", "EnchantmentsOn": "出售附魔", "Settings": "工坊",

@@ -1,6 +1,7 @@
 // English: Tinker's own words, and phrases that stand for a number (rewritten when that number is upgraded).
 {
   "strings": {
+    "Workshop": "Workshop", "Before": "Before", "After": "After",
     "Tinker": "Tinker", "Buy": "Buy", "Back": "Back", "Total": "Total", "Enchantments": "Enchantments",
     "Gold": "{0} gold", "NotEnough": "Not enough gold", "NothingToUpgrade": "Nothing here can be upgraded.",
     "GoldRate": "Gold per upgrade", "EnchantmentsOn": "Sell enchantments", "Settings": "Workshop",
