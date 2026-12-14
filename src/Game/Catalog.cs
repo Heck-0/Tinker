@@ -12,7 +12,7 @@ using Tinker.Engine;
 namespace Tinker.Game;
 
 /// <summary>The engine's view of the game: each item class's code (read through Harmony) and its values, cached per class.</summary>
-public static class Code
+public static class Catalog
 {
 	private static readonly Dictionary<Type, ItemCode> Items = new Dictionary<Type, ItemCode>();
 	private static readonly Dictionary<Type, List<ValueDef>> ValueCache = new Dictionary<Type, List<ValueDef>>();

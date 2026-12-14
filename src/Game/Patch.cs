@@ -59,20 +59,20 @@ public static class Patch
 
 	private static void Collect()
 	{
-		IEnumerable<AbstractModel> models = ModelDb.AllCards.Cast<AbstractModel>().Concat(ModelDb.AllRelics).Concat(Enchantments.All);
+		IEnumerable<AbstractModel> models = ModelDb.AllCards.Cast<AbstractModel>().Concat(ModelDb.AllRelics).Concat(Shop.AllEnchantments);
 		foreach (AbstractModel model in models.GroupBy(m => m.GetType()).Select(g => g.First()))
 		{
-			foreach (ValueDef v in Code.ValuesOf(model))
+			foreach (ValueDef v in Catalog.ValuesOf(model))
 			{
 				foreach (Site s in v.Sites)
 				{
-					Add(Code.Bodies.GetValueOrDefault((s.Code, s.Method, s.Owner)), new Edit(Kind.Const, s.Index, v.Key, null));
+					Add(Catalog.Bodies.GetValueOrDefault((s.Code, s.Method, s.Owner)), new Edit(Kind.Const, s.Index, v.Key, null));
 				}
 				if (v.Key == "xhits")
 				{
-					foreach (var (key, m) in Code.Bodies.Where(b => b.Key.Item1 == model.GetType().Name))
+					foreach (var (key, m) in Catalog.Bodies.Where(b => b.Key.Item1 == model.GetType().Name))
 					{
-						if (Values.XFeedsHits(Code.Convert(m)))
+						if (Values.XFeedsHits(Catalog.Convert(m)))
 						{
 							Add(m, new Edit(Kind.XHits, 0, v.Key, null));
 						}
@@ -82,9 +82,9 @@ public static class Patch
 				{
 					// The Nth matching call across the class's bodies, in the order they were read.
 					int seen = 0;
-					foreach (var (key, m) in Code.Bodies.Where(b => b.Key.Item1 == v.Row.In || (v.Row.In != model.GetType().Name && b.Key.Item1 == v.Row.In)))
+					foreach (var (key, m) in Catalog.Bodies.Where(b => b.Key.Item1 == v.Row.In || (v.Row.In != model.GetType().Name && b.Key.Item1 == v.Row.In)))
 					{
-						List<Instr> body = Code.Convert(m);
+						List<Instr> body = Catalog.Convert(m);
 						for (int i = 0; i < body.Count; i++)
 						{
 							if (IsCall(body[i], v.Row.Call) && ++seen == v.Row.Nth)
@@ -103,7 +103,7 @@ public static class Patch
 	private static IEnumerable<CodeInstruction> Transpile(IEnumerable<CodeInstruction> instructions, MethodBase __originalMethod)
 	{
 		List<CodeInstruction> list = instructions.ToList();
-		List<Instr> body = Code.Convert(__originalMethod);
+		List<Instr> body = Catalog.Convert(__originalMethod);
 		if (!Edits.TryGetValue(__originalMethod, out List<Edit> edits) || body.Count != list.Count)
 		{
 			return list;
@@ -113,7 +113,7 @@ public static class Patch
 		List<int> constEnds = ConstantEnds(body);
 		foreach (Edit e in edits)
 		{
-			if (e.Kind == Kind.Const && e.Ordinal < constEnds.Count)
+			if (e.Kind == Kind.Const && e.Ordinal < constEnds.Count && list[constEnds[e.Ordinal]].opcode != OpCodes.Ldc_I8)
 			{
 				int end = constEnds[e.Ordinal];
 				string method = list[end].opcode == OpCodes.Ldc_R4 ? nameof(Store.ConstF) : list[end].opcode == OpCodes.Ldc_R8 ? nameof(Store.ConstD)

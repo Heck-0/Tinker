@@ -47,12 +47,12 @@
 
   <ItemGroup>
     <!-- tools/ holds separate programs (e.g. tools/rulecheck); they are not part of the mod. -->
-    <Compile Remove="tools/**" />
+    <Compile Remove="tools/**;legacy/**" />
     <Compile Remove="bin/**;obj/**;workshop/**" />
     <None Include="tinker.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="content\**\*" Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <!-- The built-in balance (BalanceConfig); the copy next to the DLL overrides it. -->
-    <EmbeddedResource Include="content/balance.jsonc" LogicalName="Tinker.balance.jsonc" />
+    <!-- Built into the DLL; a balance.jsonc copied next to the installed DLL overrides the prices. -->
+    <EmbeddedResource Include="content/*.jsonc" LogicalName="Tinker.%(Filename)%(Extension)" WithCulture="false" />
+    <None Include="content/balance.jsonc" Link="balance.jsonc" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="Install" DependsOnTargets="Build">

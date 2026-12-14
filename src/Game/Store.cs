@@ -46,7 +46,7 @@ public static class Store
 	private static void Load(AbstractModel model, string saved)
 	{
 		Units.Remove(model);
-		Dictionary<string, ValueDef> values = Code.ValuesOf(model).ToDictionary(v => v.Key);
+		Dictionary<string, ValueDef> values = Catalog.ValuesOf(model).ToDictionary(v => v.Key);
 		foreach (string part in (saved ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
 		{
 			int colon = part.LastIndexOf(':');
@@ -92,7 +92,7 @@ public static class Store
 	/// <summary>Writes every bought value into the item again (after the game rebuilt its values, e.g. a downgrade).</summary>
 	public static void Rewrite(AbstractModel model)
 	{
-		foreach (ValueDef v in Code.ValuesOf(model).Where(v => Of(model).ContainsKey(v.Key)))
+		foreach (ValueDef v in Catalog.ValuesOf(model).Where(v => Of(model).ContainsKey(v.Key)))
 		{
 			Write(model, v, Of(model)[v.Key]);
 		}
@@ -110,13 +110,16 @@ public static class Store
 		{
 			return original;
 		}
-		ValueDef v = Code.ValuesOf(model).FirstOrDefault(x => x.Key == key);
+		ValueDef v = Catalog.ValuesOf(model).FirstOrDefault(x => x.Key == key);
 		return v == null ? original : v.After(units);
 	}
 
 	public static int ConstI(int original, object self, string key) => (int)Math.Round(Const(original, self, key));
 	public static float ConstF(float original, object self, string key) => (float)Const((decimal)original, self, key);
 	public static double ConstD(double original, object self, string key) => (double)Const((decimal)original, self, key);
+
+	/// <summary>A multiplier row's argument times the bought multiplier (×1 + 0.25 per unit).</summary>
+	public static decimal Mul(decimal amount, object self, string key) => amount * Const(1m, self, key);
 
 	/// <summary>Extra hits bought on an X-cost attack, added where X sets the hit count.</summary>
 	public static int XHits(int hits, object self) => hits + (self is CardModel c && Of(c).TryGetValue("xhits", out int u) ? u : 0);
