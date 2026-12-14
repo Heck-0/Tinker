@@ -3,6 +3,7 @@ relic	AdamantRune	Block	1	4	1	block	BlockVar		type
 relic	AdaptiveCapacitorRune	OrbSlots	1	1	1	triggerTurn	DynamicVar		name
 relic	AdvanceToRetreatRune	Block	1	3	1	triggerConstant	BlockVar		type
 relic	AimForge	AimPower	1	2	1	triggerTurn	DynamicVar		power amount (AimPower on self)
+relic	AllForYouRune	SustainPercent	1	1.25	0.01	generic	SustainPercent	SustainPercent	shown by SustainPercent
 relic	AncientWineRune	HealPercent	1	2	1	triggerConstant	DynamicVar		name
 relic	AnthonyBiasRune	PercentPerCard	1	1	1	generic	DynamicVar		name
 relic	ArcanePunchRune	AttacksPerEnergy	-1	2	1	drawback	DynamicVar		name
@@ -24,7 +25,8 @@ relic	BeginningAndEndRune	CountdownPower	1	6	1	triggerTurn	CountdownPower		power
 relic	BerserkRune	VulnerablePower	-1	3	1	drawback	VulnerablePower		power (debuff on self)
 relic	BerserkRune	Energy	1	1	1	triggerTurn	EnergyVar		type
 relic	BigHammerRune	ForgeBonusPercent	1	50	1	generic	DynamicVar		name
-relic	BigStrengthRune	DamageMultiplier	1	1.2	0.1	triggerConstant	DynamicVar		name
+relic	BigHandsRune	SummonBonusPercent	1	1.5	0.01	generic	SummonBonusPercent	SummonBonusPercent	shown by SummonBonusPercent
+relic	BigStrengthRune	DamageMultiplier	1	1.2	0.01	triggerConstant	DynamicVar	DamageBonusPercent	name
 relic	BittersweetRune	Cards	1	1	1	triggerConstant	CardsVar		type
 card	BladeWaltzCard	Damage	1	3	1	damage	DamageVar		type
 card	BladeWaltzCard	Hits	1	9	1	generic	DynamicVar		name
@@ -35,7 +37,7 @@ relic	BloodIdolRune	Heal	1	5	1	triggerRun	HealVar		type
 relic	BloodPactRune	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)
 relic	BloodthirstRune	HealPercent	1	15	1	triggerConstant	DynamicVar		name
 relic	BlossomBladeRune	HealPercent	1	2	1	triggerConstant	DynamicVar		name
-relic	BoneGuardRune	BlockMultiplier	1	0.5	0.1	generic	DynamicVar		name
+relic	BoneGuardRune	BlockMultiplier	1	0.5	0.01	generic	DynamicVar	BlockPercent	name
 relic	BrandUpgradeRune	DamagePercentPerBrand	1	3	1	triggerConstant	DynamicVar		name
 relic	BreadAndButterRune	Replays	1	1	1	triggerConstant	DynamicVar		name
 relic	BreadAndCheeseRune	Replays	1	1	1	triggerConstant	DynamicVar		name
@@ -70,6 +72,7 @@ relic	CrystalBallRune	Cards	1	1	1	draw	CardsVar		type
 relic	CuttingEdgeAlchemistRune	RarePotionCount	1	1	1	generic	DynamicVar		name
 relic	CuttingEdgeAlchemistRune	UncommonPotionCount	1	1	1	generic	DynamicVar		name
 relic	DarkEmbraceForge	DarkEmbracePower	1	1	1	triggerOccasional	DarkEmbracePower		power (buff on self)
+relic	DawnbringersResolveRune	ThresholdPercent	-1	0.5	0.01	drawback	ThresholdPercent	ThresholdPercent	shown by ThresholdPercent
 relic	DeadeyeRune	AimMultiplier	1	2	1	triggerConstant	DynamicVar		name
 relic	DeathHarvestRune	HealPercent	1	25	1	triggerConstant	DynamicVar		name
 relic	DeathWarrantRune	CardsNeeded	-1	8	1	drawback	DynamicVar		name
@@ -96,13 +99,15 @@ relic	ElectricSurgeRune	OrbCount	1	1	1	triggerTurn	DynamicVar		name
 relic	ElectrodynamicsRune	OrbCount	1	1	1	triggerTurn	DynamicVar		name
 relic	EmergenceRune	OrbCount	1	2	1	triggerCombat	DynamicVar		name
 relic	EnergyForge	Energy	1	1	1	triggerTurn	EnergyVar		type
+relic	EscapePlanRune	ThresholdPercent	-1	0.5	0.01	drawback	ThresholdPercent	ThresholdPercent	shown by ThresholdPercent
+relic	EscapePlanRune	BlockPercent	1	0.6	0.01	generic	BlockPercent	BlockPercent	shown by BlockPercent
 relic	EurekaRune	RelicsNeeded	-1	6	1	drawback	DynamicVar		every N / threshold
 relic	ExplosionArtRune	TurnStartCards	1	1	1	triggerTurn	DynamicVar		name
 relic	FanTheHammerRune	Replays	1	3	1	triggerConstant	DynamicVar		name
-relic	FanTheHammerRune	DamageMultiplier	1	0.35	0.01	triggerConstant	DynamicVar		name
+relic	FanTheHammerRune	DamageMultiplier	1	0.35	0.01	triggerConstant	DynamicVar	DamagePercent	name
 card	FeelTheBurnCard	HextechBurnPower	1	5	1	power	HextechBurnPower		upgrade
 relic	FinalFormRune	MinCost	-1	2	1	drawback	DynamicVar		name
-relic	FinalFormRune	PlatingPercent	1	0.10	0.1	triggerConstant	DynamicVar		name
+relic	FinalFormRune	PlatingPercent	1	0.10	0.01	triggerConstant	DynamicVar	PlatingDisplayPercent	name
 relic	FinalFormRune	Cards	1	2	1	triggerConstant	CardsVar		type
 relic	FirebrandRune	c:FirebrandRune.AfterDamageGiven:1	1	2	1	power	HextechBurnPower		constant (HextechBurnPower)
 relic	FireworksForge	Damage	1	6	1	triggerCombat	DamageVar		type
@@ -129,8 +134,8 @@ relic	GhostFormRune	IntangiblePower	1	3	1	power	IntangiblePower		power (buff on 
 relic	GhostFormRune	NoBlockPower	-1	3	1	drawback	NoBlockPower		power (debuff on self)
 relic	GiantSlayerRune	Cards	1	2	1	persistentDraw	CardsVar		type
 relic	GiantSlayerRune	EnemyMaxHpPerPercent	-1	8	1	drawback	DynamicVar		name
-relic	GiantSlayerRune	DamagePerStepPercent	1	0.01	0.01	triggerConstant	DynamicVar		name
-relic	GiantSlayerRune	MaxBonusPercent	1	0.5	0.1	triggerConstant	DynamicVar		name
+relic	GiantSlayerRune	DamagePerStepPercent	1	0.01	0.01	triggerConstant	DynamicVar	DamagePerStepDisplayPercent	name
+relic	GiantSlayerRune	MaxBonusPercent	1	0.5	0.01	triggerConstant	DynamicVar	MaxBonusDisplayPercent	name
 relic	GlassCannonRune	DamageMultiplier	1	1.5	0.1	triggerConstant	DynamicVar		name
 relic	GlassCannonRune	HealCapPercent	1	0.7	0.1	generic	DynamicVar		name
 relic	GoldAttackForge	DamageMultiplier	1	0	1	generic	DynamicVar		name
@@ -145,7 +150,7 @@ relic	GoliathRune	SustainMultiplier	1	1.2	0.1	triggerConstant	DynamicVar		name
 relic	HailToTheKingRune	InitialForgeCount	1	2	1	generic	DynamicVar		name
 relic	HailToTheKingRune	EliteForgeCount	1	1	1	generic	DynamicVar		name
 relic	HailToTheKingRune	BossForgeCount	1	1	1	generic	DynamicVar		name
-relic	HandOfBaronRune	DamageMultiplier	1	1.3	0.1	triggerConstant	DynamicVar		name
+relic	HandOfBaronRune	DamageMultiplier	1	1.3	0.01	triggerConstant	DynamicVar	DamageBonusPercent	name
 relic	HandOfBaronRune	DamageTakenMultiplier	-1	0.7	0.1	drawback	DynamicVar		damage you take
 relic	HappyAccidentRune	OrbCount	1	1	1	triggerCombat	DynamicVar		name
 relic	HardBonesRune	CalcifyPower	1	8	1	triggerConstant	CalcifyPower		power (buff on self)
@@ -172,7 +177,7 @@ relic	InfernalDragonSoulRune	Cards	1	1	1	draw	CardsVar		type
 relic	InfiniteLoopRune	Energy	1	1	1	persistentEnergy	EnergyVar		type
 relic	InfiniteLoopRune	StacksPerEnergy	-1	4	1	drawback	DynamicVar		every N / threshold
 relic	JinlianBoxRune	c:JinlianBoxRune.IsAvailableForPlayer:0	-1	4	1	threshold	threshold		constant (threshold)
-relic	JudicatorRune	DamageMultiplier	1	1.25	0.01	triggerConstant	DynamicVar		name
+relic	JudicatorRune	DamageMultiplier	1	1.25	0.01	triggerConstant	DynamicVar	DamageBonusPercent	name
 relic	JuggernautForge	JuggernautPower	1	2	1	triggerConstant	JuggernautPower		power (buff on self)
 relic	KakaRune	c:KakaRune.AfterPlayerTurnStart:1	-1	2	1	threshold	threshold		constant (threshold)
 relic	KeystoneHunterRune	ToolsOfTheTradePower	1	1	1	triggerTurn	ToolsOfTheTradePower		power (buff on self)
@@ -222,6 +227,7 @@ relic	OverlordBloodArmorRune	StrengthPower	1	1	1	triggerConstant	StrengthPower		
 relic	OvertoneRune	Energy	1	1	1	energy	EnergyVar		type
 relic	PactsEndUpgradeRune	DamagePerExhaust	1	6	1	triggerConstant	DynamicVar		name
 relic	ParticleWallUpgradeRune	Stars	1	1	1	triggerConstant	StarsVar		type
+relic	PiercingThreadRune	PiercingPercent	1	50	1	generic	PiercingPercent	PiercingPercent	shown by PiercingPercent
 relic	PiggyBankRune	CounterGain	1	20	1	triggerTurn	DynamicVar		name
 relic	PlateletRune	Block	1	4	1	triggerTurn	BlockVar		type
 relic	PlatingForge	PlatingPower	1	6	1	triggerTurn	PlatingPower		power (buff on self)
@@ -249,7 +255,7 @@ relic	RitualForge	RitualPower	1	1	1	triggerTurn	RitualPower		power (buff on self
 relic	RoyalCommandRune	ForgeAmount	1	3	1	generic	ForgeVar		type
 relic	RoyalTrialRune	Cards	1	2	1	triggerConstant	CardsVar		type
 relic	SacrificeRune	CountPerEnemy	1	5	1	triggerTurn	DynamicVar		name
-relic	SacrificeRune	SustainMultiplier	1	1.1	0.1	generic	DynamicVar		name
+relic	SacrificeRune	SustainMultiplier	1	1.1	0.01	generic	DynamicVar	SustainBonusPercent	name
 relic	SerpentsFangRune	PoisonPerHit	1	4	1	triggerConstant	DynamicVar		power amount (PoisonPower on enemy)
 relic	ServantMasterRune	NecroMasteryPower	1	1	1	triggerTurn	NecroMasteryPower		power (buff on self)
 relic	ServantMasterRune	Summon	1	3	1	triggerTurn	SummonVar		type
@@ -274,7 +280,7 @@ relic	SonataRune	Cards	1	2	1	draw	CardsVar		type
 relic	SonataRune	Heal	1	1	1	resource	HealVar		type
 relic	SonataRune	Block	1	2	1	block	BlockVar		type
 relic	SoulCallingRune	Cards	1	1	1	draw	CardsVar		type
-relic	SoulEaterRune	MaxHpGainPercent	1	0.05	0.01	triggerOccasional	DynamicVar		name
+relic	SoulEaterRune	MaxHpGainPercent	1	0.05	0.01	triggerOccasional	DynamicVar	MaxHpGainDisplayPercent	name
 relic	SoulUpgradeRune	Energy	1	1	1	triggerConstant	EnergyVar		type
 relic	StarlightSplendorRune	Stars	1	2	1	triggerCombat	StarsVar		type
 relic	StarsForge	Stars	1	1	1	resource	StarsVar		type
@@ -295,6 +301,7 @@ relic	SwordsmanshipRune	ParryPower	1	12	1	power	ParryPower		power (buff on self)
 relic	SymphonyOfWarRune	SerpentFormPower	1	4	1	triggerConstant	SerpentFormPower		power (buff on self)
 relic	SymphonyOfWarRune	DemonFormPower	1	1	1	triggerTurn	DemonFormPower		power (buff on self)
 relic	TankEngineRune	HpGainPercent	1	0.06	0.01	generic	DynamicVar		name
+relic	TankEngineRune	MaxHpGainDisplayPercent	1	6.00	1	generic	MaxHpGainDisplayPercent	MaxHpGainDisplayPercent	shown by MaxHpGainDisplayPercent
 relic	TanksShieldRune	Block	1	3	1	triggerConstant	BlockVar		type
 relic	TarotClothRune	Cards	1	3	1	triggerCombat	CardsVar		type
 relic	TarotClothRune	Replays	1	1	1	triggerConstant	DynamicVar		name

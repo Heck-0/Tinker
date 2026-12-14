@@ -74,17 +74,34 @@ public static class Values
 			first.Sites = g.SelectMany(c => c.Sites).ToList();
 			return first;
 		}).ToList();
-		// A display-only var (never read) that matches a constant becomes that constant's twin; the others stay out.
-		foreach (VarInfo v in item.Vars.Where(v => !readVars.Contains(v.Name) && v.Base != 0))
+		// A display-only var (never read) and the constant(s) it shows (c = X, X / 100 or 1 + X / 100) move together.
+		// Its name says which way is better; the others stay out.
+		foreach (VarInfo v in item.Vars.Where(v => !readVars.Contains(v.Name) && v.Base != 0 && values.All(x => x.Key != v.Name)))
 		{
-			foreach (ValueDef c in constants.Where(c => c.PairedVar == null))
+			int sign = Rules.NameSign(v.Name);
+			foreach (int mode in new[] { 1, 100, -100 })
 			{
-				int mode = c.Base == v.Base ? 1 : c.Base * 100 == v.Base ? 100 : (c.Base - 1) * 100 == v.Base ? -100 : 0;
-				if (mode != 0)
+				decimal want = mode == 1 ? v.Base : mode == 100 ? v.Base / 100 : 1 + v.Base / 100;
+				// A named value the code reads (DamageMultiplier 1.2) that this one shows (DamageBonusPercent 20): it follows.
+				if (mode != 1 && values.FirstOrDefault(x => x.Base == want && x.PairedVar == null) is ValueDef shown)
 				{
-					c.PairedVar = v.Name;
-					c.PairMode = mode;
-					c.Step = mode == 1 ? c.Step : 0.01m;
+					shown.PairedVar = v.Name;
+					shown.PairMode = mode;
+					shown.Step = 0.01m;
+					break;
+				}
+				// Constants that feed an effect pair alone; otherwise only a distinctive number, written at most 3 times.
+				List<Site> sites = constants.Where(c => c.Base == want && c.Sites[0].Code == item.Name).SelectMany(c => c.Sites).ToList();
+				if (sites.Count == 0 && want is not (-1m or 0m or 1m or 2m))
+				{
+					sites = AllConstants(item).Where(c => c.Value == want).Select(c => c.Site).ToList();
+					sites = sites.Count <= 3 ? sites : new List<Site>();
+				}
+				if (sign != 0 && sites.Count > 0)
+				{
+					constants.RemoveAll(c => c.Sites.Any(sites.Contains));
+					constants.Add(new ValueDef { Key = v.Name, Sign = sign, Base = want, Step = mode == 1 ? StepOf(v.Base) : 0.01m, PairedVar = v.Name, PairMode = mode,
+						Sites = sites, Feeds = v.Name, Why = "shown by " + v.Name });
 					break;
 				}
 			}
@@ -96,6 +113,22 @@ public static class Values
 		}
 		Kinds.Assign(item, values, powerCode, exceptions);
 		return values;
+	}
+
+	/// <summary>Every constant in the item's play code, with its site.</summary>
+	public static IEnumerable<(Site Site, decimal Value)> AllConstants(ItemCode item)
+	{
+		foreach (MethodCode m in item.Methods.Where(m => !Skipped(m)))
+		{
+			int index = 0;
+			for (int i = 0; i < m.Body.Count; i++)
+			{
+				if (Il.ConstValue(m.Body, i) is decimal d && !(i + 1 < m.Body.Count && Il.ConstValue(m.Body, i + 1) != null && Il.ConstStart(m.Body, i + 1) <= i))
+				{
+					yield return (new Site(item.Name, m.Name, m.Owner, index++), d);
+				}
+			}
+		}
 	}
 
 	public static decimal StepOf(decimal v) => v == Math.Truncate(v) ? 1m : v * 10 == Math.Truncate(v * 10) ? 0.1m : 0.01m;
