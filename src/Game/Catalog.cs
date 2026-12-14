@@ -22,6 +22,8 @@ public static class Catalog
 
 	public static Engine.Balance Balance = new Engine.Balance();
 	public static List<MultiplierRow> Multipliers = new List<MultiplierRow>();
+	/// <summary>directions.jsonc: "Item.value" → sign, where the rules get it wrong or can't tell.</summary>
+	public static Dictionary<string, int> Directions = new Dictionary<string, int>();
 
 	/// <summary>The item's upgradable values (cards, relics, enchantments).</summary>
 	public static List<ValueDef> ValuesOf(AbstractModel model)
@@ -33,7 +35,7 @@ public static class Catalog
 			{
 				try
 				{
-					values = Values.Discover(ItemFor(type, VarsOf(model)), PowerType, PowerCode, model is CardModel c && c.EnergyCost.CostsX, Balance.Exceptions, Multipliers);
+					values = Values.Discover(ItemFor(type, VarsOf(model)), PowerType, PowerCode, model is CardModel c && c.EnergyCost.CostsX, Balance.Exceptions, Multipliers, Directions);
 					// Only a card can tell a power it applied which upgrades to use (see Store.SourceOf).
 					values.RemoveAll(v => v.Sites.Count > 0 && v.Sites[0].Code != type.Name && model is not CardModel);
 				}

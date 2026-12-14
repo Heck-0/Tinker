@@ -49,7 +49,7 @@ public static class Values
 	private static bool Skipped(MethodCode m) => m.Owner is ".ctor" or ".cctor" or "OnUpgrade" or "get_CanonicalVars" or "get_ExtraHoverTips"
 		|| m.Owner.Contains("Vfx") || m.Owner.Contains("Anim") || m.Owner.Contains("Sfx") || m.Owner.StartsWith("get_Portrait", StringComparison.Ordinal);
 
-	public static List<ValueDef> Discover(ItemCode item, Func<string, int> powerType, Func<string, ItemCode> powerCode, bool xCost, IReadOnlyDictionary<string, string> exceptions = null, IEnumerable<MultiplierRow> multipliers = null)
+	public static List<ValueDef> Discover(ItemCode item, Func<string, int> powerType, Func<string, ItemCode> powerCode, bool xCost, IReadOnlyDictionary<string, string> exceptions = null, IEnumerable<MultiplierRow> multipliers = null, IReadOnlyDictionary<string, int> directions = null)
 	{
 		List<ValueDef> values = new List<ValueDef>();
 		List<Read> reads = Rules.Reads(item).ToList();
@@ -57,6 +57,10 @@ public static class Values
 		foreach (VarInfo v in item.Vars)
 		{
 			Verdict verdict = Rules.Decide(item, v, powerType);
+			if (directions != null && directions.TryGetValue(item.Name + "." + v.Name, out int forced))
+			{
+				verdict = new Verdict(forced, "directions table");
+			}
 			if (verdict.Sign != 0)
 			{
 				values.Add(new ValueDef { Key = v.Name, Sign = verdict.Sign, Base = v.Base, Step = StepOf(v.Base), Why = verdict.Why, Feeds = v.Power ?? v.Class });

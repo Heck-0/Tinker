@@ -14,13 +14,16 @@ namespace Tinker.Tests;
 /// </summary>
 public class RuleTests
 {
+	public static Dictionary<string, int> Directions() => System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "content", "directions.jsonc")), null,
+		new System.Text.Json.JsonDocumentOptions { CommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true }).AsObject().ToDictionary(p => p.Key, p => (int)p.Value);
+
 	public static List<string> Table(GameDll dll, bool mods)
 	{
 		List<string> rows = new List<string> { "kind\titem\tkey\tsign\tbase\tstep\tkind\tfeeds\tpaired\twhy" };
 		foreach ((string kind, var type) in dll.Items(mods))
 		{
 			ItemCode item = dll.ItemFor(type);
-			foreach (ValueDef v in Values.Discover(item, dll.PowerType, dll.PowerCode, dll.CostsX(type)))
+			foreach (ValueDef v in Values.Discover(item, dll.PowerType, dll.PowerCode, dll.CostsX(type), null, null, Directions()))
 			{
 				rows.Add($"{kind}\t{type.Name}\t{v.Key}\t{v.Sign}\t{v.Base}\t{v.Step}\t{v.Kind}\t{v.Feeds}\t{v.PairedVar}\t{v.Why}");
 			}
@@ -53,6 +56,22 @@ public class RuleTests
 	{
 		Skip.If(Repo.GameDll == null || Repo.HextechDll == null, "game or Hextech Runes not installed");
 		Check("values_hextech.tsv", Table(new GameDll(Repo.GameDll, Repo.HextechDll), true));
+	}
+
+	/// <summary>Every row of directions.jsonc names a real value and changes the rules' answer.</summary>
+	[SkippableFact]
+	public void EveryDirectionOverrideIsNeeded()
+	{
+		Skip.If(Repo.GameDll == null, "game not installed");
+		GameDll dll = Repo.HextechDll == null ? new GameDll(Repo.GameDll) : new GameDll(Repo.GameDll, Repo.HextechDll);
+		Dictionary<string, (ItemCode Item, VarInfo Var)> all = new Dictionary<string, (ItemCode, VarInfo)>();
+		foreach ((string kind, var type) in dll.Items(false).Concat(Repo.HextechDll == null ? Enumerable.Empty<(string, Mono.Cecil.TypeDefinition)>() : dll.Items(true)))
+		{
+			ItemCode item = dll.ItemFor(type);
+			item.Vars.ForEach(v => all[type.Name + "." + v.Name] = (item, v));
+		}
+		List<string> bad = Directions().Where(d => !all.TryGetValue(d.Key, out var x) || Rules.Decide(x.Item, x.Var, dll.PowerType).Sign == d.Value).Select(d => d.Key).ToList();
+		Assert.True(bad.Count == 0, "Not needed or not found: " + string.Join(", ", bad));
 	}
 
 	/// <summary>[Legacy] Named values keep the old engine's direction (legacy rules*.tsv: sign, why). Delete at cutover.</summary>
