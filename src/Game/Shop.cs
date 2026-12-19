@@ -11,12 +11,14 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Gold;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
+using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Runs;
 using Tinker.Engine;
 
@@ -182,6 +184,11 @@ public static class Shop
 					Store.Add(c, value, units);
 				}
 			}
+		}
+		// The game redraws a card on the table only after its own changes (upgrade, keyword, cost): redraw the fight's copies.
+		foreach (CardModel c in copies.Where(c => c.Pile != null))
+		{
+			NCard.FindOnTable(c, null)?.UpdateVisuals(c.Pile.Type, CardPreviewMode.Normal);
 		}
 		Log.Info($"Workshop: {item.Id.Entry} {key} {units:+0;-0} for {price} gold.");
 		Changed?.Invoke();

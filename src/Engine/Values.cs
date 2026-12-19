@@ -16,6 +16,12 @@ public sealed class ValueDef
 	/// <summary>The value before any upgrade.</summary>
 	public decimal Base;
 
+	/// <summary>
+	/// Added to the value wherever the player sees it (the Workshop, the description), not to what's stored or priced:
+	/// an evoke value counts the evokes that leave the orb in place, the card's text counts the last one too ("twice").
+	/// </summary>
+	public decimal Shift;
+
 	/// <summary>How much one unit moves the value (1, or 0.1 / 0.01 for fractions).</summary>
 	public decimal Step = 1m;
 	public string Kind = "generic";
@@ -727,12 +733,15 @@ public static class Values
 		return "c:" + owner + "." + m.Owner + body + ":" + at;
 	}
 
-	/// <summary>One unit's step: 1 for a whole number, else 0.1 or 0.01.</summary>
+	/// <summary>
+	/// One unit's step. A whole number moves by a twentieth of its size, at least 1: by 1 below 40, by 5 for Fortune
+	/// Forge's 100 Gold (so each unit, which costs at least the first one, is worth buying). A fraction moves by 0.1 or 0.01.
+	/// </summary>
 	public static decimal StepOf(decimal v)
 	{
 		if (v == Math.Truncate(v))
 		{
-			return 1m;
+			return Math.Max(1m, Math.Floor(Math.Abs(v) / 20));
 		}
 		return v * 10 == Math.Truncate(v * 10) ? 0.1m : 0.01m;
 	}

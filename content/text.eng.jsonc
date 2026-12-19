@@ -7,7 +7,10 @@
     "GoldRate": "Gold per upgrade", "EnchantmentsOn": "Sell enchantments", "Settings": "Workshop",
     "draw": "Cards drawn", "choose": "Cards to choose", "discard": "Cards discarded", "repeat": "Times", "hits": "Hits",
     "threshold": "Needed", "damage": "Damage", "block": "Block", "energy": "Energy", "cost": "Energy cost", "cardsMade": "Cards created", "costCut": "Cost reduction per trigger", "costRise": "Cost increase per play", "targetCost": "Cost set to", "autoPlays": "Plays per automatic play", "orbs": "Orbs channeled", "evokes": "Evokes per orb", "passives": "Passive triggers", "hpLoss": "HP lost", "upgrades": "Cards upgraded", "randomExhaust": "Random Exhausts", "discardLess": "Cards discarded", "options": "Cards to choose from", "share": "Share given", "DamageDecrease": "Damage taken", "potions": "Potions created", "statuses": "Statuses added", "vulnerableBonus": "Vulnerable bonus", "weakReduction": "Weak reduction", "damageTaken": "Damage from Doomed enemies", "amount": "Amount", "count": "Count",
-    "multiplier": "Multiplier"
+    "multiplier": "Multiplier",
+    // A calculated number's two parts (base + per count × count), named after what it calculates (CalculatedDamage...).
+    "calculationBase": "Base {0}", "calculationExtra": "{0} per count",
+    "CalculatedHits": "Hits", "CalculatedChannels": "Lightning", "CalculatedBlockGains": "Block gains"
   },
   // Words next to a number that tell what it feeds, to pick between several of the same number.
   "anchors": { "draw": ["Draw"], "discard": ["Discard"], "choose": ["Choose", "Exhaust", "Upgrade"], "repeat": ["times", "Play"], "block": ["Block"], "damage": ["damage"] },

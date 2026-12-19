@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -10,6 +11,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.TextEffects;
 using Tinker.Engine;
 
 namespace Tinker.Game;
@@ -56,8 +58,13 @@ public static class Text
 	}
 
 	/// <summary>A value's label: the game's own name for its power, else Tinker's word for what it feeds, else its name spaced out.</summary>
-	public static string Label(ValueDef v)
+	public static string Label(ValueDef v, AbstractModel model)
 	{
+		string calculation = CalculationLabel(v, model);
+		if (calculation != null)
+		{
+			return calculation;
+		}
 		string title = PowerTitle(v.Feeds);
 		if (title != null)
 		{
@@ -65,6 +72,29 @@ public static class Text
 		}
 		string word = (string)Lang(Language)?["strings"]?[v.Feeds] ?? (string)Lang(Language)?["strings"]?[v.Kind];
 		return word ?? Regex.Replace((v.PairedVar ?? v.Key).Replace("Var", ""), "(?<=[a-z])(?=[A-Z])", " ");
+	}
+
+	/// <summary>
+	/// A calculated number's parts (Voltaic: base + per count × Lightning channeled), named after what the item
+	/// calculates: "Base Damage", "Damage per count". Null for any other value.
+	/// </summary>
+	private static string CalculationLabel(ValueDef v, AbstractModel model)
+	{
+		if (model == null || v.Key is not ("CalculationBase" or "CalculationExtra"))
+		{
+			return null;
+		}
+		string calculated = Catalog
+			.DynamicVarsOf(model)
+			?.Keys.FirstOrDefault(k => k.StartsWith("Calculated", StringComparison.Ordinal));
+		if (calculated == null)
+		{
+			return null;
+		}
+		string noun =
+			(string)Lang(Language)?["strings"]?[calculated]
+			?? Regex.Replace(calculated.Substring("Calculated".Length), "(?<=[a-z])(?=[A-Z])", " ");
+		return T(v.Key == "CalculationBase" ? "calculationBase" : "calculationExtra", noun);
 	}
 
 	public static string Snake(string n) =>
@@ -111,11 +141,20 @@ public static class Text
 					|| v.Line && v.Sites.Count == 0 && !raw.Contains("{" + v.Key)
 				)
 			)
-			.Select(v => (v, v.After(units[v.Key])))
+			.Select(v => (v, v.After(units[v.Key]) + v.Shift))
 			.ToList();
+		// A calculated number's part the text doesn't print (Voltaic's Lightning per count): a line with its new value.
+		string calculationLines = string.Concat(
+			Catalog
+				.ValuesOf(model)
+				.Where(v => units.ContainsKey(v.Key) && !raw.Contains("{" + v.Key))
+				.Select(v => (Label: CalculationLabel(v, model), Now: v.After(units[v.Key])))
+				.Where(c => c.Label != null)
+				.Select(c => $"\n[green]{c.Label}: {TextEdit.Format(c.Now)}[/green]")
+		);
 		if (changes.Count == 0)
 		{
-			return raw;
+			return raw + calculationLines;
 		}
 		(string text, List<ValueDef> unplaced) = TextEdit.Apply(raw, changes, Phrases, Anchors);
 		// A fraction's change reads as percentage points ("+5%").
@@ -125,25 +164,72 @@ public static class Text
 			decimal by = Math.Abs(moved);
 			return (moved > 0 ? "+" : "−") + (v.Step < 1 ? TextEdit.Format(by * 100) + "%" : TextEdit.Format(by));
 		}
-		return text + string.Concat(unplaced.Select(v => $"\n[green]{Label(v)} {Change(v)}[/green]"));
+		return text
+			+ string.Concat(unplaced.Select(v => $"\n[green]{Label(v, model)} {Change(v)}[/green]"))
+			+ calculationLines;
+	}
+
+	private static readonly AccessTools.FieldRef<DynamicVar, AbstractModel> Owner = AccessTools.FieldRefAccess<
+		DynamicVar,
+		AbstractModel
+	>("_owner");
+
+	/// <summary>The var shows a value Tinker upgraded on its item (the value itself, or the display var paired with it).</summary>
+	private static bool UpgradedByTinker(DynamicVar var)
+	{
+		AbstractModel owner = Owner(var);
+		IReadOnlyDictionary<string, int> units = owner == null ? null : Store.Of(owner);
+		if (units == null || units.Count == 0)
+		{
+			return false;
+		}
+		return Catalog
+			.ValuesOf(owner)
+			.Any(v =>
+				units.TryGetValue(v.Key, out int bought)
+				&& bought != 0
+				&& ((v.Key == var.Name && v.Sites.Count == 0) || v.PairedVar == var.Name)
+			);
+	}
+
+	/// <summary>
+	/// The game makes a number green only right after an upgrade (WasJustUpgraded) or when combat changes it. A number
+	/// Tinker upgraded stays green whenever combat leaves it alone, like Tinker's edits to written-out numbers.
+	/// </summary>
+	[HarmonyPatch(typeof(DynamicVar), nameof(DynamicVar.ToHighlightedString))]
+	private static class UpgradedGreenPatch
+	{
+		/// <summary>The number the var shows (not public in the game).</summary>
+		private static readonly Func<DynamicVar, int> Shown = AccessTools.MethodDelegate<Func<DynamicVar, int>>(
+			AccessTools.PropertyGetter(typeof(DynamicVar), "ShownValue")
+		);
+
+		private static bool Prefix(DynamicVar __instance, ref string __result)
+		{
+			bool unchangedByCombat = Shown(__instance) == (int)__instance.EnchantedValue;
+			if (__instance.WasJustUpgraded || !unchangedByCombat || !UpgradedByTinker(__instance))
+			{
+				return true;
+			}
+			string shown = Shown(__instance).ToString(CultureInfo.InvariantCulture);
+			__result = StsTextUtilities.HighlightChangeText(shown, 1);
+			return false;
+		}
 	}
 
 	[HarmonyPatch(typeof(DynamicVarSet), nameof(DynamicVarSet.AddTo))]
 	private static class OwnerPatch
 	{
-		private static readonly AccessTools.FieldRef<DynamicVar, AbstractModel> Owner = AccessTools.FieldRefAccess<
-			DynamicVar,
-			AbstractModel
-		>("_owner");
-
 		private static void Postfix(DynamicVarSet __instance, LocString str)
 		{
-			if (
-				str != null
-				&& __instance.Values.FirstOrDefault() is DynamicVar v
-				&& Owner(v) is AbstractModel owner
-				&& Store.Of(owner).Count > 0
-			)
+			if (str == null)
+			{
+				return;
+			}
+			// The owner, from one of its vars; an item with none (Dualcast) is known from its upgrades.
+			AbstractModel owner = __instance.Values.FirstOrDefault() is DynamicVar v ? Owner(v) : null;
+			owner ??= Store.OwnerOf(__instance);
+			if (owner != null && Store.Of(owner).Count > 0)
 			{
 				Owners.AddOrUpdate(str, owner);
 			}

@@ -61,10 +61,13 @@ public static class TextEdit
 			{
 				// The number itself, as a whole word (not before an energy icon unless it's about energy), else a phrase for it.
 				string number =
-					NotInWord + Regex.Escape(Format(v.Base)) + NotInWordAfter + (AboutEnergy(v) ? "" : BeforeNoEnergy);
+					NotInWord
+					+ Regex.Escape(Format(v.Base + v.Shift))
+					+ NotInWordAfter
+					+ (AboutEnergy(v) ? "" : BeforeNoEnergy);
 				replaced =
 					ReplaceOnce(text, number, Format(now), anchors(v))
-					?? Phrased(text, phrases.Where(p => p.Value == v.Base), now);
+					?? Phrased(text, phrases.Where(p => p.Value == v.Base + v.Shift), now);
 			}
 			if (replaced == null)
 			{

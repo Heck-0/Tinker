@@ -241,7 +241,7 @@ public sealed class Workshop
 			int have = Store.Of(target).TryGetValue(v.Key, out int h) ? h : 0;
 			_units = Clamp(target, v, _units);
 			int price = Shop.PriceOf(target, v, _units);
-			_type.Text = Text.Label(v);
+			_type.Text = Text.Label(v, target);
 			// The energy cost shows the card's own cost now (an upgrade may have changed it), not the unupgraded one.
 			_change.Text =
 				v.Key == Store.CostKey && Store.CostOf(target as CardModel) is int now
@@ -344,7 +344,7 @@ public sealed class Workshop
 	private static decimal Shown(ValueDef v, int units) =>
 		v.PairMode == -100 ? (v.After(units) - 1) * 100
 		: v.PairMode == 100 ? v.After(units) * 100
-		: v.After(units);
+		: v.After(units) + v.Shift;
 
 	private void Buy()
 	{

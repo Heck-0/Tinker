@@ -195,7 +195,8 @@ public static class Hooks
 	}
 
 	/// <summary>
-	/// The item's call values. <paramref name="applied"/>: the code of the powers it applies (self HP loss lives there);
+	/// The item's call values. <paramref name="applied"/>: the code of the buffs it applies (self HP loss and channels
+	/// can live there);
 	/// <paramref name="counted"/>: methods whose loop count is already a value (Glacier's 2 Frost), left alone.
 	/// </summary>
 	public static IEnumerable<ValueDef> Find(
@@ -208,7 +209,10 @@ public static class Hooks
 	{
 		foreach ((string make, string prefix, string makeFeeds) in Makes)
 		{
-			IEnumerable<ItemCode> codes = make == "selfDamage" ? new[] { item }.Concat(applied) : new[] { item };
+			// Self HP loss and orbs channelled each turn (Lightning Rod's Lightning) can live in a power the item applies.
+			IEnumerable<ItemCode> codes = make is "selfDamage" or "channel"
+				? new[] { item }.Concat(applied)
+				: new[] { item };
 			List<(ItemCode Code, MethodCode Method, List<int> At)> hits = new List<(ItemCode, MethodCode, List<int>)>();
 			foreach (ItemCode code in codes)
 			{
@@ -283,6 +287,7 @@ public static class Hooks
 				Make = realMake,
 				Line = true,
 				Feeds = feeds,
+				Shift = make == "evoke" ? 1 : 0,
 				Pile = pile,
 				FilterClass = filter?.Class,
 				FilterMethod = filter?.Method,

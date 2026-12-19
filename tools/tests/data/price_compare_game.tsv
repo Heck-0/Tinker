@@ -135,9 +135,7 @@ Burn	Damage	drawback	drawback	44	44	1.00
 BurningBlood	Heal	triggerCombat	triggerCombat	29	29	1.00
 BurningPact	Cards	draw	draw	34	34	1.00
 Burst	Skills	repeat	generic	46	34	0.74
-Bury	Damage	damage	damage	25	25	1.00
 ByrdSwoop	Damage	damage	damage	26	26	1.00
-Cacophony	Damage	damage	damage	25	25	1.00
 Calcify	CalcifyPower	triggerConstant	triggerConstant	36	36	1.00
 CallOfTheVoid	Cards	draw	draw	34	34	1.00
 Caltrops	ThornsPower	triggerTurn	triggerTurn	38	38	1.00
@@ -176,7 +174,6 @@ CloakAndDagger	Block	block	block	28	28	1.00
 CloakAndDagger	Cards	draw	draw	34	34	1.00
 CloakClasp	Block	triggerTurn	triggerTurn	51	51	1.00
 CloakOfStars	Block	block	block	27	27	1.00
-Coda	Damage	damage	damage	25	25	1.00
 ColdSnap	Damage	damage	damage	28	28	1.00
 CollisionCourse	Damage	damage	damage	27	27	1.00
 Colossus	Block	block	block	28	28	1.00
@@ -227,7 +224,6 @@ Dash	Block	block	block	27	27	1.00
 DataDisk	FocusPower	triggerTurn	triggerTurn	51	51	1.00
 DaughterOfTheWind	Block	triggerConstant	triggerConstant	61	61	1.00
 DeadlyPoison	PoisonPower	power	power	30	30	1.00
-Death	DoomPower	power	power	25	25	1.00
 DeathMarch	CalculationBase	generic	generic	31	31	1.00
 DeathMarch	ExtraDamage	multiplier	multiplier	33	33	1.00
 Deathbringer	DoomPower	power	power	26	26	1.00
@@ -267,12 +263,10 @@ DingyDagger	Damage	damage	damage	27	27	1.00
 Dirge	Summon	resource	resource	34	34	1.00
 Disintegration	DisintegrationPower	drawback	drawback	29	29	1.00
 DislikeYou	Damage	damage	damage	27	27	1.00
-DislikeYou	DislikeYouPower	percentage	triggerConstant	25	25	1.00
 Dismantle	Damage	damage	damage	27	27	1.00
 Dismantle	HitCount	repeat	repeat	46	46	1.00
 DivineDestiny	Stars	triggerCombat	triggerCombat	28	28	1.00
 DivineRight	Stars	triggerRun	triggerRun	37	37	1.00
-DivineShot	Damage	damage	damage	25	25	1.00
 DodgeAndRoll	Block	block	block	28	28	1.00
 Dominate	VulnerablePower	power	power	34	34	1.00
 Doubt	WeakPower	drawback	drawback	92	92	1.00
@@ -415,7 +409,6 @@ GodByrd	Damage	damage	damage	26	26	1.00
 GoldAxe	CalculationBase	generic	generic	34	34	1.00
 GoldAxe	ExtraDamage	multiplier	multiplier	101	101	1.00
 Gorget	PlatingPower	triggerTurn	triggerTurn	34	34	1.00
-GrandFinale	Damage	damage	damage	25	25	1.00
 GraveWarden	Block	block	block	27	27	1.00
 GraveWarden	Cards	draw	draw	34	34	1.00
 Graveblast	Damage	damage	damage	28	28	1.00
@@ -463,7 +456,6 @@ HighFive	VulnerablePower	power	power	34	34	1.00
 HobblingShot	Damage	damage	damage	26	26	1.00
 HobblingShot	Power	power	power	34	34	1.00
 Hologram	Block	block	block	28	28	1.00
-Honing	HoningPower	percentage	triggerConstant	25	25	1.00
 HornCleat	Block	triggerCombat	triggerCombat	26	26	1.00
 HowlFromBeyond	Damage	damage	damage	26	26	1.00
 HuddleUp	Cards	draw	draw	34	34	1.00
@@ -526,13 +518,11 @@ Leap	Block	block	block	27	27	1.00
 LegSweep	Block	block	block	27	27	1.00
 LegSweep	WeakPower	power	power	34	34	1.00
 LegionOfBone	Summon	resource	resource	29	29	1.00
-Lethality	LethalityPower	triggerConstant	triggerConstant	25	25	1.00
 LetterOpener	Cards	threshold	drawback	39	35	0.90
 LetterOpener	Damage	triggerConstant	triggerConstant	33	33	1.00
 Lift	Block	block	block	27	27	1.00
 LightningRod	Block	block	block	28	28	1.00
 LightningRod	LightningRodPower	power	power	34	34	1.00
-LizardTail	Heal	triggerOccasional	triggerOccasional	25	25	1.00
 Loop	Loop	scaling	scaling	46	46	1.00
 LostLute	LostLutePower	persistentRepeat	persistentRepeat	185	185	1.00
 LostWisp	Damage	triggerConstant	triggerConstant	29	29	1.00
@@ -577,7 +567,6 @@ MeteorShower	VulnerablePower	power	power	34	34	1.00
 MeteorShower	WeakPower	power	power	34	34	1.00
 MeteorStrike	Damage	damage	damage	26	26	1.00
 Metronome	Damage	triggerTurn	triggerTurn	26	26	1.00
-Midnight	Damage	damage	damage	25	25	1.00
 MightyShield	Block	block	block	26	26	1.00
 MightyShield	Cards	draw	draw	34	34	1.00
 MightyWeapon	Damage	damage	damage	26	26	1.00
@@ -807,7 +796,6 @@ SelfDeprecate	Joy	generation	generic	48	34	0.71
 SelfFormingClay	BlockNextTurn	triggerTurn	triggerTurn	38	38	1.00
 SentryMode	SentryModePower	triggerTurn	triggerTurn	51	51	1.00
 SerpentForm	SerpentFormPower	triggerConstant	triggerConstant	36	36	1.00
-SerratedArrows	SerratedArrowsPower	percentage	triggerConstant	25	25	1.00
 SetupStrike	Damage	damage	damage	27	27	1.00
 SetupStrike	StrengthPower	triggerConstant	triggerConstant	42	42	1.00
 SevenStars	Damage	damage	damage	27	27	1.00
@@ -872,7 +860,6 @@ Spinner	SpinnerPower	triggerTurn	triggerTurn	51	51	1.00
 SpiritOfAsh	BlockOnExhaust	generic	generic	31	31	1.00
 Spite	Damage	damage	damage	28	28	1.00
 Spite	HitCount	repeat	repeat	46	46	1.00
-SpoilsMap	Gold	resource	resource	25	25	1.00
 SpoilsOfBattle	Forge	resource	resource	29	29	1.00
 SpoilsOfBattle	Cards	draw	draw	34	34	1.00
 Spur	Summon	resource	resource	34	34	1.00
@@ -889,7 +876,6 @@ SteadyCadence	CalculationBase	generic	generic	34	34	1.00
 SteadyCadence	CalculationExtra	multiplier	multiplier	101	101	1.00
 Stomp	Damage	damage	damage	26	26	1.00
 StoneArmor	PlatingPower	triggerTurn	triggerTurn	34	34	1.00
-StoneCalendar	Damage	triggerCombat	triggerCombat	25	25	1.00
 StoneCracker	Cards	triggerRun	triggerRun	48	48	1.00
 StoneHumidifier	MaxHp	permanentGrowth	permanentGrowth	32	32	1.00
 Storm	StormPower	triggerConstant	triggerConstant	61	61	1.00
@@ -939,12 +925,10 @@ TheAbacus	Block	triggerConstant	triggerConstant	31	31	1.00
 TheBall	Damage	damage	damage	27	27	1.00
 TheBall	Increase	generic	generic	27	27	1.00
 TheBomb	Turns	generic	generic	34	34	1.00
-TheBomb	BombDamage	generic	generic	25	25	1.00
 TheChariot	Damage	damage	damage	26	26	1.00
 TheEmperor	Energy	energy	energy	36	36	1.00
 TheEmpress	Power	power	power	34	34	1.00
 TheFool	Cards	draw	draw	34	34	1.00
-TheGambit	Block	block	block	25	25	1.00
 TheHangedMan	HpLoss	drawback	drawback	29	29	1.00
 TheHermit	Cards	draw	draw	34	34	1.00
 TheHierophant	Cards	draw	draw	34	34	1.00

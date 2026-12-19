@@ -10,7 +10,6 @@ ArcanePunchRune	Energy	energy	energy	46	46	1.00
 ArchmageRune	ChancePercent	percentage	generic	26	26	1.00
 ArrowForge	Arrows	triggerCombat	triggerCombat	40	40	1.00
 ArtifactForge	ArtifactPower	power	power	34	34	1.00
-AstralBodyRune	MaxHpPercent	percentage	generic	25	25	1.00
 AttackForge	DamageMultiplier	generic	generic	34	34	1.00
 AutoPatrolRune	OstyHpPerCard	threshold	drawback	28	27	0.96
 AutoPatrolRune	Cards	generation	generation	48	48	1.00
@@ -18,11 +17,9 @@ AutomationUpgradeRune	Cards	draw	draw	34	34	1.00
 BadTasteRune	Heal	resource	resource	34	34	1.00
 BadgeBrothersRune	FreeAttackPower	power	power	34	34	1.00
 BadgeBrothersRune	FreeSkillPower	power	power	34	34	1.00
-BeginningAndEndRune	LethalityPower	triggerConstant	triggerConstant	25	25	1.00
 BeginningAndEndRune	CountdownPower	triggerTurn	triggerTurn	30	30	1.00
 BerserkRune	VulnerablePower	drawback	drawback	35	35	1.00
 BerserkRune	Energy	triggerTurn	triggerTurn	51	51	1.00
-BigHammerRune	ForgeBonusPercent	percentage	generic	25	25	1.00
 BittersweetRune	Cards	triggerConstant	triggerConstant	61	61	1.00
 BladeWaltzCard	Damage	damage	damage	28	28	1.00
 BladeWaltzCard	Hits	generic	generic	27	27	1.00
@@ -76,7 +73,6 @@ DexterityForge	DexterityPower	triggerConstant	triggerConstant	61	61	1.00
 DieForYouRune	Summon	triggerTurn	triggerTurn	31	31	1.00
 DisasterForge	WeakPower	power	power	34	34	1.00
 DisasterForge	VulnerablePower	power	power	34	34	1.00
-DiveBomberRune	MaxHpPercent	triggerOccasional	triggerOccasional	25	25	1.00
 DivineInterventionRune	TurnsNeeded	drawback	drawback	35	35	1.00
 DizzySpinningRune	Cards	persistentDraw	persistentDraw	52	52	1.00
 DoomsdayRune	DoomPercent	triggerTurn	triggerTurn	31	31	1.00
@@ -111,7 +107,6 @@ FlyingKickRune	Heal	resource	resource	27	27	1.00
 FocusForge	FocusPower	triggerTurn	triggerTurn	51	51	1.00
 ForbiddenGrimoireRune	ForbiddenGrimoirePower	triggerCombat	triggerCombat	40	40	1.00
 ForgingForge	ForgeAmount	triggerTurn	triggerTurn	28	28	1.00
-FortuneForge	Gold	resource	resource	25	25	1.00
 FrostWraithRune	TurnsNeeded	drawback	drawback	44	44	1.00
 FullQuiverRune	Arrows	triggerCombat	triggerCombat	40	40	1.00
 FuriousGlareRune	StrengthPower	triggerConstant	triggerConstant	61	61	1.00
@@ -148,7 +143,6 @@ HubrisRune	StrengthPower	triggerConstant	triggerConstant	61	61	1.00
 HubrisRune	Cards	persistentDraw	persistentDraw	137	137	1.00
 HundredRefinementsRune	BodyForges	threshold	drawback	53	44	0.83
 HundredRefinementsRune	ForgeCount	generic	generic	34	34	1.00
-ImmortalBoneRune	HealPercent	triggerTurn	triggerTurn	25	25	1.00
 InfernalDragonSoulCard	BurnPower	power	power	28	28	1.00
 InfernalDragonSoulRune	Cards	draw	draw	34	34	1.00
 InfiniteLoopRune	Energy	persistentEnergy	persistentEnergy	185	185	1.00
@@ -186,14 +180,12 @@ NoxiousFumesForge	NoxiousFumesPower	triggerTurn	triggerTurn	51	51	1.00
 OceanDragonSoulCard	Heal	resource	resource	34	34	1.00
 OceanDragonSoulRune	Cards	draw	draw	34	34	1.00
 OkBoomerangCard	Damage	damage	damage	28	28	1.00
-OmegaRune	Damage	damage	damage	25	25	1.00
 OmniDragonSoulRune	Cards	triggerCombat	triggerCombat	34	34	1.00
 OrbSlotForge	OrbSlots	triggerTurn	triggerTurn	51	51	1.00
 OrbSymbiosisRune	OrbCount	triggerTurn	triggerTurn	51	51	1.00
 OstyWishCard	Block	block	block	28	28	1.00
 OstyWishCard	Damage	damage	damage	28	28	1.00
 OverflowRune	Energy	persistentEnergy	persistentEnergy	185	185	1.00
-OverlordBloodArmorRune	MaxHpPerStrength	threshold	drawback	25	25	1.00
 OverlordBloodArmorRune	StrengthPower	triggerConstant	triggerConstant	61	61	1.00
 OvertoneRune	Energy	energy	energy	46	46	1.00
 PactsEndUpgradeRune	DamagePerExhaust	triggerConstant	triggerConstant	31	31	1.00
@@ -292,8 +284,6 @@ UnmovableMountainRune	AfterimagePower	triggerConstant	persistentDefense	61	124	2
 UnsealedThroneRune	Energy	energy	energy	46	46	1.00
 VenomForge	EnvenomPower	triggerConstant	triggerConstant	61	61	1.00
 VigorForge	VigorPower	triggerConstant	triggerConstant	61	61	1.00
-VitalitySurgeRune	HpPerCard	threshold	drawback	25	25	1.00
-VitalitySurgeRune	HpPerEnergy	threshold	drawback	25	25	1.00
 VoidForge	VoidFormPower	triggerConstant	triggerConstant	61	61	1.00
 WarmogsSpiritRune	CardsNeeded	drawback	drawback	28	28	1.00
 WarmogsSpiritRune	PlatingPower	triggerTurn	triggerTurn	51	51	1.00

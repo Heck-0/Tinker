@@ -55,8 +55,24 @@ public static class Store
 		return v.Room(have, direction);
 	}
 
+	/// <summary>Which item a DynamicVarSet belongs to, for items with upgrades (an empty set can't say).</summary>
+	private static readonly ConditionalWeakTable<DynamicVarSet, AbstractModel> VarSets =
+		new ConditionalWeakTable<DynamicVarSet, AbstractModel>();
+
+	public static AbstractModel OwnerOf(DynamicVarSet vars) =>
+		VarSets.TryGetValue(vars, out AbstractModel model) ? model : null;
+
+	private static void Track(AbstractModel model)
+	{
+		if (Catalog.DynamicVarsOf(model) is DynamicVarSet vars)
+		{
+			VarSets.AddOrUpdate(vars, model);
+		}
+	}
+
 	private static void Set(AbstractModel model, string key, int units)
 	{
+		Track(model);
 		Dictionary<string, int> u = Units.GetValue(model, _ => new Dictionary<string, int>());
 		if (units != 0)
 		{
@@ -268,6 +284,7 @@ public static class Store
 			if (Units.TryGetValue(__instance, out Dictionary<string, int> u))
 			{
 				Units.AddOrUpdate(__result, new Dictionary<string, int>(u));
+				Track(__result);
 			}
 		}
 	}

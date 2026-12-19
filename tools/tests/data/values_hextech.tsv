@@ -11,7 +11,7 @@ relic	ArcanePunchRune	Energy	1	1	1	energy	EnergyVar		type
 relic	ArchmageRune	ChancePercent	1	33	1	generic	DynamicVar		name	
 relic	ArrowForge	Arrows	1	1	1	triggerCombat	DynamicVar		name	
 relic	ArtifactForge	ArtifactPower	1	1	1	power	ArtifactPower		power (buff on self)	
-relic	AstralBodyRune	MaxHpPercent	1	50	1	generic	DynamicVar		name	
+relic	AstralBodyRune	MaxHpPercent	1	50	2	generic	DynamicVar		name	
 relic	AstralBodyRune	DamageMultiplier	1	0.9	0.1	triggerConstant	DynamicVar		name	
 relic	AttackForge	DamageMultiplier	1	0	1	generic	DynamicVar		name	
 relic	AutoPatrolRune	OstyHpPerCard	-1	10	1	drawback	DynamicVar		every N / threshold	
@@ -20,11 +20,11 @@ relic	AutomationUpgradeRune	Cards	1	2	1	draw	CardsVar		type
 relic	BadTasteRune	Heal	1	2	1	resource	HealVar		type	
 relic	BadgeBrothersRune	FreeAttackPower	1	1	1	power	FreeAttackPower		power (buff on self)	
 relic	BadgeBrothersRune	FreeSkillPower	1	1	1	power	FreeSkillPower		power (buff on self)	
-relic	BeginningAndEndRune	LethalityPower	1	100	1	triggerConstant	LethalityPower		power (buff on self)	
+relic	BeginningAndEndRune	LethalityPower	1	100	5	triggerConstant	LethalityPower		power (buff on self)	
 relic	BeginningAndEndRune	CountdownPower	1	6	1	triggerTurn	CountdownPower		power (buff on self)	
 relic	BerserkRune	VulnerablePower	-1	3	1	drawback	VulnerablePower		power (debuff on self)	
 relic	BerserkRune	Energy	1	1	1	triggerTurn	EnergyVar		type	
-relic	BigHammerRune	ForgeBonusPercent	1	50	1	generic	DynamicVar		name	
+relic	BigHammerRune	ForgeBonusPercent	1	50	2	generic	DynamicVar		name	
 relic	BigHandsRune	SummonBonusPercent	1	1.5	0.01	generic	SummonBonusPercent	SummonBonusPercent	shown by SummonBonusPercent	
 relic	BigStrengthRune	DamageMultiplier	1	1.2	0.01	triggerConstant	DynamicVar	DamageBonusPercent	name	
 relic	BittersweetRune	Cards	1	1	1	triggerConstant	CardsVar		type	
@@ -85,7 +85,7 @@ relic	DexterityForge	DexterityPower	1	1	1	triggerConstant	DexterityPower		power 
 relic	DieForYouRune	Summon	1	5	1	triggerTurn	SummonVar		type	
 relic	DisasterForge	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)	
 relic	DisasterForge	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)	
-relic	DiveBomberRune	MaxHpPercent	1	50	1	triggerOccasional	DynamicVar		name	
+relic	DiveBomberRune	MaxHpPercent	1	50	2	triggerOccasional	DynamicVar		name	
 relic	DivineInterventionRune	TurnsNeeded	-1	3	1	drawback	DynamicVar		name	
 relic	DizzySpinningRune	Cards	1	2	1	persistentDraw	CardsVar		type	
 relic	DoomsdayRune	DoomPercent	1	5	1	triggerTurn	DynamicVar		name	
@@ -128,7 +128,7 @@ relic	FlyingKickRune	Heal	1	10	1	resource	HealVar		type
 relic	FocusForge	FocusPower	1	2	1	triggerTurn	FocusPower		power (buff on self)	
 relic	ForbiddenGrimoireRune	ForbiddenGrimoirePower	1	1	1	triggerCombat	ForbiddenGrimoirePower		power (buff on self)	
 relic	ForgingForge	ForgeAmount	1	8	1	triggerTurn	ForgeVar		type	
-relic	FortuneForge	Gold	1	100	1	resource	GoldVar		type	
+relic	FortuneForge	Gold	1	100	5	resource	GoldVar		type	
 relic	FrostWraithRune	TurnsNeeded	-1	2	1	drawback	DynamicVar		name	
 relic	FullQuiverRune	Arrows	1	1	1	triggerCombat	DynamicVar		name	
 relic	FuriousGlareRune	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
@@ -174,7 +174,7 @@ relic	HubrisRune	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff 
 relic	HubrisRune	Cards	1	1	1	persistentDraw	CardsVar		type	
 relic	HundredRefinementsRune	BodyForges	-1	2	1	drawback	DynamicVar		every N / threshold	
 relic	HundredRefinementsRune	ForgeCount	1	1	1	generic	DynamicVar		name	
-relic	ImmortalBoneRune	HealPercent	1	50	1	triggerTurn	DynamicVar		name	
+relic	ImmortalBoneRune	HealPercent	1	50	2	triggerTurn	DynamicVar		name	
 relic	InfernalConduitRune	c:InfernalConduitRune.AfterDamageGiven:1	1	2	1	power	HextechBurnPower		constant (HextechBurnPower)	
 card	InfernalDragonSoulCard	BurnPower	1	8	1	power	DynamicVar		power amount (HextechInfernalDragonSoulPower on self)	
 relic	InfernalDragonSoulRune	Cards	1	1	1	draw	CardsVar		type	
@@ -221,19 +221,19 @@ relic	NoxiousFumesForge	NoxiousFumesPower	1	2	1	triggerTurn	NoxiousFumesPower		p
 card	OceanDragonSoulCard	Heal	1	3	1	resource	HealVar		type	
 relic	OceanDragonSoulRune	Cards	1	1	1	draw	CardsVar		type	
 card	OkBoomerangCard	Damage	1	6	1	damage	DamageVar		upgrade	
-relic	OmegaRune	Damage	1	50	1	damage	DynamicVar		name	
+relic	OmegaRune	Damage	1	50	2	damage	DynamicVar		name	
 relic	OmniDragonSoulRune	Cards	1	3	1	triggerCombat	CardsVar		type	
 relic	OrbSlotForge	OrbSlots	1	2	1	triggerTurn	DynamicVar		name	
 relic	OrbSymbiosisRune	OrbCount	1	1	1	triggerTurn	DynamicVar		name	
 card	OstyWishCard	Block	1	0	1	block	BlockVar		type	
 card	OstyWishCard	Damage	1	0	1	damage	DamageVar		type	
 relic	OverflowRune	Energy	1	1	1	persistentEnergy	EnergyVar		type	
-relic	OverlordBloodArmorRune	MaxHpPerStrength	-1	40	1	drawback	DynamicVar		every N / threshold	
+relic	OverlordBloodArmorRune	MaxHpPerStrength	-1	40	2	drawback	DynamicVar		every N / threshold	
 relic	OverlordBloodArmorRune	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
 relic	OvertoneRune	Energy	1	1	1	energy	EnergyVar		type	
 relic	PactsEndUpgradeRune	DamagePerExhaust	1	6	1	triggerConstant	DynamicVar		name	
 relic	ParticleWallUpgradeRune	Stars	1	1	1	triggerConstant	StarsVar		type	
-relic	PiercingThreadRune	PiercingPercent	1	50	1	generic	PiercingPercent	PiercingPercent	shown by PiercingPercent	
+relic	PiercingThreadRune	PiercingPercent	1	50	2	generic	PiercingPercent	PiercingPercent	shown by PiercingPercent	
 relic	PiggyBankRune	CounterGain	1	20	1	triggerTurn	DynamicVar		name	
 relic	PlateletRune	Block	1	4	1	triggerTurn	BlockVar		type	
 relic	PlatingForge	PlatingPower	1	6	1	triggerTurn	PlatingPower		power (buff on self)	
@@ -333,8 +333,8 @@ relic	UnmovableMountainRune	AfterimagePower	1	1	1	triggerConstant	AfterimagePowe
 relic	UnsealedThroneRune	Energy	1	1	1	energy	EnergyVar		type	
 relic	VenomForge	EnvenomPower	1	1	1	triggerConstant	EnvenomPower		power (buff on self)	
 relic	VigorForge	VigorPower	1	2	1	triggerConstant	VigorPower		power (buff on self)	
-relic	VitalitySurgeRune	HpPerCard	-1	50	1	drawback	DynamicVar		every N / threshold	
-relic	VitalitySurgeRune	HpPerEnergy	-1	100	1	drawback	DynamicVar		every N / threshold	
+relic	VitalitySurgeRune	HpPerCard	-1	50	2	drawback	DynamicVar		every N / threshold	
+relic	VitalitySurgeRune	HpPerEnergy	-1	100	5	drawback	DynamicVar		every N / threshold	
 relic	VoidForge	VoidFormPower	1	1	1	triggerConstant	VoidFormPower		power (buff on self)	
 relic	VoltaicUpgradeRune	o:VoltaicUpgradeRune	1	1	1	repeat	orbs		calls (channel)	
 relic	WarmogsSpiritRune	CardsNeeded	-1	8	1	drawback	DynamicVar		name	
