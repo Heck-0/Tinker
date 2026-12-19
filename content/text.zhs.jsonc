@@ -7,6 +7,9 @@
     "GoldRate": "每次升级的金币", "EnchantmentsOn": "出售附魔", "Settings": "工坊",
     "draw": "抽牌数", "choose": "可选牌数", "discard": "丢弃牌数", "repeat": "次数", "hits": "攻击次数",
     "threshold": "所需数量", "damage": "伤害", "block": "格挡", "energy": "能量", "cost": "能量消耗", "cardsMade": "生成的牌", "costCut": "每次减少的耗能", "costRise": "每次打出增加的耗能", "targetCost": "耗能变为", "autoPlays": "每次自动打出的次数", "orbs": "生成的充能球", "evokes": "每个充能球的激发次数", "passives": "被动触发次数", "hpLoss": "失去的生命", "upgrades": "升级的牌", "randomExhaust": "随机消耗的牌", "discardLess": "丢弃的牌", "options": "可选的牌", "share": "给予的比例", "DamageDecrease": "受到的伤害", "potions": "获得的药水", "statuses": "加入的状态牌", "vulnerableBonus": "易伤加成", "weakReduction": "虚弱减伤", "damageTaken": "灾厄敌人造成的伤害", "amount": "数量", "count": "数量",
+    "Enchant": "附魔层数", "FromDeckForEnchantment": "附魔的牌数",
+    // 描述无法改写的数值，在描述下方另起一行：{0} 新数值，{1} 变化，{2} 名称，{3} 变化量。
+    "line:autoPlays": "以此方式打出的牌会打出{0}次", "powerLine": "{0}：{1}", "line:multiplier": "{2}：×{0}", "line:threshold": "提前{3}次触发",
     "multiplier": "倍率",
     // 计算数值的两部分（基础 + 每次计数 × 计数），按计算的对象命名（CalculatedDamage……）。
     "calculationBase": "基础{0}", "calculationExtra": "每次计数{0}",
@@ -28,6 +31,10 @@
     { "find": "第三张", "value": 3, "replace": "第{n}张" },
     { "find": "第四张", "value": 4, "replace": "第{n}张" },
     { "find": "等量于", "value": 1, "replace": "相当于{p}%" },
-    { "find": "等量的", "value": 1, "replace": "{p}%的" }
+    { "find": "等量的", "value": 1, "replace": "{p}%的" },
+    // 倍率（{p}：百分比，{t}：新的总倍数，"翻倍"在 +25% 时 → "变为2.25倍"）。
+    { "find": "翻倍", "value": 1, "replace": "变为{t}倍" },
+    { "find": "所有负面效果", "value": 1, "replace": "所有负面效果的{p}%" },
+    { "find": "反弹给攻击者", "value": 1, "replace": "以{p}%反弹给攻击者" }
   ]
 }

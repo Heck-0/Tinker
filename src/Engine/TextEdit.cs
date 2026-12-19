@@ -32,6 +32,19 @@ public static class TextEdit
 
 	private static readonly Regex Protected = new Regex(@"\{[^{}]*(\{[^{}]*\}[^{}]*)*\}|\[[^\]]*\]");
 
+	/// <summary>1st, 2nd, 3rd, 4th, 11th...</summary>
+	public static string Ordinal(decimal n)
+	{
+		int i = (int)n;
+		string suffix =
+			i % 100 is >= 11 and <= 13 ? "th"
+			: i % 10 == 1 ? "st"
+			: i % 10 == 2 ? "nd"
+			: i % 10 == 3 ? "rd"
+			: "th";
+		return i + suffix;
+	}
+
 	public static string Format(decimal n) =>
 		n.ToString(n == Math.Truncate(n) ? "0" : "0.##", CultureInfo.InvariantCulture);
 
@@ -54,8 +67,8 @@ public static class TextEdit
 			string replaced;
 			if (v.Row != null)
 			{
-				// A multiplier row: a phrase for "100%" that takes the new percent.
-				replaced = Phrased(text, phrases.Where(p => p.Value == 1 && p.Replace.Contains("{p}")), now);
+				// A multiplier row: a phrase for ×1 that takes the new percent ({p}) or the new total times ({t}: "Double" → "2.25×").
+				replaced = Phrased(text, phrases.Where(p => p.Value == 1 && ForMultiplier(p)), now);
 			}
 			else
 			{
@@ -65,9 +78,21 @@ public static class TextEdit
 					+ Regex.Escape(Format(v.Base + v.Shift))
 					+ NotInWordAfter
 					+ (AboutEnergy(v) ? "" : BeforeNoEnergy);
+				// An English ordinal ("your 2nd turn") takes the new one.
+				string ordinal =
+					NotInWord + Regex.Escape(Format(v.Base + v.Shift)) + "(?:st|nd|rd|th)" + NotInWordAfter;
 				replaced =
 					ReplaceOnce(text, number, Format(now), anchors(v))
-					?? Phrased(text, phrases.Where(p => p.Value == v.Base + v.Shift), now);
+					?? Phrased(
+						text,
+						phrases.Where(p => p.Value == v.Base + v.Shift && (v.Kind == "multiplier") == ForMultiplier(p)),
+						now
+					)
+					?? (
+						now == Math.Truncate(now) && now > 0
+							? ReplaceOnce(text, ordinal, Ordinal(now), anchors(v))
+							: null
+					);
 			}
 			if (replaced == null)
 			{
@@ -108,11 +133,19 @@ public static class TextEdit
 			: text.Substring(0, pick.Index) + "[green]" + with + "[/green]" + text.Substring(pick.Index + pick.Length);
 	}
 
+	/// <summary>A phrase for a multiplier (a row, or a value of kind multiplier): a percent, a total times or a factor, not a count.</summary>
+	private static bool ForMultiplier(Phrase p) =>
+		p.Replace.Contains("{p}") || p.Replace.Contains("{t}") || p.Replace.Contains("{x}");
+
 	private static string Phrased(string text, IEnumerable<Phrase> candidates, decimal now)
 	{
 		foreach (Phrase p in candidates)
 		{
-			string with = p.Replace.Replace("{n}", Format(now)).Replace("{p}", Format(now * 100));
+			string with = p
+				.Replace.Replace("{n}", Format(now))
+				.Replace("{p}", Format(now * 100))
+				.Replace("{t}", Format(1 + now))
+				.Replace("{x}", Format(now));
 			string done = ReplaceOnce(text, Regex.Escape(p.Find), with, null);
 			if (done != null)
 			{

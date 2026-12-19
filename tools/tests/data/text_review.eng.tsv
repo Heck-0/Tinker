@@ -1,0 +1,1360 @@
+item	value	how	text after one upgrade
+Abrasive	ThornsPower	Placeholder	Gain 1 [gold]Dexterity[/gold]. / Gain [green]5[/green] [gold]Thorns[/gold].
+Abrasive	DexterityPower	Placeholder	Gain [green]2[/green] [gold]Dexterity[/gold]. / Gain 4 [gold]Thorns[/gold].
+Abundance	c:Abundance.OnPlay:1	Edited	Choose 1 of [green]4[/green] [gold]Upgraded[/gold] [gold]Powers[/gold] to add into your [gold]Hand[/gold]. It's free to play this turn.
+Accelerant	Accelerant	Placeholder	[gold]Poison[/gold] is triggered [green]2[/green] additional {Accelerant:plural:time|times}.
+Accuracy	AccuracyPower	Placeholder	[gold]Shivs[/gold] deal [green]5[/green] additional damage.
+Acrobatics	Cards	Placeholder	Draw [green]4[/green] cards. / Discard 1 card.
+Acrobatics	c:Acrobatics.OnPlay:3	Edited	Draw 3 cards. / Discard [green]0[/green] card.
+AdaptiveStrike	Damage	Placeholder	Deal [green]19[/green] damage. / Add a 0{energyPrefix:energyIcons(1)} copy of this card into your [gold]Discard Pile[/gold].
+AdaptiveStrike	g:AdaptiveStrike.OnPlay	Line	Deal 18 damage. / Add a 0{energyPrefix:energyIcons(1)} copy of this card into your [gold]Discard Pile[/gold]. / [green]Cards created +1[/green]
+Adrenaline	Energy	Placeholder	Gain {Energy:energyIcons()}. / Draw 2 cards.
+Adrenaline	Cards	Edited	Gain {Energy:energyIcons()}. / Draw [green]3[/green] cards.
+Adroit	Block	Placeholder	Gain [blue][green]1[/green][/blue] [gold]Block[/gold].
+Afterimage	AfterimagePower	Placeholder	Whenever you play a card, gain [green]2[/green] [gold]Block[/gold].
+Afterlife	Summon	Placeholder	[gold]Summon[/gold] [green]7[/green].
+Aggression	c:Aggression.OnPlay:3	Edited	At the start of your turn, put [green]2 random[/green] Attack from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold] and [gold]Upgrade[/gold] it.
+Akabeko	VigorPower	Placeholder	At the start of each combat, gain [blue][green]9[/green][/blue] [gold]Vigor[/gold].
+Alchemize	g:Alchemize.OnPlay	Edited	Procure [green]2 random[/green] potion.
+Alignment	Energy	Placeholder	Gain {Energy:energyIcons()}.
+AllForOne	Damage	Placeholder	Deal [green]11[/green] damage. / Put ALL 0{energyPrefix:energyIcons(1)} cards from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+AllIsWell	AllIsWellPower	Placeholder	Whenever you create a [gold]Sadness[/gold], gain [green]5[/green] [gold]Block[/gold].
+AmethystAubergine	Gold	Placeholder	Enemies drop [blue][green]16[/green][/blue] additional [gold]Gold[/gold].
+Amnesia	AmnesiaPower	Line	This turn, draw 2 fewer cards and lose {Energy:energyIcons()}. / [green]Amnesia: This turn, draw 2 fewer cards and lose {Energy:energyIcons()}.[/green]
+Amnesia	c:AmnesiaPower.AfterPlayerTurnStart:0	Line	This turn, draw 2 fewer cards and lose {Energy:energyIcons()}. / [green]Energy −1[/green]
+Anchor	Block	Placeholder	Start each combat with [blue][green]11[/green][/blue] [gold]Block[/gold].
+Anger	Damage	Placeholder	Deal [green]7[/green] damage. / Add a copy of this card into your [gold]Discard Pile[/gold].
+Anger	g:Anger.OnPlay	Edited	Deal 6 damage. / Add [green]2 copies[/green] of this card into your [gold]Discard Pile[/gold].
+Anguish	CalculationBase	Calculation	Deal 0 damage. / Deals 6 additional damage for each [gold]Sadness[/gold] you have created this combat. / [green]Base Damage: 7[/green]
+Anguish	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]7[/green] additional damage for each [gold]Sadness[/gold] you have created this combat.
+Anticipate	DexterityPower	Placeholder	Gain [green]3[/green] [gold]Dexterity[/gold] this turn.
+Apparition	IntangiblePower	Placeholder	Gain [green]2[/green] [gold]Intangible[/gold].
+Archery	AimPower	Placeholder	At the start of your turn, gain [green]7[/green] [gold]Aim[/gold].
+Armaments	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / [gold]Upgrade[/gold] {IfUpgraded:show:ALL cards|a card} in your [gold]Hand[/gold].
+Armaments	u:Armaments	Line	Gain 5 [gold]Block[/gold]. / [gold]Upgrade[/gold] {IfUpgraded:show:ALL cards|a card} in your [gold]Hand[/gold]. / [green]Cards upgraded +1[/green]
+ArrowStab	Damage	Placeholder	Deal [green]15[/green] damage. / Gain 6 [gold]Aim[/gold].
+ArrowStab	AimPower	Placeholder	Deal 14 damage. / Gain [green]7[/green] [gold]Aim[/gold].
+Arsenal	ArsenalPower	Placeholder	Whenever you create a card, gain [green]2[/green] [gold]Strength[/gold].
+ArtOfWar	Energy	Placeholder	If you do not play any Attacks during your turn, gain an additional {Energy:energyIcons()} next turn.
+AshenStrike	CalculationBase	Calculation	Deal 0 damage. / Deals 3 additional damage for each card in your [gold]Exhaust Pile[/gold]. / [green]Base Damage: 7[/green]
+AshenStrike	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]4[/green] additional damage for each card in your [gold]Exhaust Pile[/gold].
+Assassinate	Damage	Placeholder	Deal [green]11[/green] damage. / Apply 1 [gold]Vulnerable[/gold].
+Assassinate	VulnerablePower	Placeholder	Deal 10 damage. / Apply [green]2[/green] [gold]Vulnerable[/gold].
+AstralPulse	Damage	Placeholder	Deal [green]7[/green] damage to ALL enemies {HitCount:choose(2):twice|2 times}.
+AstralPulse	HitCount	Placeholder	Deal 6 damage to ALL enemies {HitCount:choose(2):twice|[green]3[/green] times}.
+Automation	Energy	Placeholder	Every 10 cards you draw, gain {Energy:energyIcons()}.
+Automation	c:AutomationPower.Data/.ctor:0	Edited	Every [green]9[/green] cards you draw, gain {Energy:energyIcons()}.
+Backflip	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / Draw 2 cards.
+Backflip	Cards	Edited	Gain 5 [gold]Block[/gold]. / Draw [green]3[/green] cards.
+Backstab	Damage	Placeholder	Deal [green]12[/green] damage.
+BadLuck	HpLoss	Placeholder	At the end of your turn, if this is in your Hand, lose [green]12[/green] HP.
+BagOfMarbles	VulnerablePower	Placeholder	At the start of each combat, apply [blue][green]2[/green][/blue] [gold]Vulnerable[/gold] to ALL enemies.
+BagOfPreparation	Cards	Placeholder	At the start of each combat, draw [blue][green]3[/green][/blue] additional {Cards:plural:card|cards}.
+BallLightning	Damage	Placeholder	Deal [green]8[/green] damage. / [gold]Channel[/gold] 1 [gold]Lightning[/gold].
+BallLightning	o:BallLightning	Edited	Deal 7 damage. / [gold]Channel[/gold] [green]2[/green] [gold]Lightning[/gold].
+BansheesCry	Damage	Placeholder	Deal [green]34[/green] damage to ALL enemies. / Costs {Energy:energyIcons()} less for each [gold]Ethereal[/gold] card played this combat.
+BansheesCry	Energy	Placeholder	Deal 33 damage to ALL enemies. / Costs {Energy:energyIcons()} less for each [gold]Ethereal[/gold] card played this combat.
+BansheesCry	e:BansheesCry	Line	Deal 33 damage to ALL enemies. / Costs {Energy:energyIcons()} less for each [gold]Ethereal[/gold] card played this combat. / [green]Cost reduction per trigger +1[/green]
+Barrage	Damage	Placeholder	Deal [green]6[/green] damage for each [gold]Channeled[/gold] Orb.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+Barrage	CalculationBase	Calculation	Deal 5 damage for each [gold]Channeled[/gold] Orb.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+Barrage	CalculationExtra	Calculation	Deal 5 damage for each [gold]Channeled[/gold] Orb.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+Bash	Damage	Placeholder	Deal [green]9[/green] damage. / Apply 2 [gold]Vulnerable[/gold].
+Bash	VulnerablePower	Placeholder	Deal 8 damage. / Apply [green]3[/green] [gold]Vulnerable[/gold].
+BathTowel	Heal	Placeholder	At the start of each combat, heal [green][green]9[/green][/green] HP.
+BattleTrance	Cards	Placeholder	Draw [green]4[/green] cards. / You cannot draw additional cards this turn.
+BeaconOfHope	c:BeaconOfHopePower.AfterBlockGained:5	Line	Whenever you gain [gold]Block[/gold] on your turn, other players gain half that much [gold]Block[/gold]. / [green]Share given +10%[/green]
+BeamCell	Damage	Placeholder	Deal [green]4[/green] damage. / Apply 1 [gold]Vulnerable[/gold].
+BeamCell	VulnerablePower	Placeholder	Deal 3 damage. / Apply [green]2[/green] [gold]Vulnerable[/gold].
+BeatDown	Cards	Placeholder	Play [green]4[/green] random Attacks from your [gold]Discard Pile[/gold].
+BeatDown	a:BeatDown	Line	Play 3 random Attacks from your [gold]Discard Pile[/gold]. / [green]Cards played this way are played 2 times[/green]
+BeatIntoShape	Damage	Placeholder	Deal [green]6[/green] damage. / [gold]Forge[/gold] 0. / [gold]Forges[/gold] an additional 5 for every other time you've hit the enemy this turn.
+BeatIntoShape	CalculationBase	Calculation	Deal 5 damage. / [gold]Forge[/gold] 0. / [gold]Forges[/gold] an additional 5 for every other time you've hit the enemy this turn. / [green]Base Forge: 6[/green]
+BeatIntoShape	CalculationExtra	Placeholder	Deal 5 damage. / [gold]Forge[/gold] 0. / [gold]Forges[/gold] an additional [green]6[/green] for every other time you've hit the enemy this turn.
+BeatingRemnant	MaxHpLoss	Edited	You cannot lose more than [blue][green]19[/green][/blue] HP in a single turn.
+Beckon	HpLoss	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], /  lose [green]5[/green] HP.
+Begone	c:Begone.OnPlay:1	Edited	Choose [green]2 cards[/green] in your [gold]Hand[/gold] to [gold]Transform[/gold] into [gold]{IfUpgraded:show:Minion Strike+|Minion Strike}[/gold].
+BelieveInYou	Energy	Placeholder	Another player gains {Energy:energyIcons()}.
+BeltBuckle	DexterityPower	Placeholder	While you have no [gold]Potions[/gold], you have [blue][green]3[/green][/blue] additional [gold]Dexterity[/gold].
+BiasedCognition	FocusPower	Placeholder	Gain [green]6[/green] [gold]Focus[/gold]. / At the start of your turn, lose 1 [gold]Focus[/gold].
+BiasedCognition	BiasedCognitionPower	Placeholder	Gain 5 [gold]Focus[/gold]. / At the start of your turn, lose [green]0[/green] [gold]Focus[/gold].
+BigBang	Cards	Placeholder	Draw [green]2[/green] {Cards:plural:card|cards}. / Gain {Energy:energyIcons()}. / Gain {Stars:starIcons()}. / [gold]Forge[/gold] 5.
+BigBang	Energy	Placeholder	Draw 1 {Cards:plural:card|cards}. / Gain {Energy:energyIcons()}. / Gain {Stars:starIcons()}. / [gold]Forge[/gold] 5.
+BigBang	Stars	Placeholder	Draw 1 {Cards:plural:card|cards}. / Gain {Energy:energyIcons()}. / Gain {Stars:starIcons()}. / [gold]Forge[/gold] 5.
+BigBang	Forge	Placeholder	Draw 1 {Cards:plural:card|cards}. / Gain {Energy:energyIcons()}. / Gain {Stars:starIcons()}. / [gold]Forge[/gold] [green]6[/green].
+BigHat	Cards	Placeholder	At the start of each combat, add [blue][green]3[/green][/blue] random [gold]Ethereal[/gold] {Cards:plural:card|cards} into your [gold]Hand[/gold].
+BigMushroom	Cards	Placeholder	Upon pickup, raise your Max HP by [blue]20[/blue]. At the start of each combat, draw [blue][green]1[/green][/blue] fewer {Cards:plural:card|cards}.
+BiiigHug	g:BiiigHug.AfterShuffle	Line	Upon pickup, remove [blue]4[/blue] cards from your [gold]Deck[/gold]. Whenever you shuffle your [gold]Draw Pile[/gold], add a [gold]Soot[/gold] into your [gold]Draw Pile[/gold]. / [green]Statuses added −1[/green]
+BlackBlood	Heal	Placeholder	At the end of combat, heal [green][green]13[/green][/green] HP.
+BlackHole	BlackHolePower	Placeholder	Whenever you spend or gain {singleStarIcon}, deal [green]4[/green] damage to ALL enemies.
+BladeDance	Cards	Placeholder	Add [green]4[/green] [gold]{Cards:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold].
+BladeOfInk	Cards	Placeholder	Add [green]3[/green] [purple]Inky[/purple] [gold]{Cards:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold].
+BladeOfInk	c:BladeOfInk.OnPlay:2	Line	Add 2 [purple]Inky[/purple] [gold]{Cards:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold]. / [green]Enchantment amount +1[/green]
+BladeSymphony	Cards	Placeholder	Add [green]3[/green] [gold]{Cards:plural:Shiv|Shivs}[/gold] to ALL players' [gold]Hands[/gold].
+Blaze	StrengthPower	Placeholder	Give another player [green]6[/green] [gold]Strength[/gold].
+BlessedAntler	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. At the start of each combat, shuffle [blue]3[/blue] [gold]Dazed[/gold] into your [gold]Draw Pile[/gold].
+BlessedAntler	Cards	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. At the start of each combat, shuffle [blue][green]2[/green][/blue] [gold]Dazed[/gold] into your [gold]Draw Pile[/gold].
+BlightStrike	Damage	Placeholder	Deal [green]10[/green] damage. / Apply [gold]Doom[/gold] equal to damage dealt.
+BlightStrike	m:PowerCmd.Apply#1	Edited	Deal 9 damage. / Apply [gold]Doom[/gold] [green]equal to 125% of[/green] damage dealt.
+BloodSoakedRose	Energy	Placeholder	Upon pickup, add [blue]1[/blue] [red]Enthralled[/red] to your [gold]Deck[/gold]. Gain {Energy:energyIcons()} at the start of each turn.
+BloodVial	Heal	Placeholder	At the start of each combat, heal [green][green]3[/green][/green] HP.
+BloodWall	HpLoss	Placeholder	Lose [green]1[/green] HP. / Gain 16 [gold]Block[/gold].
+BloodWall	Block	Placeholder	Lose 2 HP. / Gain [green]17[/green] [gold]Block[/gold].
+Bloodletting	HpLoss	Placeholder	Lose [green]2[/green] HP. / Gain {Energy:energyIcons()}.
+Bloodletting	Energy	Placeholder	Lose 3 HP. / Gain {Energy:energyIcons()}.
+BlossomShot	Damage	Placeholder	[gold]Shoot[/gold] an Arrow to deal [green]15[/green] damage and gain [gold]Stretch[/gold] equal to the damage dealt.
+BlotOutTheSky	g:BlotOutTheSky.OnPlay	Edited	Add [green]2 random[/green] card that can [gold]Shoot[/gold] into your [gold]Hand[/gold]. It's free to play this turn.
+Bludgeon	Damage	Placeholder	Deal [green]33[/green] damage.
+Blur	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / [gold]Block[/gold] is not removed at the start of your next turn.
+Blur	Blur	Line	Gain 5 [gold]Block[/gold]. / [gold]Block[/gold] is not removed at the start of your next turn. / [green]Blur: [gold]Block[/gold] is not removed at the start of your next 2 turns.[/green]
+BodySlam	CalculationBase	Calculation	Deal damage equal to your [gold]Block[/gold].{InCombat: / (Deals 0 damage)|} / [green]Base Damage: 1[/green]
+BodySlam	ExtraDamage	Edited	Deal damage [green]equal to 200% of[/green] your [gold]Block[/gold].{InCombat: / (Deals 0 damage)|}
+Bodyguard	Summon	Placeholder	[gold]Summon[/gold] [green]6[/green].
+Bolas	Damage	Placeholder	Deal [green]4[/green] damage. / At the start of your next turn, return this to your [gold]Hand[/gold].
+Bombardment	Damage	Placeholder	Deal [green]19[/green] damage. / At the start of your turn, if this is in your [gold]Exhaust Pile[/gold], play it.
+Bombardment	a:Bombardment	Line	Deal 18 damage. / At the start of your turn, if this is in your [gold]Exhaust Pile[/gold], play it. / [green]Cards played this way are played 2 times[/green]
+BoneFlute	Block	Placeholder	Whenever [gold]Osty[/gold] attacks, gain [blue][green]3[/green][/blue] [gold]Block[/gold].
+BoneShards	OstyDamage	Placeholder	If [gold]Osty[/gold] is alive, he deals [green]10[/green] damage to ALL enemies and you gain 9 [gold]Block[/gold]. / [gold]Osty[/gold] dies.
+BoneShards	Block	Placeholder	If [gold]Osty[/gold] is alive, he deals 9 damage to ALL enemies and you gain [green]10[/green] [gold]Block[/gold]. / [gold]Osty[/gold] dies.
+BookOfFiveRings	Cards	Placeholder	Every [blue][green]4[/green][/blue] {Cards:plural:card|cards} you add to your [gold]Deck[/gold], heal [green]20[/green] HP.
+BookOfFiveRings	Heal	Placeholder	Every [blue]5[/blue] {Cards:plural:card|cards} you add to your [gold]Deck[/gold], heal [green][green]21[/green][/green] HP.
+BookRepairKnife	Heal	Placeholder	Whenever a non-Minion enemy dies to [gold]Doom[/gold], heal [green][green]4[/green][/green] HP.
+BoomingConch	Cards	Placeholder	At the start of [gold]Elite[/gold] combats, draw [blue][green]3[/green][/blue] additional {Cards:plural:card|cards} and gain {Energy:energyIcons()}.
+BoomingConch	Energy	Placeholder	At the start of [gold]Elite[/gold] combats, draw [blue]2[/blue] additional {Cards:plural:card|cards} and gain {Energy:energyIcons()}.
+BoostAway	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold]. / Add a [gold]Dazed[/gold] into your [gold]Discard Pile[/gold].
+BoostAway	g:BoostAway.OnPlay	Line	Gain 6 [gold]Block[/gold]. / Add a [gold]Dazed[/gold] into your [gold]Discard Pile[/gold]. / [green]Statuses added −1[/green]
+BootSequence	Block	Placeholder	Gain [green]11[/green] [gold]Block[/gold].
+BorrowedTime	Energy	Placeholder	Gain {Energy:energyIcons()}. / Cards cost an additional {ExtraCost:energyIcons()} this turn.
+BorrowedTime	ExtraCost	Placeholder	Gain {Energy:energyIcons()}. / Cards cost an additional {ExtraCost:energyIcons()} this turn.
+Bounce	StretchPower	Placeholder	Gain [green]9[/green] [gold]Stretch[/gold]. / At the start of your next turn, return this to your [gold]Hand[/gold].
+BouncingFlask	PoisonPower	Placeholder	Apply [green]4[/green] [gold]Poison[/gold] to a random enemy 3 times.
+BouncingFlask	Repeat	Placeholder	Apply 3 [gold]Poison[/gold] to a random enemy [green]4[/green] times.
+BoundPhylactery	Summon	Placeholder	At the start of your turn, [gold]Summon[/gold] [blue][green]2[/green][/blue].
+BowSmack	Damage	Placeholder	Deal [green]9[/green] damage. / If the enemy is [gold]Impaled[/gold], gain {Energy:energyIcons()}.
+BowSmack	Energy	Placeholder	Deal 8 damage. / If the enemy is [gold]Impaled[/gold], gain {Energy:energyIcons()}.
+BowlerHat	GoldIncrease	Placeholder	Gain [blue]{GoldIncrease:percentMore()}%[/blue] additional [gold]Gold[/gold].
+Brace	AimPower	Placeholder	Gain [green]9[/green] [gold]Aim[/gold] X times.
+Brand	HpLoss	Placeholder	Lose [green]0[/green] HP. / [gold]Exhaust[/gold] 1 card. / Gain 1 [gold]Strength[/gold].
+Brand	StrengthPower	Placeholder	Lose 1 HP. / [gold]Exhaust[/gold] 1 card. / Gain [green]2[/green] [gold]Strength[/gold].
+Brand	c:Brand.OnPlay:6	Edited	Lose 1 HP. / [gold]Exhaust[/gold] [green]2[/green] card. / Gain 1 [gold]Strength[/gold].
+Bread	GainEnergy	Placeholder	At the start of your first turn, lose {LoseEnergy:energyIcons()}. At the start of all other turns, gain {GainEnergy:energyIcons()}.
+Bread	LoseEnergy	Placeholder	At the start of your first turn, lose {LoseEnergy:energyIcons()}. At the start of all other turns, gain {GainEnergy:energyIcons()}.
+Break	Damage	Placeholder	Deal [green]21[/green] damage. / Apply 5 [gold]Vulnerable[/gold].
+Break	VulnerablePower	Placeholder	Deal 20 damage. / Apply [green]6[/green] [gold]Vulnerable[/gold].
+Breakthrough	Damage	Placeholder	Lose 1 HP. / Deal [green]10[/green] damage to ALL enemies.
+Breakthrough	HpLoss	Placeholder	Lose [green]0[/green] HP. / Deal 9 damage to ALL enemies.
+BrightenUp	Joy	Placeholder	Add 2 [gold]Sadness[/gold] to your [gold]Hand[/gold]. / Add [green]3[/green] [gold]Joy[/gold] to your [gold]Hand[/gold].
+BrightenUp	Sadness	Placeholder	Add [green]1[/green] [gold]Sadness[/gold] to your [gold]Hand[/gold]. / Add 2 [gold]Joy[/gold] to your [gold]Hand[/gold].
+BrightestFlame	MaxHp	Placeholder	Gain {Energy:energyIcons()}. / Draw 2 {Cards:plural:card|cards}. / Lose [green]3[/green] Max HP.
+BrightestFlame	Energy	Placeholder	Gain {Energy:energyIcons()}. / Draw 2 {Cards:plural:card|cards}. / Lose 2 Max HP.
+BrightestFlame	Cards	Placeholder	Gain {Energy:energyIcons()}. / Draw [green]3[/green] {Cards:plural:card|cards}. / Lose 2 Max HP.
+BrilliantScarf	Cards	Edited	The [blue][green]5th[/green][/blue] card you play from your hand each turn is free.
+Brimstone	SelfStrength	Placeholder	At the start of your turn, gain [blue][green]3[/green][/blue] [gold]Strength[/gold] and ALL enemies gain [blue]1[/blue] [gold]Strength[/gold].
+Brimstone	EnemyStrength	Placeholder	At the start of your turn, gain [blue]2[/blue] [gold]Strength[/gold] and ALL enemies gain [blue][green]0[/green][/blue] [gold]Strength[/gold].
+BronzeScales	ThornsPower	Placeholder	Start each combat with [blue][green]4[/green][/blue] [gold]Thorns[/gold].
+BubbleBubble	PoisonPower	Placeholder	If the enemy has [gold]Poison[/gold], apply [green]10[/green] [gold]Poison[/gold].
+Buffer	BufferPower	Placeholder	Prevent the next {BufferPower:plural:time|[green]2[/green] times} you would lose HP.
+BulkUp	OrbSlots	Placeholder	Lose [green]0[/green] Orb {OrbSlots:plural:Slot|Slots}. / Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].
+BulkUp	StrengthPower	Placeholder	Lose 1 Orb {OrbSlots:plural:Slot|Slots}. / Gain [green]3[/green] [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].
+BulkUp	DexterityPower	Placeholder	Lose 1 Orb {OrbSlots:plural:Slot|Slots}. / Gain 2 [gold]Strength[/gold]. / Gain [green]3[/green] [gold]Dexterity[/gold].
+Bully	CalculationBase	Calculation	Deal 0 damage. / Deals 2 additional damage for each [gold]Vulnerable[/gold] on the enemy. / [green]Base Damage: 5[/green]
+Bully	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]3[/green] additional damage for each [gold]Vulnerable[/gold] on the enemy.
+Bulwark	Block	Placeholder	Gain [green]13[/green] [gold]Block[/gold]. / [gold]Forge[/gold] 10.
+Bulwark	Forge	Placeholder	Gain 12 [gold]Block[/gold]. / [gold]Forge[/gold] [green]11[/green].
+BundleOfJoy	Cards	Placeholder	Add [green]4[/green] random Colorless {Cards:plural:card|cards} into your [gold]Hand[/gold].
+Burn	Damage	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], take [green]1[/green] damage.
+BurningBlood	Heal	Placeholder	At the end of combat, heal [green][green]7[/green][/green] HP.
+BurningPact	Cards	Placeholder	[gold]Exhaust[/gold] 1 card. / Draw [green]3[/green] cards.
+BurningPact	c:BurningPact.OnPlay:0	Edited	[gold]Exhaust[/gold] [green]2[/green] card. / Draw 2 cards.
+BurningSticks	g:BurningSticks.AfterCardExhausted	Edited	The first time each combat you [gold]Exhaust[/gold] a Skill, add [green]2 copies[/green] of it into your [gold]Hand[/gold].
+Burst	Skills	Placeholder	This turn, your next {Skills:plural:Skill is|{:diff()} Skills are} played an extra time.
+Bury	Damage	Placeholder	Deal [green]54[/green] damage.
+ByrdSwoop	Damage	Placeholder	Deal [green]15[/green] damage.
+Byrdpip	Repeat	Placeholder	Upon pickup, gain the card [gold]Byrd Swoop[/gold]. A [gold]Byrdpip[/gold] will accompany you in battles. Once you play [gold]Byrd Swoop[/gold] [blue][green]7[/green][/blue] {Repeat:plural:time|times}, you can evolve [gold]Byrdpip[/gold] at a [gold]Rest Site[/gold].
+Cacophony	Damage	Placeholder	Every 33 cards drawn by ALL players, deal [green]69[/green] damage to a random enemy.
+Cacophony	Cards	Placeholder	Every [green]32[/green] cards drawn by ALL players, deal 66 damage to a random enemy.
+Calamity	c:Calamity.OnPlay:0	Edited	Whenever you play an Attack, add [green]2 random[/green] Attack into your [gold]Hand[/gold].
+Calcify	CalcifyPower	Placeholder	[gold]Osty's[/gold] attacks deal [green]5[/green] additional damage.
+CallOfTheVoid	Cards	Placeholder	At the start of your turn, add [green]2[/green] random {Cards:plural:card|cards} into your [gold]Hand[/gold]. {Cards:plural:It gains|They gain} [gold]Ethereal[/gold].
+Caltrops	ThornsPower	Placeholder	Whenever you are attacked, deal [green]4[/green] damage back.
+Candelabra	Energy	Placeholder	At the start of your [blue]2nd[/blue] turn, gain {Energy:energyIcons()}.
+Candelabra	c:Candelabra.AfterSideTurnStart:0	Edited	At the start of your [blue][green]1st[/green][/blue] turn, gain {Energy:energyIcons()}.
+Capacitor	Repeat	Placeholder	Gain [green]3[/green] Orb Slots.
+CaptainsWheel	Block	Placeholder	At the start of your [blue]3rd[/blue] turn, gain [blue][green]19[/green][/blue] [gold]Block[/gold].
+CaptainsWheel	c:CaptainsWheel.AfterBlockCleared:0	Edited	At the start of your [blue][green]2nd[/green][/blue] turn, gain [blue]18[/blue] [gold]Block[/gold].
+CaptureSpirit	Damage	Placeholder	Enemy loses [green]4[/green] HP. / Add 3 [gold]{Cards:plural:Soul|Souls}[/gold] into your [gold]Draw Pile[/gold].
+CaptureSpirit	Cards	Placeholder	Enemy loses 3 HP. / Add [green]4[/green] [gold]{Cards:plural:Soul|Souls}[/gold] into your [gold]Draw Pile[/gold].
+Catastrophe	Cards	Placeholder	Play [green]3[/green] random {Cards:plural:card|cards} from your [gold]Draw Pile[/gold].
+Catastrophe	a:Catastrophe	Line	Play 2 random {Cards:plural:card|cards} from your [gold]Draw Pile[/gold]. / [green]Cards played this way are played 2 times[/green]
+CelestialMight	Damage	Placeholder	Deal [green]7[/green] damage 3 {HitCount:plural:time|times}.
+CelestialMight	HitCount	Placeholder	Deal 6 damage [green]4[/green] {HitCount:plural:time|times}.
+CentennialPuzzle	Cards	Placeholder	The first time you lose HP each combat, draw [blue][green]4[/green][/blue] {Cards:plural:card|cards}.
+Chandelier	Energy	Placeholder	At the start of your [blue]3rd[/blue] turn, gain {Energy:energyIcons()}.
+Chandelier	c:Chandelier.AfterSideTurnStart:0	Edited	At the start of your [blue][green]2nd[/green][/blue] turn, gain {Energy:energyIcons()}.
+Chaos	Repeat	Placeholder	[gold]Channel[/gold] [green]2[/green] random {Repeat:plural:Orb|Orbs}.
+Charge	Cards	Placeholder	Choose [green]3[/green] {Cards:plural:card|cards} in your [gold]Draw Pile[/gold] to [gold]Transform[/gold] into / [gold]{Cards:plural:{IfUpgraded:show:Minion Dive Bomb+|Minion Dive Bomb}[/gold]|{IfUpgraded:show:Minion Dive Bombs+|Minion Dive Bombs}[/gold]}.
+ChargeBattery	Block	Placeholder	Gain [green]8[/green] [gold]Block[/gold]. / Next turn, gain {Energy:energyIcons()}.
+ChargeBattery	Energy	Placeholder	Gain 7 [gold]Block[/gold]. / Next turn, gain {Energy:energyIcons()}.
+CharonsAshes	Damage	Placeholder	Whenever you [gold]Exhaust[/gold] a card, deal [blue][green]4[/green][/blue] damage to ALL enemies.
+ChemicalX	Increase	Placeholder	The effects of your cost [blue]X[/blue] cards are increased by [blue][green]3[/green][/blue].
+ChildOfTheStars	BlockForStars	Placeholder	Whenever you spend {singleStarIcon}, gain [green]3[/green] [gold]Block[/gold] for each {singleStarIcon} spent.
+Chill	o:Chill	Edited	[gold]Channel[/gold] [green]2[/green] [gold]Frost[/gold] for each enemy.
+ChoBarbs	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Gain 2 [gold]Thorns[/gold] this turn.
+ChoBarbs	ChoBarbsPower	Placeholder	Gain 8 [gold]Block[/gold]. / Gain [green]3[/green] [gold]Thorns[/gold] this turn.
+ChoChorus	Block	Placeholder	Gain [green]11[/green] [gold]Block[/gold]. / Play ALL “Wah” and “Ki” cards in your [gold]Hand[/gold].
+ChoChorus	a:ChoChorus	Line	Gain 10 [gold]Block[/gold]. / Play ALL “Wah” and “Ki” cards in your [gold]Hand[/gold]. / [green]Cards played this way are played 2 times[/green]
+ChoFirm	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / If you have an [gold]Arrow[/gold], gain [gold]Block[/gold] an additional time.
+ChoKi	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Regain any spent [gold]Stretch[/gold].
+ChoLimbs	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold] twice. / Costs 2 less {energyPrefix:energyIcons(1)} if you have a “Wah” or “Ki” [gold]Melody[/gold].
+ChoLimbs	c:ChoLimbs.OnPlay:10	Edited	Gain 5 [gold]Block[/gold] twice. / Costs [green]3[/green] less {energyPrefix:energyIcons(1)} if you have a “Wah” or “Ki” [gold]Melody[/gold].
+ChoReady	Block	Placeholder	Gain [green]8[/green] [gold]Block[/gold]. /  Gain 3 [gold]Aim[/gold].
+ChoReady	AimPower	Placeholder	Gain 7 [gold]Block[/gold]. /  Gain [green]4[/green] [gold]Aim[/gold].
+ChoicesParadox	Cards	Placeholder	At the start of each combat, add [blue]1[/blue] of [blue][green]6[/green][/blue] random cards into your [gold]Hand[/gold]. Add [gold]Retain[/gold] to the chosen card.
+ChoicesParadox	c:ChoicesParadox.AfterPlayerTurnStart:7	Edited	At the start of each combat, add [blue][green]2[/green][/blue] of [blue]5[/blue] random cards into your [gold]Hand[/gold]. Add [gold]Retain[/gold] to the chosen card.
+ChosenCheese	MaxHp	Placeholder	At the end of combat, gain [blue][green]2[/green][/blue] Max HP.
+Cinder	Damage	Placeholder	Deal [green]19[/green] damage. / [gold]Exhaust[/gold] 1 card at random.
+Cinder	x:Cinder	Edited	Deal 18 damage. / [gold]Exhaust[/gold] [green]0[/green] card at random.
+Clash	Damage	Placeholder	Can only be played if every card in your [gold]Hand[/gold] is an Attack. / Deal [green]15[/green] damage.
+Claw	Damage	Placeholder	Deal [green]4[/green] damage. / Increase the damage of ALL Claw cards by 2 this combat.
+Claw	Increase	Placeholder	Deal 3 damage. / Increase the damage of ALL Claw cards by [green]3[/green] this combat.
+Cleanse	Summon	Placeholder	[gold]Summon[/gold] [green]4[/green]. / [gold]Exhaust[/gold] 1 card from your [gold]Draw Pile[/gold].
+Cleanse	c:Cleanse.OnPlay:5	Edited	[gold]Summon[/gold] 3. / [gold]Exhaust[/gold] [green]2[/green] card from your [gold]Draw Pile[/gold].
+CloakAndDagger	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold]. / Add 1 [gold]{Cards:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold].
+CloakAndDagger	Cards	Placeholder	Gain 6 [gold]Block[/gold]. / Add [green]2[/green] [gold]{Cards:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold].
+CloakClasp	Block	Placeholder	At the end of your turn, gain [blue][green]2[/green][/blue] [gold]Block[/gold] for each card in your [gold]Hand[/gold].
+CloakOfStars	Block	Placeholder	Gain [green]8[/green] [gold]Block[/gold].
+Coda	Damage	Placeholder	Deal [green]47[/green] damage. / Costs 2 less {energyPrefix:energyIcons(1)} for each [gold]Melody[/gold] you have.
+ColdSnap	Damage	Placeholder	Deal [green]7[/green] damage. / [gold]Channel[/gold] 1 [gold]Frost[/gold].
+ColdSnap	o:ColdSnap	Edited	Deal 6 damage. / [gold]Channel[/gold] [green]2[/green] [gold]Frost[/gold].
+CollisionCourse	Damage	Placeholder	Deal [green]11[/green] damage. / Add a [gold]Debris[/gold] into your [gold]Hand[/gold].
+CollisionCourse	g:CollisionCourse.OnPlay	Line	Deal 10 damage. / Add a [gold]Debris[/gold] into your [gold]Hand[/gold]. / [green]Statuses added −1[/green]
+Colossus	Block	Placeholder	Gain [green]5[/green] [gold]Block[/gold]. / You receive 50% less damage from [gold]Vulnerable[/gold] enemies this turn.
+Colossus	Colossus	Line	Gain 4 [gold]Block[/gold]. / You receive 50% less damage from [gold]Vulnerable[/gold] enemies this turn. / [green]Colossus +1[/green]
+Colossus	pv:ColossusPower.DamageDecrease	Line	Gain 4 [gold]Block[/gold]. / You receive 50% less damage from [gold]Vulnerable[/gold] enemies this turn. / [green]Damage taken −10%[/green]
+Comet	Damage	Placeholder	Deal [green]34[/green] damage. / Apply 3 [gold]Weak[/gold]. / Apply 3 [gold]Vulnerable[/gold].
+Comet	VulnerablePower	Placeholder	Deal 33 damage. / Apply 3 [gold]Weak[/gold]. / Apply [green]4[/green] [gold]Vulnerable[/gold].
+Comet	WeakPower	Placeholder	Deal 33 damage. / Apply [green]4[/green] [gold]Weak[/gold]. / Apply 3 [gold]Vulnerable[/gold].
+Compact	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold]. / [gold]Transform[/gold] all Status cards in your [gold]Hand[/gold] into [gold]{IfUpgraded:show:Fuel+|Fuel}[/gold].
+CompileDriver	Damage	Placeholder	Deal [green]8[/green] damage. / Draw 1 card for each unique Orb you have.{InCombat: / (Draw 0 {CalculatedCards:plural:card|cards})|}
+CompileDriver	CalculationBase	Calculation	Deal 7 damage. / Draw 1 card for each unique Orb you have.{InCombat: / (Draw 0 {CalculatedCards:plural:card|cards})|} / [green]Base Cards: 1[/green]
+CompileDriver	CalculationExtra	Calculation	Deal 7 damage. / Draw 1 card for each unique Orb you have.{InCombat: / (Draw 0 {CalculatedCards:plural:card|cards})|} / [green]Cards per count: 2[/green]
+Compost	Energy	Placeholder	Whenever ANYONE dies, ALL players gain {Energy:energyIcons()}.
+Concoct	ConcoctPower	Placeholder	Choose another player. Whenever their Attacks deal unblocked damage this turn, they apply [green]4[/green] [gold]Poison[/gold].
+ConductorsBaton	pv:ConductorsBatonPower.DamageDecrease	Line	When you gain every [gold]Melody[/gold], receive [blue]25%[/blue] less attack damage until your next turn. / [green]Damage taken −1%[/green]
+Conflagration	Damage	Placeholder	Deal [green]3[/green] damage to ALL enemies 4 {HitCount:plural:time|times}.
+Conflagration	HitCount	Placeholder	Deal 2 damage to ALL enemies [green]5[/green] {HitCount:plural:time|times}.
+Conqueror	Forge	Placeholder	[gold]Forge[/gold] [green]4[/green]. / [gold]Sovereign Blade[/gold] deals double damage to the enemy this turn.
+Conqueror	c:Conqueror.OnPlay:4	Line	[gold]Forge[/gold] 3. / [gold]Sovereign Blade[/gold] deals double damage to the enemy this turn. / [green]Conqueror +1[/green]
+Constellation	Cards	Placeholder	Another player draws [green]2[/green] {Cards:plural:card|cards}, gains {Energy:energyIcons()}, and gains 9 [gold]Block[/gold].
+Constellation	Energy	Placeholder	Another player draws 1 {Cards:plural:card|cards}, gains {Energy:energyIcons()}, and gains 9 [gold]Block[/gold].
+Constellation	Block	Placeholder	Another player draws 1 {Cards:plural:card|cards}, gains {Energy:energyIcons()}, and gains [green]10[/green] [gold]Block[/gold].
+ConsumingShadow	Repeat	Placeholder	[gold]Channel[/gold] [green]3[/green] [gold]Dark[/gold]. / At the end of your turn, [gold]Evoke[/gold] your leftmost Orb.
+ConsumingShadow	ConsumingShadowPower	Line	[gold]Channel[/gold] 2 [gold]Dark[/gold]. / At the end of your turn, [gold]Evoke[/gold] your leftmost Orb. / [green]Consuming Shadow: At the end of your turn, [gold]Evoke[/gold] your 2 leftmost Orbs.[/green]
+Convergence	Energy	Placeholder	Next turn, / gain {Energy:energyIcons()} and {Stars:starIcons()}. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn.
+Convergence	Stars	Placeholder	Next turn, / gain {Energy:energyIcons()} and {Stars:starIcons()}. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn.
+Convergence	c:Convergence.OnPlay:2	Line	Next turn, / gain {Energy:energyIcons()} and {Stars:starIcons()}. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn. / [green]Retain Hand: [gold]Retain[/gold] your [gold]Hand[/gold] for the next 2 turns.[/green]
+Coolant	CoolantPower	Placeholder	At the start of your turn, gain [green]3[/green] [gold]Block[/gold] for each unique Orb you have.
+Coolheaded	Cards	Placeholder	[gold]Channel[/gold] 1 [gold]Frost[/gold]. / Draw [green]2[/green] {Cards:plural:card|cards}.
+Coolheaded	o:Coolheaded	Edited	[gold]Channel[/gold] [green]2[/green] [gold]Frost[/gold]. / Draw 1 {Cards:plural:card|cards}.
+Coordinate	StrengthPower	Placeholder	Give another player [green]6[/green] [gold]Strength[/gold] this turn.
+CorrosiveWave	CorrosiveWave	Placeholder	Whenever you draw a card this turn, apply [green]3[/green] [gold]Poison[/gold] to ALL enemies.
+Corrupted	c:Corrupted.OnPlay:0	Edited	Deal [blue]50%[/blue] more damage, but lose [blue][green]1[/green][/blue] HP.
+Corruption	Power	Line	Skills cost 0 {energyPrefix:energyIcons(1)}. / Whenever you play a Skill, [gold]Exhaust[/gold] it. / [green]Corruption +1[/green]
+CosmicIndifference	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold]. / Put a card from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].
+CosmicIndifference	c:CosmicIndifference.OnPlay:3	Edited	Gain 6 [gold]Block[/gold]. / Put [green]2 cards[/green] from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].
+Countdown	CountdownPower	Placeholder	At the start of your turn, apply [green]7[/green] [gold]Doom[/gold] to a random enemy.
+CoveringFire	CoveringFirePower	Placeholder	Whenever you [gold]Shoot[/gold], allies gain [green]9[/green] [gold]Block[/gold].
+CrackedCore	Lightning	Placeholder	At the start of each combat, [gold]Channel[/gold] [blue][green]2[/green][/blue] [gold]Lightning[/gold].
+CrashLanding	Damage	Placeholder	Deal [green]22[/green] damage to ALL enemies. / Fill your [gold]Hand[/gold] with [gold]Debris[/gold].
+CreativeAi	CreativeAi	Edited	At the start of your turn, add [green]2 random[/green] Power into your [gold]Hand[/gold].
+CrescentSpear	CalculationBase	Calculation	Deal 0 damage. / Deals 2 additional damage for ALL your cards that have a {singleStarIcon} cost. / [green]Base Damage: 9[/green]
+CrescentSpear	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]3[/green] additional damage for ALL your cards that have a {singleStarIcon} cost.
+CrimsonMantle	CrimsonMantlePower	Placeholder	At the start of your turn, lose 1 HP and gain [green]8[/green] [gold]Block[/gold].
+CrimsonMantle	h:CrimsonMantle	Edited	At the start of your turn, lose [green]0[/green] HP and gain 7 [gold]Block[/gold].
+Cruelty	CrueltyPower	Placeholder	[gold]Vulnerable[/gold] enemies take an additional [green]26[/green]% damage.
+CrushUnder	Damage	Placeholder	Deal [green]9[/green] damage to ALL enemies. All enemies lose 1 [gold]Strength[/gold] this turn.
+CrushUnder	StrengthLoss	Placeholder	Deal 8 damage to ALL enemies. All enemies lose [green]2[/green] [gold]Strength[/gold] this turn.
+DaggerSpray	Damage	Placeholder	Deal [green]5[/green] damage to ALL enemies {HitCount:choose(2):twice|2 times}.
+DaggerSpray	HitCount	Placeholder	Deal 4 damage to ALL enemies {HitCount:choose(2):twice|[green]3[/green] times}.
+DaggerThrow	Damage	Placeholder	Deal [green]10[/green] damage. / Draw 1 card. / Discard 1 card.
+DaggerThrow	c:DaggerThrow.OnPlay:2	Edited	Deal 9 damage. / Draw [green]2[/green] card. / Discard 1 card.
+DaggerThrow	c:DaggerThrow.OnPlay:6	Line	Deal 9 damage. / Draw 1 card. / Discard 1 card. / [green]Cards discarded −1[/green]
+DanseMacabre	DanseMacabrePower	Placeholder	Whenever you play a card that costs {Energy:energyIcons()} or more, gain [green]5[/green] [gold]Block[/gold].
+DanseMacabre	Energy	Placeholder	Whenever you play a card that costs {Energy:energyIcons()} or more, gain 4 [gold]Block[/gold].
+DarkEmbrace	c:DarkEmbrace.OnPlay:3	Edited	Whenever a card is [gold]Exhausted[/gold], / draw [green]2[/green] card.
+DarkShackles	StrengthLoss	Placeholder	Enemy loses [green]10[/green] [gold]Strength[/gold] this turn.
+Darkness	o:Darkness	Edited	[gold]Channel[/gold] [green]2[/green] [gold]Dark[/gold]. / Trigger the passive ability of all [gold]Dark[/gold] Orbs{IfUpgraded:show: twice|}.
+Darkness	p:Darkness	Edited	[gold]Channel[/gold] [green]2[/green] [gold]Dark[/gold]. / Trigger the passive ability of all [gold]Dark[/gold] Orbs{IfUpgraded:show: twice|}.
+DarkstonePeriapt	MaxHp	Placeholder	Whenever you obtain a [red]Curse[/red], raise your Max HP by [blue][green]7[/green][/blue].
+Dash	Damage	Placeholder	Gain 10 [gold]Block[/gold]. / Deal [green]11[/green] damage.
+Dash	Block	Placeholder	Gain [green]11[/green] [gold]Block[/gold]. / Deal 10 damage.
+DataDisk	FocusPower	Placeholder	Start each combat with [blue][green]2[/green][/blue] [gold]Focus[/gold].
+DaughterOfTheWind	Block	Placeholder	Whenever you play an Attack, gain [blue][green]2[/green][/blue] [gold]Block[/gold].
+DeadlyPoison	PoisonPower	Placeholder	Apply [green]6[/green] [gold]Poison[/gold].
+Death	DoomPower	Placeholder	Apply [green]69[/green] [gold]Doom[/gold].
+DeathMarch	CalculationBase	Calculation	Deal 0 damage. / Deals 4 additional damage for each card drawn during your turn. / [green]Base Damage: 5[/green]
+DeathMarch	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]5[/green] additional damage for each card drawn during your turn.
+Deathbringer	DoomPower	Placeholder	Apply [green]22[/green] [gold]Doom[/gold] and 1 [gold]Weak[/gold] to ALL enemies.
+Deathbringer	WeakPower	Placeholder	Apply 21 [gold]Doom[/gold] and [green]2[/green] [gold]Weak[/gold] to ALL enemies.
+DeathsDoor	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold]. / If you applied [gold]Doom[/gold] this turn, gain [gold]Block[/gold] 2 additional {Repeat:plural:time|times}.
+DeathsDoor	Repeat	Placeholder	Gain 6 [gold]Block[/gold]. / If you applied [gold]Doom[/gold] this turn, gain [gold]Block[/gold] [green]3[/green] additional {Repeat:plural:time|times}.
+Debilitate	Damage	Placeholder	Deal [green]11[/green] damage. / [gold]Vulnerable[/gold] and [gold]Weak[/gold] are twice as effective against the enemy for the next 2 {DebilitatePower:plural:turn|turns}.
+Debilitate	DebilitatePower	Placeholder	Deal 10 damage. / [gold]Vulnerable[/gold] and [gold]Weak[/gold] are twice as effective against the enemy for the next [green]3[/green] {DebilitatePower:plural:turn|turns}.
+Debilitate	m:Decimal.op_Addition#1	Edited	Deal 10 damage. / [gold]Vulnerable[/gold] and [gold]Weak[/gold] are [green]2.25× as effective[/green] against the enemy for the next 2 {DebilitatePower:plural:turn|turns}.
+Debilitate	m:Decimal.op_Subtraction#3	Edited	Deal 10 damage. / [gold]Vulnerable[/gold] and [gold]Weak[/gold] are [green]2.25× as effective[/green] against the enemy for the next 2 {DebilitatePower:plural:turn|turns}.
+Debt	Gold	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], lose [green]9[/green] [gold]Gold[/gold].
+Decay	Damage	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], take [green]1[/green] damage.
+DecisionsDecisions	Cards	Placeholder	Draw [green]4[/green] cards. / Choose a Skill in your [gold]Hand[/gold] and play it 3 times.
+DecisionsDecisions	Repeat	Placeholder	Draw 3 cards. / Choose a Skill in your [gold]Hand[/gold] and play it [green]4[/green] times.
+DecisionsDecisions	c:DecisionsDecisions.OnPlay:5	Line	Draw 3 cards. / Choose a Skill in your [gold]Hand[/gold] and play it 3 times. / [green]Cards to choose +1[/green]
+DecisionsDecisions	a:DecisionsDecisions	Line	Draw 3 cards. / Choose a Skill in your [gold]Hand[/gold] and play it 3 times. / [green]Cards played this way are played 2 times[/green]
+DeepStretch	Cards	Placeholder	Gain 7 [gold]Stretch[/gold]. / Draw [green]2[/green] {Cards:plural:card|cards}.
+DeepStretch	StretchPower	Placeholder	Gain [green]8[/green] [gold]Stretch[/gold]. / Draw 1 {Cards:plural:card|cards}.
+DefendDefect	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold].
+DefendFool	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold].
+DefendIronclad	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold].
+DefendNecrobinder	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold].
+DefendRegent	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold].
+DefendSilent	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold].
+Defile	Damage	Placeholder	Deal [green]14[/green] damage.
+Deflect	Block	Placeholder	Gain [green]5[/green] [gold]Block[/gold].
+Defragment	FocusPower	Placeholder	Gain [green]2[/green] [gold]Focus[/gold].
+Defy	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold]. / Apply 1 [gold]Weak[/gold].
+Defy	WeakPower	Placeholder	Gain 6 [gold]Block[/gold]. / Apply [green]2[/green] [gold]Weak[/gold].
+Delay	Block	Placeholder	Gain [green]12[/green] [gold]Block[/gold]. / Next turn, / gain {Energy:energyIcons()}.
+Delay	Energy	Placeholder	Gain 11 [gold]Block[/gold]. / Next turn, / gain {Energy:energyIcons()}.
+DelicateFrond	g:DelicateFrond.BeforeCombatStart	Line	At the start of each combat, fill all empty potion slots with random [gold]Potions[/gold]. / [green]Potions created +1[/green]
+Demesne	Energy	Placeholder	At the start of your turn, gain {Energy:energyIcons()} and draw 1 additional {Cards:plural:card|cards}.
+Demesne	Cards	Placeholder	At the start of your turn, gain {Energy:energyIcons()} and draw [green]2[/green] additional {Cards:plural:card|cards}.
+DemonForm	StrengthPower	Placeholder	At the start of your turn, gain [green]4[/green] [gold]Strength[/gold].
+DemonicShield	CalculationBase	Calculation	Lose 1 HP. / Give another player [gold]Block[/gold] equal to your [gold]Block[/gold].{InCombat: / (Gives 0 [gold]Block[/gold])|} / [green]Base Block: 1[/green]
+DemonicShield	HpLoss	Placeholder	Lose [green]0[/green] HP. / Give another player [gold]Block[/gold] equal to your [gold]Block[/gold].{InCombat: / (Gives 0 [gold]Block[/gold])|}
+DemonicShield	CalculationExtra	Calculation	Lose 1 HP. / Give another player [gold]Block[/gold] equal to your [gold]Block[/gold].{InCombat: / (Gives 0 [gold]Block[/gold])|} / [green]Block per count: 2[/green]
+DeprecatedCard	c:DeprecatedCard.OnPlay:1	Edited	[blue]This card was removed in a recent update.[/blue] / Draw [green]2[/green] card. / Remove this from your [gold]Deck[/gold].
+Devastate	Damage	Placeholder	Deal [green]36[/green] damage.
+DevourLife	DevourLifePower	Placeholder	Whenever you play a [gold]Soul[/gold], [gold]Summon[/gold] [green]2[/green].
+DiamondDiadem	Block	Placeholder	Start combat with [blue][green]21[/green][/blue] [gold]Block[/gold]. Your [gold]Block[/gold] is not removed at the start of your [blue]2nd[/blue] turn.
+DiamondDiadem	c:DiamondDiadem.AfterSideTurnStart:5	Line	Start combat with [blue]20[/blue] [gold]Block[/gold]. Your [gold]Block[/gold] is not removed at the start of your [blue]2nd[/blue] turn. / [green]Blur: [gold]Block[/gold] is not removed at the start of your next 2 turns.[/green]
+DingyDagger	Damage	Placeholder	Deal [green]8[/green] damage. / Can be upgraded any number of times.
+Dirge	Summon	Placeholder	[gold]Summon[/gold] [green]4[/green] X times. / Add X [gold]{IfUpgraded:show:Souls+|Souls}[/gold] into your [gold]Draw Pile[/gold].
+Discovery	c:Discovery.OnPlay:1	Edited	Choose 1 of [green]4[/green] random cards to add into your [gold]Hand[/gold]. It's free to play this turn.
+Disintegration	DisintegrationPower	Placeholder	At the end of your turn, take [green]5[/green] damage.
+DislikeYou	Damage	Placeholder	Deal [green]9[/green] damage. / The enemy takes 50% additional damage from the next [gold]Shot[/gold].
+DislikeYou	DislikeYouPower	Placeholder	Deal 8 damage. / The enemy takes [green]52[/green]% additional damage from the next [gold]Shot[/gold].
+Dismantle	Damage	Placeholder	Deal [green]9[/green] damage. / If the enemy is [gold]Vulnerable[/gold], hits {HitCount:choose(2):twice|2 times}.
+Dismantle	HitCount	Placeholder	Deal 8 damage. / If the enemy is [gold]Vulnerable[/gold], hits {HitCount:choose(2):twice|[green]3[/green] times}.
+Distraction	g:Distraction.OnPlay	Edited	Add [green]2 random[/green] Skill into your [gold]Hand[/gold]. It's free to play this turn.
+DivineDestiny	Stars	Placeholder	At the start of each combat, gain {Stars:starIcons()}.
+DivineRight	Stars	Placeholder	At the start of each combat, gain {Stars:starIcons()}.
+DivineShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]42[/green] damage.
+DodgeAndRoll	Block	Placeholder	Gain [green]5[/green] [gold]Block[/gold]. / Next turn, gain [green]5[/green] [gold]Block[/gold].
+DollysMirror	c:DollysMirror.AfterObtained:1	Edited	Upon pickup, obtain an additional copy of [green]2 cards[/green] in your [gold]Deck[/gold].
+Dominate	VulnerablePower	Placeholder	Apply [green]2[/green] [gold]Vulnerable[/gold]. / Gain 1 [gold]Strength[/gold] for each [gold]Vulnerable[/gold] on the enemy.
+Dominate	StrengthPerVulnerable	Placeholder	Apply 1 [gold]Vulnerable[/gold]. / Gain [green]2[/green] [gold]Strength[/gold] for each [gold]Vulnerable[/gold] on the enemy.
+DoubleEnergy	m:PlayerCmd.GainEnergy#1	Edited	[green]2.25×[/green] your Energy.
+Doubt	WeakPower	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], gain [green]0[/green] [gold]Weak[/gold].
+DragonFruit	MaxHp	Placeholder	Whenever you gain [gold]Gold[/gold], raise your Max HP by [blue][green]2[/green][/blue].
+DrainPower	Damage	Placeholder	Deal [green]11[/green] damage. / [gold]Upgrade[/gold] 2 random {Cards:plural:card|cards} in your [gold]Discard Pile[/gold].
+DrainPower	Cards	Placeholder	Deal 10 damage. / [gold]Upgrade[/gold] [green]3[/green] random {Cards:plural:card|cards} in your [gold]Discard Pile[/gold].
+DramaticEntrance	Damage	Placeholder	Deal [green]12[/green] damage to ALL enemies.
+Dredge	Cards	Placeholder	Put [green]4[/green] {Cards:plural:card|cards} from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+DrumOfBattle	Cards	Placeholder	Draw [green]3[/green] {Cards:plural:card|cards}. / When this card is [gold]Exhausted[/gold], gain {Energy:energyIcons()}.
+DrumOfBattle	Energy	Placeholder	Draw 2 {Cards:plural:card|cards}. / When this card is [gold]Exhausted[/gold], gain {Energy:energyIcons()}.
+DualWield	Cards	Placeholder	Choose an Attack or Power card. Add {IfUpgraded:show:[green]2[/green] copies|a copy} of that card into your [gold]Hand[/gold].
+DualWield	c:DualWield.OnPlay:1	Line	Choose an Attack or Power card. Add {IfUpgraded:show:1 copies|a copy} of that card into your [gold]Hand[/gold]. / [green]Cards to choose +1[/green]
+DualWield	g:DualWield.OnPlay	Line	Choose an Attack or Power card. Add {IfUpgraded:show:1 copies|a copy} of that card into your [gold]Hand[/gold]. / [green]Cards created +1[/green]
+Dualcast	v:Dualcast	Edited	[gold]Evoke[/gold] your rightmost Orb [green]3 times[/green].
+DyingStar	Damage	Placeholder	Deal [green]10[/green] damage to ALL enemies. ALL enemies lose 9 [gold]Strength[/gold] this turn.
+DyingStar	StrengthLoss	Placeholder	Deal 9 damage to ALL enemies. ALL enemies lose [green]10[/green] [gold]Strength[/gold] this turn.
+EchoForm	EchoForm	Line	The first card you play each turn is played an extra time. / [green]Echo Form: The first 2 cards you play each turn are played an extra time.[/green]
+EchoingSlash	Damage	Placeholder	Deal [green]11[/green] damage to ALL enemies. / Repeat this effect for each enemy killed.
+Ecstasy	Cards	Placeholder	At the start of your turn, [gold]Transform[/gold] [green]2[/green] random [gold]Sadness[/gold] in your [gold]Hand[/gold] into [gold]Joy[/gold].
+Ectoplasm	Energy	Placeholder	You can no longer gain [gold]Gold[/gold]. Gain {Energy:energyIcons()} at the start of each turn.
+Eidolon	a:Eidolon	Line	Play ALL [gold]Ethereal[/gold] cards in your [gold]Exhaust Pile[/gold]. / [green]Cards played this way are played 2 times[/green]
+ElectricShrymp	c:ElectricShrymp.AfterObtained:0	Line	Upon pickup, [gold]Enchant[/gold] a Skill with [purple]Imbued[/purple]. / [green]Cards to choose +1[/green]
+ElectricShrymp	c:ElectricShrymp.AfterObtained:1	Line	Upon pickup, [gold]Enchant[/gold] a Skill with [purple]Imbued[/purple]. / [green]Cards to enchant +1[/green]
+ElectricShrymp	c:ElectricShrymp.AfterObtained:4	Line	Upon pickup, [gold]Enchant[/gold] a Skill with [purple]Imbued[/purple]. / [green]Enchantment amount +1[/green]
+EmberTea	StrengthPower	Placeholder	At the start of the next {Combats:plural:combat|[blue]{}[/blue] combats}, gain [blue][green]3[/green][/blue] [gold]Strength[/gold].
+EmotionChip	p:EmotionChip	Line	If you lost HP during the previous turn, trigger the passive ability of all Orbs at the start of your turn. / [green]Passive triggers +1[/green]
+Encore	Energy	Placeholder	Gain {Energy:energyIcons()}. / Draw 2 {Cards:plural:card|cards}. / You can only play 1 more {EncorePower:plural:card|cards} this turn.
+Encore	Cards	Placeholder	Gain {Energy:energyIcons()}. / Draw [green]3[/green] {Cards:plural:card|cards}. / You can only play 1 more {EncorePower:plural:card|cards} this turn.
+Encore	EncorePower	Placeholder	Gain {Energy:energyIcons()}. / Draw 2 {Cards:plural:card|cards}. / You can only play [green]2[/green] more {EncorePower:plural:card|cards} this turn.
+EndOfDays	DoomPower	Placeholder	Apply [green]30[/green] [gold]Doom[/gold] to ALL enemies. / Kill enemies with at least as much [gold]Doom[/gold] as HP.
+EnergySurge	Energy	Placeholder	ALL players gain {Energy:energyIcons()}.
+EnfeeblingTouch	StrengthLoss	Placeholder	Enemy loses [green]9[/green] [gold]Strength[/gold] this turn.
+Enlightenment	c:Enlightenment.OnPlay:1	Edited	Reduce the cost of ALL cards in your [gold]Hand[/gold] to [green]0[/green] this {IfUpgraded:show:combat|turn}.
+Ennui	EnnuiPower	Placeholder	At the start of your turn, add 1 [gold]Sadness[/gold] to your [gold]Hand[/gold] and draw [green]3[/green] additional {EnnuiPower:plural:card|cards}.
+Enrapture	VigorPower	Placeholder	Give another player [green]7[/green] [gold]Vigor[/gold] and 6 [gold]Stretch[/gold].
+Enrapture	StretchPower	Placeholder	Give another player 6 [gold]Vigor[/gold] and [green]7[/green] [gold]Stretch[/gold].
+Ensemble	Cards	Placeholder	The next {Cards:plural:card|{:diff()} cards} played by {Cards:plural:another player|other players} {Cards:plural:costs|cost} 0 {energyPrefix:energyIcons(1)}.
+Entrench	m:CreatureCmd.GainBlock#1	Edited	[green]2.25×[/green] your [gold]Block[/gold].
+Entropy	Cards	Placeholder	At the start of your turn, [gold]Transform[/gold] [green]2[/green] {Cards:plural:card|cards} in your [gold]Hand[/gold].
+Envenom	EnvenomPower	Placeholder	Whenever an Attack deals unblocked damage, apply [green]2[/green] [gold]Poison[/gold].
+EpicRetrieval	Damage	Placeholder	Deal [green]17[/green] damage. / If this [gold]Dislodges[/gold] an [gold]Arrow[/gold], gain {Energy:energyIcons()}.
+EpicRetrieval	Energy	Placeholder	Deal 16 damage. / If this [gold]Dislodges[/gold] an [gold]Arrow[/gold], gain {Energy:energyIcons()}.
+Equilibrium	Block	Placeholder	Gain [green]14[/green] [gold]Block[/gold]. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn.
+Equilibrium	Equilibrium	Line	Gain 13 [gold]Block[/gold]. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn. / [green]Retain Hand: [gold]Retain[/gold] your [gold]Hand[/gold] for the next 2 turns.[/green]
+Eradicate	Damage	Placeholder	Deal [green]12[/green] damage X times.
+EscapePlan	Block	Placeholder	Draw 1 card. / If you draw a Skill, gain [green]4[/green] [gold]Block[/gold].
+EscapePlan	c:EscapePlan.OnPlay:1	Edited	Draw [green]2[/green] card. / If you draw a Skill, gain 3 [gold]Block[/gold].
+EternalArmor	PlatingPower	Placeholder	Gain [green]10[/green] [gold]Plating[/gold].
+EternalFeather	Cards	Placeholder	For every {Cards:plural:card|[blue]{}[/blue] cards} in your [gold]Deck[/gold], heal [green]3[/green] HP whenever you enter a [gold]Rest Site[/gold].
+EternalFeather	Heal	Placeholder	For every {Cards:plural:card|[blue]{}[/blue] cards} in your [gold]Deck[/gold], heal [green][green]4[/green][/green] HP whenever you enter a [gold]Rest Site[/gold].
+EvilEye	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Gain another [green]9[/green] [gold]Block[/gold] if you have [gold]Exhausted[/gold] a card this turn.
+ExerciseMat	StretchPower	Placeholder	Start each combat with [blue][green]7[/green][/blue] [gold]Stretch[/gold].
+ExpectAFight	Block	Placeholder	Gain [green]16[/green] [gold]Block[/gold]. / Attacks in your [gold]Hand[/gold] cost 1 less {energyPrefix:energyIcons(1)} until played.
+ExpectAFight	Energy	Placeholder	Gain 15 [gold]Block[/gold]. / Attacks in your [gold]Hand[/gold] cost [green]2[/green] less {energyPrefix:energyIcons(1)} until played.
+Expertise	Cards	Placeholder	Draw [green]3[/green] cards. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn.
+Expertise	c:Expertise.OnPlay:4	Line	Draw 2 cards. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn. / [green]Retain Hand: [gold]Retain[/gold] your [gold]Hand[/gold] for the next 2 turns.[/green]
+ExplosiveArrows	ExplosiveArrowsPower	Placeholder	Whenever you [gold]Impale[/gold] an enemy, deal [green]9[/green] damage to ALL enemies.
+Expose	Power	Placeholder	Remove all [gold]Artifact[/gold] and [gold]Block[/gold] from the enemy. / Apply [green]3[/green] [gold]Vulnerable[/gold].
+Exterminate	Damage	Placeholder	Deal [green]4[/green] damage to ALL enemies 4 times.
+Exterminate	HitCount	Placeholder	Deal 3 damage to ALL enemies [green]5[/green] times.
+Fade	DexterityPower	Placeholder	Another player gains [green]7[/green] [gold]Dexterity[/gold] this turn.
+FakeAnchor	Block	Placeholder	Start each combat with [blue][green]5[/green][/blue] [gold]Block[/gold].
+FakeBloodVial	Heal	Placeholder	At the start of each combat, heal [green][green]2[/green][/green] HP.
+FakeHappyFlower	Energy	Placeholder	Every [blue]5[/blue] {Turns:plural:turn|turns}, gain {Energy:energyIcons()}.
+FakeHappyFlower	Turns	Placeholder	Every [blue][green]4[/green][/blue] {Turns:plural:turn|turns}, gain {Energy:energyIcons()}.
+FakeOrichalcum	Block	Placeholder	If you end your turn without [gold]Block[/gold], gain [blue][green]4[/green][/blue] [gold]Block[/gold].
+FakeStrikeDummy	ExtraDamage	Placeholder	Cards containing “Strike” deal [blue][green]2[/green][/blue] additional damage.
+FakeVenerableTeaSet	Energy	Placeholder	Whenever you enter a [gold]Rest Site[/gold], start the next combat with an additional {Energy:energyIcons()}.
+FallingStar	Damage	Placeholder	Deal [green]9[/green] damage. / Apply 1 [gold]Weak[/gold]. / Apply 1 [gold]Vulnerable[/gold].
+FallingStar	VulnerablePower	Placeholder	Deal 8 damage. / Apply 1 [gold]Weak[/gold]. / Apply [green]2[/green] [gold]Vulnerable[/gold].
+FallingStar	WeakPower	Placeholder	Deal 8 damage. / Apply [green]2[/green] [gold]Weak[/gold]. / Apply 1 [gold]Vulnerable[/gold].
+FanOfKnives	Shivs	Placeholder	[gold]Shivs[/gold] now hit ALL enemies. / Add [green]5[/green] [gold]Shivs[/gold] into your [gold]Hand[/gold].
+Fasten	ExtraBlock	Placeholder	Gain an additional [green]5[/green] [gold]Block[/gold] from Defend cards.
+Fear	VulnerablePower	Placeholder	Apply [green]3[/green] [gold]Vulnerable[/gold].
+Feed	Damage	Placeholder	Deal [green]11[/green] damage. / If [gold]Fatal[/gold], raise your Max HP by 3.
+Feed	MaxHp	Placeholder	Deal 10 damage. / If [gold]Fatal[/gold], raise your Max HP by [green]4[/green].
+FeedingFrenzy	StrengthPower	Placeholder	Gain [green]6[/green] [gold]Strength[/gold] this turn.
+FeelNoPain	Power	Placeholder	Whenever a card is [gold]Exhausted[/gold], gain [green]4[/green] [gold]Block[/gold].
+FencingManual	Forge	Placeholder	At the start of each combat, [gold]Forge[/gold] [blue][green]11[/green][/blue].
+Feral	FeralPower	Placeholder	The first {FeralPower:plural:time|[green]2[/green] times} you play a / 0{energyPrefix:energyIcons(1)} Attack each turn, / return it to your [gold]Hand[/gold].
+Fertilizer	StrengthPower	Placeholder	Whenever you create a [gold]Sadness[/gold], gain [blue][green]2[/green][/blue] [gold]Strength[/gold].
+FestivePopper	Damage	Placeholder	At the start of each combat, deal [blue][green]10[/green][/blue] damage to ALL enemies.
+Fetch	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]4[/green] damage. / If this is the first time this card has been played this turn, draw 1 {Cards:plural:card|cards}.
+Fetch	Cards	Placeholder	[gold]Osty[/gold] deals 3 damage. / If this is the first time this card has been played this turn, draw [green]2[/green] {Cards:plural:card|cards}.
+Fiddle	Cards	Placeholder	At the start of each turn, draw [blue][green]3[/green][/blue] additional {Cards:plural:card|cards}. You may not draw cards during your turn.
+FiendFire	Damage	Placeholder	[gold]Exhaust[/gold] your [gold]Hand[/gold]. / Deal [green]8[/green] damage for each card [gold]Exhausted[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+FiendFire	CalculationBase	Calculation	[gold]Exhaust[/gold] your [gold]Hand[/gold]. / Deal 7 damage for each card [gold]Exhausted[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+FiendFire	CalculationExtra	Calculation	[gold]Exhaust[/gold] your [gold]Hand[/gold]. / Deal 7 damage for each card [gold]Exhausted[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+FightMe	Damage	Placeholder	Deal [green]6[/green] damage {HitCount:choose(2):twice|2 times}. / Gain 3 [gold]Strength[/gold]. / The enemy gains 1 [gold]Strength[/gold].
+FightMe	HitCount	Placeholder	Deal 5 damage {HitCount:choose(2):twice|[green]3[/green] times}. / Gain 3 [gold]Strength[/gold]. / The enemy gains 1 [gold]Strength[/gold].
+FightMe	StrengthPower	Placeholder	Deal 5 damage {HitCount:choose(2):twice|2 times}. / Gain [green]4[/green] [gold]Strength[/gold]. / The enemy gains 1 [gold]Strength[/gold].
+FightMe	EnemyStrength	Placeholder	Deal 5 damage {HitCount:choose(2):twice|2 times}. / Gain 3 [gold]Strength[/gold]. / The enemy gains [green]0[/green] [gold]Strength[/gold].
+FightThrough	Block	Placeholder	Gain [green]14[/green] [gold]Block[/gold]. / Add 2 [gold]Wounds[/gold] into your [gold]Discard Pile[/gold].
+FightThrough	c:FightThrough.OnPlay:12	Edited	Gain 13 [gold]Block[/gold]. / Add [green]1[/green] [gold]Wounds[/gold] into your [gold]Discard Pile[/gold].
+Finesse	Block	Placeholder	Gain [green]5[/green] [gold]Block[/gold]. / Draw 1 card.
+Finesse	Cards	Edited	Gain 4 [gold]Block[/gold]. / Draw [green]2[/green] card.
+Finisher	Damage	Placeholder	Deal [green]7[/green] damage for each Attack already played this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+Finisher	CalculationBase	Calculation	Deal 6 damage for each Attack already played this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+Finisher	CalculationExtra	Calculation	Deal 6 damage for each Attack already played this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+FishingRod	Combats	Placeholder	Every {Combats:plural:normal combat|[blue]{}[/blue] normal combats}, [gold]Upgrade[/gold] a random card in your [gold]Deck[/gold].
+Fisticuffs	Damage	Placeholder	Deal [green]8[/green] damage. / Gain [gold]Block[/gold] equal to damage dealt.
+Fisticuffs	m:CreatureCmd.GainBlock#1	Edited	Deal 7 damage. / Gain [gold]Block[/gold] [green]equal to 125% of[/green] damage dealt.
+FlakCannon	Damage	Placeholder	[gold]Exhaust[/gold] ALL your Status cards. / Deal [green]9[/green] damage to a random enemy for each card [gold]Exhausted[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+FlakCannon	CalculationBase	Calculation	[gold]Exhaust[/gold] ALL your Status cards. / Deal 8 damage to a random enemy for each card [gold]Exhausted[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+FlakCannon	CalculationExtra	Calculation	[gold]Exhaust[/gold] ALL your Status cards. / Deal 8 damage to a random enemy for each card [gold]Exhausted[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+FlameBarrier	Block	Placeholder	Gain [green]13[/green] [gold]Block[/gold]. / Whenever you are attacked this turn, deal 4 damage back.
+FlameBarrier	DamageBack	Placeholder	Gain 12 [gold]Block[/gold]. / Whenever you are attacked this turn, deal [green]5[/green] damage back.
+Flanking	c:Flanking.OnPlay:3	Edited	The enemy takes [green]3×[/green] attack damage from other players this turn.
+FlashOfSteel	Damage	Placeholder	Deal [green]6[/green] damage. / Draw 1 card.
+FlashOfSteel	Cards	Edited	Deal 5 damage. / Draw [green]2[/green] card.
+Flatten	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]13[/green] damage. / This card costs 0 {energyPrefix:energyIcons(1)} if [gold]Osty[/gold] has attacked this turn.
+Flechettes	Damage	Placeholder	Deal [green]6[/green] damage for each Skill in your [gold]Hand[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+Flechettes	CalculationBase	Calculation	Deal 5 damage for each Skill in your [gold]Hand[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+Flechettes	CalculationExtra	Calculation	Deal 5 damage for each Skill in your [gold]Hand[/gold].{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+FlickFlack	Damage	Placeholder	Deal [green]8[/green] damage to ALL enemies.
+Florescence	c:Florescence.OnPlay:1	Edited	Choose [green]2 cards[/green] in your [gold]Hand[/gold] to [gold]Transform[/gold] into [gold]{IfUpgraded:show:The Shot+|The Shot}[/gold].
+FocusedStrike	Damage	Placeholder	Deal [green]10[/green] damage. / Gain 1 [gold]Focus[/gold] this turn.
+FocusedStrike	FocusPower	Placeholder	Deal 9 damage. / Gain [green]2[/green] [gold]Focus[/gold] this turn.
+FoolishShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]16[/green] damage.
+Footwork	DexterityPower	Placeholder	Gain [green]3[/green] [gold]Dexterity[/gold].
+ForbiddenGrimoire	c:ForbiddenGrimoire.OnPlay:3	Edited	At the end of combat, you may remove [green]2 cards[/green] from your [gold]Deck[/gold].
+ForegoneConclusion	Cards	Placeholder	Next turn, put [green]3[/green] cards from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold].
+ForgottenRitual	Energy	Placeholder	If you [gold]Exhausted[/gold] a card this turn, gain {Energy:energyIcons()}.
+ForgottenSoul	Damage	Placeholder	Whenever you [gold]Exhaust[/gold] a card, deal [blue][green]2[/green][/blue] damage to a random enemy.
+FranticEscape	e:FranticEscape	Line	Get farther away. / Increase [gold]Sandpit[/gold] by 1. / Increase the cost of this card by 1. / [green]Cost increase per play −1[/green]
+FresnelLens	NimbleAmount	Placeholder	Whenever you add a card that gains [gold]Block[/gold] to your [gold]Deck[/gold], [gold]Enchant[/gold] it with [purple]Nimble[/purple] [blue][green]3[/green][/blue].
+Friendship	StrengthPower	Placeholder	Lose [green]1[/green] [gold]Strength[/gold]. / Gain {Energy:energyIcons()} at the start of each turn.
+Friendship	Energy	Placeholder	Lose 2 [gold]Strength[/gold]. / Gain {Energy:energyIcons()} at the start of each turn.
+Ftl	Damage	Placeholder	Deal [green]6[/green] damage. / If you have played fewer than 3 cards this turn, draw 1 card.
+Ftl	PlayMax	Placeholder	Deal 5 damage. / If you have played fewer than [green]4[/green] cards this turn, draw 1 card.
+Ftl	Cards	Edited	Deal 5 damage. / If you have played fewer than 3 cards this turn, draw [green]2[/green] card.
+Fuel	Energy	Placeholder	Gain {Energy:energyIcons()}.
+FuneraryMask	Cards	Placeholder	At the start of each combat, add [blue][green]4[/green][/blue] [gold]{Cards:plural:Soul|Souls}[/gold] into your [gold]Draw Pile[/gold].
+FuneraryMask	g:FuneraryMask.BeforeHandDraw	Line	At the start of each combat, add [blue]3[/blue] [gold]{Cards:plural:Soul|Souls}[/gold] into your [gold]Draw Pile[/gold]. / [green]Cards created +1[/green]
+FurCoat	c:FurCoat.AfterCreatureAddedToCombat:2	Edited	Upon pickup, mark [blue]8[/blue] random combats. Enemies in those rooms have [blue][green]2[/green][/blue] HP.
+Furnace	Forge	Placeholder	At the start of your turn, [gold]Forge[/gold] [green]6[/green].
+Fusion	o:Fusion	Edited	[gold]Channel[/gold] [green]2[/green] [gold]Plasma[/gold].
+GalacticDust	Stars	Placeholder	For every [blue][green]9[/green][/blue] {singleStarIcon} spent, gain [blue]10[/blue] [gold]Block[/gold].
+GalacticDust	Block	Placeholder	For every [blue]10[/blue] {singleStarIcon} spent, gain [blue][green]11[/green][/blue] [gold]Block[/gold].
+GamePiece	Cards	Placeholder	Whenever you play a Power, draw [blue][green]2[/green][/blue] {Cards:plural:card|cards}.
+GammaBlast	Damage	Placeholder	Deal [green]14[/green] damage. / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].
+GammaBlast	VulnerablePower	Placeholder	Deal 13 damage. / Apply 2 [gold]Weak[/gold]. / Apply [green]3[/green] [gold]Vulnerable[/gold].
+GammaBlast	WeakPower	Placeholder	Deal 13 damage. / Apply [green]3[/green] [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].
+GangUp	CalculationBase	Calculation	Deal 0 damage. / Deals 5 additional damage for each time another player has attacked the enemy this turn. / [green]Base Damage: 6[/green]
+GangUp	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]6[/green] additional damage for each time another player has attacked the enemy this turn.
+GatherLight	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Gain {Stars:starIcons()}.
+GatherLight	Stars	Placeholder	Gain 8 [gold]Block[/gold]. / Gain {Stars:starIcons()}.
+Genesis	StarsPerTurn	Placeholder	At the start of your turn, gain {StarsPerTurn:starIcons()}.
+GeneticAlgorithm	Increase	Placeholder	Gain 0 [gold]Block[/gold]. / Permanently increase this card's [gold]Block[/gold] by [green]4[/green].
+GeneticAlgorithm	c:GeneticAlgorithm.UpdateBlock:0	Placeholder	Gain [green]{Block}[/green] [gold]Block[/gold]. / Permanently increase this card's [gold]Block[/gold] by 3.
+GiantRock	Damage	Placeholder	Deal [green]21[/green] damage.
+Girya	c:Girya.TryModifyRestSiteOptions:1	Edited	You can now gain [gold]Strength[/gold] at [gold]Rest Sites[/gold]. ([blue][green]2[/green][/blue] times max)
+Glacier	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold]. / [gold]Channel[/gold] 2 [gold]Frost[/gold].
+Glacier	c:Glacier.OnPlay:9	Edited	Gain 6 [gold]Block[/gold]. / [gold]Channel[/gold] [green]3[/green] [gold]Frost[/gold].
+Glasswork	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / [gold]Channel[/gold] 1 [gold]Glass[/gold].
+Glasswork	o:Glasswork	Edited	Gain 5 [gold]Block[/gold]. / [gold]Channel[/gold] [green]2[/green] [gold]Glass[/gold].
+Glimmer	Cards	Placeholder	Draw [green]4[/green] {Cards:plural:card|cards}. / Put 1 {PutBack:plural:card|cards} from your [gold]Hand[/gold] on top of your [gold]Draw Pile[/gold].
+Glimmer	PutBack	Placeholder	Draw 3 {Cards:plural:card|cards}. / Put [green]0[/green] {PutBack:plural:card|cards} from your [gold]Hand[/gold] on top of your [gold]Draw Pile[/gold].
+GlimpseBeyond	Cards	Placeholder	ALL players add [green]4[/green] [gold]{Cards:plural:Soul|Souls}[/gold] into their [gold]Draw Pile[/gold].
+Glitter	c:Glitter.TryModifyCardRewardOptionsLate:1	Line	[gold]Enchant[/gold] all card rewards with [purple]Glam[/purple]. / [green]Enchantment amount +1[/green]
+Glitterstream	Block	Placeholder	Gain [green]12[/green] [gold]Block[/gold]. / Next turn, gain 5 [gold]Block[/gold].
+Glitterstream	BlockNextTurn	Placeholder	Gain 11 [gold]Block[/gold]. / Next turn, gain [green]6[/green] [gold]Block[/gold].
+Glow	Stars	Placeholder	Gain {Stars:starIcons()}. / Draw 1 {Cards:plural:card|cards}. / Next turn, draw 1 {Cards:plural:card|cards}.
+Glow	Cards	Placeholder	Gain {Stars:starIcons()}. / Draw [green]2[/green] {Cards:plural:card|cards}. / Next turn, draw [green]2[/green] {Cards:plural:card|cards}.
+GoForTheEyes	Damage	Placeholder	Deal [green]4[/green] damage. / If the enemy intends to attack, apply 1 [gold]Weak[/gold].
+GoForTheEyes	WeakPower	Placeholder	Deal 3 damage. / If the enemy intends to attack, apply [green]2[/green] [gold]Weak[/gold].
+GodByrd	Damage	Placeholder	At the start of your next turn, deal [green]31[/green] damage to ALL enemies.
+GoldAxe	CalculationBase	Calculation	Deal damage equal to the number of cards played this combat.{InCombat: / (Deals 0 damage)|} / [green]Base Damage: 1[/green]
+GoldAxe	ExtraDamage	Edited	Deal damage [green]equal to 200% of[/green] the number of cards played this combat.{InCombat: / (Deals 0 damage)|}
+Gorget	PlatingPower	Placeholder	At the start of each combat, gain [blue][green]5[/green][/blue] [gold]Plating[/gold].
+GrandFinale	Damage	Placeholder	Can only be played if there are no cards in your [gold]Draw Pile[/gold]. Deal [green]63[/green] damage to ALL enemies.
+GraveWarden	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Add a [gold]Soul[/gold] into your [gold]Draw Pile[/gold].
+GraveWarden	Cards	Line	Gain 8 [gold]Block[/gold]. / Add a [gold]Soul[/gold] into your [gold]Draw Pile[/gold]. / [green]Cards drawn +1[/green]
+Graveblast	Damage	Placeholder	Deal [green]5[/green] damage. / Put a card from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+Graveblast	c:Graveblast.OnPlay:2	Edited	Deal 4 damage. / Put [green]2 cards[/green] from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+GremlinHorn	Energy	Placeholder	Whenever an enemy dies, gain {Energy:energyIcons()} and draw [blue]1[/blue] {Cards:plural:card|cards}.
+GremlinHorn	Cards	Placeholder	Whenever an enemy dies, gain {Energy:energyIcons()} and draw [blue][green]2[/green][/blue] {Cards:plural:card|cards}.
+Growth	Block	Placeholder	Gain [green]10[/green] [gold]Block[/gold]. / [gold]Transform[/gold] 1 random [gold]Sadness[/gold] in your [gold]Hand[/gold] into a copy of this card.
+GuidingStar	Damage	Placeholder	Deal [green]13[/green] damage. / Next turn, draw 2 {Cards:plural:card|cards}.
+GuidingStar	Cards	Placeholder	Deal 12 damage. / Next turn, draw [green]3[/green] {Cards:plural:card|cards}.
+Guilty	c:Guilty.AfterCombatEnd:4	Edited	Removed from your [gold]Deck[/gold] after [green]4[/green] {Combats:plural:combat|combats}.
+GunkUp	Damage	Placeholder	Deal [green]5[/green] damage 3 {HitCount:plural:time|times}. / Add a [gold]Slimed[/gold] into your [gold]Discard Pile[/gold].
+GunkUp	HitCount	Placeholder	Deal 4 damage [green]4[/green] {HitCount:plural:time|times}. / Add a [gold]Slimed[/gold] into your [gold]Discard Pile[/gold].
+GunkUp	g:GunkUp.OnPlay	Line	Deal 4 damage 3 {HitCount:plural:time|times}. / Add a [gold]Slimed[/gold] into your [gold]Discard Pile[/gold]. / [green]Statuses added −1[/green]
+Hailstorm	HailstormPower	Placeholder	At the end of your turn, if you have [gold]Frost[/gold], deal [green]7[/green] damage to ALL enemies.
+HandDrill	VulnerablePower	Placeholder	Whenever you break an enemy's [gold]Block[/gold], apply [blue][green]3[/green][/blue] [gold]Vulnerable[/gold].
+HandOfGreed	Damage	Placeholder	Deal [green]21[/green] damage. / If [gold]Fatal[/gold], gain 20 [gold]Gold[/gold].
+HandOfGreed	Gold	Placeholder	Deal 20 damage. / If [gold]Fatal[/gold], gain [green]21[/green] [gold]Gold[/gold].
+HandTrick	Block	Placeholder	Gain [green]8[/green] [gold]Block[/gold]. / Add [gold]Sly[/gold] to a Skill in your [gold]Hand[/gold] this turn.
+HandTrick	c:HandTrick.OnPlay:4	Line	Gain 7 [gold]Block[/gold]. / Add [gold]Sly[/gold] to a Skill in your [gold]Hand[/gold] this turn. / [green]Cards to choose +1[/green]
+Hang	Damage	Placeholder	Deal [green]11[/green] damage. / Double the damage ALL Hang cards deal to this enemy.
+Hang	m:PowerCmd.Apply#1	Edited	Deal 10 damage. / [green]2.25×[/green] the damage ALL Hang cards deal to this enemy.
+HappyFlower	Energy	Placeholder	Every [blue]3[/blue] {Turns:plural:turn|turns}, gain {Energy:energyIcons()}.
+HappyFlower	Turns	Placeholder	Every [blue][green]2[/green][/blue] {Turns:plural:turn|turns}, gain {Energy:energyIcons()}.
+HarmonicShield	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / Gain [gold]Block[/gold] an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Gain [gold]Block[/gold] 0 {CalculatedBlockGains:plural:time|times})|}
+HarmonicShield	CalculationBase	Calculation	Gain 5 [gold]Block[/gold]. / Gain [gold]Block[/gold] an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Gain [gold]Block[/gold] 0 {CalculatedBlockGains:plural:time|times})|} / [green]Base Block gains: 2[/green]
+HarmonicShield	CalculationExtra	Calculation	Gain 5 [gold]Block[/gold]. / Gain [gold]Block[/gold] an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Gain [gold]Block[/gold] 0 {CalculatedBlockGains:plural:time|times})|} / [green]Block gains per count: 2[/green]
+Haunt	HpLoss	Placeholder	Whenever you play a [gold]Soul[/gold], a random enemy loses [green]8[/green] HP.
+Havoc	c:Havoc.OnPlay:0	Edited	Play [green]the top 2 cards[/green] of your [gold]Draw Pile[/gold] and [gold]Exhaust[/gold] it.
+Haze	PoisonPower	Placeholder	Apply [green]5[/green] [gold]Poison[/gold] and 1 [gold]Weak[/gold] to ALL enemies.
+Haze	WeakPower	Placeholder	Apply 4 [gold]Poison[/gold] and [green]2[/green] [gold]Weak[/gold] to ALL enemies.
+Headbutt	Damage	Placeholder	Deal [green]10[/green] damage. / Put a card from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].
+Headbutt	c:Headbutt.OnPlay:2	Edited	Deal 9 damage. / Put [green]2 cards[/green] from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].
+HeavenlyDrill	Damage	Placeholder	Deal [green]9[/green] damage X times. / Double X if it's 4 or more.
+HeavenlyDrill	Energy	Placeholder	Deal 8 damage X times. / Double X if it's [green]3[/green] or more.
+HeavyShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]17[/green] damage. / [gold]Aim[/gold] affects this card {AimMultiplier:plural:{:diff()} time|{:diff()} times}.
+HeavyShot	AimMultiplier	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal 16 damage. / [gold]Aim[/gold] affects this card {AimMultiplier:plural:{:diff()} time|{:diff()} times}.
+Hegemony	Damage	Placeholder	Deal [green]16[/green] damage. / Next turn, gain {Energy:energyIcons()}.
+Hegemony	Energy	Placeholder	Deal 15 damage. / Next turn, gain {Energy:energyIcons()}.
+HeirloomHammer	Damage	Placeholder	Deal [green]21[/green] damage. / Choose a Colorless card in your [gold]Hand[/gold]. Add a copy of that card into your [gold]Hand[/gold].
+HeirloomHammer	Repeat	Edited	Deal 20 damage. / Choose a Colorless card in your [gold]Hand[/gold]. Add [green]2 copies[/green] of that card into your [gold]Hand[/gold].
+HeirloomHammer	c:HeirloomHammer.OnPlay:2	Edited	Deal 20 damage. / Choose a Colorless card in your [gold]Hand[/gold]. Add [green]2 copies[/green] of that card into your [gold]Hand[/gold].
+HeirloomHammer	g:HeirloomHammer.OnPlay	Edited	Deal 20 damage. / Choose a Colorless card in your [gold]Hand[/gold]. Add [green]2 copies[/green] of that card into your [gold]Hand[/gold].
+HelicalDart	DexterityPower	Placeholder	Whenever you play a [gold]Shiv[/gold], gain [blue][green]2[/green][/blue] [gold]Dexterity[/gold] this turn.
+HelixDrill	Damage	Placeholder	Deal [green]4[/green] damage for each {energyPrefix:energyIcons(1)} spent on other cards this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+HelixDrill	CalculationBase	Calculation	Deal 3 damage for each {energyPrefix:energyIcons(1)} spent on other cards this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+HelixDrill	CalculationExtra	Calculation	Deal 3 damage for each {energyPrefix:energyIcons(1)} spent on other cards this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+HelloWorld	c:HelloWorld.OnPlay:3	Edited	At the start of your turn, add [green]2 random[/green] Common card into your [gold]Hand[/gold].
+Hemokinesis	HpLoss	Placeholder	Lose [green]1[/green] HP. / Deal 15 damage.
+Hemokinesis	Damage	Placeholder	Lose 2 HP. / Deal [green]16[/green] damage.
+Hibernate	Repeat	Placeholder	This turn, your [gold]Frost[/gold] grants ALL allies [gold]Block[/gold]. / Channel [green]3[/green] [gold]Frost[/gold].
+Hibernate	c:Hibernate.OnPlay:1	Line	This turn, your [gold]Frost[/gold] grants ALL allies [gold]Block[/gold]. / Channel 2 [gold]Frost[/gold]. / [green]Hibernate: For the next 2 turns, your [gold]Frost[/gold] grants ALL allies [gold]Block[/gold].[/green]
+HiddenCache	Stars	Placeholder	Gain {Stars:starIcons()}. / Next turn, gain {StarNextTurnPower:starIcons()}.
+HiddenCache	StarNextTurnPower	Placeholder	Gain {Stars:starIcons()}. / Next turn, gain {StarNextTurnPower:starIcons()}.
+HiddenDaggers	Cards	Placeholder	Discard [green]1[/green] {Cards:plural:card|cards}. / Add 2 [gold]{Cards:plural:{IfUpgraded:show:Shiv+|Shiv}|{IfUpgraded:show:Shivs+|Shivs}}[/gold] into your [gold]Hand[/gold].
+HiddenDaggers	Shivs	Placeholder	Discard 2 {Cards:plural:card|cards}. / Add [green]3[/green] [gold]{Cards:plural:{IfUpgraded:show:Shiv+|Shiv}|{IfUpgraded:show:Shivs+|Shivs}}[/gold] into your [gold]Hand[/gold].
+HiddenGem	Replay	Placeholder	A random card without [gold]Replay[/gold] in your [gold]Draw Pile[/gold] gains [gold]Replay[/gold] [green]3[/green].
+HiddenRoots	HiddenRootsPower	Placeholder	At the start of your turn, gain [green]4[/green] [gold]Stretch[/gold].
+HighFive	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]12[/green] damage / and applies 2 [gold]Vulnerable[/gold] / to ALL enemies.
+HighFive	VulnerablePower	Placeholder	[gold]Osty[/gold] deals 11 damage / and applies [green]3[/green] [gold]Vulnerable[/gold] / to ALL enemies.
+HistoryCourse	a:HistoryCourse	Edited	At the start of your turn, play [green]2 copies[/green] of your last played Attack.
+HobblingShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]13[/green] damage and apply 1 [gold]Weak[/gold] and [gold]Vulnerable[/gold].
+HobblingShot	Power	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal 12 damage and apply [green]2[/green] [gold]Weak[/gold] and [gold]Vulnerable[/gold].
+Hologram	Block	Placeholder	Gain [green]4[/green] [gold]Block[/gold]. / Put a card from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+Hologram	c:Hologram.OnPlay:3	Edited	Gain 3 [gold]Block[/gold]. / Put [green]2 cards[/green] from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+Honing	HoningPower	Line	[gold]Arrows[/gold] deal double damage. / [green]Honing: [gold]Arrows[/gold] deal 105% additional damage.[/green]
+HornCleat	Block	Placeholder	At the start of your [blue]2nd[/blue] turn, gain [blue][green]15[/green][/blue] [gold]Block[/gold].
+HornCleat	c:HornCleat.AfterBlockCleared:0	Edited	At the start of your [blue][green]1st[/green][/blue] turn, gain [blue]14[/blue] [gold]Block[/gold].
+Hotfix	FocusPower	Placeholder	Gain [green]3[/green] [gold]Focus[/gold] this turn.
+HowlFromBeyond	Damage	Placeholder	Deal [green]19[/green] damage to ALL enemies. / At the end of your turn, if this is in your [gold]Exhaust Pile[/gold], play it.
+HowlFromBeyond	a:HowlFromBeyond	Line	Deal 18 damage to ALL enemies. / At the end of your turn, if this is in your [gold]Exhaust Pile[/gold], play it. / [green]Cards played this way are played 2 times[/green]
+HuddleUp	Cards	Placeholder	ALL players draw [green]3[/green] cards.
+Hyperbeam	Damage	Placeholder	Deal [green]25[/green] damage to ALL enemies. / Lose 3 [gold]Focus[/gold] this turn.
+Hyperbeam	FocusPower	Placeholder	Deal 24 damage to ALL enemies. / Lose [green]4[/green] [gold]Focus[/gold] this turn.
+IAmInvincible	Block	Placeholder	Gain [green]11[/green] [gold]Block[/gold]. / At the end of your turn, if this is on top of your [gold]Draw Pile[/gold], play it.
+IAmInvincible	c:IAmInvincible.AfterAutoPostPlayPhaseEntered:1	Line	Gain 10 [gold]Block[/gold]. / At the end of your turn, if this is on top of your [gold]Draw Pile[/gold], play it. / [green]Times +1[/green]
+IceLance	Damage	Placeholder	Deal [green]20[/green] damage. / [gold]Channel[/gold] 3 [gold]Frost[/gold].
+IceLance	Repeat	Placeholder	Deal 19 damage. / [gold]Channel[/gold] [green]4[/green] [gold]Frost[/gold].
+Ignition	o:Ignition	Line	Another player [gold]Channels[/gold] [gold]Plasma[/gold]. / [green]Orbs channeled +1[/green]
+Imbued	a:Imbued	Line	This card is played automatically at the start of each combat. / [green]Cards played this way are played 2 times[/green]
+ImitationLearning	ImitationLearningPower	Placeholder	Choose another player. / The next [green]3[/green] times they play a Power, you play a copy of it.
+Impatience	Cards	Placeholder	If you have no Attacks in your [gold]Hand[/gold], draw [green]3[/green] cards.
+Impervious	Block	Placeholder	Gain [green]31[/green] [gold]Block[/gold].
+Infection	Damage	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], take [green]2[/green] damage.
+InfernalBlade	g:InfernalBlade.OnPlay	Edited	Add [green]2 random[/green] Attack into your [gold]Hand[/gold]. It's free to play this turn.
+Inferno	InfernoPower	Placeholder	At the start of your turn, lose 1 HP. / Whenever you lose HP on your turn, deal [green]7[/green] damage to ALL enemies.
+Inferno	h:Inferno	Edited	At the start of your turn, lose [green]0[/green] HP. / Whenever you lose HP on your turn, deal 6 damage to ALL enemies.
+InfiniteBlades	c:InfiniteBlades.OnPlay:3	Edited	At the start of your turn, add [green]2[/green] [gold]Shiv[/gold] into your [gold]Hand[/gold].
+Inflame	StrengthPower	Placeholder	Gain [green]3[/green] [gold]Strength[/gold].
+InfusedCore	Lightning	Placeholder	At the start of each combat, [gold]Channel[/gold] [blue][green]4[/green][/blue] [gold]Lightning[/gold]. [gold]Lightning[/gold] deals [blue]1[/blue] additional damage.
+InfusedCore	ExtraDamage	Placeholder	At the start of each combat, [gold]Channel[/gold] [blue]3[/blue] [gold]Lightning[/gold]. [gold]Lightning[/gold] deals [blue][green]2[/green][/blue] additional damage.
+Inky	WeakPower	Placeholder	This card applies [blue][green]2[/green][/blue] [gold]Weak[/gold].
+Intercept	Block	Placeholder	Gain [green]10[/green] [gold]Block[/gold]. / Redirect all incoming attacks that would be dealt to another player this turn to you.
+IntimidatingHelmet	Block	Placeholder	Whenever you play a card that costs {Energy:energyIcons()} or more, gain [blue][green]5[/green][/blue] [gold]Block[/gold].
+IntimidatingHelmet	Energy	Placeholder	Whenever you play a card that costs {Energy:energyIcons()} or more, gain [blue]4[/blue] [gold]Block[/gold].
+Invoke	Summon	Placeholder	Next turn, [gold]Summon[/gold] [green]3[/green] and gain {Energy:energyIcons()}.
+Invoke	Energy	Placeholder	Next turn, [gold]Summon[/gold] 2 and gain {Energy:energyIcons()}.
+IronClub	Cards	Placeholder	Every [blue][green]3[/green][/blue] {Cards:plural:card|cards} you play, draw [blue]1[/blue] card.
+IronClub	c:IronClub.AfterCardPlayed:1	Edited	Every [blue]4[/blue] {Cards:plural:card|cards} you play, draw [blue][green]2[/green][/blue] card.
+IronWave	Damage	Placeholder	Gain 5 [gold]Block[/gold]. / Deal [green]6[/green] damage.
+IronWave	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / Deal 5 damage.
+Iteration	IterationPower	Placeholder	The first time you draw a Status each turn, draw [green]3[/green] {IterationPower:plural:card|cards}.
+IvoryTile	Energy	Placeholder	Whenever you play a card that costs {EnergyThreshold:energyIcons()} or more, gain {Energy:energyIcons()}.
+IvoryTile	EnergyThreshold	Placeholder	Whenever you play a card that costs {EnergyThreshold:energyIcons()} or more, gain {Energy:energyIcons()}.
+JackOfAllTrades	Cards	Placeholder	Add [green]2[/green] random Colorless {Cards:plural:card|cards} into your [gold]Hand[/gold].
+Jackpot	Damage	Placeholder	Deal [green]26[/green] damage. / Add 3 random{IfUpgraded:show: [gold]Upgraded[/gold]} 0{energyPrefix:energyIcons(1)} {Cards:plural:card|cards} into your [gold]Hand[/gold].
+Jackpot	Cards	Placeholder	Deal 25 damage. / Add [green]4[/green] random{IfUpgraded:show: [gold]Upgraded[/gold]} 0{energyPrefix:energyIcons(1)} {Cards:plural:card|cards} into your [gold]Hand[/gold].
+Jest	Block	Placeholder	Gain [green]16[/green] [gold]Block[/gold]. / Add 1 [gold]Sadness[/gold] into your [gold]Hand[/gold].
+Jest	Cards	Placeholder	Gain 15 [gold]Block[/gold]. / Add [green]0[/green] [gold]Sadness[/gold] into your [gold]Hand[/gold].
+JossPaper	ExhaustAmount	Placeholder	Every [blue][green]4[/green][/blue] times you [gold]Exhaust[/gold] a card, draw [blue]1[/blue] {Cards:plural:card|cards}.
+Joy	Energy	Placeholder	Gain {Energy:energyIcons()}. / Draw 1 {Cards:plural:card|cards}.
+Joy	Cards	Placeholder	Gain {Energy:energyIcons()}. / Draw [green]2[/green] {Cards:plural:card|cards}.
+Judgement	Threshold	Placeholder	If the enemy has [green]31[/green] or less HP, set their HP to 0.
+Juggernaut	JuggernautPower	Placeholder	Whenever you gain [gold]Block[/gold], deal [green]7[/green] damage to a random enemy.
+Juggling	c:Juggling.OnPlay:3	Edited	Add [green]2 copies[/green] of the third [gold]Attack[/gold] you play each turn into your [gold]Hand[/gold].
+Juggling	c:JugglingPower.BeforeCardPlayed:2	Edited	Add a copy of the [green]#2[/green] [gold]Attack[/gold] you play each turn into your [gold]Hand[/gold].
+Justice	Damage	Placeholder	Deal [green]31[/green] damage.
+KiChant	Cards	Placeholder	Look at the top [green]4[/green] cards of your [gold]Draw Pile[/gold]. Choose 1 to add to your [gold]Hand[/gold] and discard the rest.
+KiChant	c:KiChant.OnPlay:14	Edited	Look at the top 3 cards of your [gold]Draw Pile[/gold]. Choose [green]2[/green] to add to your [gold]Hand[/gold] and discard the rest.
+KiHop	Damage	Placeholder	Deal [green]8[/green] damage. / If the enemy is [gold]Impaled[/gold], draw 2 {Cards:plural:card|cards}.
+KiHop	Cards	Placeholder	Deal 7 damage. / If the enemy is [gold]Impaled[/gold], draw [green]3[/green] {Cards:plural:card|cards}.
+KiRest	Energy	Placeholder	Next turn, gain {Energy:energyIcons()}. / If you have a “Wah” or “Cho” [gold]Melody[/gold], [gold]Retain[/gold] your [gold]Hand[/gold] this turn.
+KiRest	c:KiRest.OnPlay:8	Line	Next turn, gain {Energy:energyIcons()}. / If you have a “Wah” or “Cho” [gold]Melody[/gold], [gold]Retain[/gold] your [gold]Hand[/gold] this turn. / [green]Retain Hand: [gold]Retain[/gold] your [gold]Hand[/gold] for the next 2 turns.[/green]
+KiVerse	KiVersePower	Placeholder	The next{KiVersePower:plural:| {:diff()}} “Wah” or “Cho” {KiVersePower:plural:card|cards} you play {KiVersePower:plural:is|are} played an additional time.
+KiWhip	Damage	Placeholder	Deal [green]6[/green] damage. / Next turn, gain {Energy:energyIcons()}.
+KiWhip	Energy	Placeholder	Deal 5 damage. / Next turn, gain {Energy:energyIcons()}.
+Kifuda	c:Kifuda.AfterObtained:3	Edited	Upon pickup, [gold]Enchant[/gold] up to [blue][green]4[/green][/blue] {Cards:plural:card|cards} with [purple]Adroit[/purple].
+Kifuda	c:Kifuda.AfterObtained:6	Line	Upon pickup, [gold]Enchant[/gold] up to [blue]3[/blue] {Cards:plural:card|cards} with [purple]Adroit[/purple]. / [green]Enchantment amount +1[/green]
+KinglyKick	Damage	Placeholder	Deal [green]28[/green] damage. / Whenever you draw this card, reduce its cost by 1.
+KinglyKick	e:KinglyKick	Edited	Deal 27 damage. / Whenever you draw this card, reduce its cost by [green]2[/green].
+KinglyPunch	Damage	Placeholder	Deal [green]9[/green] damage. / Whenever you draw this card, increase its damage by 4 this combat.
+KinglyPunch	Increase	Placeholder	Deal 8 damage. / Whenever you draw this card, increase its damage by [green]5[/green] this combat.
+KnifeTrap	a:KnifeTrap	Line	{IfUpgraded:show:[gold]Upgrade[/gold] and play|Play} every [gold]Shiv[/gold] in your [gold]Exhaust Pile[/gold] on the enemy.{InCombat: / (Plays 0 [gold]{CalculatedShivs:plural:Shiv|Shivs}[/gold])|} / [green]Cards played this way are played 2 times[/green]
+Knockdown	Damage	Placeholder	Deal [green]11[/green] damage. / The enemy takes {IfUpgraded:show:triple|double} damage from other players this turn.
+Knockdown	KnockdownPower	Line	Deal 10 damage. / The enemy takes {IfUpgraded:show:triple|double} damage from other players this turn. / [green]Knockdown: Other allies deal 3 times more damage to this enemy this turn.[/green]
+KnockoutBlow	Damage	Placeholder	Deal [green]31[/green] damage. / If this kills an enemy, gain / {Stars:starIcons()}.
+KnockoutBlow	Stars	Placeholder	Deal 30 damage. / If this kills an enemy, gain / {Stars:starIcons()}.
+KnowThyPlace	WeakPower	Placeholder	Apply [green]2[/green] [gold]Weak[/gold]. / Apply 1 [gold]Vulnerable[/gold].
+KnowThyPlace	VulnerablePower	Placeholder	Apply 1 [gold]Weak[/gold]. / Apply [green]2[/green] [gold]Vulnerable[/gold].
+Kunai	Cards	Placeholder	Every time you play [blue][green]2[/green][/blue] Attacks in a single turn, gain [blue]1[/blue] [gold]Dexterity[/gold].
+Kunai	DexterityPower	Placeholder	Every time you play [blue]3[/blue] Attacks in a single turn, gain [blue][green]2[/green][/blue] [gold]Dexterity[/gold].
+Kusarigama	Cards	Placeholder	Every time you play [blue][green]2[/green][/blue] {Cards:plural:Attack|Attacks} in a single turn, deal [blue]6[/blue] damage to a random enemy.
+Kusarigama	Damage	Placeholder	Every time you play [blue]3[/blue] {Cards:plural:Attack|Attacks} in a single turn, deal [blue][green]7[/green][/blue] damage to a random enemy.
+Lantern	Energy	Placeholder	Start each combat with an additional {Energy:energyIcons()}.
+Largesse	g:Largesse.OnPlay	Edited	Another player adds [green]2[/green] random{IfUpgraded:show: [gold]Upgraded[/gold]} Colorless card to their [gold]Hand[/gold].
+LavaRock	Relics	Placeholder	The [gold]Act[/gold] [blue]1[/blue] Boss drops [blue][green]3[/green][/blue] [gold]Relics[/gold].
+LeadingStrike	Shivs	Placeholder	Deal 3 damage. / Add [green]3[/green] [gold]{Shivs:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold].
+LeadingStrike	Damage	Placeholder	Deal [green]4[/green] damage. / Add 2 [gold]{Shivs:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold].
+Leap	Block	Placeholder	Gain [green]10[/green] [gold]Block[/gold].
+LegSweep	Block	Placeholder	Apply 2 [gold]Weak[/gold]. / Gain [green]12[/green] [gold]Block[/gold].
+LegSweep	WeakPower	Placeholder	Apply [green]3[/green] [gold]Weak[/gold]. / Gain 11 [gold]Block[/gold].
+LegionOfBone	Summon	Placeholder	ALL players [gold]Summon[/gold] [green]7[/green].
+Lethality	LethalityPower	Placeholder	The first Attack each turn deals [green]52[/green]% additional damage.
+LetterOpener	Cards	Placeholder	Every time you play [blue][green]2[/green][/blue] {Cards:plural:Skill|Skills} in a single turn, deal [blue]5[/blue] damage to ALL enemies.
+LetterOpener	Damage	Placeholder	Every time you play [blue]3[/blue] {Cards:plural:Skill|Skills} in a single turn, deal [blue][green]6[/green][/blue] damage to ALL enemies.
+Lift	Block	Placeholder	Give another player [green]12[/green] [gold]Block[/gold].
+LightningRod	Block	Placeholder	Gain [green]5[/green] [gold]Block[/gold]. / At the start of the next {LightningRodPower:plural:turn|{:diff()} turns}, [gold]Channel[/gold] 1 [gold]Lightning[/gold].
+LightningRod	LightningRodPower	Placeholder	Gain 4 [gold]Block[/gold]. / At the start of the next {LightningRodPower:plural:turn|{:diff()} turns}, [gold]Channel[/gold] 1 [gold]Lightning[/gold].
+LightningRod	o:LightningRod	Edited	Gain 4 [gold]Block[/gold]. / At the start of the next {LightningRodPower:plural:turn|{:diff()} turns}, [gold]Channel[/gold] [green]2[/green] [gold]Lightning[/gold].
+LizardTail	Heal	Placeholder	When your HP would be reduced to [blue]0[/blue], heal to [green][green]52[/green]%[/green] of your Max HP instead (works once).
+LockedIn	c:LockedIn.OnPlay:1	Edited	Put [green]2 cards[/green] that can [gold]Shoot[/gold] from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold].
+Loop	Loop	Line	At the start of your turn, trigger the passive ability of your rightmost Orb{IfUpgraded:show: 2 times}. / [green]Loop +1[/green]
+LostLute	LostLutePower	Edited	Whenever you gain a [gold]Melody[/gold], play [green]the top 2 cards[/green] of your [gold]Draw Pile[/gold].
+LostWisp	Damage	Placeholder	Whenever you play a Power, deal [blue][green]9[/green][/blue] damage to ALL enemies.
+LuckyFysh	Gold	Placeholder	Whenever you add a card to your [gold]Deck[/gold], gain [blue][green]16[/green][/blue] [gold]Gold[/gold].
+Lullaby	LullabyPower	Placeholder	When you gain every [gold]Melody[/gold], gain [green]17[/green] [gold]Block[/gold].
+Luminesce	Energy	Placeholder	Gain {Energy:energyIcons()}.
+LunarBlast	Damage	Placeholder	Deal [green]5[/green] damage for each Skill already played this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+LunarBlast	CalculationBase	Calculation	Deal 4 damage for each Skill already played this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+LunarBlast	CalculationExtra	Calculation	Deal 4 damage for each Skill already played this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+LunarPastry	Stars	Placeholder	At the end of your turn, gain {Stars:starIcons()}.
+MachineLearning	Cards	Placeholder	At the start of your turn, draw [green]2[/green] additional {Cards:plural:card|cards}.
+MadScience	Damage	Placeholder	{CardType:choose(Attack|Skill|Power):Deal [green]13[/green] damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	Block	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain [green]9[/green] [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	SappingWeak	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply [green]3[/green] [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	SappingVulnerable	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply [green]3[/green] [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	ViolenceHits	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: [green]4[/green] times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	ChokingDamage	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses [green]7[/green] HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	EnergizedEnergy	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	WisdomCards	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw [green]4[/green] cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	ExpertiseStrength	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain [green]3[/green] [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	ExpertiseDexterity	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain [green]3[/green] [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	CuriousReduction	Placeholder	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost [green]2[/green] {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}}
+MadScience	c:MadScience.ExecutePower:12	Line	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}} / [green]Improvement: At the end of combat, [gold]Upgrade[/gold] 2 random cards.[/green]
+MadScience	g:MadScience.ExecuteRider	Line	{CardType:choose(Attack|Skill|Power):Deal 12 damage{Violence: 3 times|}.|Gain 8 [gold]Block[/gold].||???}{HasRider:{Sapping: / Apply 2 [gold]Weak[/gold]. / Apply 2 [gold]Vulnerable[/gold].|}{Choking: / Whenever you play a card this turn, the enemy loses 6 HP.|}{Energized: / Gain {EnergizedEnergy:energyIcons()}.|}{Wisdom: / Draw 3 cards.|}{Chaos: / Add a random card into your [gold]Hand[/gold]. It's free to play this turn.|}{Expertise:Gain 2 [gold]Strength[/gold]. / Gain 2 [gold]Dexterity[/gold].|}{Curious:Powers cost 1 {energyPrefix:energyIcons(1)} less.|}{Improvement:At the end of combat, [gold]Upgrade[/gold] a random card.|}|{CardType:choose(Attack|Skill|Power): / ???| / ???|???|???}} / [green]Cards created +1[/green]
+MakeItSo	Damage	Placeholder	Deal [green]7[/green] damage. / Every 3 {Cards:plural:Skill|Skills} you play in a turn, put this into your [gold]Hand[/gold].
+MakeItSo	Cards	Placeholder	Deal 6 damage. / Every [green]2[/green] {Cards:plural:Skill|Skills} you play in a turn, put this into your [gold]Hand[/gold].
+Mangle	Damage	Placeholder	Deal [green]21[/green] damage. / Enemy loses 10 [gold]Strength[/gold] this turn.
+Mangle	StrengthLoss	Placeholder	Deal 20 damage. / Enemy loses [green]11[/green] [gold]Strength[/gold] this turn.
+ManifestAuthority	Block	Placeholder	Gain [green]8[/green] [gold]Block[/gold]. / Add 1 random{IfUpgraded:show: [gold]Upgraded[/gold]} Colorless card into your [gold]Hand[/gold].
+ManifestAuthority	g:ManifestAuthority.OnPlay	Edited	Gain 7 [gold]Block[/gold]. / Add [green]2[/green] random{IfUpgraded:show: [gold]Upgraded[/gold]} Colorless card into your [gold]Hand[/gold].
+MasterOfStrategy	Cards	Placeholder	Draw [green]4[/green] cards.
+Maul	Damage	Placeholder	Deal [green]6[/green] damage {HitCount:choose(2):twice|2 times}. / Increase the damage of ALL Maul cards by 2 this combat.
+Maul	HitCount	Placeholder	Deal 5 damage {HitCount:choose(2):twice|[green]3[/green] times}. / Increase the damage of ALL Maul cards by 2 this combat.
+Maul	Increase	Placeholder	Deal 5 damage {HitCount:choose(2):twice|2 times}. / Increase the damage of ALL Maul cards by [green]3[/green] this combat.
+MawBank	Gold	Placeholder	Whenever you climb a floor, gain [blue][green]13[/green][/blue] [gold]Gold[/gold]. No longer works when you spend any [gold]Gold[/gold] at the shop.
+Mayhem	c:Mayhem.OnPlay:0	Edited	At the start of your turn, play [green]the top 2 cards[/green] of your [gold]Draw Pile[/gold].
+MealTicket	Heal	Placeholder	Whenever you enter a shop room, heal [green][green]16[/green][/green] HP.
+MeatOnTheBone	HpThreshold	Placeholder	If your HP is at or below [blue][green]52[/green]%[/blue] at the end of combat, heal [green]12[/green] HP.
+MeatOnTheBone	Heal	Placeholder	If your HP is at or below [blue]50%[/blue] at the end of combat, heal [green][green]13[/green][/green] HP.
+Melancholy	Block	Placeholder	Gain [green]14[/green] [gold]Block[/gold]. / Reduce this card's cost by {Energy:energyIcons()} whenever ANYONE dies.
+Melancholy	Energy	Placeholder	Gain 13 [gold]Block[/gold]. / Reduce this card's cost by {Energy:energyIcons()} whenever ANYONE dies.
+Melancholy	e:Melancholy	Line	Gain 13 [gold]Block[/gold]. / Reduce this card's cost by {Energy:energyIcons()} whenever ANYONE dies. / [green]Cost reduction per trigger +1[/green]
+MelodicShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]13[/green] damage. / Hits an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+MelodicShot	CalculationBase	Calculation	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal 12 damage. / Hits an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 2[/green]
+MelodicShot	CalculationExtra	Calculation	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal 12 damage. / Hits an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+MembershipCard	Discount	Placeholder	[blue][green]48[/green]%[/blue] discount on all products!
+MementoMori	Damage	Placeholder	Deal [green]20[/green] damage to the enemy with the lowest HP.
+MercuryHourglass	Damage	Placeholder	At the start of your turn, deal [blue][green]4[/green][/blue] damage to ALL enemies.
+Metamorphosis	Cards	Placeholder	Add [green]4[/green] random Attacks into your [gold]Draw Pile[/gold]. They're free to play this combat.
+MeteorShower	Damage	Placeholder	Deal [green]15[/green] damage to ALL enemies. / Apply 2 [gold]Weak[/gold] and [gold]Vulnerable[/gold] to ALL enemies.
+MeteorShower	VulnerablePower	Line	Deal 14 damage to ALL enemies. / Apply 2 [gold]Weak[/gold] and [gold]Vulnerable[/gold] to ALL enemies. / [green]Vulnerable +1[/green]
+MeteorShower	WeakPower	Placeholder	Deal 14 damage to ALL enemies. / Apply [green]3[/green] [gold]Weak[/gold] and [gold]Vulnerable[/gold] to ALL enemies.
+MeteorStrike	Damage	Placeholder	Deal [green]25[/green] damage. / [gold]Channel[/gold] 3 [gold]Plasma[/gold].
+MeteorStrike	c:MeteorStrike.OnPlay:9	Edited	Deal 24 damage. / [gold]Channel[/gold] [green]4[/green] [gold]Plasma[/gold].
+Metronome	Damage	Placeholder	The first time you [gold]Channel[/gold] [blue]7[/blue] [gold]Orbs[/gold] each combat, deal [blue][green]31[/green][/blue] damage to ALL enemies.
+Metronome	OrbCount	Placeholder	The first time you [gold]Channel[/gold] [blue][green]6[/green][/blue] [gold]Orbs[/gold] each combat, deal [blue]30[/blue] damage to ALL enemies.
+Midnight	Damage	Placeholder	Deal [green]63[/green] damage. / Costs 1 less {energyPrefix:energyIcons(1)} for each card [gold]Exhausted[/gold] this combat by ANYONE.
+Midnight	e:Midnight	Edited	Deal 60 damage. / Costs [green]2[/green] less {energyPrefix:energyIcons(1)} for each card [gold]Exhausted[/gold] this combat by ANYONE.
+MightyShield	Block	Placeholder	Gain [green]21[/green] [gold]Block[/gold]. / Add 3 [gold]Dazed[/gold] into your [gold]Draw Pile[/gold].
+MightyShield	Cards	Placeholder	Gain 20 [gold]Block[/gold]. / Add [green]4[/green] [gold]Dazed[/gold] into your [gold]Draw Pile[/gold].
+MightyShield	g:MightyShield.OnPlay	Line	Gain 20 [gold]Block[/gold]. / Add 3 [gold]Dazed[/gold] into your [gold]Draw Pile[/gold]. / [green]Statuses added −1[/green]
+MightyWeapon	Damage	Placeholder	Deal [green]26[/green] damage to ALL enemies. / Add 2 [gold]Dazed[/gold] into your [gold]Draw Pile[/gold].
+MightyWeapon	Cards	Placeholder	Deal 25 damage to ALL enemies. / Add [green]3[/green] [gold]Dazed[/gold] into your [gold]Draw Pile[/gold].
+MightyWeapon	g:MightyWeapon.OnPlay	Line	Deal 25 damage to ALL enemies. / Add 2 [gold]Dazed[/gold] into your [gold]Draw Pile[/gold]. / [green]Statuses added −1[/green]
+MightyWings	DamageThreshold	Placeholder	Whenever you deal [blue][green]29[/green][/blue] or more attack damage in a single hit, gain [blue]2[/blue] [gold]Strength[/gold].
+MightyWings	StrengthPower	Placeholder	Whenever you deal [blue]30[/blue] or more attack damage in a single hit, gain [blue][green]3[/green][/blue] [gold]Strength[/gold].
+Mimic	CalculationBase	Calculation	Gain [gold]Block[/gold] equal to the [gold]Block[/gold] on another player. / [green]Base Block: 1[/green]
+Mimic	CalculationExtra	Calculation	Gain [gold]Block[/gold] equal to the [gold]Block[/gold] on another player. / [green]Block per count: 2[/green]
+MindBlast	CalculationBase	Calculation	Deal damage equal to the number of cards in your [gold]Draw Pile[/gold].{InCombat: / (Deals 0 damage)|} / [green]Base Damage: 1[/green]
+MindBlast	ExtraDamage	Edited	Deal damage [green]equal to 200% of[/green] the number of cards in your [gold]Draw Pile[/gold].{InCombat: / (Deals 0 damage)|}
+MindRot	MindRotPower	Placeholder	Draw [green]0[/green] fewer {MindRotPower:plural:card|cards} each turn.
+MiniRegent	StrengthPower	Placeholder	The first time you spend {singleStarIcon} each turn, gain [blue][green]2[/green][/blue] [gold]Strength[/gold].
+MiniatureCannon	ExtraDamage	Placeholder	[gold]Upgraded[/gold] Attacks deal [blue][green]4[/green][/blue] additional damage.
+MinionDiveBomb	Damage	Placeholder	Deal [green]12[/green] damage.
+MinionSacrifice	Block	Placeholder	Gain [green]8[/green] [gold]Block[/gold].
+MinionStrike	Damage	Placeholder	Deal [green]7[/green] damage. / Draw 1 {Cards:plural:card|cards}.
+MinionStrike	Cards	Placeholder	Deal 6 damage. / Draw [green]2[/green] {Cards:plural:card|cards}.
+Mirage	CalculationBase	Calculation	Gain [gold]Block[/gold] equal to [gold]Poison[/gold] on ALL enemies.{InCombat: / (Gains 0 [gold]Block[/gold])|} / [green]Base Block: 1[/green]
+Mirage	CalculationExtra	Calculation	Gain [gold]Block[/gold] equal to [gold]Poison[/gold] on ALL enemies.{InCombat: / (Gains 0 [gold]Block[/gold])|} / [green]Block per count: 2[/green]
+Misery	Damage	Placeholder	Deal [green]8[/green] damage. / Apply any debuffs on the enemy to ALL other enemies.
+Misery	m:PowerCmd.Apply#1	Edited	Deal 7 damage. / Apply [green]125% of any debuffs[/green] on the enemy to ALL other enemies.
+Modded	Repeat	Placeholder	Gain [green]2[/green] Orb {Repeat:plural:Slot|Slots}. / Draw 1 {Cards:plural:card|cards}. Increase this card's cost by 1.
+Modded	Cards	Placeholder	Gain 1 Orb {Repeat:plural:Slot|Slots}. / Draw [green]2[/green] {Cards:plural:card|cards}. Increase this card's cost by 1.
+Modded	e:Modded	Edited	Gain 1 Orb {Repeat:plural:Slot|Slots}. / Draw 1 {Cards:plural:card|cards}. Increase this card's cost by [green]0[/green].
+MoltenFist	Damage	Placeholder	Deal [green]11[/green] damage. / Double the enemy's [gold]Vulnerable[/gold].
+MoltenFist	m:PowerCmd.Apply#1	Edited	Deal 10 damage. / [green]2.25×[/green] the enemy's [gold]Vulnerable[/gold].
+MomentumStrike	Damage	Placeholder	Deal [green]12[/green] damage. / Reduce this card's cost to 0 {energyPrefix:energyIcons(1)}.
+MonarchsGaze	StrengthLoss	Placeholder	Whenever you attack an enemy, it loses [green]2[/green] [gold]Strength[/gold] this turn.
+Monologue	Power	Placeholder	Whenever you play a card this turn, gain [green]2[/green] [gold]Strength[/gold] this turn.
+Motif	MotifPower	Placeholder	Whenever you gain a [gold]Melody[/gold], draw [green]2[/green] {MotifPower:plural:card|cards}.
+MourningBlow	Damage	Placeholder	Deal [green]11[/green] damage. / Transform this into [gold]Sadness[/gold] and return it to your [gold]Hand[/gold].
+Murder	CalculationBase	Calculation	Deal 0 damage. / Deals 1 additional damage for each card drawn this combat. / [green]Base Damage: 2[/green]
+Murder	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]2[/green] additional damage for each card drawn this combat.
+MusicBox	g:MusicBox.AfterCardPlayed	Line	Create an [gold]Ethereal[/gold] copy of the first Attack you play each turn. / [green]Cards created +1[/green]
+MyShinies	Damage	Placeholder	Deal [green]3[/green] damage. Hits an additional time for every 25 [gold]Gold[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+MyShinies	CalculationBase	Calculation	Deal 2 damage. Hits an additional time for every 25 [gold]Gold[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 2[/green]
+MyShinies	Gold	Placeholder	Deal 2 damage. Hits an additional time for every [green]24[/green] [gold]Gold[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+MyShinies	CalculationExtra	Calculation	Deal 2 damage. Hits an additional time for every 25 [gold]Gold[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+MysticLighter	Damage	Placeholder	[gold]Enchanted[/gold] Attacks deal [blue][green]10[/green][/blue] additional damage.
+MythicForm	c:MythicForm.OnPlay:3	Edited	At the start of your turn, add [green]2 random[/green] [gold]Tarot[/gold] card into your [gold]Hand[/gold].
+Nail	Damage	Placeholder	If the enemy is [gold]Impaled[/gold], deal [green]26[/green] damage and apply 2 [gold]Weak[/gold] and [gold]Vulnerable[/gold].
+Nail	Power	Placeholder	If the enemy is [gold]Impaled[/gold], deal 25 damage and apply [green]3[/green] [gold]Weak[/gold] and [gold]Vulnerable[/gold].
+NecroMastery	Summon	Placeholder	[gold]Summon[/gold] [green]6[/green]. / Whenever [gold]Osty[/gold] loses HP, / ALL enemies lose that much HP as well.
+NecroMastery	c:NecroMastery.OnPlay:4	Line	[gold]Summon[/gold] 5. / Whenever [gold]Osty[/gold] loses HP, / ALL enemies lose that much HP as well. / [green]Necro Mastery: Whenever [gold]Osty[/gold] loses HP, ALL enemies lose 2 times that much HP as well.[/green]
+NegativePulse	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / Apply 7 [gold]Doom[/gold] to ALL enemies.
+NegativePulse	DoomPower	Placeholder	Gain 5 [gold]Block[/gold]. / Apply [green]8[/green] [gold]Doom[/gold] to ALL enemies.
+NeowsFury	Damage	Placeholder	Deal [green]11[/green] damage. / Put up to 2 {Cards:plural:card|cards} from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+NeowsFury	Cards	Placeholder	Deal 10 damage. / Put up to [green]3[/green] {Cards:plural:card|cards} from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+Neurosurge	NeurosurgePower	Placeholder	Gain {Energy:energyIcons()}. / Draw 2 {Cards:plural:card|cards}. / At the start of your turn, apply [green]2[/green] [gold]Doom[/gold] to yourself.
+Neurosurge	Energy	Placeholder	Gain {Energy:energyIcons()}. / Draw 2 {Cards:plural:card|cards}. / At the start of your turn, apply 3 [gold]Doom[/gold] to yourself.
+Neurosurge	Cards	Placeholder	Gain {Energy:energyIcons()}. / Draw [green]3[/green] {Cards:plural:card|cards}. / At the start of your turn, apply 3 [gold]Doom[/gold] to yourself.
+Neutralize	Damage	Placeholder	Deal [green]4[/green] damage. / Apply 1 [gold]Weak[/gold].
+Neutralize	WeakPower	Placeholder	Deal 3 damage. / Apply [green]2[/green] [gold]Weak[/gold].
+NeutronAegis	PlatingPower	Placeholder	Gain [green]9[/green] [gold]Plating[/gold].
+Nightmare	c:Nightmare.OnPlay:0	Edited	Choose [green]2 cards[/green]. / Next turn, add 3 copies of that card into your [gold]Hand[/gold].
+Nightmare	c:Nightmare.OnPlay:18	Edited	Choose a card. / Next turn, add [green]4[/green] copies of that card into your [gold]Hand[/gold].
+NinjaScroll	Shivs	Placeholder	At the start of each combat, add [blue][green]4[/green][/blue] [gold]{Shivs:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold].
+NoEscape	DoomThreshold	Placeholder	Apply 10 [gold]Doom[/gold], plus an additional 5 [gold]Doom[/gold] for every [green]9[/green] [gold]Doom[/gold] already on this enemy.{IsTargeting: / (Apply 0 [gold]Doom[/gold])|}
+NoEscape	CalculationBase	Placeholder	Apply [green]11[/green] [gold]Doom[/gold], plus an additional 5 [gold]Doom[/gold] for every 10 [gold]Doom[/gold] already on this enemy.{IsTargeting: / (Apply 0 [gold]Doom[/gold])|}
+NoEscape	CalculationExtra	Placeholder	Apply 10 [gold]Doom[/gold], plus an additional [green]6[/green] [gold]Doom[/gold] for every 10 [gold]Doom[/gold] already on this enemy.{IsTargeting: / (Apply 0 [gold]Doom[/gold])|}
+Nock	AimPower	Placeholder	Gain [green]6[/green] [gold]Aim[/gold].
+Normality	c:Normality.get_ShouldPreventCardPlay:0	Edited	You cannot play more than [green]4[/green] cards this turn.{InCombat: / ({CalculatedCards:plural:{} card|{} cards} left)|}
+Nostalgia	c:Nostalgia.OnPlay:0	Line	The first Attack or Skill you play each turn is placed on top of your [gold]Draw Pile[/gold]. / [green]Nostalgia: The first 2 Attacks or Skills you play each turn are placed on top of your [gold]Draw Pile[/gold].[/green]
+NotYet	Heal	Placeholder	Heal [green]11[/green] HP.
+NoxiousFumes	PoisonPerTurn	Placeholder	At the start of your turn, apply [green]3[/green] [gold]Poison[/gold] to ALL enemies.
+Null	Damage	Placeholder	Deal [green]11[/green] damage. / Apply 1 [gold]Weak[/gold]. / [gold]Channel[/gold] 1 [gold]Dark[/gold].
+Null	WeakPower	Placeholder	Deal 10 damage. / Apply [green]2[/green] [gold]Weak[/gold]. / [gold]Channel[/gold] 1 [gold]Dark[/gold].
+Null	o:Null	Edited	Deal 10 damage. / Apply 1 [gold]Weak[/gold]. / [gold]Channel[/gold] [green]2[/green] [gold]Dark[/gold].
+Nunchaku	Cards	Placeholder	Every time you play [blue][green]9[/green][/blue] Attacks, gain {Energy:energyIcons()}.
+Nunchaku	Energy	Placeholder	Every time you play [blue]10[/blue] Attacks, gain {Energy:energyIcons()}.
+NutritiousSoup	c:NutritiousSoup.AfterObtained:3	Line	Upon pickup, [gold]Enchant[/gold] all [gold]Strikes[/gold] in your [gold]Deck[/gold] with [purple]Tezcatara's Ember[/purple]. / [green]Enchantment amount +1[/green]
+Oblivion	DoomPower	Placeholder	Whenever you play a card this turn, apply [green]4[/green] [gold]Doom[/gold] to the enemy.
+ObsidianVice	Damage	Placeholder	At the end of your turn, deal [blue][green]2[/green][/blue] damage to a random enemy for each card in your [gold]Hand[/gold].
+OddlySmoothStone	DexterityPower	Placeholder	Start each combat with [blue][green]2[/green][/blue] [gold]Dexterity[/gold].
+Offering	HpLoss	Placeholder	Lose [green]5[/green] HP. / Gain {Energy:energyIcons()}. / Draw 3 cards.
+Offering	Energy	Placeholder	Lose 6 HP. / Gain {Energy:energyIcons()}. / Draw 3 cards.
+Offering	Cards	Placeholder	Lose 6 HP. / Gain {Energy:energyIcons()}. / Draw [green]4[/green] cards.
+Omnislice	Damage	Placeholder	Deal [green]9[/green] damage. / Damage ALL other enemies equal to the damage dealt.
+Omnislice	m:CreatureCmd.Damage#2	Edited	Deal 8 damage. / Damage ALL other enemies [green]equal to 125% of[/green] the damage dealt.
+OneForAll	OneForAllPower	Placeholder	EVERYONE'S 0 {energyPrefix:energyIcons(1)} Attacks deal [green]4[/green] additional damage.
+OneTwoPunch	Attacks	Placeholder	This turn, your next {Attacks:cond:>1?[green]2[/green] Attacks are|Attack is} played an extra time.
+Optimism	Cards	Placeholder	[gold]Exhaust[/gold] ALL [gold]Sadness[/gold] in your [gold]Hand[/gold]. / Draw [green]2[/green] {Cards:plural:card|cards} for each card [gold]Exhausted[/gold].
+OrangeDough	Cards	Placeholder	At the start of each combat, add [blue][green]3[/green][/blue] random Colorless {Cards:plural:card|cards} into your [gold]Hand[/gold].
+Orbit	Energy	Placeholder	Every {energyPrefix:energyIcons(4)} you spend, / gain {Energy:energyIcons()}.
+Orbit	c:OrbitPower.get_DisplayAmount:1	Line	Every {energyPrefix:energyIcons(4)} you spend, / gain {Energy:energyIcons()}. / [green]Triggers 1 sooner[/green]
+Orichalcum	Block	Placeholder	If you end your turn without [gold]Block[/gold], gain [blue][green]7[/green][/blue] [gold]Block[/gold].
+OrnamentalFan	Cards	Placeholder	Every time you play [blue][green]2[/green][/blue] Attacks in a single turn, gain [blue]4[/blue] [gold]Block[/gold].
+OrnamentalFan	Block	Placeholder	Every time you play [blue]3[/blue] Attacks in a single turn, gain [blue][green]5[/green][/blue] [gold]Block[/gold].
+Outbreak	PoisonPower	Placeholder	Apply [green]10[/green] [gold]Poison[/gold] to ALL enemies. / [gold]Poison[/gold] triggers immediately.
+Outmaneuver	Energy	Placeholder	Next turn, gain {Energy:energyIcons()}.
+Outrage	Damage	Placeholder	Deal [green]10[/green] damage. / Add a copy of this card into EVERYONE'S [gold]Discard Pile[/gold].
+Outrage	g:Outrage.OnPlay	Edited	Deal 9 damage. / Add [green]2 copies[/green] of this card into EVERYONE'S [gold]Discard Pile[/gold].
+Overclock	Cards	Placeholder	Draw [green]3[/green] cards. / Add a [gold]Burn[/gold] into your [gold]Discard Pile[/gold].
+Overclock	g:Overclock.OnPlay	Line	Draw 2 cards. / Add a [gold]Burn[/gold] into your [gold]Discard Pile[/gold]. / [green]Statuses added −1[/green]
+PactsEnd	Damage	Placeholder	If you have 3 or more {Cards:plural:card|cards} in your [gold]Exhaust Pile[/gold], / deal [green]19[/green] damage to ALL enemies.
+PactsEnd	Cards	Placeholder	If you have [green]2[/green] or more {Cards:plural:card|cards} in your [gold]Exhaust Pile[/gold], / deal 18 damage to ALL enemies.
+PaelsBlood	Cards	Placeholder	At the start of your turn, draw [blue][green]2[/green][/blue] additional {Cards:plural:card|cards}.
+PaelsClaw	c:PaelsClaw.AfterObtained:1	Line	Upon pickup, [gold]Enchant[/gold] all [gold]Defends[/gold] with [purple]{EnchantmentName}[/purple]. / [green]Enchantment amount +1[/green]
+PaelsFlesh	Energy	Placeholder	Gain an additional {Energy:energyIcons()} at the start of your [blue]3rd[/blue] turn, and every turn after that.
+PaelsFlesh	c:PaelsFlesh.ModifyMaxEnergy:0	Edited	Gain an additional {Energy:energyIcons()} at the start of your [blue][green]2nd[/green][/blue] turn, and every turn after that.
+PaelsGrowth	c:PaelsGrowth.AfterObtained:0	Edited	Upon pickup, [gold]Enchant[/gold] [green]2 cards[/green] with [purple]{EnchantmentName}[/purple].
+PaelsGrowth	c:PaelsGrowth.AfterObtained:1	Edited	Upon pickup, [gold]Enchant[/gold] [green]2 cards[/green] with [purple]{EnchantmentName}[/purple].
+PaelsGrowth	c:PaelsGrowth.AfterObtained:4	Line	Upon pickup, [gold]Enchant[/gold] a card with [purple]{EnchantmentName}[/purple]. / [green]Enchantment amount +1[/green]
+PaelsHorn	c:PaelsHorn.AfterObtained:7	Edited	Upon pickup, add [blue][green]3[/green][/blue] [gold]Relax[/gold] to your [gold]Deck[/gold].
+PaelsLegion	Turns	Placeholder	Doubles [gold]Block[/gold] gained from a card, then goes to sleep for [blue][green]1[/green][/blue] {Turns:plural:turn|turns}.
+PaelsTears	Energy	Placeholder	If you end your turn with unspent {energyPrefix:energyIcons(1)}, gain an additional {Energy:energyIcons()} next turn.
+PaelsWing	Sacrifices	Placeholder	You may sacrifice card rewards to Pael. Every {Sacrifices:plural:sacrifice|[blue]{}[/blue] sacrifices}, obtain a [gold]Relic[/gold].
+Pagestorm	Cards	Placeholder	Whenever you draw an [gold]Ethereal[/gold] card, draw [green]2[/green] {Cards:plural:card|cards}.
+PaleBlueDot	Cards	Placeholder	If you play 5 or more cards in a turn, draw [green]2[/green] {Cards:plural:card|cards} at the start of your next turn.
+PaleBlueDot	CardPlay	Placeholder	If you play [green]4[/green] or more cards in a turn, draw 1 {Cards:plural:card|cards} at the start of your next turn.
+PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	Line	If you play 5 or more cards in a turn, draw 1 {Cards:plural:card|cards} at the start of your next turn. / [green]Triggers 1 sooner[/green]
+Panache	PanacheDamage	Placeholder	Every time you play 5 cards in a single turn, deal [green]11[/green] damage to ALL enemies.
+Panache	c:PanachePower.AfterSideTurnEnd:0	Edited	Every time you play [green]4[/green] cards in a single turn, deal 10 damage to ALL enemies.
+PanicButton	Block	Placeholder	Gain [green]31[/green] [gold]Block[/gold]. / You cannot gain [gold]Block[/gold] from cards for 2 {Turns:plural:turn|turns}.
+PanicButton	Turns	Placeholder	Gain 30 [gold]Block[/gold]. / You cannot gain [gold]Block[/gold] from cards for [green]1[/green] {Turns:plural:turn|turns}.
+Pantograph	Heal	Placeholder	At the start of each [gold]Boss[/gold] combat, heal [green][green]26[/green][/green] HP.
+PaperKrane	c:PaperKrane.ModifyWeakMultiplier:4	Line	Enemies with [gold]Weak[/gold] deal [blue]40%[/blue] less damage to you rather than [blue]25%[/blue]. / [green]Weak reduction +1%[/green]
+PaperPhrog	c:PaperPhrog.ModifyVulnerableMultiplier:4	Line	Enemies with [gold]Vulnerable[/gold] take [blue]75%[/blue] more damage rather than [blue]50%[/blue]. / [green]Vulnerable bonus +1%[/green]
+Parry	ParryPower	Placeholder	[gold]Sovereign Blade[/gold] now gains [green]11[/green] [gold]Block[/gold].
+ParryingShield	Block	Placeholder	If you end a turn with at least [blue][green]11[/green][/blue] [gold]Block[/gold], deal [blue]6[/blue] damage to a random enemy.
+ParryingShield	Damage	Placeholder	If you end a turn with at least [blue]10[/blue] [gold]Block[/gold], deal [blue][green]7[/green][/blue] damage to a random enemy.
+Parse	Cards	Placeholder	Draw [green]4[/green] cards.
+ParticleWall	Block	Placeholder	Gain [green]10[/green] [gold]Block[/gold]. / Return this card to your [gold]Hand[/gold].
+Patter	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Gain 2 [gold]Vigor[/gold].
+Patter	VigorPower	Placeholder	Gain 8 [gold]Block[/gold]. / Gain [green]3[/green] [gold]Vigor[/gold].
+Peck	Damage	Placeholder	Deal [green]3[/green] damage 3 times.
+Peck	HitCount	Placeholder	Deal 2 damage [green]4[/green] times.
+PenNib	c:PenNib.UpdateDisplay:1	Line	Every [blue]10th[/blue] Attack you play deals double damage. / [green]Triggers 1 sooner[/green]
+Pendulum	Cards	Placeholder	Every [blue]3[/blue] {Turns:plural:turn|turns}, draw [blue][green]2[/green][/blue] {Cards:plural:card|cards}.
+Pendulum	Turns	Placeholder	Every [blue][green]2[/green][/blue] {Turns:plural:turn|turns}, draw [blue]1[/blue] {Cards:plural:card|cards}.
+PerfectedStrike	CalculationBase	Calculation	Deal 0 damage. / Deals 2 additional damage for ALL your cards containing “Strike”. / [green]Base Damage: 7[/green]
+PerfectedStrike	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]3[/green] additional damage for ALL your cards containing “Strike”.
+Permafrost	Block	Placeholder	The first time you play a Power each combat, gain [blue][green]8[/green][/blue] [gold]Block[/gold].
+PhantomBlades	PhantomBladesPower	Placeholder	[gold]Shivs[/gold] gain [gold]Retain[/gold]. / The first [gold]Shiv[/gold] you play each turn deals [green]9[/green] additional damage.
+PhilosophersStone	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. ALL enemies start combat with [blue]1[/blue] [gold]Strength[/gold].
+PhotonCut	Damage	Placeholder	Deal [green]11[/green] damage. / Draw 1 {Cards:plural:card|cards}. / Put 1 card from your [gold]Hand[/gold] on top of your [gold]Draw Pile[/gold].
+PhotonCut	Cards	Placeholder	Deal 10 damage. / Draw [green]2[/green] {Cards:plural:card|cards}. / Put 1 card from your [gold]Hand[/gold] on top of your [gold]Draw Pile[/gold].
+PhotonCut	PutBack	Edited	Deal 10 damage. / Draw 1 {Cards:plural:card|cards}. / Put [green]0[/green] card from your [gold]Hand[/gold] on top of your [gold]Draw Pile[/gold].
+PhylacteryUnbound	StartOfCombat	Placeholder	At the start of each combat, [gold]Summon[/gold] [blue][green]6[/green][/blue]. At the start of your turn, [gold]Summon[/gold] [blue]2[/blue].
+PhylacteryUnbound	StartOfTurn	Placeholder	At the start of each combat, [gold]Summon[/gold] [blue]5[/blue]. At the start of your turn, [gold]Summon[/gold] [blue][green]3[/green][/blue].
+PiercingWail	StrengthLoss	Placeholder	ALL enemies lose [green]7[/green] [gold]Strength[/gold] this turn.
+Pillage	Damage	Placeholder	Deal [green]7[/green] damage. / Draw cards until you draw a non-Attack card.
+PillarOfCreation	Block	Placeholder	Whenever you create a card, gain [green]3[/green] [gold]Block[/gold].
+Pinpoint	Damage	Placeholder	Deal [green]16[/green] damage. / Costs 1 less {energyPrefix:energyIcons(1)} for each Skill played this turn.
+Pinpoint	e:Pinpoint	Edited	Deal 15 damage. / Costs [green]2[/green] less {energyPrefix:energyIcons(1)} for each Skill played this turn.
+Planisphere	Heal	Placeholder	Whenever you enter a [gold]?[/gold] room, heal [green][green]6[/green][/green] HP.
+Plot	Cards	Placeholder	Next turn, ALL players draw [green]3[/green] cards.
+Pocketwatch	Cards	Placeholder	Whenever you play [blue]3[/blue] or fewer {CardThreshold:plural:card|cards} during your turn, draw [blue][green]4[/green][/blue] additional {Cards:plural:card|cards} at the start of your next turn.
+PoisonedStab	Damage	Placeholder	Deal [green]7[/green] damage. / Apply 3 [gold]Poison[/gold].
+PoisonedStab	PoisonPower	Placeholder	Deal 6 damage. / Apply [green]4[/green] [gold]Poison[/gold].
+Poke	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]7[/green] damage.
+PollinousCore	Cards	Placeholder	Every [blue]4[/blue] {Turns:plural:turn|turns}, draw [blue][green]3[/green][/blue] additional {Cards:plural:card|cards}.
+PollinousCore	Turns	Placeholder	Every [blue][green]3[/green][/blue] {Turns:plural:turn|turns}, draw [blue]2[/blue] additional {Cards:plural:card|cards}.
+PommelStrike	Damage	Placeholder	Deal [green]10[/green] damage. / Draw 1 {Cards:plural:card|cards}.
+PommelStrike	Cards	Placeholder	Deal 9 damage. / Draw [green]2[/green] {Cards:plural:card|cards}.
+Pounce	Damage	Placeholder	Deal [green]15[/green] damage. / The next Skill you play costs 0 {energyPrefix:energyIcons(1)}.
+Pounce	c:Pounce.OnPlay:3	Line	Deal 14 damage. / The next Skill you play costs 0 {energyPrefix:energyIcons(1)}. / [green]Free Skill: The next 2 Skills you play cost 0 {energyPrefix:energyIcons(1)}.[/green]
+PowerCell	Cards	Placeholder	At the start of each combat, add [blue][green]3[/green][/blue] zero-cost cards from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold].
+PreciseCut	CalculationBase	Calculation	Deal 0 damage. / Deals 2 less damage for each other card in your [gold]Hand[/gold]. / [green]Base Damage: 14[/green]
+PreciseCut	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]3[/green] less damage for each other card in your [gold]Hand[/gold].
+Predator	Damage	Placeholder	Deal [green]16[/green] damage. / Next turn, draw 2 cards.
+Predator	c:Predator.OnPlay:3	Edited	Deal 15 damage. / Next turn, draw [green]3[/green] cards.
+PrepTime	PrepTimePower	Placeholder	At the start of your turn, gain [green]5[/green] [gold]Vigor[/gold].
+Prepared	Cards	Placeholder	Draw [green]2[/green] {Cards:plural:card|cards}. / Discard [green]2[/green] {Cards:plural:card|cards}.
+Prepared	l:Prepared	Line	Draw 1 {Cards:plural:card|cards}. / Discard 1 {Cards:plural:card|cards}. / [green]Cards discarded −1[/green]
+PrismaticGem	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. Card rewards now contain cards from other colors.
+Production	Energy	Placeholder	Gain {Energy:energyIcons()}.
+Prolong	m:PowerCmd.Apply#1	Edited	Next turn, gain [gold]Block[/gold] [green]equal to 125% of[/green] your current [gold]Block[/gold].
+Prophesize	Cards	Placeholder	Draw [green]7[/green] {Cards:plural:card|cards}.
+Protector	CalculationBase	Calculation	[gold]Osty[/gold] deals 0 damage. / Deals additional damage equal to [gold]Osty's[/gold] [gold]Max HP[/gold]. / [green]Base Damage: 11[/green]
+Protector	ExtraDamage	Edited	[gold]Osty[/gold] deals 0 damage. / Deals additional damage [green]equal to 200% of[/green] [gold]Osty's[/gold] [gold]Max HP[/gold].
+Prowess	StrengthPower	Placeholder	Gain [green]2[/green] [gold]Strength[/gold]. / Gain 1 [gold]Dexterity[/gold].
+Prowess	DexterityPower	Placeholder	Gain 1 [gold]Strength[/gold]. / Gain [green]2[/green] [gold]Dexterity[/gold].
+PullAggro	Summon	Placeholder	[gold]Summon[/gold] [green]5[/green]. / Gain 7 [gold]Block[/gold].
+PullAggro	Block	Placeholder	[gold]Summon[/gold] 4. / Gain [green]8[/green] [gold]Block[/gold].
+PullFromBelow	Damage	Placeholder	Deal [green]6[/green] damage for each [gold]Ethereal[/gold] card played this combat.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+PullFromBelow	CalculationBase	Calculation	Deal 5 damage for each [gold]Ethereal[/gold] card played this combat.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+PullFromBelow	CalculationExtra	Calculation	Deal 5 damage for each [gold]Ethereal[/gold] card played this combat.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+PumpkinCandle	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. Extinguishes after [blue]5[/blue] combats. Can be [gold]Kindled[/gold] at [gold]Rest Sites[/gold].
+PumpkinCandle	CombatCount	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. Extinguishes after [blue][green]6[/green][/blue] combats. Can be [gold]Kindled[/gold] at [gold]Rest Sites[/gold].
+PunchDagger	c:PunchDagger.AfterObtained:0	Line	Upon pickup, [gold]Enchant[/gold] an Attack with [purple]Momentum[/purple] [blue]5[/blue]. / [green]Cards to choose +1[/green]
+PunchOfJoy	Damage	Placeholder	Deal [green]15[/green] damage. / [gold]Transform[/gold] 1 random [gold]Sadness[/gold] in your [gold]Hand[/gold] into [gold]Joy[/gold].
+PunchOfJoy	Cards	Placeholder	Deal 14 damage. / [gold]Transform[/gold] [green]2[/green] random [gold]Sadness[/gold] in your [gold]Hand[/gold] into [gold]Joy[/gold].
+Purity	Cards	Placeholder	Exhaust up to [green]4[/green] cards in your [gold]Hand[/gold].
+Putrefy	Power	Placeholder	Apply [green]3[/green] [gold]Weak[/gold]. / Apply [green]3[/green] [gold]Vulnerable[/gold].
+Pyre	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn.
+Quadcast	Repeat	Placeholder	[gold]Evoke[/gold] your rightmost Orb [green]5[/green] {Repeat:plural:time|times}.
+Quasar	c:Quasar.OnPlay:1	Edited	Choose 1 of [green]4[/green] random{IfUpgraded:show: [gold]Upgraded[/gold]|} Colorless cards to add into your [gold]Hand[/gold].
+QuickShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]11[/green] damage.
+Quietus	QuietusPower	Line	This turn, your next [gold]Shot[/gold] deals {IfUpgraded:show:triple|double} damage. / [green]Quietus: Your next [gold]Shot[/gold] this turn deals 3 times more damage.[/green]
+Quiver	Repeat	Placeholder	Gain [green]2[/green] additional [gold]{Repeat:plural:Arrow|Arrows}[/gold].
+RadiantPearl	Cards	Placeholder	At the start of each combat, add [blue][green]2[/green][/blue] [gold]{Cards:plural:Luminesce|Luminesces}[/gold] into your [gold]Hand[/gold].
+Radiate	Damage	Placeholder	Deal [green]4[/green] damage to ALL enemies for each {Stars:starIcons()} gained this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+Radiate	CalculationBase	Calculation	Deal 3 damage to ALL enemies for each {Stars:starIcons()} gained this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+Radiate	CalculationExtra	Calculation	Deal 3 damage to ALL enemies for each {Stars:starIcons()} gained this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+Rage	Power	Placeholder	Whenever you play an Attack this turn, gain [green]4[/green] [gold]Block[/gold].
+RainShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]13[/green] damage. / Damage ALL other enemies equal to the damage dealt.
+Rainbow	o:Rainbow	Line	[gold]Channel[/gold] 1 [gold]Lightning[/gold]. / [gold]Channel[/gold] 1 [gold]Frost[/gold]. / [gold]Channel[/gold] 1 [gold]Dark[/gold]. / [green]Orbs channeled +1[/green]
+RainbowRing	StrengthPower	Placeholder	The first time you play an Attack, Skill, and Power each turn, gain [blue][green]2[/green][/blue] [gold]Strength[/gold] and [blue]1[/blue] [gold]Dexterity[/gold].
+RainbowRing	DexterityPower	Placeholder	The first time you play an Attack, Skill, and Power each turn, gain [blue]1[/blue] [gold]Strength[/gold] and [blue][green]2[/green][/blue] [gold]Dexterity[/gold].
+Rally	Block	Placeholder	ALL players gain [green]13[/green] [gold]Block[/gold].
+Rampage	Damage	Placeholder	Deal [green]11[/green] damage. / Increase this card's damage by 5 this combat.
+Rampage	Increase	Placeholder	Deal 10 damage. / Increase this card's damage by [green]6[/green] this combat.
+Rattle	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]8[/green] damage. / Hits an additional time for each other time he has attacked this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+Rattle	CalculationBase	Calculation	[gold]Osty[/gold] deals 7 damage. / Hits an additional time for each other time he has attacked this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+Rattle	CalculationExtra	Calculation	[gold]Osty[/gold] deals 7 damage. / Hits an additional time for each other time he has attacked this turn.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+Reanimate	Summon	Placeholder	[gold]Summon[/gold] [green]21[/green].
+Reap	Damage	Placeholder	Deal [green]28[/green] damage.
+ReaperForm	c:ReaperForm.OnPlay:3	Line	Whenever Attacks deal damage, apply that much [gold]Doom[/gold]. / [green]Reaper Form: Whenever Attacks deal damage, apply 2 times that much [gold]Doom[/gold].[/green]
+Reave	Damage	Placeholder	Deal [green]11[/green] damage. / Add a [gold]{IfUpgraded:show:Soul+|Soul}[/gold] into your [gold]Draw Pile[/gold].
+Reave	Cards	Line	Deal 10 damage. / Add a [gold]{IfUpgraded:show:Soul+|Soul}[/gold] into your [gold]Draw Pile[/gold]. / [green]Cards drawn +1[/green]
+Reboot	Cards	Placeholder	Shuffle ALL your cards into your [gold]Draw Pile[/gold]. / Draw [green]5[/green] {Cards:plural:card|cards}.
+Rebound	Damage	Placeholder	Deal [green]10[/green] damage. / Put the next card you play this turn on top of your [gold]Draw Pile[/gold].
+Rebound	c:Rebound.OnPlay:3	Edited	Deal 9 damage. / Put [green]the next 2 cards[/green] you play this turn on top of your [gold]Draw Pile[/gold].
+RedMask	WeakPower	Placeholder	At the start of each combat, apply [blue][green]2[/green][/blue] [gold]Weak[/gold] to ALL enemies.
+RedSkull	HpThreshold	Placeholder	While your HP is at or below [blue][green]52[/green]%[/blue], you have [blue]3[/blue] additional [gold]Strength[/gold].
+RedSkull	StrengthPower	Placeholder	While your HP is at or below [blue]50%[/blue], you have [blue][green]4[/green][/blue] additional [gold]Strength[/gold].
+RefineBlade	Forge	Placeholder	[gold]Forge[/gold] [green]9[/green]. / Next turn, gain {Energy:energyIcons()}.
+RefineBlade	Energy	Placeholder	[gold]Forge[/gold] 8. / Next turn, gain {Energy:energyIcons()}.
+Reflect	Block	Placeholder	Gain [green]16[/green] [gold]Block[/gold]. / Blocked attack damage is reflected to your attacker this turn.
+Reflect	c:Reflect.OnPlay:5	Line	Gain 15 [gold]Block[/gold]. / Blocked attack damage is reflected to your attacker this turn. / [green]Reflect: Blocked damage is reflected to your attacker for 2 turns.[/green]
+Reflect	m:CreatureCmd.Damage#1	Edited	Gain 15 [gold]Block[/gold]. / Blocked attack damage is [green]reflected at 125%[/green] to your attacker this turn.
+Reflex	Cards	Placeholder	Draw [green]3[/green] cards.
+Refract	Repeat	Placeholder	Deal 10 damage {HitCount:choose(2):twice|2 times}. / [gold]Channel[/gold] [green]3[/green] [gold]Glass[/gold].
+Refract	Damage	Placeholder	Deal [green]11[/green] damage {HitCount:choose(2):twice|2 times}. / [gold]Channel[/gold] 2 [gold]Glass[/gold].
+Refract	HitCount	Placeholder	Deal 10 damage {HitCount:choose(2):twice|[green]3[/green] times}. / [gold]Channel[/gold] 2 [gold]Glass[/gold].
+RegalPillow	Heal	Placeholder	Whenever you [gold]Rest[/gold], heal an additional [green][green]16[/green][/green] HP.
+Regalite	Block	Placeholder	The first time you create a card each turn, gain [blue][green]5[/green][/blue] [gold]Block[/gold].
+Regret	h:Regret	Edited	At the end of your turn, if this is in your [gold]Hand[/gold], lose [green]0[/green] HP for each card in your [gold]Hand[/gold].
+Relax	Block	Placeholder	Gain [green]17[/green] [gold]Block[/gold]. / Next turn, draw 2 {Cards:plural:card|cards} and gain {Energy:energyIcons()}.
+Relax	Cards	Placeholder	Gain 16 [gold]Block[/gold]. / Next turn, draw [green]3[/green] {Cards:plural:card|cards} and gain {Energy:energyIcons()}.
+Relax	Energy	Placeholder	Gain 16 [gold]Block[/gold]. / Next turn, draw 2 {Cards:plural:card|cards} and gain {Energy:energyIcons()}.
+Rend	CalculationBase	Calculation	Deal 0 damage. / Deals 5 additional damage for each unique debuff on the enemy. / [green]Base Damage: 11[/green]
+Rend	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]6[/green] additional damage for each unique debuff on the enemy.
+RepeatShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]14[/green] damage X times.
+ReptileTrinket	StrengthPower	Placeholder	Whenever you use a potion, gain [blue][green]4[/green][/blue] [gold]Strength[/gold] this turn.
+Resonance	StrengthPower	Placeholder	Gain [green]2[/green] [gold]Strength[/gold]. ALL enemies lose 1 [gold]Strength[/gold].
+Resonance	c:Resonance.OnPlay:6	Line	Gain 1 [gold]Strength[/gold]. ALL enemies lose 1 [gold]Strength[/gold]. / [green]Strength −1[/green]
+Restlessness	Cards	Placeholder	If your [gold]Hand[/gold] is empty, draw [green]3[/green] cards and gain {Energy:energyIcons()}.
+Restlessness	Energy	Placeholder	If your [gold]Hand[/gold] is empty, draw 2 cards and gain {Energy:energyIcons()}.
+RhythmStrike	Damage	Placeholder	Deal [green]5[/green] damage. / Hits an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+RhythmStrike	CalculationBase	Calculation	Deal 4 damage. / Hits an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 2[/green]
+RhythmStrike	CalculationExtra	Calculation	Deal 4 damage. / Hits an additional time for each [gold]Melody[/gold] you have.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+Ricochet	Damage	Placeholder	Deal [green]4[/green] damage to a random enemy 4 times.
+Ricochet	HitCount	Placeholder	Deal 3 damage to a random enemy [green]5[/green] times.
+RightHandHand	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]5[/green] damage. / Whenever you play a card that costs {Energy:energyIcons()} or more, return this to your [gold]Hand[/gold] from the [gold]Discard Pile[/gold].
+RightHandHand	Energy	Placeholder	[gold]Osty[/gold] deals 4 damage. / Whenever you play a card that costs {Energy:energyIcons()} or more, return this to your [gold]Hand[/gold] from the [gold]Discard Pile[/gold].
+RingOfTheDrake	Cards	Placeholder	At the start of your first {Turns:plural:turn|[blue]{}[/blue] turns}, draw [blue][green]3[/green][/blue] additional {Cards:plural:card|cards}.
+RingOfTheDrake	Turns	Placeholder	At the start of your first {Turns:plural:turn|[blue]{}[/blue] turns}, draw [blue]2[/blue] additional {Cards:plural:card|cards}.
+RingOfTheSnake	Cards	Placeholder	At the start of each combat, draw [blue][green]3[/green][/blue] additional {Cards:plural:card|cards}.
+RingingTriangle	c:RingingTriangle.AfterRoomEntered:0	Line	[gold]Retain[/gold] your [gold]Hand[/gold] on the first turn of combat. / [green]Retain Hand: [gold]Retain[/gold] your [gold]Hand[/gold] for the next 2 turns.[/green]
+RipAndTear	Damage	Placeholder	Deal [green]8[/green] damage to a random enemy {HitCount:choose(2):twice|2 times}.
+RipAndTear	HitCount	Placeholder	Deal 7 damage to a random enemy {HitCount:choose(2):twice|[green]3[/green] times}.
+RippleBasin	Block	Placeholder	If you did not play any Attacks during your turn, gain [blue][green]5[/green][/blue] [gold]Block[/gold].
+RocketPunch	Damage	Placeholder	Deal [green]14[/green] damage. / Draw 1 {Cards:plural:card|cards}. / Whenever you create a Status, reduce this card's cost by 1 {energyPrefix:energyIcons(1)} until played.
+RocketPunch	Cards	Placeholder	Deal 13 damage. / Draw [green]2[/green] {Cards:plural:card|cards}. / Whenever you create a Status, reduce this card's cost by 1 {energyPrefix:energyIcons(1)} until played.
+RocketPunch	e:RocketPunch	Edited	Deal 13 damage. / Draw 1 {Cards:plural:card|cards}. / Whenever you create a Status, reduce this card's cost by [green]2[/green] {energyPrefix:energyIcons(1)} until played.
+RollingBoulder	RollingBoulderPower	Placeholder	At the start of your turn, deal [green]6[/green] damage to ALL enemies and increase this damage by 5.
+RollingBoulder	IncrementAmount	Placeholder	At the start of your turn, deal 5 damage to ALL enemies and increase this damage by [green]6[/green].
+RoyalGamble	Stars	Placeholder	Gain [green]10[/green] {singleStarIcon}.
+RoyalPoison	Damage	Placeholder	At the start of each combat, lose [blue][green]3[/green][/blue] HP.
+RoyalStamp	Cards	Line	Upon pickup, choose an Attack or Skill in your [gold]Deck[/gold] to [gold]Enchant[/gold] with [purple]{Enchantment}[/purple]. / [green]Cards drawn +1[/green]
+Royalties	Gold	Placeholder	At the end of combat, gain [green]31[/green] [gold]Gold[/gold].
+Rummage	Cards	Placeholder	Draw [green]4[/green] {Cards:plural:card|cards}. / Add a [gold]Sadness[/gold] into your [gold]Hand[/gold].
+Rummage	g:Rummage.OnPlay	Line	Draw 3 {Cards:plural:card|cards}. / Add a [gold]Sadness[/gold] into your [gold]Hand[/gold]. / [green]Statuses added −1[/green]
+RunicCapacitor	Repeat	Placeholder	Start each combat with [blue][green]4[/green][/blue] additional [gold]Orb Slots[/gold].
+Rupture	StrengthPower	Placeholder	Whenever you lose HP on your turn, gain [green]2[/green] [gold]Strength[/gold].
+Sacrifice	CalculationBase	Calculation	If [gold]Osty[/gold] is alive, he dies and you gain [gold]Block[/gold] equal to triple his Max HP.{InCombat: / (Gain {IsOstyAlive:0|0} [gold]Block[/gold])|} / [green]Base Block: 1[/green]
+Sacrifice	CalculationExtra	Calculation	If [gold]Osty[/gold] is alive, he dies and you gain [gold]Block[/gold] equal to triple his Max HP.{InCombat: / (Gain {IsOstyAlive:0|0} [gold]Block[/gold])|} / [green]Block per count: 2[/green]
+Sai	Block	Placeholder	At the start of your turn, gain [blue][green]8[/green][/blue] [gold]Block[/gold].
+Salvo	Damage	Placeholder	Deal [green]11[/green] damage. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn.
+Salvo	c:Salvo.OnPlay:3	Line	Deal 10 damage. / [gold]Retain[/gold] your [gold]Hand[/gold] this turn. / [green]Retain Hand: [gold]Retain[/gold] your [gold]Hand[/gold] for the next 2 turns.[/green]
+Scavenge	Energy	Placeholder	[gold]Exhaust[/gold] a card. / Next turn, gain {Energy:energyIcons()}.
+Scavenge	c:Scavenge.OnPlay:0	Edited	[gold]Exhaust[/gold] [green]2 cards[/green]. / Next turn, gain {Energy:energyIcons()}.
+Scourge	DoomPower	Placeholder	Apply [green]14[/green] [gold]Doom[/gold]. / Draw 1 {Cards:plural:card|cards}.
+Scourge	Cards	Placeholder	Apply 13 [gold]Doom[/gold]. / Draw [green]2[/green] {Cards:plural:card|cards}.
+Scrape	Damage	Placeholder	Deal [green]8[/green] damage. / Draw 4 cards. / Discard all cards drawn this way that do not cost 0 {energyPrefix:energyIcons(1)}.
+Scrape	Cards	Placeholder	Deal 7 damage. / Draw [green]5[/green] cards. / Discard all cards drawn this way that do not cost 0 {energyPrefix:energyIcons(1)}.
+ScreamingFlagon	Damage	Placeholder	If you end your turn with no cards in your [gold]Hand[/gold], deal [blue][green]21[/green][/blue] damage to ALL enemies.
+SculptingStrike	Damage	Placeholder	Deal [green]10[/green] damage. / Add [gold]Ethereal[/gold] to 1 {Cards:plural:card|cards} in your [gold]Hand[/gold].
+SculptingStrike	Cards	Placeholder	Deal 9 damage. / Add [gold]Ethereal[/gold] to [green]2[/green] {Cards:plural:card|cards} in your [gold]Hand[/gold].
+SealOfGold	Energy	Placeholder	At the start of your turn, spend [blue]3[/blue] [gold]Gold[/gold] to gain {Energy:energyIcons()}.
+SealOfGold	Gold	Placeholder	At the start of your turn, spend [blue][green]2[/green][/blue] [gold]Gold[/gold] to gain {Energy:energyIcons()}.
+Seance	Cards	Edited	Transform [green]2 cards[/green] in your [gold]Draw Pile[/gold] into [gold]Soul[/gold].
+SecondWind	Block	Placeholder	[gold]Exhaust[/gold] all non-Attack cards in your [gold]Hand[/gold]. Gain [green]6[/green] [gold]Block[/gold] for each card [gold]Exhausted[/gold].
+SecretTechnique	c:SecretTechnique.OnPlay:1	Line	Put a Skill from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold]. / [green]Cards to choose +1[/green]
+SecretWeapon	c:SecretWeapon.OnPlay:1	Line	Put an Attack from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold]. / [green]Cards to choose +1[/green]
+SeekerStrike	Damage	Placeholder	Deal [green]10[/green] damage. / Choose 1 of 3 cards in your [gold]Draw Pile[/gold] to add into your [gold]Hand[/gold].
+SeekerStrike	Cards	Placeholder	Deal 9 damage. / Choose 1 of [green]4[/green] cards in your [gold]Draw Pile[/gold] to add into your [gold]Hand[/gold].
+SeekerStrike	c:SeekerStrike.OnPlay:4	Edited	Deal 9 damage. / Choose [green]2[/green] of 3 cards in your [gold]Draw Pile[/gold] to add into your [gold]Hand[/gold].
+SeekingEdge	Forge	Placeholder	[gold]Forge[/gold] [green]8[/green]. / [gold]Sovereign Blade[/gold] now deals damage to ALL enemies.
+SelfDeprecate	Joy	Placeholder	Add {Sadness:plural:a|{:diff()}} [gold]Sadness[/gold] to your [gold]Hand[/gold]. / Add [green]2[/green] [gold]Joy[/gold] to all allies' [gold]Hands[/gold].
+SelfDeprecate	Sadness	Placeholder	Add {Sadness:plural:a|{:diff()}} [gold]Sadness[/gold] to your [gold]Hand[/gold]. / Add 1 [gold]Joy[/gold] to all allies' [gold]Hands[/gold].
+SelfFormingClay	BlockNextTurn	Placeholder	Whenever you lose HP in combat, gain [blue][green]4[/green][/blue] [gold]Block[/gold] next turn.
+SentryMode	SentryModePower	Placeholder	At the start of your turn, add [green]2[/green] [gold]Sweeping Gaze[/gold] into your [gold]Hand[/gold].
+SerpentForm	SerpentFormPower	Placeholder	Whenever you play a card, deal [green]5[/green] damage to a random enemy.
+SerratedArrows	SerratedArrowsPower	Placeholder	[gold]Impaled[/gold] enemies take [green]52[/green]% more damage from your Attacks.
+SetupStrike	Damage	Placeholder	Deal [green]8[/green] damage. / Gain 3 [gold]Strength[/gold] this turn.
+SetupStrike	StrengthPower	Placeholder	Deal 7 damage. / Gain [green]4[/green] [gold]Strength[/gold] this turn.
+SevenStars	Damage	Placeholder	Deal [green]8[/green] damage to ALL enemies 7 {HitCount:plural:time|times}.
+SevenStars	HitCount	Placeholder	Deal 7 damage to ALL enemies [green]8[/green] {HitCount:plural:time|times}.
+Severance	Damage	Placeholder	Deal [green]14[/green] damage. / Add a [gold]Soul[/gold] into your [gold]Draw Pile[/gold], [gold]Hand[/gold], and [gold]Discard Pile[/gold].
+ShadowShield	Block	Placeholder	Gain [green]12[/green] [gold]Block[/gold]. / [gold]Channel[/gold] 1 [gold]Dark[/gold].
+ShadowShield	o:ShadowShield	Edited	Gain 11 [gold]Block[/gold]. / [gold]Channel[/gold] [green]2[/green] [gold]Dark[/gold].
+ShadowStep	c:ShadowStep.OnPlay:4	Line	Discard your [gold]Hand[/gold]. / Next turn, Attacks deal double damage. / [green]Shadow Step: For the next 2 turns after this one, Attacks deal double damage.[/green]
+Shadowmeld	Power	Line	Double your [gold]Block[/gold] gain this turn. / [green]Shadowmeld: Double your [gold]Block[/gold] gain this turn 2 times.[/green]
+Shame	Frail	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], gain [green]0[/green] [gold]Frail[/gold].
+SharedFate	EnemyStrengthLoss	Placeholder	Lose 2 [gold]Strength[/gold]. / Enemy loses [green]3[/green] [gold]Strength[/gold].
+SharedFate	PlayerStrengthLoss	Placeholder	Lose [green]1[/green] [gold]Strength[/gold]. / Enemy loses 2 [gold]Strength[/gold].
+Shatter	Damage	Placeholder	Deal [green]8[/green] damage to ALL enemies. / [gold]Evoke[/gold] all of your Orbs twice.
+Shatter	v:Shatter	Edited	Deal 7 damage to ALL enemies. / [gold]Evoke[/gold] all of your Orbs [green]3 times[/green].
+ShiningStrike	Damage	Placeholder	Deal [green]9[/green] damage. / Gain {Stars:starIcons()}. / Put this card on top of your [gold]Draw Pile[/gold].
+ShiningStrike	Stars	Placeholder	Deal 8 damage. / Gain {Stars:starIcons()}. / Put this card on top of your [gold]Draw Pile[/gold].
+Shiv	Damage	Placeholder	Deal [green]5[/green] damage{TargetType:choose(AllEnemies): to ALL enemies|}.
+Shockwave	Power	Placeholder	Apply [green]4[/green] [gold]Weak[/gold] and [gold]Vulnerable[/gold] to ALL enemies.
+ShowOff	BaseAim	Line	Gain 0 [gold]Aim[/gold]. / If your next [gold]Shot[/gold] kills an enemy, permanently increase this card's [gold]Aim[/gold] by 3. / [green]Base Aim +1[/green]
+ShowOff	AimPower	Placeholder	Gain [green]1[/green] [gold]Aim[/gold]. / If your next [gold]Shot[/gold] kills an enemy, permanently increase this card's [gold]Aim[/gold] by 3.
+ShowOff	ShowOffPower	Placeholder	Gain 0 [gold]Aim[/gold]. / If your next [gold]Shot[/gold] kills an enemy, permanently increase this card's [gold]Aim[/gold] by [green]4[/green].
+Shroud	Block	Placeholder	Whenever you apply [gold]Doom[/gold], gain [green]4[/green] [gold]Block[/gold].
+ShrugItOff	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Draw 1 card.
+ShrugItOff	Cards	Placeholder	Gain 8 [gold]Block[/gold]. / Draw [green]2[/green] card.
+Shuriken	Cards	Placeholder	Every time you play [blue][green]2[/green][/blue] Attacks in a single turn, gain [blue]1[/blue] [gold]Strength[/gold].
+Shuriken	StrengthPower	Placeholder	Every time you play [blue]3[/blue] Attacks in a single turn, gain [blue][green]2[/green][/blue] [gold]Strength[/gold].
+SicEm	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]6[/green] damage. / Whenever [gold]Osty[/gold] hits this enemy this turn, [gold]Summon[/gold] 3.
+SicEm	SicEmPower	Placeholder	[gold]Osty[/gold] deals 5 damage. / Whenever [gold]Osty[/gold] hits this enemy this turn, [gold]Summon[/gold] [green]4[/green].
+Sidestep	Energy	Placeholder	Next turn, gain {Energy:energyIcons()}.
+SignalBoost	SignalBoostPower	Line	The next Power you play is played an additional time. / [green]Signal Boost: Your next 2 Powers are played an extra time.[/green]
+SilkenTress	c:SilkenTress.TryModifyCardRewardOptionsLate:4	Line	Upon pickup, lose all [gold]Gold[/gold]. [gold]Enchant[/gold] all cards in your first card reward with [purple]Glam[/purple]. / [green]Enchantment amount +1[/green]
+SilverCrucible	Cards	Placeholder	The first [blue][green]4[/green][/blue] card rewards you see are [gold]Upgraded[/gold]. The first Treasure Chest you open is [red]empty[/red].
+Simpleton	SimpletonPower	Placeholder	At the end of your turn, play the{SimpletonPower:plural:| {:diff()}} least expensive {SimpletonPower:plural:card|cards} in your [gold]Hand[/gold].
+Skewer	Damage	Placeholder	Deal [green]9[/green] damage X times.
+Skim	Cards	Placeholder	Draw [green]4[/green] cards.
+SkyShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]31[/green] damage.
+SleightOfFlesh	SleightOfFleshPower	Placeholder	Whenever you apply a debuff to an enemy, they take [green]10[/green] damage.
+SleightOfFlesh	h:SleightOfFlesh	Line	Whenever you apply a debuff to an enemy, they take 9 damage. / [green]HP lost −1[/green]
+Slice	Damage	Placeholder	Deal [green]7[/green] damage.
+Slimed	Cards	Edited	Draw [green]2[/green] card.
+SlingOfCourage	StrengthPower	Placeholder	Start each [gold]Elite[/gold] combat with [blue][green]3[/green][/blue] [gold]Strength[/gold].
+Sloth	SlothPower	Placeholder	You cannot play more than [green]4[/green] {SlothPower:plural:card|cards} each turn.
+SlumberingEssence	e:SlumberingEssence	Edited	If this card is in your hand at the end of turn, reduce its cost by [blue][green]2[/green][/blue] until it is played.
+Smokestack	SmokestackPower	Placeholder	Whenever you create a Status, deal [green]6[/green] damage to ALL enemies.
+Snakebite	PoisonPower	Placeholder	Apply [green]8[/green] [gold]Poison[/gold].
+Snap	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]8[/green] damage. / Add [gold]Retain[/gold] to a card in your [gold]Hand[/gold].
+Snap	c:Snap.OnPlay:3	Edited	[gold]Osty[/gold] deals 7 damage. / Add [gold]Retain[/gold] to [green]2 cards[/green] in your [gold]Hand[/gold].
+Sneaky	SneakyPower	Placeholder	Whenever another player attacks an enemy, gain [green]2[/green] [gold]Block[/gold].
+SneckoEye	Cards	Placeholder	At the start of your turn, draw [blue][green]3[/green][/blue] additional {Cards:plural:card|cards}. Start each combat [red]Confused[/red].
+SneckoSkull	PoisonPower	Placeholder	Whenever you apply [gold]Poison[/gold], apply an additional [blue][green]2[/green][/blue] [gold]Poison[/gold].
+SolarStrike	Damage	Placeholder	Deal [green]10[/green] damage. / Gain {Stars:starIcons()}.
+SolarStrike	Stars	Placeholder	Deal 9 damage. / Gain {Stars:starIcons()}.
+SongBow	AimPower	Placeholder	Start each combat with [blue][green]7[/green][/blue] [gold]Aim[/gold].
+SongPath	SongPathPower	Placeholder	Whenever you gain a “Cho” [gold]Melody[/gold], gain [green]5[/green] [gold]Block[/gold].
+SorrowfulStrike	Damage	Placeholder	Deal [green]14[/green] damage. / Add 1 [gold]Sadness[/gold] into your [gold]Hand[/gold].
+SorrowfulStrike	Cards	Placeholder	Deal 13 damage. / Add [green]0[/green] [gold]Sadness[/gold] into your [gold]Hand[/gold].
+Soul	Cards	Placeholder	Draw [green]3[/green] {Cards:plural:card|cards}.
+SoulStorm	CalculationBase	Calculation	Deal 0 damage. / Deals 4 additional damage for each [gold]Soul[/gold] in your [gold]Exhaust Pile[/gold]. / [green]Base Damage: 10[/green]
+SoulStorm	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]5[/green] additional damage for each [gold]Soul[/gold] in your [gold]Exhaust Pile[/gold].
+Soulbound	c:Soulbound.OnPlay:4	Line	Choose an ally. / Whenever you create a [gold]Soul[/gold], add a [gold]Soul[/gold] to their [gold]Draw Pile[/gold]. / [green]Soulbound −1[/green]
+SovereignBlade	CalculationBase	Calculation	Deal 10 damage{TargetType:choose(AllEnemies): to ALL enemies|}{HitCount:plural:| 1 times}.{GainsBlock:cond: / Gain 0 [gold]Block[/gold].|} / [green]Base Block: 1[/green]
+SovereignBlade	CalculationExtra	Calculation	Deal 10 damage{TargetType:choose(AllEnemies): to ALL enemies|}{HitCount:plural:| 1 times}.{GainsBlock:cond: / Gain 0 [gold]Block[/gold].|} / [green]Block per count: 2[/green]
+SovereignBlade	HitCount	Placeholder	Deal 10 damage{TargetType:choose(AllEnemies): to ALL enemies|}{HitCount:plural:| [green]2[/green] times}.{GainsBlock:cond: / Gain 0 [gold]Block[/gold].|}
+Sow	Damage	Placeholder	Deal [green]13[/green] damage to ALL enemies.
+Sozu	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. You can no longer obtain [gold]Potions[/gold].
+SparklingRouge	StrengthPower	Placeholder	At the start of your [blue]3rd[/blue] turn, gain [blue][green]2[/green][/blue] [gold]Strength[/gold] and [blue]1[/blue] [gold]Dexterity[/gold].
+SparklingRouge	DexterityPower	Placeholder	At the start of your [blue]3rd[/blue] turn, gain [blue]1[/blue] [gold]Strength[/gold] and [blue][green]2[/green][/blue] [gold]Dexterity[/gold].
+SparklingRouge	c:SparklingRouge.AfterBlockCleared:1	Edited	At the start of your [blue][green]2nd[/green][/blue] turn, gain [blue]1[/blue] [gold]Strength[/gold] and [blue]1[/blue] [gold]Dexterity[/gold].
+SpectrumShift	Cards	Placeholder	At the start of your turn, add [green]2[/green] random Colorless {Cards:plural:card|cards} into your [gold]Hand[/gold].
+Speedster	SpeedsterPower	Placeholder	Whenever you draw a card during your turn, deal [green]4[/green] damage to ALL enemies.
+SpikedGauntlets	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. Powers cost [blue]1[/blue] more {energyPrefix:energyIcons(1)}.
+Spinner	SpinnerPower	Edited	{IfUpgraded:show:[gold]Channel[/gold] 1 [gold]Glass[/gold]. / |}At the start of your turn, [gold]Channel[/gold] [green]2[/green] [gold]Glass[/gold].
+Spinner	o:Spinner	Edited	{IfUpgraded:show:[gold]Channel[/gold] 1 [gold]Glass[/gold]. / |}At the start of your turn, [gold]Channel[/gold] [green]2[/green] [gold]Glass[/gold].
+SpiritOfAsh	BlockOnExhaust	Placeholder	Whenever you play an [gold]Ethereal[/gold] card, gain [green]5[/green] [gold]Block[/gold].
+Spite	Damage	Placeholder	Deal [green]6[/green] damage. / If you lost HP this turn, / hits 2 times.
+Spite	HitCount	Placeholder	Deal 5 damage. / If you lost HP this turn, / hits [green]3[/green] times.
+Splash	c:Splash.OnPlay:2	Edited	Choose 1 of [green]4[/green] random{IfUpgraded:show: [gold]Upgraded[/gold]} Attacks from another character to add into your [gold]Hand[/gold]. It's free to play this turn.
+SpoilsMap	Gold	Placeholder	Marks a site of [green]630[/green] extra [gold]Gold[/gold] in the next Act.
+SpoilsOfBattle	Forge	Placeholder	[gold]Forge[/gold] [green]7[/green]. / Draw 2 {Cards:plural:card|cards}.
+SpoilsOfBattle	Cards	Placeholder	[gold]Forge[/gold] 6. / Draw [green]3[/green] {Cards:plural:card|cards}.
+Spur	Summon	Placeholder	[gold]Summon[/gold] [green]4[/green]. / [gold]Osty[/gold] heals 5 HP.
+Spur	Heal	Placeholder	[gold]Summon[/gold] 3. / [gold]Osty[/gold] heals [green]6[/green] HP.
+Squash	Damage	Placeholder	Deal [green]11[/green] damage. / Apply 2 [gold]Vulnerable[/gold].
+Squash	VulnerablePower	Placeholder	Deal 10 damage. / Apply [green]3[/green] [gold]Vulnerable[/gold].
+Squeeze	CalculationBase	Calculation	[gold]Osty[/gold] deals 0 damage. / Deals 5 additional damage for ALL your other [gold]Osty[/gold] Attacks. / [green]Base Damage: 26[/green]
+Squeeze	ExtraDamage	Placeholder	[gold]Osty[/gold] deals 0 damage. / Deals [green]6[/green] additional damage for ALL your other [gold]Osty[/gold] Attacks.
+Stack	CalculationBase	Placeholder	Gain [gold]Block[/gold] equal to the number of cards in your [gold]Discard Pile[/gold]{IfUpgraded:show: +[green]1[/green]|}.{InCombat: / (Gain 0 [gold]Block[/gold])|}
+Stack	CalculationExtra	Calculation	Gain [gold]Block[/gold] equal to the number of cards in your [gold]Discard Pile[/gold]{IfUpgraded:show: +0|}.{InCombat: / (Gain 0 [gold]Block[/gold])|} / [green]Block per count: 2[/green]
+Stampede	Power	Placeholder	At the end of your turn, [green]2[/green] random {Power:plural:Attack in your [gold]Hand[/gold] is played against a random enemy.|Attacks in your [gold]Hand[/gold] are played against random enemies.}
+Stardust	Damage	Placeholder	Deal [green]6[/green] damage to a random enemy X times.
+SteadyCadence	CalculationBase	Calculation	Draw 1 card for each [gold]Melody[/gold] you have. / Lose all [gold]Melodies[/gold].{InCombat: / (Draw 0 {CalculatedCards:plural:card|cards})|} / [green]Base Cards: 1[/green]
+SteadyCadence	CalculationExtra	Calculation	Draw 1 card for each [gold]Melody[/gold] you have. / Lose all [gold]Melodies[/gold].{InCombat: / (Draw 0 {CalculatedCards:plural:card|cards})|} / [green]Cards per count: 2[/green]
+Stoke	m:CardFactory.GetForCombat#1	Edited	[gold]Exhaust[/gold] your [gold]Hand[/gold]. / Add 1 random {IfUpgraded:show:[gold]Upgraded[/gold] |}card into your [gold]Hand[/gold] [green]×1.25 for each card[/green] [gold]Exhausted[/gold].
+Stomp	Damage	Placeholder	Deal [green]13[/green] damage to ALL enemies. / Costs 1 less {energyPrefix:energyIcons(1)} for each Attack played this turn.
+Stomp	e:Stomp	Edited	Deal 12 damage to ALL enemies. / Costs [green]2[/green] less {energyPrefix:energyIcons(1)} for each Attack played this turn.
+StoneArmor	PlatingPower	Placeholder	Gain [green]5[/green] [gold]Plating[/gold].
+StoneCalendar	Damage	Placeholder	At the end of turn [blue]7[/blue], deal [blue][green]54[/green][/blue] damage to ALL enemies.
+StoneCalendar	DamageTurn	Placeholder	At the end of turn [blue][green]6[/green][/blue], deal [blue]52[/blue] damage to ALL enemies.
+StoneCracker	Cards	Placeholder	At the start of each combat, [gold]Upgrade[/gold] [blue][green]3[/green][/blue] random {Cards:plural:card|cards} in your [gold]Draw Pile[/gold] for the rest of combat.
+StoneHumidifier	MaxHp	Placeholder	Whenever you [gold]Rest[/gold] at a [gold]Rest Site[/gold], raise your Max HP by [blue][green]6[/green][/blue].
+Storm	StormPower	Placeholder	Whenever you play a Power, [gold]Channel[/gold] [green]2[/green] [gold]Lightning[/gold].
+StormOfSteel	m:Shiv.CreateInHand#1	Edited	Discard your [gold]Hand[/gold]. / Add 1 [gold]{IfUpgraded:show:Shiv+|Shiv}[/gold] into your [gold]Hand[/gold] [green]×1.25 for each card[/green] discarded.
+Storyteller	AimPower	Placeholder	Start each combat with [blue][green]13[/green][/blue] [gold]Aim[/gold]. At the end of your turn, gain [blue]3[/blue] [gold]Aim[/gold].
+Storyteller	EndOfTurnAim	Placeholder	Start each combat with [blue]12[/blue] [gold]Aim[/gold]. At the end of your turn, gain [blue][green]4[/green][/blue] [gold]Aim[/gold].
+Strangle	Damage	Placeholder	Deal [green]9[/green] damage. / Whenever you play a card this turn, the enemy loses 2 HP.
+Strangle	StranglePower	Placeholder	Deal 8 damage. / Whenever you play a card this turn, the enemy loses [green]3[/green] HP.
+Stratagem	c:Stratagem.OnPlay:0	Edited	Whenever you shuffle your [gold]Draw Pile[/gold], choose [green]2 cards[/green] from it to put into your [gold]Hand[/gold].
+Strength	StrengthPower	Placeholder	Gain [green]5[/green] [gold]Strength[/gold].
+StrikeDefect	Damage	Placeholder	Deal [green]7[/green] damage.
+StrikeDummy	ExtraDamage	Placeholder	Cards containing “Strike” deal [blue][green]4[/green][/blue] additional damage.
+StrikeFool	Damage	Placeholder	Deal [green]7[/green] damage.
+StrikeIronclad	Damage	Placeholder	Deal [green]7[/green] damage.
+StrikeNecrobinder	Damage	Placeholder	Deal [green]7[/green] damage.
+StrikeRegent	Damage	Placeholder	Deal [green]7[/green] damage.
+StrikeSilent	Damage	Placeholder	Deal [green]7[/green] damage.
+SturdyClamp	Block	Placeholder	Up to [blue][green]11[/green][/blue] [gold]Block[/gold] persists across turns.
+Subroutine	c:Subroutine.OnPlay:3	Line	Whenever you play a Power, gain {energyPrefix:energyIcons(1)}. / [green]Subroutine +1[/green]
+Subroutine	c:SubroutinePower.AfterCardPlayed:2	Line	Whenever you play a Power, gain {energyPrefix:energyIcons(1)}. / [green]Energy +1[/green]
+SuckerPunch	Damage	Placeholder	Deal [green]9[/green] damage. / Apply 1 [gold]Weak[/gold].
+SuckerPunch	WeakPower	Placeholder	Deal 8 damage. / Apply [green]2[/green] [gold]Weak[/gold].
+SummonForth	Forge	Placeholder	Put [gold]Sovereign Blade[/gold] into your [gold]Hand[/gold] from anywhere. / [gold]Forge[/gold] [green]9[/green].
+Sunder	Damage	Placeholder	Deal [green]27[/green] damage. / If this kills an enemy, gain {Energy:energyIcons()}.
+Sunder	Energy	Placeholder	Deal 26 damage. / If this kills an enemy, gain {Energy:energyIcons()}.
+Supercritical	Energy	Placeholder	Gain {Energy:energyIcons()}.
+Supermassive	CalculationBase	Calculation	Deal 0 damage. / Deals 3 additional damage for each card you created this combat. / [green]Base Damage: 6[/green]
+Supermassive	ExtraDamage	Placeholder	Deal 0 damage. / Deals [green]4[/green] additional damage for each card you created this combat.
+Suppress	Damage	Placeholder	Deal [green]12[/green] damage. / Apply 3 [gold]Weak[/gold].
+Suppress	WeakPower	Placeholder	Deal 11 damage. / Apply [green]4[/green] [gold]Weak[/gold].
+Survivor	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Discard 1 card.
+Survivor	c:Survivor.OnPlay:3	Edited	Gain 8 [gold]Block[/gold]. / Discard [green]0[/green] card.
+SweepingBeam	Damage	Placeholder	Deal [green]7[/green] damage to ALL enemies. / Draw 1 {Cards:plural:card|cards}.
+SweepingBeam	Cards	Placeholder	Deal 6 damage to ALL enemies. / Draw [green]2[/green] {Cards:plural:card|cards}.
+SweepingGaze	OstyDamage	Placeholder	[gold]Osty[/gold] deals [green]11[/green] damage to a random enemy.
+SwordBoomerang	Damage	Placeholder	Deal [green]4[/green] damage to a random enemy 3 times.
+SwordBoomerang	HitCount	Placeholder	Deal 3 damage to a random enemy [green]4[/green] times.
+SwordOfJade	StrengthPower	Placeholder	Start each combat with [blue][green]4[/green][/blue] [gold]Strength[/gold].
+SwordOfStone	Elites	Placeholder	Transforms into a powerful [gold]Relic[/gold] after defeating [blue][green]4[/green][/blue] [gold]{Elites:plural:Elite|Elites}[/gold].
+SwordSage	SwordSagePower	Placeholder	[gold]Sovereign Blade[/gold] gains [gold]Replay[/gold] [green]2[/green].
+SymbioticVirus	Dark	Placeholder	At the start of each combat, [gold]Channel[/gold] [blue][green]2[/green][/blue] [gold]Dark[/gold].
+Synchronize	CalculationBase	Calculation	Gain 1 [gold]Focus[/gold] this turn for each unique Orb you have.{InCombat: / (Gain 0 [gold]Focus[/gold])|} / [green]Base Focus: 1[/green]
+Synchronize	CalculationExtra	Placeholder	Gain [green]2[/green] [gold]Focus[/gold] this turn for each unique Orb you have.{InCombat: / (Gain 0 [gold]Focus[/gold])|}
+Synthesis	Damage	Placeholder	Deal [green]15[/green] damage. / The next Power you play costs 0 {energyPrefix:energyIcons(1)}.
+Synthesis	c:Synthesis.OnPlay:3	Line	Deal 14 damage. / The next Power you play costs 0 {energyPrefix:energyIcons(1)}. / [green]Free Power: The next 2 Powers you play cost 0 {energyPrefix:energyIcons(1)}.[/green]
+Tactician	Energy	Placeholder	Gain {Energy:energyIcons()}.
+TagTeam	Damage	Placeholder	Deal [green]12[/green] damage. / The next Attack another player plays on the enemy is played an extra time.
+TagTeam	c:TagTeam.OnPlay:3	Line	Deal 11 damage. / The next Attack another player plays on the enemy is played an extra time. / [green]Tag Team: The next Attack another player plays on the enemy is played an extra time.[/green]
+Tank	DamageIncrease	Placeholder	Take {DamageIncrease:percentMore()}% more damage from enemies. / Allies take {DamageDecrease:percentLess()}% less damage from enemies.
+Tank	DamageDecrease	Placeholder	Take {DamageIncrease:percentMore()}% more damage from enemies. / Allies take {DamageDecrease:percentLess()}% less damage from enemies.
+Tank	c:Tank.OnPlay:3	Line	Take {DamageIncrease:percentMore()}% more damage from enemies. / Allies take {DamageDecrease:percentLess()}% less damage from enemies. / [green]Tank: Take {DamageIncrease:percentMore()}% more damage from enemies. Allies take {DamageDecrease:percentLess()}% less damage from enemies.[/green]
+Taunt	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold]. / Apply 1 [gold]Vulnerable[/gold].
+Taunt	VulnerablePower	Placeholder	Gain 6 [gold]Block[/gold]. / Apply [green]2[/green] [gold]Vulnerable[/gold].
+TearAsunder	Damage	Placeholder	Deal [green]6[/green] damage. / Hits an additional time for each time you lost HP this combat.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|}
+TearAsunder	CalculationBase	Calculation	Deal 5 damage. / Hits an additional time for each time you lost HP this combat.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Base Hits: 1[/green]
+TearAsunder	CalculationExtra	Calculation	Deal 5 damage. / Hits an additional time for each time you lost HP this combat.{InCombat: / (Hits 0 {CalculatedHits:plural:time|times})|} / [green]Hits per count: 2[/green]
+Temperance	Block	Placeholder	Gain [green]21[/green] [gold]Block[/gold].
+Terraforming	VigorPower	Placeholder	Gain [green]8[/green] [gold]Vigor[/gold].
+TeslaCoil	Damage	Placeholder	Deal [green]4[/green] damage. / Trigger all [gold]Lightning[/gold] against the enemy{IfUpgraded:show: twice|}.
+TeslaCoil	p:TeslaCoil	Line	Deal 3 damage. / Trigger all [gold]Lightning[/gold] against the enemy{IfUpgraded:show: twice|}. / [green]Passive triggers +1[/green]
+TheAbacus	Block	Placeholder	Whenever you shuffle your [gold]Draw Pile[/gold], gain [blue][green]7[/green][/blue] [gold]Block[/gold].
+TheBall	Damage	Placeholder	Deal [green]11[/green] damage. / Increase this card's damage by 10 this combat and give it to a random ally.
+TheBall	Increase	Placeholder	Deal 10 damage. / Increase this card's damage by [green]11[/green] this combat and give it to a random ally.
+TheBomb	Turns	Placeholder	At the end of [green]2[/green] {Turns:plural:turn|turns}, deal 40 damage to ALL enemies.
+TheBomb	BombDamage	Placeholder	At the end of 3 {Turns:plural:turn|turns}, deal [green]42[/green] damage to ALL enemies.
+TheBoot	DamageMinimum	Placeholder	Whenever you would deal [blue]4[/blue] or less unblocked attack damage, increase it to [blue][green]6[/green][/blue].
+TheChariot	Damage	Placeholder	Deal [green]26[/green] damage to ALL enemies.
+TheCourier	Discount	Placeholder	The merchant no longer runs out of cards, relics, or potions and his prices are reduced by [blue][green]21[/green]%[/blue].
+TheEmperor	Energy	Placeholder	Gain {Energy:energyIcons()}.
+TheEmpress	Power	Placeholder	Apply [green]4[/green] [gold]Weak[/gold]. / Apply [green]4[/green] [gold]Vulnerable[/gold].
+TheFool	Cards	Placeholder	Play [green]3[/green] random {Cards:plural:card|cards} from your [gold]Hand[/gold].
+TheFool	a:TheFool	Line	Play 2 random {Cards:plural:card|cards} from your [gold]Hand[/gold]. / [green]Cards played this way are played 2 times[/green]
+TheGambit	Block	Placeholder	Gain [green]52[/green] [gold]Block[/gold]. / If you take unblocked attack damage this combat, die.
+TheHangedMan	HpLoss	Placeholder	Lose [green]5[/green] HP. / Take an extra turn after this one.
+TheHangedMan	c:TheHangedMan.OnPlay:4	Line	Lose 6 HP. / Take an extra turn after this one. / [green]Extra Turn +1[/green]
+TheHermit	Cards	Placeholder	Discard a card. / Draw [green]4[/green] {Cards:plural:card|cards}. / Discarded [gold]Curses[/gold] are [gold]Exhausted[/gold].
+TheHermit	c:TheHermit.OnPlay:0	Edited	Discard [green]0 cards[/green]. / Draw 3 {Cards:plural:card|cards}. / Discarded [gold]Curses[/gold] are [gold]Exhausted[/gold].
+TheHierophant	Cards	Placeholder	Add [green]4[/green] random Colorless {Cards:plural:card|cards} into your [gold]Hand[/gold].
+TheHighPriestess	Cards	Placeholder	Draw [green]5[/green] cards.
+TheHunt	Damage	Placeholder	Deal [green]11[/green] damage. / If [gold]Fatal[/gold], gain an additional card reward.
+TheMagician	Repeat	Placeholder	Gain [green]4[/green] Orb Slots. / [gold]Channel[/gold] [green]4[/green] random {Repeat:plural:Orb|Orbs}.
+TheScythe	Increase	Placeholder	Deal 0 damage. / Permanently increase this card's damage by [green]6[/green].
+TheScythe	c:TheScythe.UpdateDamage:0	Placeholder	Deal [green]{Damage}[/green] damage. / Permanently increase this card's damage by 5.
+TheSealedThrone	c:TheSealedThrone.OnPlay:3	Edited	Whenever you play [green]2 cards[/green], gain {singleStarIcon}.
+TheShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]21[/green] damage.
+TheSmith	Forge	Placeholder	[gold]Forge[/gold] [green]31[/green].
+TheStar	Cards	Placeholder	Next turn, gain {Energy:energyIcons()} and draw [green]4[/green] {Cards:plural:card|cards}.
+TheStar	Energy	Placeholder	Next turn, gain {Energy:energyIcons()} and draw 3 {Cards:plural:card|cards}.
+TheSun	Cards	Placeholder	Draw [green]3[/green] cards. / Gain {Energy:energyIcons()}. / Add 2 [gold]Soot[/gold] into your [gold]Draw Pile[/gold].
+TheSun	Energy	Placeholder	Draw 2 cards. / Gain {Energy:energyIcons()}. / Add 2 [gold]Soot[/gold] into your [gold]Draw Pile[/gold].
+TheSun	c:TheSun.OnPlay:6	Edited	Draw 2 cards. / Gain {Energy:energyIcons()}. / Add [green]3[/green] [gold]Soot[/gold] into your [gold]Draw Pile[/gold].
+TheTower	CalculationBase	Calculation	Deal 1 damage for each floor traveled.{InCombat: / (Deal 0 damage.)|} / [green]Base Damage: 1[/green]
+TheTower	ExtraDamage	Placeholder	Deal [green]2[/green] damage for each floor traveled.{InCombat: / (Deal 0 damage.)|}
+TheWorld	Cards	Placeholder	Put [green]6[/green] random {Cards:plural:card|cards} from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold].
+ThinkingAhead	Cards	Placeholder	Draw [green]3[/green] {Cards:plural:card|cards}. / Put 1 card from your [gold]Hand[/gold] on top of your [gold]Draw Pile[/gold].
+ThinkingAhead	c:ThinkingAhead.OnPlay:3	Edited	Draw 2 {Cards:plural:card|cards}. / Put [green]2[/green] card from your [gold]Hand[/gold] on top of your [gold]Draw Pile[/gold].
+Thrash	Damage	Placeholder	Deal [green]5[/green] damage {HitCount:choose(2):twice|2 times}. / [gold]Exhaust[/gold] a random Attack in your [gold]Hand[/gold] and add its damage to this card.
+Thrash	HitCount	Placeholder	Deal 4 damage {HitCount:choose(2):twice|[green]3[/green] times}. / [gold]Exhaust[/gold] a random Attack in your [gold]Hand[/gold] and add its damage to this card.
+ThrummingHatchet	Damage	Placeholder	Deal [green]12[/green] damage. / At the start of your next turn, return this to your [gold]Hand[/gold].
+Thunder	ThunderPower	Placeholder	Whenever you [gold]Evoke Lightning[/gold], deal [green]9[/green] damage to each enemy hit.
+Thunderclap	Damage	Placeholder	Deal [green]5[/green] damage and apply 1 [gold]Vulnerable[/gold] to ALL enemies.
+Thunderclap	VulnerablePower	Placeholder	Deal 4 damage and apply [green]2[/green] [gold]Vulnerable[/gold] to ALL enemies.
+Timber	Damage	Placeholder	Deal [green]23[/green] damage. / If this kills an enemy, deal 30 damage to ALL enemies.
+Timber	OnKillDamage	Placeholder	Deal 22 damage. / If this kills an enemy, deal [green]31[/green] damage to ALL enemies.
+TimesUp	CalculationBase	Calculation	Deal damage equal to the enemy's [gold]Doom[/gold].{IsTargeting: / (Deals 0 damage)|} / [green]Base Damage: 1[/green]
+TimesUp	ExtraDamage	Edited	Deal damage [green]equal to 200% of[/green] the enemy's [gold]Doom[/gold].{IsTargeting: / (Deals 0 damage)|}
+Tingsha	Damage	Placeholder	Whenever you discard a card during your turn, deal [blue][green]4[/green][/blue] damage to a random enemy for each card discarded.
+ToastyMittens	StrengthPower	Placeholder	At the start of your turn, [gold]Exhaust[/gold] [blue]1[/blue] card from your [gold]Hand[/gold] and gain [blue][green]2[/green][/blue] [gold]Strength[/gold].
+ToastyMittens	c:ToastyMittens.AfterPlayerTurnStart:0	Edited	At the start of your turn, [gold]Exhaust[/gold] [blue][green]2[/green][/blue] card from your [gold]Hand[/gold] and gain [blue]1[/blue] [gold]Strength[/gold].
+Toolbox	Cards	Placeholder	At the start of each combat, choose [blue]1[/blue] of [blue][green]4[/green][/blue] random Colorless cards and add the chosen card into your [gold]Hand[/gold].
+ToolsOfTheTrade	c:ToolsOfTheTrade.OnPlay:3	Line	At the start of your turn, draw 1 card and discard 1 card. / [green]Tools of the Trade: At the start of your turn, draw 2 cards and discard 2 cards.[/green]
+ToricToughness	Turns	Placeholder	Gain 5 [gold]Block[/gold]. / Gain 5 [gold]Block[/gold] at the start of the next [green]3[/green] {Turns:plural:turn|turns}.
+ToricToughness	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / Gain [green]6[/green] [gold]Block[/gold] at the start of the next 2 {Turns:plural:turn|turns}.
+TormentousCollar	WeakPower	Placeholder	At the start of Elite combats, apply [blue][green]3[/green][/blue] [gold]Weak[/gold] to ALL enemies.
+ToughBandages	Block	Placeholder	Whenever you discard a card during your turn, gain [blue][green]4[/green][/blue] [gold]Block[/gold].
+Toxic	Damage	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], take [green]4[/green] damage.
+ToyBox	Combats	Placeholder	Upon pickup, obtain [blue]5[/blue] [gold]Wax {Relics:plural:Relic|Relics}[/gold]. Every [blue][green]2[/green][/blue] {Combats:plural:combat|combats}, your left-most [gold]Wax Relic[/gold] will melt away.
+Tracking	c:Tracking.OnPlay:3	Line	[gold]Weak[/gold] enemies take 50% more damage from your Attacks. / [green]Tracking: [gold]Weak[/gold] enemies take 52% more damage from your Attacks.[/green]
+Transfigure	Energy	Placeholder	Add [gold]Replay[/gold] to a card in your [gold]Hand[/gold]. / It costs an extra {Energy:energyIcons()}.
+Transfigure	c:Transfigure.OnPlay:1	Edited	Add [gold]Replay[/gold] to [green]2 cards[/green] in your [gold]Hand[/gold]. / It costs an extra {Energy:energyIcons()}.
+TrashToTreasure	c:TrashToTreasure.OnPlay:3	Edited	Whenever you create a Status, [gold]Channel[/gold] [green]2[/green] random Orb.
+Tremble	VulnerablePower	Placeholder	Apply [green]4[/green] [gold]Vulnerable[/gold].
+TriBoomerang	c:TriBoomerang.AfterObtained:0	Line	Choose [blue]3[/blue] {Cards:plural:Attack|Attacks} in your [gold]Deck[/gold]. [gold]Enchant[/gold] them with [purple]Instinct[/purple]. / [green]Cards to enchant +1[/green]
+TriBoomerang	c:TriBoomerang.AfterObtained:3	Line	Choose [blue]3[/blue] {Cards:plural:Attack|Attacks} in your [gold]Deck[/gold]. [gold]Enchant[/gold] them with [purple]Instinct[/purple]. / [green]Enchantment amount +1[/green]
+TrickShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]14[/green] damage and draw 2 {Cards:plural:card|cards}.
+TrickShot	Cards	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal 13 damage and draw [green]3[/green] {Cards:plural:card|cards}.
+TrueGrit	Block	Placeholder	Gain [green]8[/green] [gold]Block[/gold]. / [gold]Exhaust[/gold] 1 card{IfUpgraded:show:| at random}.
+TrueGrit	c:TrueGrit.OnPlay:3	Edited	Gain 7 [gold]Block[/gold]. / [gold]Exhaust[/gold] [green]2[/green] card{IfUpgraded:show:| at random}.
+TrueGrit	x:TrueGrit	Edited	Gain 7 [gold]Block[/gold]. / [gold]Exhaust[/gold] [green]0[/green] card{IfUpgraded:show:| at random}.
+Tune	TunePower	Placeholder	Whenever you gain a “Ki” [gold]Melody[/gold], gain [green]9[/green] [gold]Aim[/gold].
+TungstenRod	HpLossReduction	Placeholder	Whenever you would lose HP, lose [blue][green]2[/green][/blue] less.
+TuningFork	Cards	Placeholder	Every time you play [blue][green]9[/green][/blue] Skills, gain [blue]7[/blue] [gold]Block[/gold].
+TuningFork	Block	Placeholder	Every time you play [blue]10[/blue] Skills, gain [blue][green]8[/green][/blue] [gold]Block[/gold].
+Turbo	Energy	Placeholder	Gain {Energy:energyIcons()}. / Add a [gold]Void[/gold] into your [gold]Discard Pile[/gold].
+Turbo	g:Turbo.OnPlay	Line	Gain {Energy:energyIcons()}. / Add a [gold]Void[/gold] into your [gold]Discard Pile[/gold]. / [green]Statuses added −1[/green]
+Tutor	c:Tutor.OnPlay:2	Edited	Another player chooses [green]2 cards[/green] in their [gold]Draw Pile[/gold] to add into their [gold]Hand[/gold].
+TwinShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]9[/green] damage twice.
+TwinShot	HitCount	Edited	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal 8 damage [green]3 times[/green].
+TwinStrike	Damage	Placeholder	Deal [green]6[/green] damage {HitCount:choose(2):twice|2 times}.
+TwinStrike	HitCount	Placeholder	Deal 5 damage {HitCount:choose(2):twice|[green]3[/green] times}.
+Twine	Block	Placeholder	Whenever you [gold]Dislodge[/gold] an [gold]Arrow[/gold], gain [blue][green]5[/green][/blue] [gold]Block[/gold].
+TwistedFunnel	PoisonPower	Placeholder	At the start of each combat, apply [blue][green]5[/green][/blue] [gold]Poison[/gold] to ALL enemies.
+Tyranny	c:Tyranny.OnPlay:3	Line	At the start of your turn, draw 1 card and [gold]Exhaust[/gold] 1 card from your [gold]Hand[/gold]. / [green]Tyranny: At the start of your turn, draw 2 cards and [gold]Exhaust[/gold] 2 cards from your [gold]Hand[/gold].[/green]
+UltimateDefend	Block	Placeholder	Gain [green]12[/green] [gold]Block[/gold].
+UltimateStrike	Damage	Placeholder	Deal [green]15[/green] damage.
+Undeath	Block	Placeholder	Gain [green]8[/green] [gold]Block[/gold]. / Add a copy of this card into your [gold]Discard Pile[/gold].
+Undeath	g:Undeath.OnPlay	Edited	Gain 7 [gold]Block[/gold]. / Add [green]2 copies[/green] of this card into your [gold]Discard Pile[/gold].
+Underworld	c:Underworld.OnPlay:3	Line	Whenever other players deal attack damage this turn, apply that much [gold]Doom[/gold]. / [green]Underworld: Whenever other players deal attack damage this turn, apply 2 times that much [gold]Doom[/gold].[/green]
+UndyingSigil	DamageDecrease	Line	Enemies with at least as much [gold]Doom[/gold] as HP deal [blue]50%[/blue] less damage. / [green]Damage from Doomed enemies −10%[/green]
+Unleash	CalculationBase	Calculation	[gold]Osty[/gold] deals 0 damage. / Deals additional damage equal to [gold]Osty's[/gold] current HP. / [green]Base Damage: 7[/green]
+Unleash	ExtraDamage	Edited	[gold]Osty[/gold] deals 0 damage. / Deals additional damage [green]equal to 200% of[/green] [gold]Osty's[/gold] current HP.
+Unmovable	c:Unmovable.OnPlay:3	Edited	The first time you gain [gold]Block[/gold] from [green]2 cards[/green] each turn, double the amount gained.
+Unrelenting	Damage	Placeholder	Deal [green]15[/green] damage. / The next Attack you play costs 0 {energyPrefix:energyIcons(1)}.
+Unrelenting	c:Unrelenting.OnPlay:3	Line	Deal 14 damage. / The next Attack you play costs 0 {energyPrefix:energyIcons(1)}. / [green]Free Attack: Your next 2 Attacks cost 0 {energyPrefix:energyIcons(1)}.[/green]
+Untouchable	Block	Placeholder	Gain [green]7[/green] [gold]Block[/gold].
+UpMySleeve	Cards	Placeholder	Add [green]4[/green] [gold]{Cards:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold]. / Reduce this card's cost by 1.
+UpMySleeve	e:UpMySleeve	Edited	Add 3 [gold]{Cards:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold]. / Reduce this card's cost by [green]2[/green].
+Uppercut	Damage	Placeholder	Deal [green]14[/green] damage. / Apply 1 [gold]Weak[/gold]. / Apply 1 [gold]Vulnerable[/gold].
+Uppercut	Power	Placeholder	Deal 13 damage. / Apply [green]2[/green] [gold]Weak[/gold]. / Apply [green]2[/green] [gold]Vulnerable[/gold].
+Uproar	Damage	Placeholder	Deal [green]7[/green] damage {HitCount:choose(2):twice|2 times}. / Play a random Attack from your [gold]Draw Pile[/gold].
+Uproar	HitCount	Placeholder	Deal 6 damage {HitCount:choose(2):twice|[green]3[/green] times}. / Play a random Attack from your [gold]Draw Pile[/gold].
+Uproar	a:Uproar	Edited	Deal 6 damage {HitCount:choose(2):twice|2 times}. / Play [green]2 random[/green] Attack from your [gold]Draw Pile[/gold].
+Uproot	VulnerablePower	Placeholder	If the enemy is [gold]Impaled[/gold], [gold]Dislodge[/gold] and apply [green]4[/green] [gold]Vulnerable[/gold].
+Vajra	StrengthPower	Placeholder	Start each combat with [blue][green]2[/green][/blue] [gold]Strength[/gold].
+Veilpiercer	Damage	Placeholder	Deal [green]11[/green] damage. / The next [gold]Ethereal[/gold] card you play costs 0 {energyPrefix:energyIcons(1)}.
+Veilpiercer	c:Veilpiercer.OnPlay:3	Line	Deal 10 damage. / The next [gold]Ethereal[/gold] card you play costs 0 {energyPrefix:energyIcons(1)}. / [green]Veilpiercer: The next 2 [gold]Ethereal[/gold] cards you play cost 0.[/green]
+VelvetChoker	Cards	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. You cannot play more than [blue][green]7[/green][/blue] {Cards:plural:card|cards} per turn.
+VelvetChoker	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. You cannot play more than [blue]6[/blue] {Cards:plural:card|cards} per turn.
+VenerableTeaSet	Energy	Placeholder	Whenever you enter a [gold]Rest Site[/gold], start the next combat with an additional {Energy:energyIcons()}.
+Venerate	Stars	Placeholder	Gain {Stars:starIcons()}.
+VeryHotCocoa	Energy	Placeholder	Start each combat with an additional [blue]{Energy:energyIcons()}[/blue].
+VexingPuzzlebox	g:VexingPuzzlebox.AfterPlayerTurnStart	Edited	At the start of each combat, add [green]2 random[/green] card into your [gold]Hand[/gold]. It's free to play this turn.
+Vicious	Cards	Placeholder	Whenever you apply [gold]Vulnerable[/gold], draw [green]2[/green] {Cards:plural:card|cards}.
+ViolentChord	ViolentChordPower	Placeholder	Whenever you gain a “Wah” [gold]Melody[/gold], deal [green]8[/green] damage to a random enemy.
+Vitriol	WeakPower	Placeholder	Apply [green]3[/green] [gold]Weak[/gold]. / Add 2 [gold]Sadness[/gold] into your [gold]Hand[/gold].
+Vitriol	Cards	Placeholder	Apply 2 [gold]Weak[/gold]. / Add [green]3[/green] [gold]Sadness[/gold] into your [gold]Hand[/gold].
+Void	Energy	Placeholder	Whenever you draw this card, lose {Energy:energyIcons()}.
+VoidForm	VoidFormPower	Placeholder	End your turn. / The first {VoidFormPower:plural:card|[green]3[/green] cards} you play each turn {VoidFormPower:plural:is|are} free to play.
+Volley	Damage	Placeholder	Deal [green]11[/green] damage to a random enemy X times.
+Voltaic	CalculationBase	Calculation	[gold]Channel Lightning[/gold] equal to the [gold]Lightning[/gold] already [gold]Channeled[/gold] this combat.{InCombat: / ([gold]Channel[/gold] 0 [gold]Lightning[/gold])|} / [green]Base Lightning: 1[/green]
+Voltaic	CalculationExtra	Calculation	[gold]Channel Lightning[/gold] equal to the [gold]Lightning[/gold] already [gold]Channeled[/gold] this combat.{InCombat: / ([gold]Channel[/gold] 0 [gold]Lightning[/gold])|} / [green]Lightning per count: 2[/green]
+WahBlast	Damage	Placeholder	Deal [green]15[/green] damage to ALL enemies. / If you have a “Cho” or “Ki” [gold]Melody[/gold], hits twice.
+WahCho	Damage	Placeholder	Gain 3 [gold]Block[/gold]. / Deal [green]4[/green] damage.
+WahCho	Block	Placeholder	Gain [green]4[/green] [gold]Block[/gold]. / Deal 3 damage.
+WahChoKi	Damage	Placeholder	Deal [green]9[/green] damage. / Gain 8 [gold]Block[/gold]. / Draw 1 {Cards:plural:card|cards}.
+WahChoKi	Block	Placeholder	Deal 8 damage. / Gain [green]9[/green] [gold]Block[/gold]. / Draw 1 {Cards:plural:card|cards}.
+WahChoKi	Cards	Placeholder	Deal 8 damage. / Gain 8 [gold]Block[/gold]. / Draw [green]2[/green] {Cards:plural:card|cards}.
+WahHammer	Damage	Placeholder	Deal [green]10[/green] damage. / Deals double damage to [gold]Impaled[/gold] enemies.
+WahKi	Damage	Placeholder	Deal [green]4[/green] damage 2 {HitCount:plural:time|times}. / Put a card from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].
+WahKi	HitCount	Placeholder	Deal 3 damage [green]3[/green] {HitCount:plural:time|times}. / Put a card from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].
+WahKi	c:WahKi.OnPlay:8	Edited	Deal 3 damage 2 {HitCount:plural:time|times}. / Put [green]2 cards[/green] from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].
+WahSweep	Damage	Placeholder	Deal [green]9[/green] damage to ALL enemies.
+WahSymphony	CalculationBase	Calculation	Deal 0 damage to ALL enemies. / Deals 4 additional damage for ALL your “Cho” or “Ki” cards. / [green]Base Damage: 7[/green]
+WahSymphony	ExtraDamage	Placeholder	Deal 0 damage to ALL enemies. / Deals [green]5[/green] additional damage for ALL your “Cho” or “Ki” cards.
+WahTouch	Damage	Placeholder	Deal [green]7[/green] damage. / Apply 1 [gold]Vulnerable[/gold].
+WahTouch	VulnerablePower	Placeholder	Deal 6 damage. / Apply [green]2[/green] [gold]Vulnerable[/gold].
+WarHammer	Cards	Placeholder	Whenever you kill an [gold]Elite[/gold], [gold]Upgrade[/gold] [blue][green]5[/green][/blue] random {Cards:plural:card|cards}.
+WasteAway	WasteAwayPower	Placeholder	Gain [green]0[/green] less {energyPrefix:energyIcons(1)} per turn.
+WheelOfFortune	Cards	Placeholder	Discard your [gold]Hand[/gold]. / Draw [green]8[/green] cards.
+Whirlwind	Damage	Placeholder	Deal [green]6[/green] damage to ALL enemies X times.
+WhisperingEarring	Energy	Placeholder	Gain {Energy:energyIcons()} at the start of each turn. [red]Vakuu plays your first turn for you.[/red]
+WhisperingEarring	c:WhisperingEarring.AfterAutoPrePlayPhaseEnteredLate:13	Line	Gain {Energy:energyIcons()} at the start of each turn. [red]Vakuu plays your first turn for you.[/red] / [green]Times +1[/green]
+WhisperingEarring	c:WhisperingEarring.AfterAutoPrePlayPhaseEnteredLate:14	Line	Gain {Energy:energyIcons()} at the start of each turn. [red]Vakuu plays your first turn for you.[/red] / [green]Triggers 1 sooner[/green]
+WhisperingEarring	a:WhisperingEarring	Line	Gain {Energy:energyIcons()} at the start of each turn. [red]Vakuu plays your first turn for you.[/red] / [green]Cards played this way are played 2 times[/green]
+Whistle	Damage	Placeholder	Deal [green]34[/green] damage. / [gold]Stun[/gold] the enemy.
+WhistlingArrows	Block	Placeholder	Gain [green]4[/green] [gold]Block[/gold]. / Whenever you [gold]Shoot[/gold] an [gold]Arrow[/gold], return this to your [gold]Hand[/gold] from the [gold]Discard Pile[/gold].
+WhiteNoise	g:WhiteNoise.OnPlay	Edited	Add [green]2 random[/green] Power into your [gold]Hand[/gold]. It's free to play this turn.
+WhittlingKnife	AimPower	Placeholder	Whenever you shuffle your [gold]Draw Pile[/gold], gain [blue][green]6[/green][/blue] [gold]Aim[/gold].
+WingCharm	SwiftAmount	Placeholder	A random card in each card reward is [gold]Enchanted[/gold] with [purple]Swift[/purple] [blue][green]2[/green][/blue].
+WingedBoots	c:WingedBoots.get_IsUsedUp:0	Placeholder	You may ignore paths when choosing the next rooms to travel to [blue][green]{Rooms}[/green][/blue] times.
+Wish	c:Wish.OnPlay:1	Edited	Put [green]2 cards[/green] from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold].
+Wisp	Energy	Placeholder	Gain {Energy:energyIcons()}.
+Wither	Damage	Placeholder	At the end of your turn, if this is in your [gold]Hand[/gold], take [green]2[/green] damage.
+WongosMysteryTicket	Repeat	Placeholder	Receive [blue][green]4[/green][/blue] random [gold]{Repeat:plural:Relic|Relics}[/gold] after [blue]5[/blue] {RemainingCombats:plural:combat|combats}.
+WraithForm	IntangiblePower	Placeholder	Gain [green]3[/green] [gold]Intangible[/gold]. / At the start of your turn, lose 1 [gold]Dexterity[/gold].
+WraithForm	WraithFormPower	Placeholder	Gain 2 [gold]Intangible[/gold]. / At the start of your turn, lose [green]0[/green] [gold]Dexterity[/gold].
+Wrest	Cards	Placeholder	If the enemy is [gold]Impaled[/gold], [gold]Dislodge[/gold] and draw [green]3[/green] {Cards:plural:card|cards}.
+WroughtInWar	Damage	Placeholder	Deal [green]8[/green] damage. / [gold]Forge[/gold] 7.
+WroughtInWar	Forge	Placeholder	Deal 7 damage. / [gold]Forge[/gold] [green]8[/green].
+Wuppy	MaxHp	Placeholder	[gold]Wuppy[/gold] has [blue]0[/blue]/[blue][green]1[/green][/blue] HP. [gold]Wuppy[/gold] absorbs ALL attack damage in combat.
+Yah	Energy	Placeholder	Whenever you [gold]Dislodge[/gold] an [gold]Arrow[/gold], gain {Energy:energyIcons()}.
+Yoga	StretchPower	Placeholder	ALL players gain [green]7[/green] [gold]Stretch[/gold].
+Zap	o:Zap	Edited	[gold]Channel[/gold] [green]2[/green] [gold]Lightning[/gold].

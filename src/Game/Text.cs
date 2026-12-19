@@ -57,46 +57,29 @@ public static class Text
 		return args.Length == 0 ? s : string.Format(s, args);
 	}
 
-	/// <summary>A value's label: the game's own name for its power, else Tinker's word for what it feeds, else its name spaced out.</summary>
-	public static string Label(ValueDef v, AbstractModel model)
-	{
-		string calculation = CalculationLabel(v, model);
-		if (calculation != null)
+	/// <summary>A value's label (see Writer.Label).</summary>
+	public static string Label(ValueDef v, AbstractModel model) => Writer.Label(v, Vars(model).Keys, Words);
+
+	/// <summary>The item's DynamicVars and their values.</summary>
+	private static Dictionary<string, decimal> Vars(AbstractModel model) =>
+		(model == null ? null : Catalog.DynamicVarsOf(model))?.Values.ToDictionary(v => v.Name, v => v.BaseValue)
+		?? new Dictionary<string, decimal>();
+
+	/// <summary>Tinker's words and the game's, in the game's language.</summary>
+	private static Words Words =>
+		new Words
 		{
-			return calculation;
-		}
-		string title = PowerTitle(v.Feeds);
-		if (title != null)
-		{
-			return title;
-		}
-		string word = (string)Lang(Language)?["strings"]?[v.Feeds] ?? (string)Lang(Language)?["strings"]?[v.Kind];
-		return word ?? Regex.Replace((v.PairedVar ?? v.Key).Replace("Var", ""), "(?<=[a-z])(?=[A-Z])", " ");
-	}
+			Tinker = key => (string)Lang(Language)?["strings"]?[key] ?? (string)Lang("eng")?["strings"]?[key],
+			PowerTitle = feeds => LocString.GetIfExists("powers", Snake(feeds) + ".title")?.GetFormattedText(),
+			PowerText = feeds => LocString.GetIfExists("powers", Snake(feeds) + ".smartDescription")?.GetRawText(),
+			AnchorsFor = feeds => (Lang(Language)?["anchors"]?[feeds] as JsonArray)?.Select(a => (string)a),
+			Phrases = Phrases,
+		};
 
 	/// <summary>
 	/// A calculated number's parts (Voltaic: base + per count × Lightning channeled), named after what the item
 	/// calculates: "Base Damage", "Damage per count". Null for any other value.
 	/// </summary>
-	private static string CalculationLabel(ValueDef v, AbstractModel model)
-	{
-		if (model == null || v.Key is not ("CalculationBase" or "CalculationExtra"))
-		{
-			return null;
-		}
-		string calculated = Catalog
-			.DynamicVarsOf(model)
-			?.Keys.FirstOrDefault(k => k.StartsWith("Calculated", StringComparison.Ordinal));
-		if (calculated == null)
-		{
-			return null;
-		}
-		string noun =
-			(string)Lang(Language)?["strings"]?[calculated]
-			?? Regex.Replace(calculated.Substring("Calculated".Length), "(?<=[a-z])(?=[A-Z])", " ");
-		return T(v.Key == "CalculationBase" ? "calculationBase" : "calculationExtra", noun);
-	}
-
 	public static string Snake(string n) =>
 		Regex.Replace(n, "(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_").ToUpperInvariant();
 
@@ -105,69 +88,9 @@ public static class Text
 			?.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"]))
 			.ToList() ?? new List<Phrase>();
 
-	/// <summary>The game's name for a power ("StrengthPower" → "Strength"), or null when the value doesn't feed a power.</summary>
-	private static string PowerTitle(string feeds)
-	{
-		if (!feeds.EndsWith("Power", StringComparison.Ordinal))
-		{
-			return null;
-		}
-		return LocString.GetIfExists("powers", Snake(feeds) + ".title")?.GetFormattedText();
-	}
-
-	/// <summary>Words a value's number sits next to in the text, to find it when the number appears more than once.</summary>
-	private static IEnumerable<string> Anchors(ValueDef v)
-	{
-		if (Lang(Language)?["anchors"]?[v.Feeds] is JsonArray words)
-		{
-			return words.Select(a => (string)a);
-		}
-		string title = PowerTitle(v.Feeds);
-		return title != null ? new[] { title } : Array.Empty<string>();
-	}
-
-	/// <summary>The description template with the item's upgraded hard-coded numbers written in (named values show through the game's own placeholders).</summary>
-	public static string Edit(AbstractModel model, string raw)
-	{
-		IReadOnlyDictionary<string, int> units = Store.Of(model);
-		// Also a labelled named value (directions table) whose number the text writes out instead of a placeholder.
-		List<(ValueDef, decimal)> changes = Catalog
-			.ValuesOf(model)
-			.Where(v =>
-				units.ContainsKey(v.Key)
-				&& (
-					v.Sites.Count > 0 && v.PairedVar == null
-					|| v.Row != null
-					|| v.Line && v.Sites.Count == 0 && !raw.Contains("{" + v.Key)
-				)
-			)
-			.Select(v => (v, v.After(units[v.Key]) + v.Shift))
-			.ToList();
-		// A calculated number's part the text doesn't print (Voltaic's Lightning per count): a line with its new value.
-		string calculationLines = string.Concat(
-			Catalog
-				.ValuesOf(model)
-				.Where(v => units.ContainsKey(v.Key) && !raw.Contains("{" + v.Key))
-				.Select(v => (Label: CalculationLabel(v, model), Now: v.After(units[v.Key])))
-				.Where(c => c.Label != null)
-				.Select(c => $"\n[green]{c.Label}: {TextEdit.Format(c.Now)}[/green]")
-		);
-		if (changes.Count == 0)
-		{
-			return raw + calculationLines;
-		}
-		(string text, List<ValueDef> unplaced) = TextEdit.Apply(raw, changes, Phrases, Anchors);
-		// A fraction's change reads as percentage points ("+5%").
-		string Change(ValueDef v)
-		{
-			decimal moved = v.After(units[v.Key]) - v.Base;
-			decimal by = Math.Abs(moved);
-			return (moved > 0 ? "+" : "−") + (v.Step < 1 ? TextEdit.Format(by * 100) + "%" : TextEdit.Format(by));
-		}
-		return text
-			+ string.Concat(unplaced.Select(v => $"\n[green]{Label(v, model)} {Change(v)}[/green]"))
-			+ calculationLines;
-	}
+	/// <summary>The description template with the item's upgraded values written in (see Writer.Write).</summary>
+	public static string Edit(AbstractModel model, string raw) =>
+		Writer.Write(raw, Catalog.ValuesOf(model), Store.Of(model), Vars(model), Words).Text;
 
 	private static readonly AccessTools.FieldRef<DynamicVar, AbstractModel> Owner = AccessTools.FieldRefAccess<
 		DynamicVar,

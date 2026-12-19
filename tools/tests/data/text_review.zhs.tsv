@@ -1,0 +1,1359 @@
+item	value	how	text after one upgrade
+Abrasive	ThornsPower	Placeholder	获得1点[gold]敏捷[/gold]。 / 获得[green]5[/green]点[gold]荆棘[/gold]。
+Abrasive	DexterityPower	Placeholder	获得[green]2[/green]点[gold]敏捷[/gold]。 / 获得4点[gold]荆棘[/gold]。
+Abundance	c:Abundance.OnPlay:1	Edited	从[green]4[/green]张[gold]升级[/gold]过的[gold]能力[/gold]牌中选择1张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。
+Accelerant	Accelerant	Placeholder	[gold]中毒[/gold]会额外触发[green]2[/green]次。
+Accuracy	AccuracyPower	Placeholder	[gold]小刀[/gold]额外造成[green]5[/green]点伤害。
+Acrobatics	Cards	Placeholder	抽[green]4[/green]张牌。 / 丢弃1张牌。
+Acrobatics	c:Acrobatics.OnPlay:3	Edited	抽3张牌。 / 丢弃[green]0[/green]张牌。
+AdaptiveStrike	Damage	Placeholder	造成[green]19[/green]点伤害。 / 将这张牌的一张0{energyPrefix:energyIcons(1)}复制品添加到你的[gold]弃牌堆[/gold]。
+AdaptiveStrike	g:AdaptiveStrike.OnPlay	Edited	造成18点伤害。 / 将这张牌的[green]2张[/green]0{energyPrefix:energyIcons(1)}复制品添加到你的[gold]弃牌堆[/gold]。
+Adrenaline	Energy	Placeholder	获得{Energy:energyIcons()}。 / 抽2张牌。
+Adrenaline	Cards	Edited	获得{Energy:energyIcons()}。 / 抽[green]3[/green]张牌。
+Adroit	Block	Placeholder	获得[blue][green]1[/green][/blue]点[gold]格挡[/gold]。
+Afterimage	AfterimagePower	Placeholder	你每打出一张牌，就获得[green]2[/green]点[gold]格挡[/gold]。
+Afterlife	Summon	Placeholder	[gold]召唤[/gold][green]7[/green]。
+Aggression	c:Aggression.OnPlay:3	Edited	在你的回合开始时，将你[gold]弃牌堆[/gold]的[green]2张[/green]随机攻击牌放入你的[gold]手牌[/gold]并将其[gold]升级[/gold]。
+Akabeko	VigorPower	Placeholder	在每场战斗开始时，获得[blue][green]9[/green][/blue]点[gold]活力[/gold]。
+Alchemize	g:Alchemize.OnPlay	Line	获得一瓶随机药水。 / [green]获得的药水 +1[/green]
+Alignment	Energy	Placeholder	获得{Energy:energyIcons()}。
+AllForOne	Damage	Placeholder	造成[green]11[/green]点伤害。 / 将你[gold]弃牌堆[/gold]中的所有0{energyPrefix:energyIcons(1)}牌放入你的[gold]手牌[/gold]。
+AllIsWell	AllIsWellPower	Placeholder	每当你生成一张[gold]悲伤[/gold]时，获得[green]5[/green]点[gold]格挡[/gold]。
+AmethystAubergine	Gold	Placeholder	敌人额外掉落[blue][green]16[/green][/blue][gold]金币[/gold]。
+Amnesia	AmnesiaPower	Line	本回合，少抽2张牌并失去{Energy:energyIcons()}。 / [green]失忆：本回合，少抽2张牌并失去{Energy:energyIcons()}。[/green]
+Amnesia	c:AmnesiaPower.AfterPlayerTurnStart:0	Line	本回合，少抽2张牌并失去{Energy:energyIcons()}。 / [green]能量 −1[/green]
+Anchor	Block	Placeholder	每场战斗开始时获得[blue][green]11[/green][/blue]点[gold]格挡[/gold]。
+Anger	Damage	Placeholder	造成[green]7[/green]点伤害。 / 将一张此牌的复制品加入你的[gold]弃牌堆[/gold]。
+Anger	g:Anger.OnPlay	Edited	造成6点伤害。 / 将[green]2张[/green]此牌的复制品加入你的[gold]弃牌堆[/gold]。
+Anguish	CalculationBase	Calculation	造成0点伤害。 / 你每在这场战斗中生成过一张[gold]悲伤[/gold]，造成的伤害就增加6。 / [green]基础伤害: 7[/green]
+Anguish	ExtraDamage	Placeholder	造成0点伤害。 / 你每在这场战斗中生成过一张[gold]悲伤[/gold]，造成的伤害就增加[green]7[/green]。
+Anticipate	DexterityPower	Placeholder	在本回合获得[green]3[/green]点[gold]敏捷[/gold]。
+Apparition	IntangiblePower	Placeholder	获得[green]2[/green]层[gold]无实体[/gold]。
+Archery	AimPower	Placeholder	在你的回合开始时，获得[green]7[/green]点[gold]瞄准[/gold]。
+Armaments	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / [gold]升级[/gold]你[gold]手牌[/gold]中的{IfUpgraded:show:所有牌|一张牌}。
+Armaments	u:Armaments	Line	获得5点[gold]格挡[/gold]。 / [gold]升级[/gold]你[gold]手牌[/gold]中的{IfUpgraded:show:所有牌|一张牌}。 / [green]升级的牌 +1[/green]
+ArrowStab	Damage	Placeholder	造成[green]15[/green]点伤害。 / 获得6点[gold]瞄准[/gold]。
+ArrowStab	AimPower	Placeholder	造成14点伤害。 / 获得[green]7[/green]点[gold]瞄准[/gold]。
+Arsenal	ArsenalPower	Placeholder	每当你生成一张牌，就获得[green]2[/green]点[gold]力量[/gold]。
+ArtOfWar	Energy	Placeholder	如果你在本回合中没有打出过攻击牌，则在下一回合额外获得1点{Energy:energyIcons()}。
+AshenStrike	CalculationBase	Calculation	造成0点伤害。 / 你的[gold]消耗牌堆[/gold]中每有一张牌，伤害增加3。 / [green]基础伤害: 7[/green]
+AshenStrike	ExtraDamage	Placeholder	造成0点伤害。 / 你的[gold]消耗牌堆[/gold]中每有一张牌，伤害增加[green]4[/green]。
+Assassinate	Damage	Placeholder	造成[green]11[/green]点伤害。 / 给予1层[gold]易伤[/gold]。
+Assassinate	VulnerablePower	Placeholder	造成10点伤害。 / 给予[green]2[/green]层[gold]易伤[/gold]。
+AstralPulse	Damage	Placeholder	对所有敌人造成[green]7[/green]点伤害{HitCount:choose(2):两次|2次}。
+AstralPulse	HitCount	Placeholder	对所有敌人造成6点伤害{HitCount:choose(2):两次|[green]3[/green]次}。
+Automation	Energy	Placeholder	你每抽10张牌，获得{Energy:energyIcons()}。
+Automation	c:AutomationPower.Data/.ctor:0	Edited	你每抽[green]9[/green]张牌，获得{Energy:energyIcons()}。
+Backflip	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / 抽2张牌。
+Backflip	Cards	Edited	获得5点[gold]格挡[/gold]。 / 抽[green]3[/green]张牌。
+Backstab	Damage	Placeholder	造成[green]12[/green]点伤害。
+BadLuck	HpLoss	Placeholder	在你的回合结束时，如果这张牌在你的手牌中，你失去[green]12[/green]点生命。
+BagOfMarbles	VulnerablePower	Placeholder	在每场战斗开始时，给予所有敌人[blue][green]2[/green][/blue]层[gold]易伤[/gold]。
+BagOfPreparation	Cards	Placeholder	在每场战斗开始时，额外抽[blue][green]3[/green][/blue]张牌。
+BallLightning	Damage	Placeholder	造成[green]8[/green]点伤害。 / [gold]生成[/gold]1个[gold]闪电[/gold]充能球。
+BallLightning	o:BallLightning	Edited	造成7点伤害。 / [gold]生成[/gold][green]2[/green]个[gold]闪电[/gold]充能球。
+BansheesCry	Damage	Placeholder	对所有敌人造成[green]34[/green]点伤害。 / 本场战斗中每打出过一张[gold]虚无[/gold]牌，此牌的耗能就减少{Energy:energyIcons()}。
+BansheesCry	Energy	Placeholder	对所有敌人造成33点伤害。 / 本场战斗中每打出过一张[gold]虚无[/gold]牌，此牌的耗能就减少{Energy:energyIcons()}。
+BansheesCry	e:BansheesCry	Edited	对所有敌人造成33点伤害。 / 本场战斗中每打出过[green]2张[/green][gold]虚无[/gold]牌，此牌的耗能就减少{Energy:energyIcons()}。
+Barrage	Damage	Placeholder	当前每有一个[gold]充能球[/gold]，造成[green]6[/green]点伤害。{InCombat: / （命中0次）|}
+Barrage	CalculationBase	Calculation	当前每有一个[gold]充能球[/gold]，造成5点伤害。{InCombat: / （命中0次）|} / [green]基础攻击次数: 1[/green]
+Barrage	CalculationExtra	Calculation	当前每有一个[gold]充能球[/gold]，造成5点伤害。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+Bash	Damage	Placeholder	造成[green]9[/green]点伤害。 / 给予2层[gold]易伤[/gold]。
+Bash	VulnerablePower	Placeholder	造成8点伤害。 / 给予[green]3[/green]层[gold]易伤[/gold]。
+BathTowel	Heal	Placeholder	在每场战斗开始时，回复[green][green]9[/green][/green]点生命。
+BattleTrance	Cards	Placeholder	抽[green]4[/green]张牌。 / 你在本回合内不能再抽任何牌。
+BeaconOfHope	c:BeaconOfHopePower.AfterBlockGained:5	Line	每当你在你的回合获得[gold]格挡[/gold]时，其他玩家获得相应一半的[gold]格挡[/gold]。 / [green]给予的比例 +10%[/green]
+BeamCell	Damage	Placeholder	造成[green]4[/green]点伤害。 / 给予1层[gold]易伤[/gold]。
+BeamCell	VulnerablePower	Placeholder	造成3点伤害。 / 给予[green]2[/green]层[gold]易伤[/gold]。
+BeatDown	Cards	Placeholder	打出你[gold]弃牌堆[/gold]中的[green]4[/green]张随机攻击牌。
+BeatDown	a:BeatDown	Line	打出你[gold]弃牌堆[/gold]中的3张随机攻击牌。 / [green]以此方式打出的牌会打出2次[/green]
+BeatIntoShape	Damage	Placeholder	造成[green]6[/green]点伤害。 / [gold]铸造[/gold]0。 / 本回合内，你此前每击中过该敌人一次，这张牌就额外[gold]铸造[/gold]5点。
+BeatIntoShape	CalculationBase	Calculation	造成5点伤害。 / [gold]铸造[/gold]0。 / 本回合内，你此前每击中过该敌人一次，这张牌就额外[gold]铸造[/gold]5点。 / [green]基础铸造: 6[/green]
+BeatIntoShape	CalculationExtra	Placeholder	造成5点伤害。 / [gold]铸造[/gold]0。 / 本回合内，你此前每击中过该敌人一次，这张牌就额外[gold]铸造[/gold][green]6[/green]点。
+BeatingRemnant	MaxHpLoss	Edited	你在一回合内失去的生命值不会超过[blue][green]19[/green][/blue]点。
+Beckon	HpLoss	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中， / 你失去[green]5[/green]点生命。
+Begone	c:Begone.OnPlay:1	Edited	选择你[gold]手牌[/gold]中的[green]2张[/green]牌，将其[gold]变化[/gold]为[gold]{IfUpgraded:show:仆从打击+|仆从打击}[/gold]。
+BelieveInYou	Energy	Placeholder	另一名玩家获得{Energy:energyIcons()}。
+BeltBuckle	DexterityPower	Placeholder	当你没有[gold]药水[/gold]时，你额外拥有[blue][green]3[/green][/blue]点[gold]敏捷[/gold]。
+BiasedCognition	FocusPower	Placeholder	获得[green]6[/green]点[gold]集中[/gold]。 / 在你的回合开始时，失去1点[gold]集中[/gold]。
+BiasedCognition	BiasedCognitionPower	Placeholder	获得5点[gold]集中[/gold]。 / 在你的回合开始时，失去[green]0[/green]点[gold]集中[/gold]。
+BigBang	Cards	Placeholder	抽[green]2[/green]张牌。 / 获得{Energy:energyIcons()}。 / 获得{Stars:starIcons()}。 / [gold]铸造[/gold]5。
+BigBang	Energy	Placeholder	抽1张牌。 / 获得{Energy:energyIcons()}。 / 获得{Stars:starIcons()}。 / [gold]铸造[/gold]5。
+BigBang	Stars	Placeholder	抽1张牌。 / 获得{Energy:energyIcons()}。 / 获得{Stars:starIcons()}。 / [gold]铸造[/gold]5。
+BigBang	Forge	Placeholder	抽1张牌。 / 获得{Energy:energyIcons()}。 / 获得{Stars:starIcons()}。 / [gold]铸造[/gold][green]6[/green]。
+BigHat	Cards	Placeholder	在每场战斗开始时，将[blue][green]3[/green][/blue]张随机[gold]虚无[/gold]牌加入你的[gold]手牌[/gold]。
+BigMushroom	Cards	Placeholder	拾起时，将你的最大生命值提升[blue]20[/blue]。在每场战斗开始时，少抽[blue][green]1[/green][/blue]张牌。
+BiiigHug	g:BiiigHug.AfterShuffle	Edited	拾起时，从你的[gold]牌组[/gold]中移除[blue]4[/blue]张牌。每当你的[gold]抽牌堆[/gold]打乱洗牌时，将[green]0张[/green][gold]煤灰[/gold]加入你的[gold]抽牌堆[/gold]。
+BlackBlood	Heal	Placeholder	在战斗结束时，回复[green][green]13[/green][/green]点生命。
+BlackHole	BlackHolePower	Placeholder	每当你花费或获得{singleStarIcon}时，对所有敌人造成[green]4[/green]点伤害。
+BladeDance	Cards	Placeholder	添加[green]4[/green]张[gold]小刀[/gold]到你的[gold]手牌[/gold]。
+BladeOfInk	Cards	Placeholder	添加[green]3[/green]张[purple]墨影[/purple][gold]小刀[/gold]到你的[gold]手牌[/gold]。
+BladeOfInk	c:BladeOfInk.OnPlay:2	Line	添加2张[purple]墨影[/purple][gold]小刀[/gold]到你的[gold]手牌[/gold]。 / [green]附魔层数 +1[/green]
+BladeSymphony	Cards	Placeholder	将[green]3[/green]张[gold]小刀[/gold]加入所有玩家的[gold]手牌[/gold]。
+Blaze	StrengthPower	Placeholder	给予另一名玩家[green]6[/green]点[gold]力量[/gold]。
+BlessedAntler	Energy	Placeholder	在每回合开始时获得{Energy:energyIcons()}。在战斗开始时，将[blue]3[/blue]张[gold]晕眩[/gold]放入你的[gold]抽牌堆[/gold]。
+BlessedAntler	Cards	Placeholder	在每回合开始时获得{Energy:energyIcons()}。在战斗开始时，将[blue][green]2[/green][/blue]张[gold]晕眩[/gold]放入你的[gold]抽牌堆[/gold]。
+BlightStrike	Damage	Placeholder	造成[green]10[/green]点伤害。 / 给予等量于所造成伤害的[gold]灾厄[/gold]。
+BlightStrike	m:PowerCmd.Apply#1	Edited	造成9点伤害。 / 给予[green]相当于125%[/green]所造成伤害的[gold]灾厄[/gold]。
+BloodSoakedRose	Energy	Placeholder	拾起时，将[blue]1[/blue]张[red]执迷[/red]加入你的[gold]牌组[/gold]。在回合开始时获得{Energy:energyIcons()}。
+BloodVial	Heal	Placeholder	在每场战斗开始时，回复[green][green]3[/green][/green]点生命。
+BloodWall	HpLoss	Placeholder	失去[green]1[/green]点生命。 / 获得16点[gold]格挡[/gold]。
+BloodWall	Block	Placeholder	失去2点生命。 / 获得[green]17[/green]点[gold]格挡[/gold]。
+Bloodletting	HpLoss	Placeholder	失去[green]2[/green]点生命。 / 获得{Energy:energyIcons()}。
+Bloodletting	Energy	Placeholder	失去3点生命。 / 获得{Energy:energyIcons()}。
+BlossomShot	Damage	Placeholder	[gold]发射[/gold]一支箭矢，造成[green]15[/green]点伤害，并获得等同于所造成的伤害量的[gold]拉伸[/gold]。
+BlotOutTheSky	g:BlotOutTheSky.OnPlay	Edited	在你的[gold]手牌[/gold]中加入[green]2张[/green]随机的[gold]发射[/gold]牌，这张牌在本回合可以免费打出。
+Bludgeon	Damage	Placeholder	造成[green]33[/green]点伤害。
+Blur	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / 你的下一回合开始时[gold]格挡[/gold]不会消失。
+Blur	Blur	Line	获得5点[gold]格挡[/gold]。 / 你的下一回合开始时[gold]格挡[/gold]不会消失。 / [green]残影：你的下2个回合开始时[gold]格挡[/gold]不会消失。[/green]
+BodySlam	CalculationBase	Calculation	造成你当前[gold]格挡[/gold]值的伤害。{InCombat: / （造成0点伤害）|} / [green]基础伤害: 1[/green]
+BodySlam	ExtraDamage	Line	造成你当前[gold]格挡[/gold]值的伤害。{InCombat: / （造成0点伤害）|} / [green]倍率：×2[/green]
+Bodyguard	Summon	Placeholder	[gold]召唤[/gold][green]6[/green]。
+Bolas	Damage	Placeholder	造成[green]4[/green]点伤害。 / 在你的下个回合开始时，将此卡返回你的[gold]手牌[/gold]。
+Bombardment	Damage	Placeholder	造成[green]19[/green]点伤害。 / 你的回合开始时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。
+Bombardment	a:Bombardment	Line	造成18点伤害。 / 你的回合开始时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。 / [green]以此方式打出的牌会打出2次[/green]
+BoneFlute	Block	Placeholder	每当[gold]奥斯提[/gold]攻击时，获得[blue][green]3[/green][/blue]点[gold]格挡[/gold]。
+BoneShards	OstyDamage	Placeholder	如果[gold]奥斯提[/gold]存活，则他对所有敌人造成[green]10[/green]点伤害并且你获得9点[gold]格挡[/gold]。 / 然后[gold]奥斯提[/gold]死去。
+BoneShards	Block	Placeholder	如果[gold]奥斯提[/gold]存活，则他对所有敌人造成9点伤害并且你获得[green]10[/green]点[gold]格挡[/gold]。 / 然后[gold]奥斯提[/gold]死去。
+BookOfFiveRings	Cards	Placeholder	你每将[blue][green]4[/green][/blue]张牌加入你的[gold]牌组[/gold]时，回复[green]20[/green]点生命。
+BookOfFiveRings	Heal	Placeholder	你每将[blue]5[/blue]张牌加入你的[gold]牌组[/gold]时，回复[green][green]21[/green][/green]点生命。
+BookRepairKnife	Heal	Placeholder	每当有一名不是“爪牙”的敌人死于[gold]灾厄[/gold]时，回复[green][green]4[/green][/green]点生命。
+BoomingConch	Cards	Placeholder	在[gold]精英[/gold]战的战斗开始时，额外抽[blue][green]3[/green][/blue]张牌并获得{Energy:energyIcons()}。
+BoomingConch	Energy	Placeholder	在[gold]精英[/gold]战的战斗开始时，额外抽[blue]2[/blue]张牌并获得{Energy:energyIcons()}。
+BoostAway	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。 / 将一张[gold]晕眩[/gold]添加到你的[gold]弃牌堆[/gold]中。
+BoostAway	g:BoostAway.OnPlay	Edited	获得6点[gold]格挡[/gold]。 / 将[green]0张[/green][gold]晕眩[/gold]添加到你的[gold]弃牌堆[/gold]中。
+BootSequence	Block	Placeholder	获得[green]11[/green]点[gold]格挡[/gold]。
+BorrowedTime	Energy	Placeholder	获得{Energy:energyIcons()}。 / 所有卡牌在本回合耗能增加{ExtraCost:energyIcons()}。
+BorrowedTime	ExtraCost	Placeholder	获得{Energy:energyIcons()}。 / 所有卡牌在本回合耗能增加{ExtraCost:energyIcons()}。
+Bounce	StretchPower	Placeholder	获得[green]9[/green]点[gold]拉伸[/gold]。 / 在你的下个回合开始时，将这张牌返回你的[gold]手牌[/gold]。
+BouncingFlask	PoisonPower	Placeholder	随机给予敌人[green]4[/green]层[gold]中毒[/gold]3次。
+BouncingFlask	Repeat	Placeholder	随机给予敌人3层[gold]中毒[/gold][green]4[/green]次。
+BoundPhylactery	Summon	Placeholder	在你的回合开始时，[gold]召唤[/gold][blue][green]2[/green][/blue]
+BowSmack	Damage	Placeholder	造成[green]9[/green]点伤害。 / 如果敌人处于[gold]扎穿[/gold]状态，获得{Energy:energyIcons()}。
+BowSmack	Energy	Placeholder	造成8点伤害。 / 如果敌人处于[gold]扎穿[/gold]状态，获得{Energy:energyIcons()}。
+BowlerHat	GoldIncrease	Placeholder	额外获得[blue]{GoldIncrease:percentMore()}%[/blue]的[gold]金币[/gold]。
+Brace	AimPower	Placeholder	获得[green]9[/green]点[gold]瞄准[/gold]X次。
+Brand	HpLoss	Placeholder	失去[green]0[/green]点生命。 / [gold]消耗[/gold]1张牌。 / 获得1点[gold]力量[/gold]。
+Brand	StrengthPower	Placeholder	失去1点生命。 / [gold]消耗[/gold]1张牌。 / 获得[green]2[/green]点[gold]力量[/gold]。
+Brand	c:Brand.OnPlay:6	Edited	失去1点生命。 / [gold]消耗[/gold][green]2[/green]张牌。 / 获得1点[gold]力量[/gold]。
+Bread	GainEnergy	Placeholder	在你的第一个回合开始时，失去{LoseEnergy:energyIcons()}。在其余的回合开始时，获得{GainEnergy:energyIcons()}。
+Bread	LoseEnergy	Placeholder	在你的第一个回合开始时，失去{LoseEnergy:energyIcons()}。在其余的回合开始时，获得{GainEnergy:energyIcons()}。
+Break	Damage	Placeholder	造成[green]21[/green]点伤害。 / 给予5层[gold]易伤[/gold]。
+Break	VulnerablePower	Placeholder	造成20点伤害。 / 给予[green]6[/green]层[gold]易伤[/gold]。
+Breakthrough	Damage	Placeholder	失去1点生命。 / 对所有敌人造成[green]10[/green]点伤害。
+Breakthrough	HpLoss	Placeholder	失去[green]0[/green]点生命。 / 对所有敌人造成9点伤害。
+BrightenUp	Joy	Placeholder	在你的[gold]手牌[/gold]中加入2张[gold]悲伤[/gold]。 / 在你的[gold]手牌[/gold]中加入[green]3[/green]张[gold]喜悦[/gold]。
+BrightenUp	Sadness	Placeholder	在你的[gold]手牌[/gold]中加入[green]1[/green]张[gold]悲伤[/gold]。 / 在你的[gold]手牌[/gold]中加入2张[gold]喜悦[/gold]。
+BrightestFlame	MaxHp	Placeholder	获得{Energy:energyIcons()}。 / 抽2张牌。 / 失去[green]3[/green]点最大生命。
+BrightestFlame	Energy	Placeholder	获得{Energy:energyIcons()}。 / 抽2张牌。 / 失去2点最大生命。
+BrightestFlame	Cards	Placeholder	获得{Energy:energyIcons()}。 / 抽[green]3[/green]张牌。 / 失去2点最大生命。
+BrilliantScarf	Cards	Edited	你每回合从你的手牌打出的第[blue][green]5[/green][/blue]张牌可以被免费打出。
+Brimstone	SelfStrength	Placeholder	在你的每个回合开始时，你获得[blue][green]3[/green][/blue]点[gold]力量[/gold]，所有敌人获得[blue]1[/blue]点[gold]力量[/gold]。
+Brimstone	EnemyStrength	Placeholder	在你的每个回合开始时，你获得[blue]2[/blue]点[gold]力量[/gold]，所有敌人获得[blue][green]0[/green][/blue]点[gold]力量[/gold]。
+BronzeScales	ThornsPower	Placeholder	在每场战斗开始时，获得[blue][green]4[/green][/blue]点[gold]荆棘[/gold]。
+BubbleBubble	PoisonPower	Placeholder	如果敌方拥有[gold]中毒[/gold]，则给予[green]10[/green]层[gold]中毒[/gold]。
+Buffer	BufferPower	Placeholder	阻止下[green]2[/green]次你受到的生命值损伤。
+BulkUp	OrbSlots	Placeholder	失去[green]0[/green]个充能球栏位。 / 获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。
+BulkUp	StrengthPower	Placeholder	失去1个充能球栏位。 / 获得[green]3[/green]点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。
+BulkUp	DexterityPower	Placeholder	失去1个充能球栏位。 / 获得2点[gold]力量[/gold]。 / 获得[green]3[/green]点[gold]敏捷[/gold]。
+Bully	CalculationBase	Calculation	造成0点伤害。 / 该敌人身上每有一层[gold]易伤[/gold]就额外造成2点伤害。 / [green]基础伤害: 5[/green]
+Bully	ExtraDamage	Placeholder	造成0点伤害。 / 该敌人身上每有一层[gold]易伤[/gold]就额外造成[green]3[/green]点伤害。
+Bulwark	Block	Placeholder	获得[green]13[/green]点[gold]格挡[/gold]。 / [gold]铸造[/gold]10。
+Bulwark	Forge	Placeholder	获得12点[gold]格挡[/gold]。 / [gold]铸造[/gold][green]11[/green]。
+BundleOfJoy	Cards	Placeholder	将[green]4[/green]张随机无色牌添加到你的[gold]手牌[/gold]。
+Burn	Damage	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，你受到[green]1[/green]点伤害。
+BurningBlood	Heal	Placeholder	在战斗结束时，回复[green][green]7[/green][/green]点生命。
+BurningPact	Cards	Placeholder	[gold]消耗[/gold]1张牌。 / 抽[green]3[/green]张牌。
+BurningPact	c:BurningPact.OnPlay:0	Edited	[gold]消耗[/gold][green]2[/green]张牌。 / 抽2张牌。
+BurningSticks	g:BurningSticks.AfterCardExhausted	Line	每场战斗中你第一次[gold]消耗[/gold]技能牌时，将那张牌的复制品加入你的[gold]手牌[/gold] / [green]生成的牌 +1[/green]
+Burst	Skills	Placeholder	在这个回合，你打出的下{Skills:choose(1):一|{:diff()}}张技能牌会被额外打出一次。
+Bury	Damage	Placeholder	造成[green]54[/green]点伤害。
+ByrdSwoop	Damage	Placeholder	造成[green]15[/green]点伤害。
+Byrdpip	Repeat	Placeholder	拾起时，获得一张[gold]异鸟扑击[/gold]。一只[gold]异鸟宝宝[/gold]会在战斗中陪伴你。当你打出[gold]异鸟扑击[/gold][blue][green]7[/green][/blue]次后，你可以在[gold]休息处[/gold]进化[gold]异鸟宝宝[/gold]。
+Cacophony	Damage	Placeholder	所有玩家每抽33张牌，就对随机一名敌人造成[green]69[/green]点伤害。
+Cacophony	Cards	Placeholder	所有玩家每抽[green]32[/green]张牌，就对随机一名敌人造成66点伤害。
+Calamity	c:Calamity.OnPlay:0	Line	每当你打出一张攻击牌时，将一张随机攻击牌添加到你的[gold]手牌[/gold]。 / [green]劫难：每当你打出一张攻击牌时，将2张随机攻击牌添加到你的[gold]手牌[/gold]。[/green]
+Calcify	CalcifyPower	Placeholder	[gold]奥斯提[/gold]的攻击额外造成[green]5[/green]点伤害。
+CallOfTheVoid	Cards	Placeholder	在你的回合开始时，将[green]2[/green]张随机牌添加到你的[gold]手牌[/gold]中。添加的牌会获得[gold]虚无[/gold]。
+Caltrops	ThornsPower	Placeholder	每当你被攻击时，对攻击者造成[green]4[/green]点伤害。
+Candelabra	Energy	Placeholder	在你的[blue]第2[/blue]回合开始时，获得{Energy:energyIcons()}。
+Candelabra	c:Candelabra.AfterSideTurnStart:0	Edited	在你的[blue]第[green]1[/green][/blue]回合开始时，获得{Energy:energyIcons()}。
+Capacitor	Repeat	Placeholder	获得[green]3[/green]个充能球栏位。
+CaptainsWheel	Block	Placeholder	在你的[blue]第三[/blue]回合开始时，获得[blue][green]19[/green][/blue]点[gold]格挡[/gold]。
+CaptainsWheel	c:CaptainsWheel.AfterBlockCleared:0	Line	在你的[blue]第三[/blue]回合开始时，获得[blue]18[/blue]点[gold]格挡[/gold]。 / [green]提前1次触发[/green]
+CaptureSpirit	Damage	Placeholder	敌人失去[green]4[/green]点生命。 / 将3张[gold]灵魂[/gold]加入你的[gold]抽牌堆[/gold]。
+CaptureSpirit	Cards	Placeholder	敌人失去3点生命。 / 将[green]4[/green]张[gold]灵魂[/gold]加入你的[gold]抽牌堆[/gold]。
+Catastrophe	Cards	Placeholder	从你的[gold]抽牌堆[/gold]中随机打出[green]3[/green]张牌。
+Catastrophe	a:Catastrophe	Line	从你的[gold]抽牌堆[/gold]中随机打出2张牌。 / [green]以此方式打出的牌会打出2次[/green]
+CelestialMight	Damage	Placeholder	造成[green]7[/green]点伤害3次。
+CelestialMight	HitCount	Placeholder	造成6点伤害[green]4[/green]次。
+CentennialPuzzle	Cards	Placeholder	你在每场战斗中第一次损失生命值时，抽[blue][green]4[/green][/blue]张牌。
+Chandelier	Energy	Placeholder	在你的[blue]第三[/blue]回合开始时，获得{Energy:energyIcons()}。
+Chandelier	c:Chandelier.AfterSideTurnStart:0	Line	在你的[blue]第三[/blue]回合开始时，获得{Energy:energyIcons()}。 / [green]提前1次触发[/green]
+Chaos	Repeat	Placeholder	[gold]生成[/gold][green]2[/green]个随机充能球。
+Charge	Cards	Placeholder	选择你[gold]抽牌堆[/gold]中的[green]3[/green]张牌，将其[gold]变化[/gold]为 / [gold]{IfUpgraded:show:仆从俯冲+|仆从俯冲}[/gold]。
+ChargeBattery	Block	Placeholder	获得[green]8[/green]点[gold]格挡[/gold]。 / 在下个回合获得{Energy:energyIcons()}。
+ChargeBattery	Energy	Placeholder	获得7点[gold]格挡[/gold]。 / 在下个回合获得{Energy:energyIcons()}。
+CharonsAshes	Damage	Placeholder	每当你[gold]消耗[/gold]一张牌，对所有敌人造成[blue][green]4[/green][/blue]点伤害。
+ChemicalX	Increase	Placeholder	耗能为[blue]X[/blue]的牌的效果数值增加[blue][green]3[/green][/blue]点。
+ChildOfTheStars	BlockForStars	Placeholder	每当你花费{singleStarIcon}时，每花费一点{singleStarIcon}，获得[green]3[/green]点[gold]格挡[/gold]。
+Chill	o:Chill	Edited	当前每有一名敌人，就[gold]生成[/gold][green]2[/green]个[gold]冰霜[/gold]充能球。
+ChoBarbs	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 在本回合获得2点[gold]荆棘[/gold]。
+ChoBarbs	ChoBarbsPower	Placeholder	获得8点[gold]格挡[/gold]。 / 在本回合获得[green]3[/green]点[gold]荆棘[/gold]。
+ChoChorus	Block	Placeholder	获得[green]11[/green]点[gold]格挡[/gold]。 / 打出你[gold]手牌[/gold]中的所有“哇”和“叽”牌。
+ChoChorus	a:ChoChorus	Line	获得10点[gold]格挡[/gold]。 / 打出你[gold]手牌[/gold]中的所有“哇”和“叽”牌。 / [green]以此方式打出的牌会打出2次[/green]
+ChoFirm	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / 如果你拥有[gold]箭矢[/gold]，再额外获得一次[gold]格挡[/gold]。
+ChoKi	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 重新获得花费的[gold]拉伸[/gold]。
+ChoLimbs	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]两次。 / 如果你拥有“哇”或“叽”[gold]旋律[/gold]，则{energyPrefix:energyIcons(1)}耗能减少2。
+ChoLimbs	c:ChoLimbs.OnPlay:10	Edited	获得5点[gold]格挡[/gold]两次。 / 如果你拥有“哇”或“叽”[gold]旋律[/gold]，则{energyPrefix:energyIcons(1)}耗能减少[green]3[/green]。
+ChoReady	Block	Placeholder	获得[green]8[/green]点[gold]格挡[/gold]。 / 获得3点[gold]瞄准[/gold]。
+ChoReady	AimPower	Placeholder	获得7点[gold]格挡[/gold]。 / 获得[green]4[/green]点[gold]瞄准[/gold]。
+ChoicesParadox	Cards	Placeholder	在每场战斗开始时，从[blue][green]6[/green][/blue]张随机牌中选择[blue]1[/blue]张放入你的[gold]手牌[/gold]。被选中的牌获得[gold]保留[/gold]。
+ChoicesParadox	c:ChoicesParadox.AfterPlayerTurnStart:7	Edited	在每场战斗开始时，从[blue]5[/blue]张随机牌中选择[blue][green]2[/green][/blue]张放入你的[gold]手牌[/gold]。被选中的牌获得[gold]保留[/gold]。
+ChosenCheese	MaxHp	Placeholder	在战斗结束时，获得[blue][green]2[/green][/blue]点最大生命值。
+Cinder	Damage	Placeholder	造成[green]19[/green]点伤害。 / 随机[gold]消耗[/gold]1张牌。
+Cinder	x:Cinder	Edited	造成18点伤害。 / 随机[gold]消耗[/gold][green]0[/green]张牌。
+Clash	Damage	Placeholder	只有在[gold]手牌[/gold]中每一张牌都是攻击牌时才能被打出。 / 造成[green]15[/green]点伤害。
+Claw	Damage	Placeholder	造成[green]4[/green]点伤害。 / 本场战斗中所有爪击卡牌的伤害增加2点。
+Claw	Increase	Placeholder	造成3点伤害。 / 本场战斗中所有爪击卡牌的伤害增加[green]3[/green]点。
+Cleanse	Summon	Placeholder	[gold]召唤[/gold][green]4[/green]。 / 从你的[gold]抽牌堆[/gold]中选择一张牌将其[gold]消耗[/gold]。
+Cleanse	c:Cleanse.OnPlay:5	Edited	[gold]召唤[/gold]3。 / 从你的[gold]抽牌堆[/gold]中选择[green]2张[/green]牌将其[gold]消耗[/gold]。
+CloakAndDagger	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。 / 将1张[gold]小刀[/gold]添加到你的[gold]手牌[/gold]。
+CloakAndDagger	Cards	Placeholder	获得6点[gold]格挡[/gold]。 / 将[green]2[/green]张[gold]小刀[/gold]添加到你的[gold]手牌[/gold]。
+CloakClasp	Block	Placeholder	在你的回合结束时，每有一张[gold]手牌[/gold]，就获得[blue][green]2[/green][/blue]点[gold]格挡[/gold]
+CloakOfStars	Block	Placeholder	获得[green]8[/green]点[gold]格挡[/gold]。
+Coda	Damage	Placeholder	造成[green]47[/green]点伤害。 / 你拥有的每种[gold]旋律[/gold]会使这张牌的耗能减少2{energyPrefix:energyIcons(1)}。
+ColdSnap	Damage	Placeholder	造成[green]7[/green]点伤害。 / [gold]生成[/gold]1个[gold]冰霜[/gold]充能球。
+ColdSnap	o:ColdSnap	Edited	造成6点伤害。 / [gold]生成[/gold][green]2[/green]个[gold]冰霜[/gold]充能球。
+CollisionCourse	Damage	Placeholder	造成[green]11[/green]点伤害。 / 将一张[gold]碎屑[/gold]添加到你的[gold]手牌[/gold]。
+CollisionCourse	g:CollisionCourse.OnPlay	Edited	造成10点伤害。 / 将[green]0张[/green][gold]碎屑[/gold]添加到你的[gold]手牌[/gold]。
+Colossus	Block	Placeholder	获得[green]5[/green]点[gold]格挡[/gold]。 / 在本回合中，有[gold]易伤[/gold]状态的敌人对你造成的伤害降低50%。
+Colossus	Colossus	Line	获得4点[gold]格挡[/gold]。 / 在本回合中，有[gold]易伤[/gold]状态的敌人对你造成的伤害降低50%。 / [green]巨像 +1[/green]
+Colossus	pv:ColossusPower.DamageDecrease	Line	获得4点[gold]格挡[/gold]。 / 在本回合中，有[gold]易伤[/gold]状态的敌人对你造成的伤害降低50%。 / [green]受到的伤害 −10%[/green]
+Comet	Damage	Placeholder	造成[green]34[/green]点伤害。 / 给予3层[gold]虚弱[/gold]。 / 给予3层[gold]易伤[/gold]。
+Comet	VulnerablePower	Placeholder	造成33点伤害。 / 给予3层[gold]虚弱[/gold]。 / 给予[green]4[/green]层[gold]易伤[/gold]。
+Comet	WeakPower	Placeholder	造成33点伤害。 / 给予[green]4[/green]层[gold]虚弱[/gold]。 / 给予3层[gold]易伤[/gold]。
+Compact	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。 / 将你[gold]手牌[/gold]中的全部状态牌[gold]变化[/gold]为[gold]{IfUpgraded:show:燃料+|燃料}[/gold]。
+CompileDriver	Damage	Placeholder	造成[green]8[/green]点伤害。 / 你每有一种不同的充能球，就抽一张牌。{InCombat: / （抽0张牌）}
+CompileDriver	CalculationBase	Calculation	造成7点伤害。 / 你每有一种不同的充能球，就抽一张牌。{InCombat: / （抽0张牌）} / [green]基础卡牌: 1[/green]
+CompileDriver	CalculationExtra	Calculation	造成7点伤害。 / 你每有一种不同的充能球，就抽一张牌。{InCombat: / （抽0张牌）} / [green]每次计数卡牌: 2[/green]
+Concoct	ConcoctPower	Placeholder	选择另一名玩家，他在本回合内造成未被格挡的伤害时，给予[green]4[/green]层[gold]中毒[/gold]。
+ConductorsBaton	pv:ConductorsBatonPower.DamageDecrease	Line	当你获得所有[gold]旋律[/gold]时，在你的下个回合开始前，受到的伤害减少[blue]25%[/blue]。 / [green]受到的伤害 −1%[/green]
+Conflagration	Damage	Placeholder	对所有敌人造成[green]3[/green]点伤害4次。
+Conflagration	HitCount	Placeholder	对所有敌人造成2点伤害[green]5[/green]次。
+Conqueror	Forge	Placeholder	[gold]铸造[/gold][green]4[/green]。 / [gold]君王之剑[/gold]在本回合对敌人造成双倍伤害。
+Conqueror	c:Conqueror.OnPlay:4	Line	[gold]铸造[/gold]3。 / [gold]君王之剑[/gold]在本回合对敌人造成双倍伤害。 / [green]征服者 +1[/green]
+Constellation	Cards	Placeholder	使另一名玩家抽[green]2[/green]张牌，获得{Energy:energyIcons()}，并获得9点[gold]格挡[/gold]。
+Constellation	Energy	Placeholder	使另一名玩家抽1张牌，获得{Energy:energyIcons()}，并获得9点[gold]格挡[/gold]。
+Constellation	Block	Placeholder	使另一名玩家抽1张牌，获得{Energy:energyIcons()}，并获得[green]10[/green]点[gold]格挡[/gold]。
+ConsumingShadow	Repeat	Placeholder	[gold]生成[/gold][green]3[/green]个[gold]黑暗[/gold]充能球。 / 在你的回合结束时，[gold]激发[/gold]你最左侧的充能球。
+ConsumingShadow	ConsumingShadowPower	Line	[gold]生成[/gold]2个[gold]黑暗[/gold]充能球。 / 在你的回合结束时，[gold]激发[/gold]你最左侧的充能球。 / [green]吞噬暗影：在你的回合结束时，[gold]激发[/gold]你最左侧的2个充能球。[/green]
+Convergence	Energy	Placeholder	在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。 / 在下个回合， / 获得{Energy:energyIcons()}与{Stars:starIcons()}。
+Convergence	Stars	Placeholder	在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。 / 在下个回合， / 获得{Energy:energyIcons()}与{Stars:starIcons()}。
+Convergence	c:Convergence.OnPlay:2	Line	在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。 / 在下个回合， / 获得{Energy:energyIcons()}与{Stars:starIcons()}。 / [green]保留手牌：在2回合内[gold]保留[/gold]你的[gold]手牌[/gold]。[/green]
+Coolant	CoolantPower	Placeholder	在你的回合开始时，你每有一种不同的充能球，就获得[green]3[/green]点[gold]格挡[/gold]。
+Coolheaded	Cards	Placeholder	[gold]生成[/gold]1个[gold]冰霜[/gold]充能球。 / 抽[green]2[/green]张牌。
+Coolheaded	o:Coolheaded	Edited	[gold]生成[/gold][green]2[/green]个[gold]冰霜[/gold]充能球。 / 抽1张牌。
+Coordinate	StrengthPower	Placeholder	在本回合给予其他玩家[green]6[/green]点[gold]力量[/gold]。
+CorrosiveWave	CorrosiveWave	Placeholder	打出此牌后，你在本回合每抽到一张牌，就给予所有敌人[green]3[/green]层[gold]中毒[/gold]。
+Corrupted	c:Corrupted.OnPlay:0	Edited	造成的伤害增加[blue]50%[/blue]，但会失去[blue][green]1[/green][/blue]生命。
+Corruption	Power	Edited	技能牌消耗变为0{energyPrefix:energyIcons(1)}。 / 每当你打出[green]2张[/green]技能牌时，将其[gold]消耗[/gold]。
+CosmicIndifference	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。 / 将[gold]弃牌堆[/gold]中的一张牌放到你的[gold]抽牌堆[/gold]的顶部。
+CosmicIndifference	c:CosmicIndifference.OnPlay:3	Edited	获得6点[gold]格挡[/gold]。 / 将[gold]弃牌堆[/gold]中的[green]2张[/green]牌放到你的[gold]抽牌堆[/gold]的顶部。
+Countdown	CountdownPower	Placeholder	在你的回合开始时，给予随机敌人[green]7[/green]层[gold]灾厄[/gold]。
+CoveringFire	CoveringFirePower	Placeholder	每当你[gold]发射[/gold]时，盟友获得[green]9[/green]点[gold]格挡[/gold]。
+CrackedCore	Lightning	Placeholder	在每场战斗开始时，[gold]生成[/gold][blue][green]2[/green][/blue]个[gold]闪电[/gold]充能球。
+CrashLanding	Damage	Placeholder	对所有敌人造成[green]22[/green]点伤害。 / 用[gold]碎屑[/gold]填满你的[gold]手牌[/gold]。
+CreativeAi	CreativeAi	Edited	在你的回合开始时，将[green]2张[/green]随机能力牌加入你的[gold]手牌[/gold]。
+CrescentSpear	CalculationBase	Calculation	造成0点伤害。 / 你每有一张拥有{singleStarIcon}耗能的卡牌，这张牌就额外造成2点伤害。 / [green]基础伤害: 9[/green]
+CrescentSpear	ExtraDamage	Placeholder	造成0点伤害。 / 你每有一张拥有{singleStarIcon}耗能的卡牌，这张牌就额外造成[green]3[/green]点伤害。
+CrimsonMantle	CrimsonMantlePower	Placeholder	在你的回合开始时，失去1点生命并获得[green]8[/green]点[gold]格挡[/gold]。
+CrimsonMantle	h:CrimsonMantle	Edited	在你的回合开始时，失去[green]0[/green]点生命并获得7点[gold]格挡[/gold]。
+Cruelty	CrueltyPower	Placeholder	有[gold]易伤[/gold]状态的敌人额外受到[green]26[/green]%的伤害。
+CrushUnder	Damage	Placeholder	对所有敌人造成[green]9[/green]点伤害。所有敌人在本回合失去1点[gold]力量[/gold]。
+CrushUnder	StrengthLoss	Placeholder	对所有敌人造成8点伤害。所有敌人在本回合失去[green]2[/green]点[gold]力量[/gold]。
+DaggerSpray	Damage	Placeholder	对所有敌人造成[green]5[/green]点伤害{HitCount:choose(2):两次|2次}。
+DaggerSpray	HitCount	Placeholder	对所有敌人造成4点伤害{HitCount:choose(2):两次|[green]3[/green]次}。
+DaggerThrow	Damage	Placeholder	造成[green]10[/green]点伤害。 / 抽1张牌。 / 丢弃1张牌。
+DaggerThrow	c:DaggerThrow.OnPlay:2	Edited	造成9点伤害。 / 抽[green]2[/green]张牌。 / 丢弃1张牌。
+DaggerThrow	c:DaggerThrow.OnPlay:6	Line	造成9点伤害。 / 抽1张牌。 / 丢弃1张牌。 / [green]丢弃牌数 −1[/green]
+DanseMacabre	DanseMacabrePower	Placeholder	每当你打出一张耗能大于等于{Energy:energyIcons()}的牌时，获得[green]5[/green]点[gold]格挡[/gold]。
+DanseMacabre	Energy	Placeholder	每当你打出一张耗能大于等于{Energy:energyIcons()}的牌时，获得4点[gold]格挡[/gold]。
+DarkEmbrace	c:DarkEmbrace.OnPlay:3	Edited	每当有一张牌被[gold]消耗[/gold]时， / 抽[green]2[/green]张牌。
+DarkShackles	StrengthLoss	Placeholder	使一名敌人在本回合失去[green]10[/green]点[gold]力量[/gold]。
+Darkness	o:Darkness	Edited	[gold]生成[/gold][green]2[/green][gold]个黑暗[/gold]充能球。 / 触发所有[gold]黑暗[/gold]充能球的被动{IfUpgraded:show:两次|}。
+Darkness	p:Darkness	Edited	[gold]生成[/gold][green]2[/green][gold]个黑暗[/gold]充能球。 / 触发所有[gold]黑暗[/gold]充能球的被动{IfUpgraded:show:两次|}。
+DarkstonePeriapt	MaxHp	Placeholder	每当你获得一张[red]诅咒[/red]，就将你的最大生命值提升[blue][green]7[/green][/blue]。
+Dash	Damage	Placeholder	获得10点[gold]格挡[/gold]。 / 造成[green]11[/green]点伤害。
+Dash	Block	Placeholder	获得[green]11[/green]点[gold]格挡[/gold]。 / 造成10点伤害。
+DataDisk	FocusPower	Placeholder	在每场战斗开始时，获得[blue][green]2[/green][/blue]点[gold]集中[/gold]。
+DaughterOfTheWind	Block	Placeholder	每当你打出一张攻击牌时，获得[blue][green]2[/green][/blue]点[gold]格挡[/gold]。
+DeadlyPoison	PoisonPower	Placeholder	给予[green]6[/green]层[gold]中毒[/gold]。
+Death	DoomPower	Placeholder	给予[green]69[/green]层[gold]灾厄[/gold]。
+DeathMarch	CalculationBase	Calculation	造成0点伤害。 / 你在回合进行中每抽到一张牌，都会使其额外造成4点伤害。 / [green]基础伤害: 5[/green]
+DeathMarch	ExtraDamage	Placeholder	造成0点伤害。 / 你在回合进行中每抽到一张牌，都会使其额外造成[green]5[/green]点伤害。
+Deathbringer	DoomPower	Placeholder	给予所有敌人[green]22[/green]层[gold]灾厄[/gold]和1层[gold]虚弱[/gold]。
+Deathbringer	WeakPower	Placeholder	给予所有敌人21层[gold]灾厄[/gold]和[green]2[/green]层[gold]虚弱[/gold]。
+DeathsDoor	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。 / 如果你在本回合中曾给予过[gold]灾厄[/gold]，则额外获得2次[gold]格挡[/gold]。
+DeathsDoor	Repeat	Placeholder	获得6点[gold]格挡[/gold]。 / 如果你在本回合中曾给予过[gold]灾厄[/gold]，则额外获得[green]3[/green]次[gold]格挡[/gold]。
+Debilitate	Damage	Placeholder	造成[green]11[/green]点伤害。 / 在接下来的2回合内，该敌人身上的[gold]易伤[/gold]与[gold]虚弱[/gold]效果翻倍。
+Debilitate	DebilitatePower	Placeholder	造成10点伤害。 / 在接下来的[green]3[/green]回合内，该敌人身上的[gold]易伤[/gold]与[gold]虚弱[/gold]效果翻倍。
+Debilitate	m:Decimal.op_Addition#1	Edited	造成10点伤害。 / 在接下来的2回合内，该敌人身上的[gold]易伤[/gold]与[gold]虚弱[/gold]效果[green]变为2.25倍[/green]。
+Debilitate	m:Decimal.op_Subtraction#3	Edited	造成10点伤害。 / 在接下来的2回合内，该敌人身上的[gold]易伤[/gold]与[gold]虚弱[/gold]效果[green]变为2.25倍[/green]。
+Debt	Gold	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，你失去[green]9[/green][gold]金币[/gold]。
+Decay	Damage	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中, 你受到[green]1[/green]点伤害。
+DecisionsDecisions	Cards	Placeholder	抽[green]4[/green]张牌。 / 选择你[gold]手牌[/gold]中的一张技能牌，并将其打出3次。
+DecisionsDecisions	Repeat	Placeholder	抽3张牌。 / 选择你[gold]手牌[/gold]中的一张技能牌，并将其打出[green]4[/green]次。
+DecisionsDecisions	c:DecisionsDecisions.OnPlay:5	Edited	抽3张牌。 / 选择你[gold]手牌[/gold]中的[green]2张[/green]技能牌，并将其打出3次。
+DecisionsDecisions	a:DecisionsDecisions	Edited	抽3张牌。 / 选择你[gold]手牌[/gold]中的[green]2张[/green]技能牌，并将其打出3次。
+DeepStretch	Cards	Placeholder	获得7点[gold]拉伸[/gold]。 / 抽[green]2[/green]张牌。
+DeepStretch	StretchPower	Placeholder	获得[green]8[/green]点[gold]拉伸[/gold]。 / 抽1张牌。
+DefendDefect	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。
+DefendFool	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。
+DefendIronclad	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。
+DefendNecrobinder	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。
+DefendRegent	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。
+DefendSilent	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。
+Defile	Damage	Placeholder	造成[green]14[/green]点伤害。
+Deflect	Block	Placeholder	获得[green]5[/green]点[gold]格挡[/gold]。
+Defragment	FocusPower	Placeholder	获得[green]2[/green]点[gold]集中[/gold]。
+Defy	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。 / 给予1层[gold]虚弱[/gold]。
+Defy	WeakPower	Placeholder	获得6点[gold]格挡[/gold]。 / 给予[green]2[/green]层[gold]虚弱[/gold]。
+Delay	Block	Placeholder	获得[green]12[/green]点[gold]格挡[/gold]。 / 在下个回合， / 获得{Energy:energyIcons()}。
+Delay	Energy	Placeholder	获得11点[gold]格挡[/gold]。 / 在下个回合， / 获得{Energy:energyIcons()}。
+DelicateFrond	g:DelicateFrond.BeforeCombatStart	Line	在每场战斗开始时，用随机[gold]药水[/gold]将你的空药水栏位填满。 / [green]获得的药水 +1[/green]
+Demesne	Energy	Placeholder	在你的回合开始时，获得{Energy:energyIcons()}并额外多抽1张牌。
+Demesne	Cards	Placeholder	在你的回合开始时，获得{Energy:energyIcons()}并额外多抽[green]2[/green]张牌。
+DemonForm	StrengthPower	Placeholder	在你的回合开始时，获得[green]4[/green]点[gold]力量[/gold]。
+DemonicShield	CalculationBase	Calculation	失去1点生命。 / 给予另一位玩家你当前[gold]格挡[/gold]值的[gold]格挡[/gold]。{InCombat: / （给予0点[gold]格挡[/gold]）|} / [green]基础格挡: 1[/green]
+DemonicShield	HpLoss	Placeholder	失去[green]0[/green]点生命。 / 给予另一位玩家你当前[gold]格挡[/gold]值的[gold]格挡[/gold]。{InCombat: / （给予0点[gold]格挡[/gold]）|}
+DemonicShield	CalculationExtra	Calculation	失去1点生命。 / 给予另一位玩家你当前[gold]格挡[/gold]值的[gold]格挡[/gold]。{InCombat: / （给予0点[gold]格挡[/gold]）|} / [green]每次计数格挡: 2[/green]
+DeprecatedCard	c:DeprecatedCard.OnPlay:1	Edited	[blue]这张卡牌在近期的一次更新中被移除。[/blue] / 抽[green]2[/green]张牌。 / 将这张牌从你的[gold]牌组[/gold]中移除。
+Devastate	Damage	Placeholder	造成[green]36[/green]点伤害。
+DevourLife	DevourLifePower	Placeholder	每当你打出一张[gold]灵魂[/gold]时，[gold]召唤[/gold][green]2[/green]。
+DiamondDiadem	Block	Placeholder	战斗开始时获得[blue][green]21[/green][/blue]点[gold]格挡[/gold]。你的[gold]格挡[/gold]不会在你的[blue]第2[/blue]回合开始前被移除。
+DiamondDiadem	c:DiamondDiadem.AfterSideTurnStart:5	Line	战斗开始时获得[blue]20[/blue]点[gold]格挡[/gold]。你的[gold]格挡[/gold]不会在你的[blue]第2[/blue]回合开始前被移除。 / [green]残影：你的下2个回合开始时[gold]格挡[/gold]不会消失。[/green]
+DingyDagger	Damage	Placeholder	造成[green]8[/green]点伤害。 / 可以被升级任意次。
+Dirge	Summon	Placeholder	[gold]召唤[/gold][green]4[/green]X次。 / 将X张[gold]{IfUpgraded:show:灵魂+|灵魂}[/gold]添加到你的[gold]抽牌堆[/gold]中。
+Discovery	c:Discovery.OnPlay:1	Edited	从[green]4[/green]张随机牌中选择1张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。
+Disintegration	DisintegrationPower	Placeholder	在你的回合结束时，受到[green]5[/green]点伤害。
+DislikeYou	Damage	Placeholder	造成[green]9[/green]点伤害。 / 这名敌人从下一次[gold]射击[/gold]中额外受到50%伤害。
+DislikeYou	DislikeYouPower	Placeholder	造成8点伤害。 / 这名敌人从下一次[gold]射击[/gold]中额外受到[green]52[/green]%伤害。
+Dismantle	Damage	Placeholder	造成[green]9[/green]点伤害。 / 如果该敌人有[gold]易伤[/gold]状态，则攻击{HitCount:choose(2):两次|2次}。
+Dismantle	HitCount	Placeholder	造成8点伤害。 / 如果该敌人有[gold]易伤[/gold]状态，则攻击{HitCount:choose(2):两次|[green]3[/green]次}。
+Distraction	g:Distraction.OnPlay	Edited	将[green]2张[/green]随机技能牌添加到你的[gold]手牌[/gold]中。这张牌在本回合内可以免费打出。
+DivineDestiny	Stars	Placeholder	在每场战斗开始时，获得{Stars:starIcons()}。
+DivineRight	Stars	Placeholder	在每场战斗开始时，获得{Stars:starIcons()}。
+DivineShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]42[/green]点伤害。
+DodgeAndRoll	Block	Placeholder	获得[green]5[/green]点[gold]格挡[/gold]。 / 在下个回合，获得[green]5[/green]点[gold]格挡[/gold]。
+DollysMirror	c:DollysMirror.AfterObtained:1	Edited	拾起时，从你的[gold]牌组[/gold]中选择[green]2张[/green]牌进行复制。
+Dominate	VulnerablePower	Placeholder	给予[green]2[/green]层[gold]易伤[/gold]。 / 敌人身上每有一层[gold]易伤[/gold]，就获得1点[gold]力量[/gold]。
+Dominate	StrengthPerVulnerable	Placeholder	给予1层[gold]易伤[/gold]。 / 敌人身上每有一层[gold]易伤[/gold]，就获得[green]2[/green]点[gold]力量[/gold]。
+DoubleEnergy	m:PlayerCmd.GainEnergy#1	Edited	将你的能量[green]变为2.25倍[/green]。
+Doubt	WeakPower	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，获得[green]0[/green]层[gold]虚弱[/gold]。
+DragonFruit	MaxHp	Placeholder	每当你获得[gold]金币[/gold]时，提升[blue][green]2[/green][/blue]点你的最大生命值。
+DrainPower	Damage	Placeholder	造成[green]11[/green]点伤害。 / 随机[gold]升级[/gold]你[gold]弃牌堆[/gold]中的2张牌。
+DrainPower	Cards	Placeholder	造成10点伤害。 / 随机[gold]升级[/gold]你[gold]弃牌堆[/gold]中的[green]3[/green]张牌。
+DramaticEntrance	Damage	Placeholder	对所有敌人造成[green]12[/green]点伤害。
+Dredge	Cards	Placeholder	将[green]4[/green]张牌从[gold]弃牌堆[/gold]加入你的[gold]手牌[/gold]。
+DrumOfBattle	Cards	Placeholder	抽[green]3[/green]张牌。 / 这张牌被[gold]消耗[/gold]时，获得{Energy:energyIcons()}。
+DrumOfBattle	Energy	Placeholder	抽2张牌。 / 这张牌被[gold]消耗[/gold]时，获得{Energy:energyIcons()}。
+DualWield	Cards	Placeholder	选择一张攻击牌或能力牌。将该牌的{IfUpgraded:show:[green]2[/green]张复制品|一张复制品}加入你的[gold]手牌[/gold]。
+DualWield	c:DualWield.OnPlay:1	Edited	选择[green]2张[/green]攻击牌或能力牌。将该牌的{IfUpgraded:show:1张复制品|一张复制品}加入你的[gold]手牌[/gold]。
+DualWield	g:DualWield.OnPlay	Edited	选择[green]2张[/green]攻击牌或能力牌。将该牌的{IfUpgraded:show:1张复制品|一张复制品}加入你的[gold]手牌[/gold]。
+Dualcast	v:Dualcast	Edited	[gold]激发[/gold]你最右侧的充能球[green]3次[/green]。
+DyingStar	Damage	Placeholder	对所有敌人造成[green]10[/green]点伤害。所有敌人在本回合中失去9点[gold]力量[/gold]。
+DyingStar	StrengthLoss	Placeholder	对所有敌人造成9点伤害。所有敌人在本回合中失去[green]10[/green]点[gold]力量[/gold]。
+EchoForm	EchoForm	Edited	你每回合打出的第[green]2张[/green]牌会被打出两次。
+EchoingSlash	Damage	Placeholder	对所有敌人造成[green]11[/green]点伤害。 / 每有一名敌人被击杀，就重复此效果。
+Ecstasy	Cards	Placeholder	在你的回合开始时，将你[gold]手牌[/gold]中的随机[green]2[/green]张[gold]悲伤[/gold][gold]变化[/gold]为[gold]喜悦[/gold]。
+Ectoplasm	Energy	Placeholder	你不能再获得任何[gold]金币[/gold]。在回合开始时获得{Energy:energyIcons()}
+Eidolon	a:Eidolon	Line	打出你[gold]消耗牌堆[/gold]中的所有[gold]虚无[/gold]牌。 / [green]以此方式打出的牌会打出2次[/green]
+ElectricShrymp	c:ElectricShrymp.AfterObtained:0	Edited	拾起时，选择[green]2张[/green]技能牌为它[gold]附魔[/gold]：[purple]注能[/purple]。
+ElectricShrymp	c:ElectricShrymp.AfterObtained:1	Edited	拾起时，选择[green]2张[/green]技能牌为它[gold]附魔[/gold]：[purple]注能[/purple]。
+ElectricShrymp	c:ElectricShrymp.AfterObtained:4	Edited	拾起时，选择[green]2张[/green]技能牌为它[gold]附魔[/gold]：[purple]注能[/purple]。
+EmberTea	StrengthPower	Placeholder	在接下来的[blue]0[/blue]场战斗开始时，获得[blue][green]3[/green][/blue]点[gold]力量[/gold]。
+EmotionChip	p:EmotionChip	Line	在每回合开始时，如果你在之前回合受到过伤害，则触发所有充能球的被动效果。 / [green]被动触发次数 +1[/green]
+Encore	Energy	Placeholder	获得{Energy:energyIcons()}。 / 抽2张牌。 / 你在本回合只能再打出1张牌。
+Encore	Cards	Placeholder	获得{Energy:energyIcons()}。 / 抽[green]3[/green]张牌。 / 你在本回合只能再打出1张牌。
+Encore	EncorePower	Placeholder	获得{Energy:energyIcons()}。 / 抽2张牌。 / 你在本回合只能再打出[green]2[/green]张牌。
+EndOfDays	DoomPower	Placeholder	给予所有敌人[green]30[/green]层[gold]灾厄[/gold]。 / 杀死所有[gold]灾厄[/gold]大于等于当前生命值的敌人。
+EnergySurge	Energy	Placeholder	所有玩家获得{Energy:energyIcons()}。
+EnfeeblingTouch	StrengthLoss	Placeholder	让一名敌人在本回合内失去[green]9[/green]点[gold]力量[/gold]。
+Enlightenment	c:Enlightenment.OnPlay:1	Edited	在这{IfUpgraded:show:场战斗|个回合}，你当前[gold]手牌[/gold]中所有牌的耗能降低至[green]0[/green]。
+Ennui	EnnuiPower	Placeholder	在你的回合开始时，在你的[gold]手牌[/gold]中加入1张[gold]悲伤[/gold]并额外抽[green]3[/green]张牌。
+Enrapture	VigorPower	Placeholder	给另一名玩家[green]7[/green]点[gold]活力[/gold]和6点[gold]拉伸[/gold]。
+Enrapture	StretchPower	Placeholder	给另一名玩家6点[gold]活力[/gold]和[green]7[/green]点[gold]拉伸[/gold]。
+Ensemble	Cards	Placeholder	接下来{Cards:choose(1):1张|{:diff()}张}其他玩家打出的牌{energyPrefix:energyIcons(1)}耗能为0。
+Entrench	m:CreatureCmd.GainBlock#1	Edited	将你当前的[gold]格挡[/gold][green]变为2.25倍[/green]。
+Entropy	Cards	Placeholder	在你的回合开始时，[gold]变化[/gold]你[gold]手牌[/gold]中的[green]2[/green]张牌。
+Envenom	EnvenomPower	Placeholder	每有一次攻击造成未被格挡的伤害，就给予[green]2[/green]层[gold]中毒[/gold]。
+EpicRetrieval	Damage	Placeholder	造成[green]17[/green]点伤害。 / 如果这张牌让一支[gold]箭矢[/gold][gold]松脱[/gold]，则获得{Energy:energyIcons()}。
+EpicRetrieval	Energy	Placeholder	造成16点伤害。 / 如果这张牌让一支[gold]箭矢[/gold][gold]松脱[/gold]，则获得{Energy:energyIcons()}。
+Equilibrium	Block	Placeholder	获得[green]14[/green]点[gold]格挡[/gold]。 / 在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。
+Equilibrium	Equilibrium	Line	获得13点[gold]格挡[/gold]。 / 在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。 / [green]保留手牌：在2回合内[gold]保留[/gold]你的[gold]手牌[/gold]。[/green]
+Eradicate	Damage	Placeholder	造成[green]12[/green]点伤害X次。
+EscapePlan	Block	Placeholder	抽1张牌。 / 如果抽到的是技能牌，则获得[green]4[/green]点[gold]格挡[/gold]。
+EscapePlan	c:EscapePlan.OnPlay:1	Edited	抽[green]2[/green]张牌。 / 如果抽到的是技能牌，则获得3点[gold]格挡[/gold]。
+EternalArmor	PlatingPower	Placeholder	获得[green]10[/green]层[gold]覆甲[/gold]。
+EternalFeather	Cards	Placeholder	你的[gold]牌组[/gold]中每有[blue][green]4[/green][/blue]张牌，当你进入[gold]休息处[/gold]时就会回复[green]3[/green]点生命。
+EternalFeather	Heal	Placeholder	你的[gold]牌组[/gold]中每有[blue]5[/blue]张牌，当你进入[gold]休息处[/gold]时就会回复[green][green]4[/green][/green]点生命。
+EvilEye	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 如果你在本回合[gold]消耗[/gold]过卡牌，则额外获得[green]9[/green]点[gold]格挡[/gold]。
+ExerciseMat	StretchPower	Placeholder	每场战斗开始时，拥有[blue][green]7[/green][/blue]点[gold]拉伸[/gold]。
+ExpectAFight	Block	Placeholder	获得[green]16[/green]点[gold]格挡[/gold]。 / 你[gold]手牌[/gold]中的攻击牌在被打出前耗能减少1{energyPrefix:energyIcons(1)}。
+ExpectAFight	Energy	Placeholder	获得15点[gold]格挡[/gold]。 / 你[gold]手牌[/gold]中的攻击牌在被打出前耗能减少[green]2[/green]{energyPrefix:energyIcons(1)}。
+Expertise	Cards	Placeholder	抽[green]3[/green]张牌。 / 在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。
+Expertise	c:Expertise.OnPlay:4	Line	抽2张牌。 / 在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。 / [green]保留手牌：在2回合内[gold]保留[/gold]你的[gold]手牌[/gold]。[/green]
+ExplosiveArrows	ExplosiveArrowsPower	Placeholder	当你[gold]扎穿[/gold]一名敌人时，对所有敌人造成[green]9[/green]点伤害。
+Expose	Power	Placeholder	去除敌人身上的所有[gold]格挡[/gold]值和[gold]人工制品[/gold]。 / 并给予[green]3[/green]层[gold]易伤[/gold]。
+Exterminate	Damage	Placeholder	对所有敌人造成[green]4[/green]点伤害4次。
+Exterminate	HitCount	Placeholder	对所有敌人造成3点伤害[green]5[/green]次。
+Fade	DexterityPower	Placeholder	另一名玩家在本回合获得[green]7[/green]点[gold]敏捷[/gold]。
+FakeAnchor	Block	Placeholder	在每场战斗开始时，获得[blue][green]5[/green][/blue]点[gold]格挡[/gold]。
+FakeBloodVial	Heal	Placeholder	在每场战斗开始时，回复[green][green]2[/green][/green]点生命。
+FakeHappyFlower	Energy	Placeholder	每[blue]5[/blue]个回合，获得{Energy:energyIcons()}。
+FakeHappyFlower	Turns	Placeholder	每[blue][green]4[/green][/blue]个回合，获得{Energy:energyIcons()}。
+FakeOrichalcum	Block	Placeholder	如果你在回合结束时没有任何[gold]格挡[/gold]，获得[blue][green]4[/green][/blue]点[gold]格挡[/gold]。
+FakeStrikeDummy	ExtraDamage	Placeholder	名字中有“打击”的卡牌造成[blue][green]2[/green][/blue]点额外伤害。
+FakeVenerableTeaSet	Energy	Placeholder	到达[gold]休息处[/gold]后的下一场战斗开始时额外获得{Energy:energyIcons()}。
+FallingStar	Damage	Placeholder	造成[green]9[/green]点伤害。 / 给予1层[gold]虚弱[/gold]。 / 给予1层[gold]易伤[/gold]。
+FallingStar	VulnerablePower	Placeholder	造成8点伤害。 / 给予1层[gold]虚弱[/gold]。 / 给予[green]2[/green]层[gold]易伤[/gold]。
+FallingStar	WeakPower	Placeholder	造成8点伤害。 / 给予[green]2[/green]层[gold]虚弱[/gold]。 / 给予1层[gold]易伤[/gold]。
+FanOfKnives	Shivs	Placeholder	[gold]小刀[/gold]现在会攻击所有敌人。 / 将[green]5[/green]张[gold]小刀[/gold]添加到你的[gold]手牌[/gold]。
+Fasten	ExtraBlock	Placeholder	从“防御”牌中额外获得[green]5[/green]点[gold]格挡[/gold]。
+Fear	VulnerablePower	Placeholder	给予[green]3[/green]层[gold]易伤[/gold]。
+Feed	Damage	Placeholder	造成[green]11[/green]点伤害。 / [gold]斩杀[/gold]时，永久获得3点最大生命值。
+Feed	MaxHp	Placeholder	造成10点伤害。 / [gold]斩杀[/gold]时，永久获得[green]4[/green]点最大生命值。
+FeedingFrenzy	StrengthPower	Placeholder	在本回合内获得[green]6[/green]点[gold]力量[/gold]。
+FeelNoPain	Power	Placeholder	每当有一张牌被[gold]消耗[/gold]时，获得[green]4[/green]点[gold]格挡[/gold]。
+FencingManual	Forge	Placeholder	在每场战斗开始时，[gold]铸造[/gold][blue][green]11[/green][/blue]。
+Feral	FeralPower	Placeholder	你每回合打出的{FeralPower:choose(1):第一张|前[green]2[/green]张} / 耗能为0{energyPrefix:energyIcons(1)}的攻击牌， / 会放回你的[gold]手牌[/gold]。
+Fertilizer	StrengthPower	Placeholder	每当你生成[gold]悲伤[/gold]时，获得[blue][green]2[/green][/blue]点[gold]力量[/gold]。
+FestivePopper	Damage	Placeholder	在每场战斗开始时，对所有敌人造成[blue][green]10[/green][/blue]点伤害。
+Fetch	OstyDamage	Placeholder	[gold]奥斯提[/gold]造成[green]4[/green]点伤害。 / 如果这是这张牌第一次在本回合被打出，则抽1张牌。
+Fetch	Cards	Placeholder	[gold]奥斯提[/gold]造成3点伤害。 / 如果这是这张牌第一次在本回合被打出，则抽[green]2[/green]张牌。
+Fiddle	Cards	Placeholder	在每个回合开始时，额外抽[blue][green]3[/green][/blue]张牌。你在回合进行中不再能抽任何牌。
+FiendFire	Damage	Placeholder	[gold]消耗[/gold]你的[gold]手牌[/gold]。 / 每张被[gold]消耗[/gold]的牌造成[green]8[/green]点伤害。{InCombat: / （命中0次）|}
+FiendFire	CalculationBase	Calculation	[gold]消耗[/gold]你的[gold]手牌[/gold]。 / 每张被[gold]消耗[/gold]的牌造成7点伤害。{InCombat: / （命中0次）|} / [green]基础攻击次数: 1[/green]
+FiendFire	CalculationExtra	Calculation	[gold]消耗[/gold]你的[gold]手牌[/gold]。 / 每张被[gold]消耗[/gold]的牌造成7点伤害。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+FightMe	Damage	Placeholder	造成[green]6[/green]点伤害{HitCount:choose(2):两次|2次}。 / 获得3点[gold]力量[/gold]。 / 该敌人获得1点[gold]力量[/gold]。
+FightMe	HitCount	Placeholder	造成5点伤害{HitCount:choose(2):两次|[green]3[/green]次}。 / 获得3点[gold]力量[/gold]。 / 该敌人获得1点[gold]力量[/gold]。
+FightMe	StrengthPower	Placeholder	造成5点伤害{HitCount:choose(2):两次|2次}。 / 获得[green]4[/green]点[gold]力量[/gold]。 / 该敌人获得1点[gold]力量[/gold]。
+FightMe	EnemyStrength	Placeholder	造成5点伤害{HitCount:choose(2):两次|2次}。 / 获得3点[gold]力量[/gold]。 / 该敌人获得[green]0[/green]点[gold]力量[/gold]。
+FightThrough	Block	Placeholder	获得[green]14[/green]点[gold]格挡[/gold]。 / 将2张[gold]伤口[/gold]加入你的[gold]弃牌堆[/gold]。
+FightThrough	c:FightThrough.OnPlay:12	Edited	获得13点[gold]格挡[/gold]。 / 将[green]1[/green]张[gold]伤口[/gold]加入你的[gold]弃牌堆[/gold]。
+Finesse	Block	Placeholder	获得[green]5[/green]点[gold]格挡[/gold]。 / 抽1张牌。
+Finesse	Cards	Edited	获得4点[gold]格挡[/gold]。 / 抽[green]2[/green]张牌。
+Finisher	Damage	Placeholder	在这个回合内每打出过一张攻击牌，就造成[green]7[/green]点伤害一次。{InCombat: / （攻击0次）|}
+Finisher	CalculationBase	Calculation	在这个回合内每打出过一张攻击牌，就造成6点伤害一次。{InCombat: / （攻击0次）|} / [green]基础攻击次数: 1[/green]
+Finisher	CalculationExtra	Calculation	在这个回合内每打出过一张攻击牌，就造成6点伤害一次。{InCombat: / （攻击0次）|} / [green]每次计数攻击次数: 2[/green]
+FishingRod	Combats	Placeholder	每[blue][green]2[/green][/blue]场普通战斗，随机[gold]升级[/gold]你[gold]牌组[/gold]中的一张牌。
+Fisticuffs	Damage	Placeholder	造成[green]8[/green]点伤害。 / 获得等量于所造成伤害的[gold]格挡[/gold]。
+Fisticuffs	m:CreatureCmd.GainBlock#1	Edited	造成7点伤害。 / 获得[green]相当于125%[/green]所造成伤害的[gold]格挡[/gold]。
+FlakCannon	Damage	Placeholder	[gold]消耗[/gold]你所有的状态牌。 / 每有一张被[gold]消耗[/gold]的牌，就随机对敌人造成[green]9[/green]点伤害。{InCombat: / （攻击0次）|}
+FlakCannon	CalculationBase	Calculation	[gold]消耗[/gold]你所有的状态牌。 / 每有一张被[gold]消耗[/gold]的牌，就随机对敌人造成8点伤害。{InCombat: / （攻击0次）|} / [green]基础攻击次数: 1[/green]
+FlakCannon	CalculationExtra	Calculation	[gold]消耗[/gold]你所有的状态牌。 / 每有一张被[gold]消耗[/gold]的牌，就随机对敌人造成8点伤害。{InCombat: / （攻击0次）|} / [green]每次计数攻击次数: 2[/green]
+FlameBarrier	Block	Placeholder	获得[green]13[/green]点[gold]格挡[/gold]。 / 你在这个回合每受到一次攻击，都会对攻击者造成4点伤害。
+FlameBarrier	DamageBack	Placeholder	获得12点[gold]格挡[/gold]。 / 你在这个回合每受到一次攻击，都会对攻击者造成[green]5[/green]点伤害。
+Flanking	c:Flanking.OnPlay:3	Edited	一名敌人在本回合受到的来自其他玩家的攻击伤害[green]变为3倍[/green]。
+FlashOfSteel	Damage	Placeholder	造成[green]6[/green]点伤害。 / 抽1张牌。
+FlashOfSteel	Cards	Edited	造成5点伤害。 / 抽[green]2[/green]张牌。
+Flatten	OstyDamage	Placeholder	[gold]奥斯提[/gold]造成[green]13[/green]点伤害。 / 如果[gold]奥斯提[/gold]本回合攻击过，则这张牌的耗能变为0{energyPrefix:energyIcons(1)}。
+Flechettes	Damage	Placeholder	[gold]手牌[/gold]中每有一张技能牌，造成[green]6[/green]点伤害。{InCombat: / （攻击0次）|}
+Flechettes	CalculationBase	Calculation	[gold]手牌[/gold]中每有一张技能牌，造成5点伤害。{InCombat: / （攻击0次）|} / [green]基础攻击次数: 1[/green]
+Flechettes	CalculationExtra	Calculation	[gold]手牌[/gold]中每有一张技能牌，造成5点伤害。{InCombat: / （攻击0次）|} / [green]每次计数攻击次数: 2[/green]
+FlickFlack	Damage	Placeholder	对所有敌人造成[green]8[/green]点伤害。
+Florescence	c:Florescence.OnPlay:1	Edited	选择你[gold]手牌[/gold]中的[green]2张[/green]牌，将其[gold]变化[/gold]为[gold]{IfUpgraded:show:全力射击+|全力射击}[/gold]。
+FocusedStrike	Damage	Placeholder	造成[green]10[/green]点伤害。 / 在本回合获得1点[gold]集中[/gold]。
+FocusedStrike	FocusPower	Placeholder	造成9点伤害。 / 在本回合获得[green]2[/green]点[gold]集中[/gold]。
+FoolishShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]16[/green]点伤害。
+Footwork	DexterityPower	Placeholder	获得[green]3[/green]点[gold]敏捷[/gold]。
+ForbiddenGrimoire	c:ForbiddenGrimoire.OnPlay:3	Edited	在战斗结束时，你可以从你的[gold]牌组[/gold]中选[green]2张[/green]牌移除。
+ForegoneConclusion	Cards	Placeholder	在下个回合，从你的[gold]抽牌堆[/gold]中选择[green]3[/green]张牌放入你的[gold]手牌[/gold]。
+ForgottenRitual	Energy	Placeholder	如果你在本回合[gold]消耗[/gold]过牌，则获得{Energy:energyIcons()}。
+ForgottenSoul	Damage	Placeholder	每当你[gold]消耗[/gold]一张牌，随机对一名敌人造成[blue][green]2[/green][/blue]点伤害。
+FranticEscape	e:FranticEscape	Line	远离。 / 将[gold]沙坑[/gold]的计数加1。 / 这张牌的耗能加1。 / [green]每次打出增加的耗能 −1[/green]
+FresnelLens	NimbleAmount	Placeholder	每当你将一张带有[gold]格挡[/gold]的牌加入你的[gold]牌组[/gold]时，为那张牌[gold]附魔[/gold]：[purple]灵巧[/purple][blue][green]3[/green][/blue]
+Friendship	StrengthPower	Placeholder	失去[green]1[/green]点[gold]力量[/gold]。 / 在每个回合开始时获得{Energy:energyIcons()}。
+Friendship	Energy	Placeholder	失去2点[gold]力量[/gold]。 / 在每个回合开始时获得{Energy:energyIcons()}。
+Ftl	Damage	Placeholder	造成[green]6[/green]点伤害。 / 如果你在这回合打出的牌数小于3张，抽1张牌。
+Ftl	PlayMax	Placeholder	造成5点伤害。 / 如果你在这回合打出的牌数小于[green]4[/green]张，抽1张牌。
+Ftl	Cards	Edited	造成5点伤害。 / 如果你在这回合打出的牌数小于3张，抽[green]2[/green]张牌。
+Fuel	Energy	Placeholder	获得{Energy:energyIcons()}。
+FuneraryMask	Cards	Placeholder	在每场战斗开始时，将[blue][green]4[/green][/blue]张[gold]灵魂[/gold]加入你的[gold]抽牌堆[/gold]。
+FuneraryMask	g:FuneraryMask.BeforeHandDraw	Line	在每场战斗开始时，将[blue]3[/blue]张[gold]灵魂[/gold]加入你的[gold]抽牌堆[/gold]。 / [green]生成的牌 +1[/green]
+FurCoat	c:FurCoat.AfterCreatureAddedToCombat:2	Edited	拾起时，随机标记[blue]8[/blue]处战斗。这些战斗中的敌人将只有[blue][green]2[/green][/blue]点生命。
+Furnace	Forge	Placeholder	在你的回合开始时，[gold]铸造[/gold][green]6[/green]。
+Fusion	o:Fusion	Edited	[gold]生成[/gold][green]2[/green]个[gold]等离子[/gold]充能球。
+GalacticDust	Stars	Placeholder	每消耗[blue][green]9[/green][/blue]点{singleStarIcon}，就获得[blue]10[/blue][gold]格挡[/gold]。
+GalacticDust	Block	Placeholder	每消耗[blue]10[/blue]点{singleStarIcon}，就获得[blue][green]11[/green][/blue][gold]格挡[/gold]。
+GamePiece	Cards	Placeholder	每当你打出能力牌时，抽[blue][green]2[/green][/blue]张牌。
+GammaBlast	Damage	Placeholder	造成[green]14[/green]点伤害。 / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。
+GammaBlast	VulnerablePower	Placeholder	造成13点伤害。 / 给予2层[gold]虚弱[/gold]。 / 给予[green]3[/green]层[gold]易伤[/gold]。
+GammaBlast	WeakPower	Placeholder	造成13点伤害。 / 给予[green]3[/green]层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。
+GangUp	CalculationBase	Calculation	造成0点伤害。 / 本回合其他玩家每攻击过一次该敌人，该牌造成的伤害就额外增加5点。 / [green]基础伤害: 6[/green]
+GangUp	ExtraDamage	Placeholder	造成0点伤害。 / 本回合其他玩家每攻击过一次该敌人，该牌造成的伤害就额外增加[green]6[/green]点。
+GatherLight	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 获得{Stars:starIcons()}。
+GatherLight	Stars	Placeholder	获得8点[gold]格挡[/gold]。 / 获得{Stars:starIcons()}。
+Genesis	StarsPerTurn	Placeholder	在你的回合开始时，获得{StarsPerTurn:starIcons()}。
+GeneticAlgorithm	Increase	Placeholder	获得0点[gold]格挡[/gold]。 / 每打出一次，这张牌在本局游戏中的[gold]格挡[/gold]值永久增加[green]4[/green]点。
+GeneticAlgorithm	c:GeneticAlgorithm.UpdateBlock:0	Placeholder	获得[green]{Block}[/green]点[gold]格挡[/gold]。 / 每打出一次，这张牌在本局游戏中的[gold]格挡[/gold]值永久增加3点。
+GiantRock	Damage	Placeholder	造成[green]21[/green]点伤害。
+Girya	c:Girya.TryModifyRestSiteOptions:1	Edited	你现在能在[gold]休息处[/gold]获得[gold]力量[/gold]。（最多[blue][green]2[/green][/blue]次）
+Glacier	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。 / [gold]生成[/gold]2个[gold]冰霜[/gold]充能球。
+Glacier	c:Glacier.OnPlay:9	Edited	获得6点[gold]格挡[/gold]。 / [gold]生成[/gold][green]3[/green]个[gold]冰霜[/gold]充能球。
+Glasswork	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / [gold]生成[/gold]1个[gold]玻璃[/gold]充能球。
+Glasswork	o:Glasswork	Edited	获得5点[gold]格挡[/gold]。 / [gold]生成[/gold][green]2[/green]个[gold]玻璃[/gold]充能球。
+Glimmer	Cards	Placeholder	抽[green]4[/green]张牌。 / 将你[gold]手牌[/gold]中的1张牌放到[gold]抽牌堆[/gold]顶部。
+Glimmer	PutBack	Placeholder	抽3张牌。 / 将你[gold]手牌[/gold]中的[green]0[/green]张牌放到[gold]抽牌堆[/gold]顶部。
+GlimpseBeyond	Cards	Placeholder	在所有玩家的[gold]抽牌堆[/gold]中加入[green]4[/green]张[gold]灵魂[/gold]。
+Glitter	c:Glitter.TryModifyCardRewardOptionsLate:1	Line	为之后的所有卡牌奖励[gold]附魔[/gold]：[purple]华彩[/purple]。 / [green]附魔层数 +1[/green]
+Glitterstream	Block	Placeholder	获得[green]12[/green]点[gold]格挡[/gold]。 / 在下一回合获得5点[gold]格挡[/gold]。
+Glitterstream	BlockNextTurn	Placeholder	获得11点[gold]格挡[/gold]。 / 在下一回合获得[green]6[/green]点[gold]格挡[/gold]。
+Glow	Stars	Placeholder	获得{Stars:starIcons()}。 / 抽1张牌。 / 下一回合抽1张牌。
+Glow	Cards	Placeholder	获得{Stars:starIcons()}。 / 抽[green]2[/green]张牌。 / 下一回合抽[green]2[/green]张牌。
+GoForTheEyes	Damage	Placeholder	造成[green]4[/green]点伤害。 / 如果敌人的意图是攻击，则给予1层[gold]虚弱[/gold]。
+GoForTheEyes	WeakPower	Placeholder	造成3点伤害。 / 如果敌人的意图是攻击，则给予[green]2[/green]层[gold]虚弱[/gold]。
+GodByrd	Damage	Placeholder	在你的下个回合开始时，对所有敌人造成[green]31[/green]点伤害。
+GoldAxe	CalculationBase	Calculation	造成本场战斗中所打出牌数的伤害。{InCombat: / （造成0点伤害）|} / [green]基础伤害: 1[/green]
+GoldAxe	ExtraDamage	Line	造成本场战斗中所打出牌数的伤害。{InCombat: / （造成0点伤害）|} / [green]倍率：×2[/green]
+Gorget	PlatingPower	Placeholder	在每场战斗开始时，获得[blue][green]5[/green][/blue]层[gold]覆甲[/gold]。
+GrandFinale	Damage	Placeholder	只有当你的[gold]抽牌堆[/gold]中没有牌时才能打出。对所有敌人造成[green]63[/green]点伤害。
+GraveWarden	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 将一张[gold]灵魂[/gold]放入你的[gold]抽牌堆[/gold]中。
+GraveWarden	Cards	Edited	获得8点[gold]格挡[/gold]。 / 将[green]2张[/green][gold]灵魂[/gold]放入你的[gold]抽牌堆[/gold]中。
+Graveblast	Damage	Placeholder	造成[green]5[/green]点伤害。 / 将[gold]弃牌堆[/gold]中的一张牌放入你的[gold]手牌[/gold]。
+Graveblast	c:Graveblast.OnPlay:2	Edited	造成4点伤害。 / 将[gold]弃牌堆[/gold]中的[green]2张[/green]牌放入你的[gold]手牌[/gold]。
+GremlinHorn	Energy	Placeholder	每当有一名敌人死亡时，获得{Energy:energyIcons()}并抽[blue]1[/blue]张牌。
+GremlinHorn	Cards	Placeholder	每当有一名敌人死亡时，获得{Energy:energyIcons()}并抽[blue][green]2[/green][/blue]张牌。
+Growth	Block	Placeholder	获得[green]10[/green]点[gold]格挡[/gold]。 / 将你[gold]手牌[/gold]中的一张随机[gold]悲伤[/gold][gold]变化[/gold]为这张牌。
+GuidingStar	Damage	Placeholder	造成[green]13[/green]点伤害。 / 在下个回合抽2张牌。
+GuidingStar	Cards	Placeholder	造成12点伤害。 / 在下个回合抽[green]3[/green]张牌。
+Guilty	c:Guilty.AfterCombatEnd:4	Edited	在[green]4[/green]场战斗后从你的[gold]牌组[/gold]中移除。
+GunkUp	Damage	Placeholder	造成[green]5[/green]点伤害3次。 / 在你的[gold]弃牌堆[/gold]中加入一张[gold]黏液[/gold]。
+GunkUp	HitCount	Placeholder	造成4点伤害[green]4[/green]次。 / 在你的[gold]弃牌堆[/gold]中加入一张[gold]黏液[/gold]。
+GunkUp	g:GunkUp.OnPlay	Edited	造成4点伤害3次。 / 在你的[gold]弃牌堆[/gold]中加入[green]0张[/green][gold]黏液[/gold]。
+Hailstorm	HailstormPower	Placeholder	在你的回合结束时，如果你有[gold]冰霜[/gold]充能球，则对所有敌人造成[green]7[/green]点伤害。
+HandDrill	VulnerablePower	Placeholder	每当你突破敌人的[gold]格挡[/gold]时，给予其[blue][green]3[/green][/blue]层[gold]易伤[/gold]。
+HandOfGreed	Damage	Placeholder	造成[green]21[/green]点伤害。 / [gold]斩杀[/gold]时，获得20[gold]金币[/gold]。
+HandOfGreed	Gold	Placeholder	造成20点伤害。 / [gold]斩杀[/gold]时，获得[green]21[/green][gold]金币[/gold]。
+HandTrick	Block	Placeholder	获得[green]8[/green]点[gold]格挡[/gold]。 / 在本回合给你[gold]手牌[/gold]中的一张技能牌添加[gold]奇巧[/gold]。
+HandTrick	c:HandTrick.OnPlay:4	Edited	获得7点[gold]格挡[/gold]。 / 在本回合给你[gold]手牌[/gold]中的[green]2张[/green]技能牌添加[gold]奇巧[/gold]。
+Hang	Damage	Placeholder	造成[green]11[/green]点伤害。 / 让所有“吊杀”牌对这名敌人造成的伤害翻倍。
+Hang	m:PowerCmd.Apply#1	Edited	造成10点伤害。 / 让所有“吊杀”牌对这名敌人造成的伤害[green]变为2.25倍[/green]。
+HappyFlower	Energy	Placeholder	每[blue]3[/blue]个回合，获得{Energy:energyIcons()}。
+HappyFlower	Turns	Placeholder	每[blue][green]2[/green][/blue]个回合，获得{Energy:energyIcons()}。
+HarmonicShield	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / 你每有一种[gold]旋律[/gold]，额外获得[gold]格挡[/gold]一次。{InCombat: / （获得[gold]格挡[/gold]0次）|}
+HarmonicShield	CalculationBase	Calculation	获得5点[gold]格挡[/gold]。 / 你每有一种[gold]旋律[/gold]，额外获得[gold]格挡[/gold]一次。{InCombat: / （获得[gold]格挡[/gold]0次）|} / [green]基础格挡次数: 2[/green]
+HarmonicShield	CalculationExtra	Calculation	获得5点[gold]格挡[/gold]。 / 你每有一种[gold]旋律[/gold]，额外获得[gold]格挡[/gold]一次。{InCombat: / （获得[gold]格挡[/gold]0次）|} / [green]每次计数格挡次数: 2[/green]
+Haunt	HpLoss	Placeholder	每当你打出一张[gold]灵魂[/gold]时，随机一名敌人失去[green]8[/green]点生命。
+Havoc	c:Havoc.OnPlay:0	Edited	打出[gold]抽牌堆[/gold][green]顶部的2张牌[/green]并将其[gold]消耗[/gold]。
+Haze	PoisonPower	Placeholder	给予所有敌人[green]5[/green]层[gold]中毒[/gold]和1层[gold]虚弱[/gold]。
+Haze	WeakPower	Placeholder	给予所有敌人4层[gold]中毒[/gold]和[green]2[/green]层[gold]虚弱[/gold]。
+Headbutt	Damage	Placeholder	造成[green]10[/green]点伤害。 / 将你[gold]弃牌堆[/gold]中的一张牌放到[gold]抽牌堆[/gold]顶部。
+Headbutt	c:Headbutt.OnPlay:2	Edited	造成9点伤害。 / 将你[gold]弃牌堆[/gold]中的[green]2张[/green]牌放到[gold]抽牌堆[/gold]顶部。
+HeavenlyDrill	Damage	Placeholder	造成[green]9[/green]点伤害X次。 / 如果X的最终数值为4或以上，则将X的数值翻倍。
+HeavenlyDrill	Energy	Placeholder	造成8点伤害X次。 / 如果X的最终数值为[green]3[/green]或以上，则将X的数值翻倍。
+HeavyShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]17[/green]点伤害。 / [gold]瞄准[/gold]对这张牌有{AimMultiplier:choose(1):{:diff()}倍|{:diff()}倍}效果。
+HeavyShot	AimMultiplier	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成16点伤害。 / [gold]瞄准[/gold]对这张牌有{AimMultiplier:choose(1):{:diff()}倍|{:diff()}倍}效果。
+Hegemony	Damage	Placeholder	造成[green]16[/green]点伤害。 / 在下个回合获得{Energy:energyIcons()}。
+Hegemony	Energy	Placeholder	造成15点伤害。 / 在下个回合获得{Energy:energyIcons()}。
+HeirloomHammer	Damage	Placeholder	造成[green]21[/green]点伤害。 / 选择你[gold]手牌[/gold]中的一张无色牌。将这张牌的一张复制品放入你的[gold]手牌[/gold]。
+HeirloomHammer	Repeat	Line	造成20点伤害。 / 选择你[gold]手牌[/gold]中的一张无色牌。将这张牌的一张复制品放入你的[gold]手牌[/gold]。 / [green]次数 +1[/green]
+HeirloomHammer	c:HeirloomHammer.OnPlay:2	Line	造成20点伤害。 / 选择你[gold]手牌[/gold]中的一张无色牌。将这张牌的一张复制品放入你的[gold]手牌[/gold]。 / [green]可选牌数 +1[/green]
+HeirloomHammer	g:HeirloomHammer.OnPlay	Line	造成20点伤害。 / 选择你[gold]手牌[/gold]中的一张无色牌。将这张牌的一张复制品放入你的[gold]手牌[/gold]。 / [green]生成的牌 +1[/green]
+HelicalDart	DexterityPower	Placeholder	你每打出一张[gold]小刀[/gold]，就在本回合获得[blue][green]2[/green][/blue]点[gold]敏捷[/gold]。
+HelixDrill	Damage	Placeholder	在本回合中，这张牌以外使用的每个{energyPrefix:energyIcons(1)}，都会使此牌造成[green]4[/green]点伤害一次。{InCombat: / （命中0次）|}
+HelixDrill	CalculationBase	Calculation	在本回合中，这张牌以外使用的每个{energyPrefix:energyIcons(1)}，都会使此牌造成3点伤害一次。{InCombat: / （命中0次）|} / [green]基础攻击次数: 1[/green]
+HelixDrill	CalculationExtra	Calculation	在本回合中，这张牌以外使用的每个{energyPrefix:energyIcons(1)}，都会使此牌造成3点伤害一次。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+HelloWorld	c:HelloWorld.OnPlay:3	Edited	在你的回合开始时，将[green]2张[/green]随机普通牌加入你的[gold]手牌[/gold]。
+Hemokinesis	HpLoss	Placeholder	失去[green]1[/green]点生命。 / 造成15点伤害。
+Hemokinesis	Damage	Placeholder	失去2点生命。 / 造成[green]16[/green]点伤害。
+Hibernate	Repeat	Placeholder	在本回合，你的[gold]冰霜充能球[/gold]会给予所有玩家[gold]格挡[/gold]。 / 生成[green]3[/green]个[gold]冰霜充能球[/gold]
+Hibernate	c:Hibernate.OnPlay:1	Line	在本回合，你的[gold]冰霜充能球[/gold]会给予所有玩家[gold]格挡[/gold]。 / 生成2个[gold]冰霜充能球[/gold] / [green]休眠 +1[/green]
+HiddenCache	Stars	Placeholder	获得{Stars:starIcons()}。 / 在下个回合获得{StarNextTurnPower:starIcons()}。
+HiddenCache	StarNextTurnPower	Placeholder	获得{Stars:starIcons()}。 / 在下个回合获得{StarNextTurnPower:starIcons()}。
+HiddenDaggers	Cards	Placeholder	丢弃[green]1[/green]张牌。 / 将2张[gold]{IfUpgraded:show:小刀+|小刀}[/gold]加入你的[gold]手牌[/gold]。
+HiddenDaggers	Shivs	Placeholder	丢弃2张牌。 / 将[green]3[/green]张[gold]{IfUpgraded:show:小刀+|小刀}[/gold]加入你的[gold]手牌[/gold]。
+HiddenGem	Replay	Placeholder	你[gold]抽牌堆[/gold]中的一张没有[gold]重放[/gold]的随机牌获得[green]3[/green]层[gold]重放[/gold]。
+HiddenRoots	HiddenRootsPower	Placeholder	在你的回合开始时，获得[green]4[/green]点[gold]拉伸[/gold]。
+HighFive	OstyDamage	Placeholder	[gold]奥斯提[/gold]对所有敌人 / 造成[green]12[/green]点伤害并给予它们 / 2层[gold]易伤[/gold]。
+HighFive	VulnerablePower	Placeholder	[gold]奥斯提[/gold]对所有敌人 / 造成11点伤害并给予它们 / [green]3[/green]层[gold]易伤[/gold]。
+HistoryCourse	a:HistoryCourse	Edited	在你的回合开始时，打出[green]2张[/green]你上一回合最后打出的攻击牌的复制品。
+HobblingShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]13[/green]点伤害并施加1层[gold]虚弱[/gold]和[gold]易伤[/gold]。
+HobblingShot	Power	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成12点伤害并施加[green]2[/green]层[gold]虚弱[/gold]和[gold]易伤[/gold]。
+Hologram	Block	Placeholder	获得[green]4[/green]点[gold]格挡[/gold]。 / 将[gold]弃牌堆[/gold]中的一张牌放入你的[gold]手牌[/gold]。
+Hologram	c:Hologram.OnPlay:3	Edited	获得3点[gold]格挡[/gold]。 / 将[gold]弃牌堆[/gold]中的[green]2张[/green]牌放入你的[gold]手牌[/gold]。
+Honing	HoningPower	Line	[gold]箭矢[/gold]造成双倍伤害。 / [green]磨砺：[gold]箭矢[/gold]造成105%额外伤害。[/green]
+HornCleat	Block	Placeholder	在你的[blue]第二[/blue]回合开始时，获得[blue][green]15[/green][/blue]点[gold]格挡[/gold]。
+HornCleat	c:HornCleat.AfterBlockCleared:0	Line	在你的[blue]第二[/blue]回合开始时，获得[blue]14[/blue]点[gold]格挡[/gold]。 / [green]提前1次触发[/green]
+Hotfix	FocusPower	Placeholder	在本回合获得[green]3[/green]点[gold]集中[/gold]。
+HowlFromBeyond	Damage	Placeholder	对所有敌人造成[green]19[/green]点伤害。 / 在你的回合结束时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。
+HowlFromBeyond	a:HowlFromBeyond	Line	对所有敌人造成18点伤害。 / 在你的回合结束时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。 / [green]以此方式打出的牌会打出2次[/green]
+HuddleUp	Cards	Placeholder	所有玩家抽[green]3[/green]张牌。
+Hyperbeam	Damage	Placeholder	对所有敌人造成[green]25[/green]点伤害。 / 在本回合失去3点[gold]集中[/gold]。
+Hyperbeam	FocusPower	Placeholder	对所有敌人造成24点伤害。 / 在本回合失去[green]4[/green]点[gold]集中[/gold]。
+IAmInvincible	Block	Placeholder	获得[green]11[/green]点[gold]格挡[/gold]。 / 在你的回合结束时，如果这张牌位于[gold]抽牌堆[/gold]顶部，则将其打出。
+IAmInvincible	c:IAmInvincible.AfterAutoPostPlayPhaseEntered:1	Line	获得10点[gold]格挡[/gold]。 / 在你的回合结束时，如果这张牌位于[gold]抽牌堆[/gold]顶部，则将其打出。 / [green]次数 +1[/green]
+IceLance	Damage	Placeholder	造成[green]20[/green]点伤害。 / [gold]生成[/gold]3个[gold]冰霜[/gold]充能球。
+IceLance	Repeat	Placeholder	造成19点伤害。 / [gold]生成[/gold][green]4[/green]个[gold]冰霜[/gold]充能球。
+Ignition	o:Ignition	Edited	使另[green]2名[/green]玩家[gold]生成[/gold][gold]等离子[/gold]充能球。
+Imbued	a:Imbued	Line	这张牌在每场战斗开始时自动打出。 / [green]以此方式打出的牌会打出2次[/green]
+ImitationLearning	ImitationLearningPower	Placeholder	选择另一名玩家。 / 该玩家下[green]3[/green]次打出能力牌时，你打出一张该牌的复制品。
+Impatience	Cards	Placeholder	如果你的[gold]手牌[/gold]中没有攻击牌，抽[green]3[/green]张牌。
+Impervious	Block	Placeholder	获得[green]31[/green]点[gold]格挡[/gold]。
+Infection	Damage	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，你受到[green]2[/green]点伤害。
+InfernalBlade	g:InfernalBlade.OnPlay	Edited	将[green]2张[/green]随机攻击牌加入你的[gold]手牌[/gold]。那张牌在本回合内可以免费打出。
+Inferno	InfernoPower	Placeholder	在你的回合开始时，失去1点生命。 / 每当你在你的回合内失去生命时，对所有敌人造成[green]7[/green]点伤害。
+Inferno	h:Inferno	Edited	在你的回合开始时，失去[green]0[/green]点生命。 / 每当你在你的回合内失去生命时，对所有敌人造成6点伤害。
+InfiniteBlades	c:InfiniteBlades.OnPlay:3	Edited	在你的回合开始时，在你的[gold]手牌[/gold]中加入[green]2[/green]张[gold]小刀[/gold]。
+Inflame	StrengthPower	Placeholder	获得[green]3[/green]点[gold]力量[/gold]。
+InfusedCore	Lightning	Placeholder	在每场战斗开始时，[gold]生成[/gold][blue][green]4[/green][/blue]个[gold]闪电[/gold]充能球。[gold]闪电[/gold]充能球额外造成[blue]1[/blue]点伤害。
+InfusedCore	ExtraDamage	Placeholder	在每场战斗开始时，[gold]生成[/gold][blue]3[/blue]个[gold]闪电[/gold]充能球。[gold]闪电[/gold]充能球额外造成[blue][green]2[/green][/blue]点伤害。
+Inky	WeakPower	Placeholder	这张牌造成[blue][green]2[/green][/blue]层[gold]虚弱[/gold]。
+Intercept	Block	Placeholder	获得[green]10[/green]点[gold]格挡[/gold]。 / 将本回合所有要对另一名玩家发起的攻击转移到你的身上。
+IntimidatingHelmet	Block	Placeholder	每当你打出一张耗能大于等于{Energy:energyIcons()}的牌，获得[blue][green]5[/green][/blue]点[gold]格挡[/gold]。
+IntimidatingHelmet	Energy	Placeholder	每当你打出一张耗能大于等于{Energy:energyIcons()}的牌，获得[blue]4[/blue]点[gold]格挡[/gold]。
+Invoke	Summon	Placeholder	在下个回合[gold]召唤[/gold][green]3[/green]并获得{Energy:energyIcons()}。
+Invoke	Energy	Placeholder	在下个回合[gold]召唤[/gold]2并获得{Energy:energyIcons()}。
+IronClub	Cards	Placeholder	你每打出[blue][green]3[/green][/blue]张牌，就抽[blue]1[/blue]张牌。
+IronClub	c:IronClub.AfterCardPlayed:1	Edited	你每打出[blue]4[/blue]张牌，就抽[blue][green]2[/green][/blue]张牌。
+IronWave	Damage	Placeholder	获得5点[gold]格挡[/gold]。 / 造成[green]6[/green]点伤害。
+IronWave	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / 造成5点伤害。
+Iteration	IterationPower	Placeholder	每回合你第一次抽到状态牌时，抽[green]3[/green]张牌。
+IvoryTile	Energy	Placeholder	每当你打出一张耗能大于等于{EnergyThreshold:energyIcons()}的牌时，获得{Energy:energyIcons()}。
+IvoryTile	EnergyThreshold	Placeholder	每当你打出一张耗能大于等于{EnergyThreshold:energyIcons()}的牌时，获得{Energy:energyIcons()}。
+JackOfAllTrades	Cards	Placeholder	将[green]2[/green]张随机无色牌加入你的[gold]手牌[/gold]。
+Jackpot	Damage	Placeholder	造成[green]26[/green]点伤害。 / 将3张随机{IfUpgraded:show:[gold]升级过[/gold]的}0{energyPrefix:energyIcons(1)}的牌加入你的[gold]手牌[/gold]。
+Jackpot	Cards	Placeholder	造成25点伤害。 / 将[green]4[/green]张随机{IfUpgraded:show:[gold]升级过[/gold]的}0{energyPrefix:energyIcons(1)}的牌加入你的[gold]手牌[/gold]。
+Jest	Block	Placeholder	获得[green]16[/green]点[gold]格挡[/gold]。 / 在你的[gold]手牌[/gold]中加入1张[gold]悲伤[/gold]。
+Jest	Cards	Placeholder	获得15点[gold]格挡[/gold]。 / 在你的[gold]手牌[/gold]中加入[green]0[/green]张[gold]悲伤[/gold]。
+JossPaper	ExhaustAmount	Placeholder	你每[gold]消耗[/gold][blue][green]4[/green][/blue]张牌，就抽[blue]1[/blue]张牌。
+Joy	Energy	Placeholder	获得{Energy:energyIcons()}。 / 抽1张牌。
+Joy	Cards	Placeholder	获得{Energy:energyIcons()}。 / 抽[green]2[/green]张牌。
+Judgement	Threshold	Placeholder	如果目标敌人的生命值小于等于[green]31[/green]点，则将其生命值变为0。
+Juggernaut	JuggernautPower	Placeholder	每当你获得[gold]格挡[/gold]时，对随机敌人造成[green]7[/green]点伤害。
+Juggling	c:Juggling.OnPlay:3	Line	将你在每回合打出的第三张[gold]攻击牌[/gold]的复制品加入你的[gold]手牌[/gold]。 / [green]杂耍：将你在每回合打出的第三张攻击牌的2张复制品加入你的[gold]手牌[/gold]。[/green]
+Juggling	c:JugglingPower.BeforeCardPlayed:2	Edited	将你在每回合打出的[green]第2张[/green][gold]攻击牌[/gold]的复制品加入你的[gold]手牌[/gold]。
+Justice	Damage	Placeholder	造成[green]31[/green]点伤害。
+KiChant	Cards	Placeholder	查看你[gold]抽牌堆[/gold]顶的[green]4[/green]张牌，选择1张放入你的[gold]手牌[/gold]，丢弃其余牌。
+KiChant	c:KiChant.OnPlay:14	Edited	查看你[gold]抽牌堆[/gold]顶的3张牌，选择[green]2[/green]张放入你的[gold]手牌[/gold]，丢弃其余牌。
+KiHop	Damage	Placeholder	造成[green]8[/green]点伤害。 / 如果敌人处于[gold]扎穿[/gold]状态，则抽2张牌。
+KiHop	Cards	Placeholder	造成7点伤害。 / 如果敌人处于[gold]扎穿[/gold]状态，则抽[green]3[/green]张牌。
+KiRest	Energy	Placeholder	下回合获得{Energy:energyIcons()}。 / 如果你拥有“哇”或“啾”[gold]旋律[/gold]，则在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。
+KiRest	c:KiRest.OnPlay:8	Line	下回合获得{Energy:energyIcons()}。 / 如果你拥有“哇”或“啾”[gold]旋律[/gold]，则在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。 / [green]保留手牌：在2回合内[gold]保留[/gold]你的[gold]手牌[/gold]。[/green]
+KiVerse	KiVersePower	Placeholder	你打出的下{KiVersePower:choose(1):一|{:diff()}}张“哇”或“啾”牌会被额外打出一次。
+KiWhip	Damage	Placeholder	造成[green]6[/green]点伤害。 / 下回合获得{Energy:energyIcons()}。
+KiWhip	Energy	Placeholder	造成5点伤害。 / 下回合获得{Energy:energyIcons()}。
+Kifuda	c:Kifuda.AfterObtained:3	Edited	拾起时，从你的[gold]牌组[/gold]中选择至多[blue][green]4[/green][/blue]张牌，[gold]附魔[/gold]：[purple]伶俐[/purple]。
+Kifuda	c:Kifuda.AfterObtained:6	Line	拾起时，从你的[gold]牌组[/gold]中选择至多[blue]3[/blue]张牌，[gold]附魔[/gold]：[purple]伶俐[/purple]。 / [green]附魔层数 +1[/green]
+KinglyKick	Damage	Placeholder	造成[green]28[/green]点伤害。 / 每当你抽到这张牌时，这张牌的耗能减少1。
+KinglyKick	e:KinglyKick	Edited	造成27点伤害。 / 每当你抽到这张牌时，这张牌的耗能减少[green]2[/green]。
+KinglyPunch	Damage	Placeholder	造成[green]9[/green]点伤害。 / 每当你抽到这张牌时，在这场战斗中其伤害增加4。
+KinglyPunch	Increase	Placeholder	造成8点伤害。 / 每当你抽到这张牌时，在这场战斗中其伤害增加[green]5[/green]。
+KnifeTrap	a:KnifeTrap	Edited	将你[gold]消耗牌堆[/gold]中的所有[gold]小刀[/gold]{IfUpgraded:show:[gold]升级[/gold]然后|}对[green]2名[/green]敌人打出。{InCombat: / （打出0张[gold]小刀[/gold]）|}
+Knockdown	Damage	Placeholder	造成[green]11[/green]点伤害。 / 该敌人在本回合受到的来自其他玩家的伤害变为{IfUpgraded:show:三倍|两倍}。
+Knockdown	KnockdownPower	Line	造成10点伤害。 / 该敌人在本回合受到的来自其他玩家的伤害变为{IfUpgraded:show:三倍|两倍}。 / [green]击倒：其他盟友在本回合对这名敌人造成的伤害变为3倍。[/green]
+KnockoutBlow	Damage	Placeholder	造成[green]31[/green]点伤害。 / 如果此牌击杀了敌人，获得{Stars:starIcons()}。
+KnockoutBlow	Stars	Placeholder	造成30点伤害。 / 如果此牌击杀了敌人，获得{Stars:starIcons()}。
+KnowThyPlace	WeakPower	Placeholder	给予[green]2[/green]层[gold]虚弱[/gold]。 / 给予1层[gold]易伤[/gold]。
+KnowThyPlace	VulnerablePower	Placeholder	给予1层[gold]虚弱[/gold]。 / 给予[green]2[/green]层[gold]易伤[/gold]。
+Kunai	Cards	Placeholder	你每在同一回合内打出[blue][green]2[/green][/blue]张攻击牌，就获得[blue]1[/blue]点[gold]敏捷[/gold]。
+Kunai	DexterityPower	Placeholder	你每在同一回合内打出[blue]3[/blue]张攻击牌，就获得[blue][green]2[/green][/blue]点[gold]敏捷[/gold]。
+Kusarigama	Cards	Placeholder	你每在同一回合内打出[blue][green]2[/green][/blue]张攻击牌，就随机对一名敌人造成[blue]6[/blue]点伤害。
+Kusarigama	Damage	Placeholder	你每在同一回合内打出[blue]3[/blue]张攻击牌，就随机对一名敌人造成[blue][green]7[/green][/blue]点伤害。
+Lantern	Energy	Placeholder	在每场战斗的第一回合获得{Energy:energyIcons()}。
+Largesse	g:Largesse.OnPlay	Edited	将[green]2张[/green]随机的{IfUpgraded:show:[gold]升级过的[/gold]}无色牌添加到一位其他玩家的[gold]手牌[/gold]中。
+LavaRock	Relics	Placeholder	[blue]第一[/blue][gold]阶段[/gold]的Boss敌人额外掉落[blue][green]3[/green][/blue]件[gold]遗物[/gold]。
+LeadingStrike	Shivs	Placeholder	造成3点伤害。 / 将[green]3[/green]张[gold]小刀[/gold]加入你的[gold]手牌[/gold]。
+LeadingStrike	Damage	Placeholder	造成[green]4[/green]点伤害。 / 将2张[gold]小刀[/gold]加入你的[gold]手牌[/gold]。
+Leap	Block	Placeholder	获得[green]10[/green]点[gold]格挡[/gold]。
+LegSweep	Block	Placeholder	给予2层[gold]虚弱[/gold]。 / 获得[green]12[/green]点[gold]格挡[/gold]。
+LegSweep	WeakPower	Placeholder	给予[green]3[/green]层[gold]虚弱[/gold]。 / 获得11点[gold]格挡[/gold]。
+LegionOfBone	Summon	Placeholder	所有玩家[gold]召唤[/gold][green]7[/green]。
+Lethality	LethalityPower	Placeholder	每回合的第一张攻击牌会造成[green]52[/green]%额外伤害。
+LetterOpener	Cards	Placeholder	你每在同一回合内打出[blue][green]2[/green][/blue]张技能牌，就对所有敌人造成[blue]5[/blue]点伤害。
+LetterOpener	Damage	Placeholder	你每在同一回合内打出[blue]3[/blue]张技能牌，就对所有敌人造成[blue][green]6[/green][/blue]点伤害。
+Lift	Block	Placeholder	给另一名玩家[green]12[/green]点[gold]格挡[/gold]。
+LightningRod	Block	Placeholder	获得[green]5[/green]点[gold]格挡[/gold]。 / 在下2个回合开始时,[gold]生成[/gold]1个[gold]闪电[/gold]充能球。
+LightningRod	LightningRodPower	Placeholder	获得4点[gold]格挡[/gold]。 / 在下[green]3[/green]个回合开始时,[gold]生成[/gold]1个[gold]闪电[/gold]充能球。
+LightningRod	o:LightningRod	Edited	获得4点[gold]格挡[/gold]。 / 在下2个回合开始时,[gold]生成[/gold][green]2[/green]个[gold]闪电[/gold]充能球。
+LizardTail	Heal	Placeholder	当你的生命值将要降低至[blue]0[/blue]或以下时，回复到最大生命值的[green][green]52[/green]%[/green]（仅能起效一次）。
+LockedIn	c:LockedIn.OnPlay:1	Edited	将你[gold]抽牌堆[/gold]中的[green]2张[/green][gold]发射[/gold]牌放入你的[gold]手牌[/gold]。
+Loop	Loop	Edited	在你的回合开始时，触发你最右侧的[green]2个[/green]充能球的被动能力{IfUpgraded:show:2次}。
+LostLute	LostLutePower	Line	每当你获得[gold]旋律[/gold]时，打出你[gold]抽牌堆[/gold]顶的牌。 / [green]失落鲁特琴 +1[/green]
+LostWisp	Damage	Placeholder	你每打出一张能力牌，就对所有敌人造成[blue][green]9[/green][/blue]点伤害。
+LuckyFysh	Gold	Placeholder	每当你将一张卡牌加入你的[gold]牌组[/gold]时，获得[blue][green]16[/green][/blue][gold]金币[/gold]。
+Lullaby	LullabyPower	Placeholder	当你获得所有[gold]旋律[/gold]时，获得[green]17[/green]点[gold]格挡[/gold]。
+Luminesce	Energy	Placeholder	获得{Energy:energyIcons()}。
+LunarBlast	Damage	Placeholder	本回合中每打出过一张技能牌，此牌额外造成[green]5[/green]点伤害一次。{InCombat: / （命中0次）|}
+LunarBlast	CalculationBase	Calculation	本回合中每打出过一张技能牌，此牌额外造成4点伤害一次。{InCombat: / （命中0次）|} / [green]基础攻击次数: 1[/green]
+LunarBlast	CalculationExtra	Calculation	本回合中每打出过一张技能牌，此牌额外造成4点伤害一次。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+LunarPastry	Stars	Placeholder	在你的回合结束时，获得{Stars:starIcons()}。
+MachineLearning	Cards	Placeholder	在你的回合开始时，额外抽[green]2[/green]张牌。
+MadScience	Damage	Placeholder	{CardType:choose(Attack|Skill|Power):造成[green]13[/green]点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	Block	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得[green]9[/green]点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	SappingWeak	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予[green]3[/green]层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	SappingVulnerable	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予[green]3[/green]层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	ViolenceHits	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:[green]4[/green]次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	ChokingDamage	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去[green]7[/green]点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	EnergizedEnergy	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	WisdomCards	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽[green]4[/green]张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	ExpertiseStrength	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得[green]3[/green]点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	ExpertiseDexterity	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得[green]3[/green]点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	CuriousReduction	Placeholder	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少[green]2[/green]{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}}
+MadScience	c:MadScience.ExecutePower:12	Line	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}} / [green]改善：在战斗结束时，随机[gold]升级[/gold]2张牌。[/green]
+MadScience	g:MadScience.ExecuteRider	Line	{CardType:choose(Attack|Skill|Power):造成12点伤害{Violence:3次|}。|获得8点[gold]格挡[/gold]。||？？？}{HasRider:{Sapping: / 给予2层[gold]虚弱[/gold]。 / 给予2层[gold]易伤[/gold]。|}{Choking: / 本回合，你每打出一张牌，该敌人失去6点生命。|}{Energized: / 获得{EnergizedEnergy:energyIcons()}。|}{Wisdom: / 抽3张牌|}{Chaos: / 将一张随机牌放入你的[gold]手牌[/gold]，这张牌在本回合可以免费打出。|}{Expertise:获得2点[gold]力量[/gold]。 / 获得2点[gold]敏捷[/gold]。|}{Curious:能力牌的耗能减少1{energyPrefix:energyIcons(1)}。|}{Improvement:在战斗结束时，[gold]升级[/gold]你牌组中的一张随机牌。|}|{CardType:choose(Attack|Skill|Power): / ？？？| / ？？？|？？？|？？？}} / [green]生成的牌 +1[/green]
+MakeItSo	Damage	Placeholder	造成[green]7[/green]点伤害。 / 你每在一回合内打出3张技能牌，就将这张牌放入你的[gold]手牌[/gold]。
+MakeItSo	Cards	Placeholder	造成6点伤害。 / 你每在一回合内打出[green]2[/green]张技能牌，就将这张牌放入你的[gold]手牌[/gold]。
+Mangle	Damage	Placeholder	造成[green]21[/green]点伤害。 / 敌人在本回合失去10点[gold]力量[/gold]。
+Mangle	StrengthLoss	Placeholder	造成20点伤害。 / 敌人在本回合失去[green]11[/green]点[gold]力量[/gold]。
+ManifestAuthority	Block	Placeholder	获得[green]8[/green]点[gold]格挡[/gold]。 / 将一张随机{IfUpgraded:show:[gold]升级过的[/gold]}无色牌加入你的[gold]手牌[/gold]。
+ManifestAuthority	g:ManifestAuthority.OnPlay	Edited	获得7点[gold]格挡[/gold]。 / 将[green]2张[/green]随机{IfUpgraded:show:[gold]升级过的[/gold]}无色牌加入你的[gold]手牌[/gold]。
+MasterOfStrategy	Cards	Placeholder	抽[green]4[/green]张牌。
+Maul	Damage	Placeholder	造成[green]6[/green]点伤害{HitCount:choose(2):两次|2次}。 / 在这场战斗中，将所有“撕咬”牌的伤害增加2。
+Maul	HitCount	Placeholder	造成5点伤害{HitCount:choose(2):两次|[green]3[/green]次}。 / 在这场战斗中，将所有“撕咬”牌的伤害增加2。
+Maul	Increase	Placeholder	造成5点伤害{HitCount:choose(2):两次|2次}。 / 在这场战斗中，将所有“撕咬”牌的伤害增加[green]3[/green]。
+MawBank	Gold	Placeholder	每攀爬一层楼层，就获得[blue][green]13[/green][/blue][gold]金币[/gold]。一旦在商店中花费[gold]金币[/gold]就会使其失效。
+Mayhem	c:Mayhem.OnPlay:0	Edited	在你的回合开始时，打出你[gold]抽牌堆[/gold][green]顶部的2张牌[/green]。
+MealTicket	Heal	Placeholder	每当你进入商店房间时，回复[green][green]16[/green][/green]点生命。
+MeatOnTheBone	HpThreshold	Placeholder	如果你在战斗结束时生命值等于或低于[blue][green]52[/green]%[/blue]，回复[green]12[/green]点生命。
+MeatOnTheBone	Heal	Placeholder	如果你在战斗结束时生命值等于或低于[blue]50%[/blue]，回复[green][green]13[/green][/green]点生命。
+Melancholy	Block	Placeholder	获得[green]14[/green]点[gold]格挡[/gold]。 / 每当有任何生物死亡时，这张牌的耗能减少{Energy:energyIcons()}。
+Melancholy	Energy	Placeholder	获得13点[gold]格挡[/gold]。 / 每当有任何生物死亡时，这张牌的耗能减少{Energy:energyIcons()}。
+Melancholy	e:Melancholy	Line	获得13点[gold]格挡[/gold]。 / 每当有任何生物死亡时，这张牌的耗能减少{Energy:energyIcons()}。 / [green]每次减少的耗能 +1[/green]
+MelodicShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]13[/green]点伤害。 / 你每拥有一种[gold]旋律[/gold]，就额外命中一次。{InCombat: / （命中0次）|}
+MelodicShot	CalculationBase	Calculation	[gold]发射[/gold]一支[gold]箭矢[/gold]造成12点伤害。 / 你每拥有一种[gold]旋律[/gold]，就额外命中一次。{InCombat: / （命中0次）|} / [green]基础攻击次数: 2[/green]
+MelodicShot	CalculationExtra	Calculation	[gold]发射[/gold]一支[gold]箭矢[/gold]造成12点伤害。 / 你每拥有一种[gold]旋律[/gold]，就额外命中一次。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+MembershipCard	Discount	Placeholder	所有商品打折[blue][green]48[/green]%[/blue]！
+MementoMori	Damage	Placeholder	对生命值最低的敌人造成[green]20[/green]点伤害。
+MercuryHourglass	Damage	Placeholder	在你的回合开始时，对所有敌人造成[blue][green]4[/green][/blue]点伤害。
+Metamorphosis	Cards	Placeholder	在你的[gold]抽牌堆[/gold]中加入[green]4[/green]张随机攻击牌。它们在本场战斗中可以被免费打出。
+MeteorShower	Damage	Placeholder	对所有敌人造成[green]15[/green]点伤害。 / 给予所有敌人2层[gold]虚弱[/gold]和[gold]易伤[/gold]。
+MeteorShower	VulnerablePower	Line	对所有敌人造成14点伤害。 / 给予所有敌人2层[gold]虚弱[/gold]和[gold]易伤[/gold]。 / [green]易伤 +1[/green]
+MeteorShower	WeakPower	Placeholder	对所有敌人造成14点伤害。 / 给予所有敌人[green]3[/green]层[gold]虚弱[/gold]和[gold]易伤[/gold]。
+MeteorStrike	Damage	Placeholder	造成[green]25[/green]点伤害。 / [gold]生成[/gold]3个[gold]等离子[/gold]充能球。
+MeteorStrike	c:MeteorStrike.OnPlay:9	Edited	造成24点伤害。 / [gold]生成[/gold][green]4[/green]个[gold]等离子[/gold]充能球。
+Metronome	Damage	Placeholder	每场战斗中你首次[gold]生成[/gold][blue]7[/blue]个[gold]充能球[/gold]时，对所有敌人造成[blue][green]31[/green][/blue]点伤害。
+Metronome	OrbCount	Placeholder	每场战斗中你首次[gold]生成[/gold][blue][green]6[/green][/blue]个[gold]充能球[/gold]时，对所有敌人造成[blue]30[/blue]点伤害。
+Midnight	Damage	Placeholder	造成[green]63[/green]点伤害。 / 本场战斗，任何人每[gold]消耗[/gold]过一张牌，这张牌的{energyPrefix:energyIcons(1)}耗能减少1。
+Midnight	e:Midnight	Edited	造成60点伤害。 / 本场战斗，任何人每[gold]消耗[/gold]过一张牌，这张牌的{energyPrefix:energyIcons(1)}耗能减少[green]2[/green]。
+MightyShield	Block	Placeholder	造成[green]21[/green]点[gold]格挡[/gold]。 / 在你的[gold]抽牌堆[/gold]中加入3张[gold]晕眩[/gold]。
+MightyShield	Cards	Placeholder	造成20点[gold]格挡[/gold]。 / 在你的[gold]抽牌堆[/gold]中加入[green]4[/green]张[gold]晕眩[/gold]。
+MightyShield	g:MightyShield.OnPlay	Line	造成20点[gold]格挡[/gold]。 / 在你的[gold]抽牌堆[/gold]中加入3张[gold]晕眩[/gold]。 / [green]加入的状态牌 −1[/green]
+MightyWeapon	Damage	Placeholder	对所有敌人造成[green]26[/green]点伤害。 / 在你的[gold]抽牌堆[/gold]中加入2张[gold]晕眩[/gold]。
+MightyWeapon	Cards	Placeholder	对所有敌人造成25点伤害。 / 在你的[gold]抽牌堆[/gold]中加入[green]3[/green]张[gold]晕眩[/gold]。
+MightyWeapon	g:MightyWeapon.OnPlay	Line	对所有敌人造成25点伤害。 / 在你的[gold]抽牌堆[/gold]中加入2张[gold]晕眩[/gold]。 / [green]加入的状态牌 −1[/green]
+MightyWings	DamageThreshold	Placeholder	每当你单次命中造成[blue][green]29[/green][/blue]或更多攻击伤害时，获得[blue]2[/blue]点[gold]力量[/gold]。
+MightyWings	StrengthPower	Placeholder	每当你单次命中造成[blue]30[/blue]或更多攻击伤害时，获得[blue][green]3[/green][/blue]点[gold]力量[/gold]。
+Mimic	CalculationBase	Calculation	获得等同于另一位玩家[gold]格挡[/gold]值的[gold]格挡[/gold]。 / [green]基础格挡: 1[/green]
+Mimic	CalculationExtra	Calculation	获得等同于另一位玩家[gold]格挡[/gold]值的[gold]格挡[/gold]。 / [green]每次计数格挡: 2[/green]
+MindBlast	CalculationBase	Calculation	造成你[gold]抽牌堆[/gold]中剩余牌数的伤害。{InCombat: / （造成0点伤害）|} / [green]基础伤害: 1[/green]
+MindBlast	ExtraDamage	Line	造成你[gold]抽牌堆[/gold]中剩余牌数的伤害。{InCombat: / （造成0点伤害）|} / [green]倍率：×2[/green]
+MindRot	MindRotPower	Placeholder	每回合少抽[green]0[/green]张牌。
+MiniRegent	StrengthPower	Placeholder	每回合你第一次花费{singleStarIcon}时，获得[blue][green]2[/green][/blue]点[gold]力量[/gold]。
+MiniatureCannon	ExtraDamage	Placeholder	[gold]升级[/gold]的攻击牌额外造成[blue][green]4[/green][/blue]点伤害。
+MinionDiveBomb	Damage	Placeholder	造成[green]12[/green]点伤害。
+MinionSacrifice	Block	Placeholder	获得[green]8[/green]点[gold]格挡[/gold]。
+MinionStrike	Damage	Placeholder	造成[green]7[/green]点伤害。 / 抽1张牌。
+MinionStrike	Cards	Placeholder	造成6点伤害。 / 抽[green]2[/green]张牌。
+Mirage	CalculationBase	Calculation	获得等量于所有敌人[gold]中毒[/gold]层数总和的[gold]格挡[/gold]。{InCombat: / （获得0点[gold]格挡[/gold]）|} / [green]基础格挡: 1[/green]
+Mirage	CalculationExtra	Calculation	获得等量于所有敌人[gold]中毒[/gold]层数总和的[gold]格挡[/gold]。{InCombat: / （获得0点[gold]格挡[/gold]）|} / [green]每次计数格挡: 2[/green]
+Misery	Damage	Placeholder	造成[green]8[/green]点伤害。 / 给予其他敌人该名敌人身上的所有负面效果。
+Misery	m:PowerCmd.Apply#1	Edited	造成7点伤害。 / 给予其他敌人该名敌人身上的[green]所有负面效果的125%[/green]。
+Modded	Repeat	Placeholder	获得[green]2[/green]个充能球栏位。 / 抽1张牌。这张牌的耗能加1。
+Modded	Cards	Placeholder	获得1个充能球栏位。 / 抽[green]2[/green]张牌。这张牌的耗能加1。
+Modded	e:Modded	Edited	获得1个充能球栏位。 / 抽1张牌。这张牌的耗能加[green]0[/green]。
+MoltenFist	Damage	Placeholder	造成[green]11[/green]点伤害。 / 将该敌人身上的[gold]易伤[/gold]层数翻倍。
+MoltenFist	m:PowerCmd.Apply#1	Edited	造成10点伤害。 / 将该敌人身上的[gold]易伤[/gold]层数[green]变为2.25倍[/green]。
+MomentumStrike	Damage	Placeholder	造成[green]12[/green]点伤害。 / 这张牌的耗能降为0{energyPrefix:energyIcons(1)}。
+MonarchsGaze	StrengthLoss	Placeholder	每当你攻击敌人的时候，这名敌人在本回合失去[green]2[/green]点[gold]力量[/gold]。
+Monologue	Power	Placeholder	每当你在本回合打出卡牌时，在本回合获得[green]2[/green]点[gold]力量[/gold]。
+Motif	MotifPower	Placeholder	每当你获得[gold]旋律[/gold]时，抽[green]2[/green]张牌。
+MourningBlow	Damage	Placeholder	造成[green]11[/green]点伤害。 / 这张牌变化为[gold]悲伤[/gold]并返回你的[gold]手牌[/gold]。
+Murder	CalculationBase	Calculation	造成0点伤害。 / 你在本场战斗中每抽过一张牌，此牌就额外造成1点伤害。 / [green]基础伤害: 2[/green]
+Murder	ExtraDamage	Placeholder	造成0点伤害。 / 你在本场战斗中每抽过一张牌，此牌就额外造成[green]2[/green]点伤害。
+MusicBox	g:MusicBox.AfterCardPlayed	Line	将你每回合打出的第一张攻击牌的一张[gold]虚无[/gold]复制品加入你的手牌。 / [green]生成的牌 +1[/green]
+MyShinies	Damage	Placeholder	造成[green]3[/green]点伤害。你每拥有25[gold]金币[/gold]，就额外命中一次。{InCombat: / （命中0次）|}
+MyShinies	CalculationBase	Calculation	造成2点伤害。你每拥有25[gold]金币[/gold]，就额外命中一次。{InCombat: / （命中0次）|} / [green]基础攻击次数: 2[/green]
+MyShinies	Gold	Placeholder	造成2点伤害。你每拥有[green]24[/green][gold]金币[/gold]，就额外命中一次。{InCombat: / （命中0次）|}
+MyShinies	CalculationExtra	Calculation	造成2点伤害。你每拥有25[gold]金币[/gold]，就额外命中一次。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+MysticLighter	Damage	Placeholder	有[gold]附魔[/gold]的攻击牌额外造成[blue][green]10[/green][/blue]点伤害。
+MythicForm	c:MythicForm.OnPlay:3	Edited	在你的回合开始时，将[green]2张[/green]随机[gold]塔罗牌[/gold]加入你的[gold]手牌[/gold]。
+Nail	Damage	Placeholder	如果敌人处于[gold]扎穿[/gold]状态，则造成[green]26[/green]点伤害并给予2层[gold]虚弱[/gold]和[gold]易伤[/gold]。
+Nail	Power	Placeholder	如果敌人处于[gold]扎穿[/gold]状态，则造成25点伤害并给予[green]3[/green]层[gold]虚弱[/gold]和[gold]易伤[/gold]。
+NecroMastery	Summon	Placeholder	[gold]召唤[/gold][green]6[/green]。 / 每当[gold]奥斯提[/gold]失去生命值时， / 所有敌人失去等量生命值。
+NecroMastery	c:NecroMastery.OnPlay:4	Line	[gold]召唤[/gold]5。 / 每当[gold]奥斯提[/gold]失去生命值时， / 所有敌人失去等量生命值。 / [green]亡灵精通：每当[gold]奥斯提[/gold]失去生命值时，所有敌人失去2倍的生命值。[/green]
+NegativePulse	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / 给予所有敌人7层[gold]灾厄[/gold]。
+NegativePulse	DoomPower	Placeholder	获得5点[gold]格挡[/gold]。 / 给予所有敌人[green]8[/green]层[gold]灾厄[/gold]。
+NeowsFury	Damage	Placeholder	造成[green]11[/green]点伤害。 / 将你[gold]弃牌堆[/gold]中的至多2张牌放入你的[gold]手牌[/gold]。
+NeowsFury	Cards	Placeholder	造成10点伤害。 / 将你[gold]弃牌堆[/gold]中的至多[green]3[/green]张牌放入你的[gold]手牌[/gold]。
+Neurosurge	NeurosurgePower	Placeholder	获得{Energy:energyIcons()}。 / 抽2张牌。 / 在你的回合开始时，给予自身[green]2[/green]层[gold]灾厄[/gold]。
+Neurosurge	Energy	Placeholder	获得{Energy:energyIcons()}。 / 抽2张牌。 / 在你的回合开始时，给予自身3层[gold]灾厄[/gold]。
+Neurosurge	Cards	Placeholder	获得{Energy:energyIcons()}。 / 抽[green]3[/green]张牌。 / 在你的回合开始时，给予自身3层[gold]灾厄[/gold]。
+Neutralize	Damage	Placeholder	造成[green]4[/green]点伤害。 / 给予1层[gold]虚弱[/gold]。
+Neutralize	WeakPower	Placeholder	造成3点伤害。 / 给予[green]2[/green]层[gold]虚弱[/gold]。
+NeutronAegis	PlatingPower	Placeholder	获得[green]9[/green]层[gold]覆甲[/gold]。
+Nightmare	c:Nightmare.OnPlay:0	Edited	选择[green]2张[/green]牌。 / 在下个回合将这张牌的3张复制品加入你的[gold]手牌[/gold]。
+Nightmare	c:Nightmare.OnPlay:18	Edited	选择一张牌。 / 在下个回合将这张牌的[green]4[/green]张复制品加入你的[gold]手牌[/gold]。
+NinjaScroll	Shivs	Placeholder	每场战斗开始时，将[blue][green]4[/green][/blue]张[gold]小刀[/gold]加入你的[gold]手牌[/gold]。
+NoEscape	DoomThreshold	Placeholder	给予10层[gold]灾厄[/gold]，敌人身上每有[green]9[/green]层[gold]灾厄[/gold]，则额外给予这名敌人5层[gold]灾厄[/gold]。{IsTargeting: / （给予0层[gold]灾厄[/gold]）|}
+NoEscape	CalculationBase	Placeholder	给予[green]11[/green]层[gold]灾厄[/gold]，敌人身上每有10层[gold]灾厄[/gold]，则额外给予这名敌人5层[gold]灾厄[/gold]。{IsTargeting: / （给予0层[gold]灾厄[/gold]）|}
+NoEscape	CalculationExtra	Placeholder	给予10层[gold]灾厄[/gold]，敌人身上每有10层[gold]灾厄[/gold]，则额外给予这名敌人[green]6[/green]层[gold]灾厄[/gold]。{IsTargeting: / （给予0层[gold]灾厄[/gold]）|}
+Nock	AimPower	Placeholder	获得[green]6[/green]点[gold]瞄准[/gold]。
+Normality	c:Normality.get_ShouldPreventCardPlay:0	Edited	你在本回合不能打出超过[green]4[/green]张牌。{InCombat: / （还剩0张牌）|}
+Nostalgia	c:Nostalgia.OnPlay:0	Line	每回合首次打出攻击或技能牌时，将其置于你的[gold]抽牌堆[/gold]顶端。 / [green]怀旧：每回合被打出前2张攻击或技能牌，将其放置于你的[gold]抽牌堆[/gold]顶端。[/green]
+NotYet	Heal	Placeholder	回复[green]11[/green]点生命。
+NoxiousFumes	PoisonPerTurn	Placeholder	在你的回合开始时，给予所有敌人[green]3[/green]层[gold]中毒[/gold]。
+Null	Damage	Placeholder	造成[green]11[/green]点伤害。 / 给予1层[gold]虚弱[/gold]。 / [gold]生成[/gold]1个[gold]黑暗[/gold]充能球。
+Null	WeakPower	Placeholder	造成10点伤害。 / 给予[green]2[/green]层[gold]虚弱[/gold]。 / [gold]生成[/gold]1个[gold]黑暗[/gold]充能球。
+Null	o:Null	Edited	造成10点伤害。 / 给予1层[gold]虚弱[/gold]。 / [gold]生成[/gold][green]2[/green]个[gold]黑暗[/gold]充能球。
+Nunchaku	Cards	Placeholder	你每打出[blue][green]9[/green][/blue]张攻击牌，获得{Energy:energyIcons()}。
+Nunchaku	Energy	Placeholder	你每打出[blue]10[/blue]张攻击牌，获得{Energy:energyIcons()}。
+NutritiousSoup	c:NutritiousSoup.AfterObtained:3	Line	拾起时，为你[gold]牌组[/gold]中的所有“[gold]打击[/gold]”[gold]附魔[/gold]：[purple]特兹卡塔拉的余烬[/purple] / [green]附魔层数 +1[/green]
+Oblivion	DoomPower	Placeholder	打出此牌后，你在本回合内每打出一张牌，就给予该敌人[green]4[/green]层[gold]灾厄[/gold]。
+ObsidianVice	Damage	Placeholder	在你的回合结束时，你的[gold]手牌[/gold]中每有一张牌，就随机对一名敌人造成[blue][green]2[/green][/blue]点伤害。
+OddlySmoothStone	DexterityPower	Placeholder	在每场战斗开始时，获得[blue][green]2[/green][/blue]点[gold]敏捷[/gold]。
+Offering	HpLoss	Placeholder	失去[green]5[/green]点生命。 / 获得{Energy:energyIcons()}。 / 抽3张牌。
+Offering	Energy	Placeholder	失去6点生命。 / 获得{Energy:energyIcons()}。 / 抽3张牌。
+Offering	Cards	Placeholder	失去6点生命。 / 获得{Energy:energyIcons()}。 / 抽[green]4[/green]张牌。
+Omnislice	Damage	Placeholder	造成[green]9[/green]点伤害。 / 对所有其他敌人造成等量的伤害。
+Omnislice	m:CreatureCmd.Damage#2	Edited	造成8点伤害。 / 对所有其他敌人造成[green]125%的[/green]伤害。
+OneForAll	OneForAllPower	Placeholder	所有人的0{energyPrefix:energyIcons(1)}费攻击牌额外造成[green]4[/green]点伤害。
+OneTwoPunch	Attacks	Placeholder	在这个回合，你打出的下[green]2[/green]张攻击牌会被额外打出一次。
+Optimism	Cards	Placeholder	[gold]消耗[/gold]你[gold]手牌[/gold]中的所有[gold]悲伤[/gold]。 / 每如此[gold]消耗[/gold]一张牌，抽[green]2[/green]张牌。
+OrangeDough	Cards	Placeholder	在每场战斗开始时，将[blue][green]3[/green][/blue]张随机无色牌加入你的[gold]手牌[/gold]。
+Orbit	Energy	Placeholder	你每花费{energyPrefix:energyIcons(4)}， / 就获得{Energy:energyIcons()}。
+Orbit	c:OrbitPower.get_DisplayAmount:1	Line	你每花费{energyPrefix:energyIcons(4)}， / 就获得{Energy:energyIcons()}。 / [green]提前1次触发[/green]
+Orichalcum	Block	Placeholder	如果你在回合结束时没有任何[gold]格挡[/gold]，获得[blue][green]7[/green][/blue]点[gold]格挡[/gold]。
+OrnamentalFan	Cards	Placeholder	你每在同一回合内打出[blue][green]2[/green][/blue]张攻击牌，就获得[blue]4[/blue]点[gold]格挡[/gold]。
+OrnamentalFan	Block	Placeholder	你每在同一回合内打出[blue]3[/blue]张攻击牌，就获得[blue][green]5[/green][/blue]点[gold]格挡[/gold]。
+Outbreak	PoisonPower	Placeholder	给予所有敌人[green]10[/green]层[gold]中毒[/gold]。 / 立即触发[gold]中毒[/gold]。
+Outmaneuver	Energy	Placeholder	在下个回合获得{Energy:energyIcons()}。
+Outrage	Damage	Placeholder	造成[green]10[/green]点伤害。 / 在所有人的[gold]弃牌堆[/gold]中加入一张此牌的复制品。
+Outrage	g:Outrage.OnPlay	Edited	造成9点伤害。 / 在所有人的[gold]弃牌堆[/gold]中加入[green]2张[/green]此牌的复制品。
+Overclock	Cards	Placeholder	抽[green]3[/green]张牌。 / 将一张[gold]灼伤[/gold]加入你的[gold]弃牌堆[/gold]。
+Overclock	g:Overclock.OnPlay	Edited	抽2张牌。 / 将[green]0张[/green][gold]灼伤[/gold]加入你的[gold]弃牌堆[/gold]。
+PactsEnd	Damage	Placeholder	如果你的[gold]消耗牌堆[/gold]拥有大于等于3张牌， / 则对所有敌人造成[green]19[/green]点伤害。
+PactsEnd	Cards	Placeholder	如果你的[gold]消耗牌堆[/gold]拥有大于等于[green]2[/green]张牌， / 则对所有敌人造成18点伤害。
+PaelsBlood	Cards	Placeholder	在你的回合开始时，额外抽[blue][green]2[/green][/blue]张牌
+PaelsClaw	c:PaelsClaw.AfterObtained:1	Line	拾起时，为所有的“[gold]防御[/gold]”[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。 / [green]附魔层数 +1[/green]
+PaelsFlesh	Energy	Placeholder	从你的第[blue]3[/blue]回合开始，在回合开始时额外获得{Energy:energyIcons()}。
+PaelsFlesh	c:PaelsFlesh.ModifyMaxEnergy:0	Edited	从你的第[blue][green]2[/green][/blue]回合开始，在回合开始时额外获得{Energy:energyIcons()}。
+PaelsGrowth	c:PaelsGrowth.AfterObtained:0	Edited	拾起时，从[gold]牌组[/gold]中选择[green]2张[/green]牌，为其[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。
+PaelsGrowth	c:PaelsGrowth.AfterObtained:1	Edited	拾起时，从[gold]牌组[/gold]中选择[green]2张[/green]牌，为其[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。
+PaelsGrowth	c:PaelsGrowth.AfterObtained:4	Line	拾起时，从[gold]牌组[/gold]中选择一张牌，为其[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。 / [green]附魔层数 +1[/green]
+PaelsHorn	c:PaelsHorn.AfterObtained:7	Edited	拾起时，将[blue][green]3[/green][/blue]张[gold]放松[/gold]加入你的[gold]牌组[/gold]。
+PaelsLegion	Turns	Placeholder	将你从一张卡牌中获得的[gold]格挡[/gold]翻倍，然后此遗物会休眠[blue][green]1[/green][/blue]回合。
+PaelsTears	Energy	Placeholder	如果你在拥有未花费的{energyPrefix:energyIcons(1)}情况下结束回合，则下个回合额外获得{Energy:energyIcons()}。
+PaelsWing	Sacrifices	Placeholder	你可以将你的卡牌奖励献祭给佩尔。每献祭[blue][green]1[/green][/blue]次，就能获得一件[gold]遗物[/gold]。
+Pagestorm	Cards	Placeholder	每当你抽到一张[gold]虚无[/gold]牌时, 抽[green]2[/green]张牌。
+PaleBlueDot	Cards	Placeholder	如果你在一回合内打出了大于等于5张牌，在下个回合开始时抽[green]2[/green]张牌。
+PaleBlueDot	CardPlay	Placeholder	如果你在一回合内打出了大于等于[green]4[/green]张牌，在下个回合开始时抽1张牌。
+PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	Line	如果你在一回合内打出了大于等于5张牌，在下个回合开始时抽1张牌。 / [green]提前1次触发[/green]
+Panache	PanacheDamage	Placeholder	每当你在一回合内打出五张牌时，对所有敌人造成[green]11[/green]点伤害。
+Panache	c:PanachePower.AfterSideTurnEnd:0	Line	每当你在一回合内打出五张牌时，对所有敌人造成10点伤害。 / [green]提前1次触发[/green]
+PanicButton	Block	Placeholder	获得[green]31[/green]点[gold]格挡[/gold]。 / 你在接下来的2回合内无法再从卡牌中获得[gold]格挡[/gold]。
+PanicButton	Turns	Placeholder	获得30点[gold]格挡[/gold]。 / 你在接下来的[green]1[/green]回合内无法再从卡牌中获得[gold]格挡[/gold]。
+Pantograph	Heal	Placeholder	在[gold]Boss[/gold]战开始时，回复[green][green]26[/green][/green]点生命。
+PaperKrane	c:PaperKrane.ModifyWeakMultiplier:4	Line	有[gold]虚弱[/gold]状态的敌人造成的伤害降低[blue]40%[/blue]而非[blue]25%[/blue]。 / [green]虚弱减伤 +1%[/green]
+PaperPhrog	c:PaperPhrog.ModifyVulnerableMultiplier:4	Line	有[gold]易伤[/gold]状态的敌人受到的伤害增加[blue]75%[/blue]而非[blue]50%[/blue]。 / [green]易伤加成 +1%[/green]
+Parry	ParryPower	Placeholder	[gold]君王之剑[/gold]现在能让你获得[green]11[/green]点[gold]格挡[/gold]。
+ParryingShield	Block	Placeholder	如果你在回合结束时拥有至少[blue][green]11[/green][/blue]点[gold]格挡[/gold]，则对随机敌人造成[blue]6[/blue]点伤害。
+ParryingShield	Damage	Placeholder	如果你在回合结束时拥有至少[blue]10[/blue]点[gold]格挡[/gold]，则对随机敌人造成[blue][green]7[/green][/blue]点伤害。
+Parse	Cards	Placeholder	抽[green]4[/green]张牌。
+ParticleWall	Block	Placeholder	获得[green]10[/green]点[gold]格挡[/gold]。 / 将此牌返回你的[gold]手牌[/gold]。
+Patter	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 获得2点[gold]活力[/gold]。
+Patter	VigorPower	Placeholder	获得8点[gold]格挡[/gold]。 / 获得[green]3[/green]点[gold]活力[/gold]。
+Peck	Damage	Placeholder	造成[green]3[/green]点伤害3次。
+Peck	HitCount	Placeholder	造成2点伤害[green]4[/green]次。
+PenNib	c:PenNib.UpdateDisplay:1	Line	你每打出的第[blue]10[/blue]张攻击牌将会造成双倍伤害。 / [green]提前1次触发[/green]
+Pendulum	Cards	Placeholder	每[blue]3[/blue]个回合，抽[blue][green]2[/green][/blue]张牌
+Pendulum	Turns	Placeholder	每[blue][green]2[/green][/blue]个回合，抽[blue]1[/blue]张牌
+PerfectedStrike	CalculationBase	Calculation	造成0点伤害。 / 你每有一张名字中含有“打击”的牌，伤害+2。 / [green]基础伤害: 7[/green]
+PerfectedStrike	ExtraDamage	Placeholder	造成0点伤害。 / 你每有一张名字中含有“打击”的牌，伤害+[green]3[/green]。
+Permafrost	Block	Placeholder	当你在战斗中第一次打出能力牌时，获得[blue][green]8[/green][/blue]点[gold]格挡[/gold]。
+PhantomBlades	PhantomBladesPower	Placeholder	[gold]小刀[/gold]获得[gold]保留[/gold]。 / 你在每回合打出的第一张[gold]小刀[/gold]额外造成[green]9[/green]点伤害。
+PhilosophersStone	Energy	Placeholder	在每回合开始时获得{Energy:energyIcons()}。所有敌人初始获得[blue]1[/blue]点[gold]力量[/gold]。
+PhotonCut	Damage	Placeholder	造成[green]11[/green]点伤害。 / 抽1张牌。 / 将[gold]手牌[/gold]中的一张牌放到[gold]抽牌堆[/gold]顶部。
+PhotonCut	Cards	Placeholder	造成10点伤害。 / 抽[green]2[/green]张牌。 / 将[gold]手牌[/gold]中的一张牌放到[gold]抽牌堆[/gold]顶部。
+PhotonCut	PutBack	Edited	造成10点伤害。 / 抽1张牌。 / 将[gold]手牌[/gold]中的[green]0张[/green]牌放到[gold]抽牌堆[/gold]顶部。
+PhylacteryUnbound	StartOfCombat	Placeholder	在每场战斗开始时，[gold]召唤[/gold][blue][green]6[/green][/blue]。在你的回合开始时，[gold]召唤[/gold][blue]2[/blue]。
+PhylacteryUnbound	StartOfTurn	Placeholder	在每场战斗开始时，[gold]召唤[/gold][blue]5[/blue]。在你的回合开始时，[gold]召唤[/gold][blue][green]3[/green][/blue]。
+PiercingWail	StrengthLoss	Placeholder	所有敌人在本回合失去[green]7[/green]点[gold]力量[/gold]。
+Pillage	Damage	Placeholder	造成[green]7[/green]点伤害。 / 抽牌直到你抽到一张非攻击牌。
+PillarOfCreation	Block	Placeholder	你每次生成卡牌时，获得[green]3[/green]点[gold]格挡[/gold]。
+Pinpoint	Damage	Placeholder	造成[green]16[/green]点伤害。 / 你在本回合中每打出过一张技能牌，其耗能减少1{energyPrefix:energyIcons(1)}。
+Pinpoint	e:Pinpoint	Edited	造成15点伤害。 / 你在本回合中每打出过一张技能牌，其耗能减少[green]2[/green]{energyPrefix:energyIcons(1)}。
+Planisphere	Heal	Placeholder	每当你进入[gold]？[/gold]房间的时候，回复[green][green]6[/green][/green]点生命。
+Plot	Cards	Placeholder	下一回合，所有玩家抽[green]3[/green]张牌。
+Pocketwatch	Cards	Placeholder	当你在本回合打出的牌少于等于[blue]3[/blue]张时，则在你的下个回合开始时额外抽[blue][green]4[/green][/blue]张牌。
+PoisonedStab	Damage	Placeholder	造成[green]7[/green]点伤害。 / 给予3层[gold]中毒[/gold]。
+PoisonedStab	PoisonPower	Placeholder	造成6点伤害。 / 给予[green]4[/green]层[gold]中毒[/gold]。
+Poke	OstyDamage	Placeholder	[gold]奥斯提[/gold]造成[green]7[/green]点伤害。
+PollinousCore	Cards	Placeholder	每[blue]4[/blue]个回合，额外抽[blue][green]3[/green][/blue]张牌。
+PollinousCore	Turns	Placeholder	每[blue][green]3[/green][/blue]个回合，额外抽[blue]2[/blue]张牌。
+PommelStrike	Damage	Placeholder	造成[green]10[/green]点伤害。 / 抽1张牌。
+PommelStrike	Cards	Placeholder	造成9点伤害。 / 抽[green]2[/green]张牌。
+Pounce	Damage	Placeholder	造成[green]15[/green]点伤害。 / 你的下一张技能牌耗能变为0{energyPrefix:energyIcons(1)}。
+Pounce	c:Pounce.OnPlay:3	Edited	造成14点伤害。 / 你的下[green]2张[/green]技能牌耗能变为0{energyPrefix:energyIcons(1)}。
+PowerCell	Cards	Placeholder	在每场战斗开始时，将[blue][green]3[/green][/blue]张耗能为0的卡牌从你的[gold]抽牌堆[/gold]放入你的[gold]手牌[/gold]。
+PreciseCut	CalculationBase	Calculation	造成0点伤害。 / 你的[gold]手牌[/gold]中每有一张牌，此牌的伤害就降低2点。 / [green]基础伤害: 14[/green]
+PreciseCut	ExtraDamage	Placeholder	造成0点伤害。 / 你的[gold]手牌[/gold]中每有一张牌，此牌的伤害就降低[green]3[/green]点。
+Predator	Damage	Placeholder	造成[green]16[/green]点伤害。 / 在下个回合抽2张牌。
+Predator	c:Predator.OnPlay:3	Edited	造成15点伤害。 / 在下个回合抽[green]3[/green]张牌。
+PrepTime	PrepTimePower	Placeholder	在你的回合开始时，获得[green]5[/green]点[gold]活力[/gold]。
+Prepared	Cards	Placeholder	抽[green]2[/green]张牌。 / 丢弃[green]2[/green]张牌。
+Prepared	l:Prepared	Line	抽1张牌。 / 丢弃1张牌。 / [green]丢弃的牌 −1[/green]
+PrismaticGem	Energy	Placeholder	在每个回合开始时获得{Energy:energyIcons()}。卡牌奖励现在会包含其他颜色的卡牌。
+Production	Energy	Placeholder	获得{Energy:energyIcons()}。
+Prolong	m:PowerCmd.Apply#1	Edited	在下个回合获得[green]相当于125%[/green]你当前[gold]格挡[/gold]值的[gold]格挡[/gold]。
+Prophesize	Cards	Placeholder	抽[green]7[/green]张牌。
+Protector	CalculationBase	Calculation	[gold]奥斯提[/gold]造成0点伤害。 / 额外造成等量于[gold]奥斯提[/gold][gold]最大生命值[/gold]的伤害。 / [green]基础伤害: 11[/green]
+Protector	ExtraDamage	Edited	[gold]奥斯提[/gold]造成0点伤害。 / 额外造成[green]相当于200%[/green][gold]奥斯提[/gold][gold]最大生命值[/gold]的伤害。
+Prowess	StrengthPower	Placeholder	获得[green]2[/green]点[gold]力量[/gold]。 / 获得1点[gold]敏捷[/gold]。
+Prowess	DexterityPower	Placeholder	获得1点[gold]力量[/gold]。 / 获得[green]2[/green]点[gold]敏捷[/gold]。
+PullAggro	Summon	Placeholder	[gold]召唤[/gold][green]5[/green]。 / 获得7点[gold]格挡[/gold]。
+PullAggro	Block	Placeholder	[gold]召唤[/gold]4。 / 获得[green]8[/green]点[gold]格挡[/gold]。
+PullFromBelow	Damage	Placeholder	本场战斗中每打出过一张[gold]虚无[/gold]牌，此牌就造成[green]6[/green]点伤害一次。{InCombat: / （命中0次）|}
+PullFromBelow	CalculationBase	Calculation	本场战斗中每打出过一张[gold]虚无[/gold]牌，此牌就造成5点伤害一次。{InCombat: / （命中0次）|} / [green]基础攻击次数: 1[/green]
+PullFromBelow	CalculationExtra	Calculation	本场战斗中每打出过一张[gold]虚无[/gold]牌，此牌就造成5点伤害一次。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+PumpkinCandle	Energy	Placeholder	在每个回合开始时获得{Energy:energyIcons()}。这件遗物会在[blue]5[/blue]场战斗后熄灭。可以在[gold]休息处[/gold]为其[gold]添火[/gold]。
+PumpkinCandle	CombatCount	Placeholder	在每个回合开始时获得{Energy:energyIcons()}。这件遗物会在[blue][green]6[/green][/blue]场战斗后熄灭。可以在[gold]休息处[/gold]为其[gold]添火[/gold]。
+PunchDagger	c:PunchDagger.AfterObtained:0	Edited	拾起时，选择[green]2张[/green]攻击牌为它[gold]附魔[/gold]：[purple]动量[/purple][blue]5[/blue]。
+PunchOfJoy	Damage	Placeholder	造成[green]15[/green]点伤害。 / 将你[gold]手牌[/gold]中的1张随机[gold]悲伤[/gold][gold]变化[/gold]为[gold]喜悦[/gold]。
+PunchOfJoy	Cards	Placeholder	造成14点伤害。 / 将你[gold]手牌[/gold]中的[green]2[/green]张随机[gold]悲伤[/gold][gold]变化[/gold]为[gold]喜悦[/gold]。
+Purity	Cards	Placeholder	从[gold]手牌[/gold]中选择最多[green]4[/green]张牌消耗。
+Putrefy	Power	Placeholder	给予[green]3[/green]层[gold]虚弱[/gold]。 / 给予[green]3[/green]层[gold]易伤[/gold]。
+Pyre	Energy	Placeholder	在回合开始时，获得{Energy:energyIcons()}。
+Quadcast	Repeat	Placeholder	[gold]激发[/gold]你最右侧的充能球[green]5[/green]次。
+Quasar	c:Quasar.OnPlay:1	Edited	从[green]4[/green]张随机{IfUpgraded:show:[gold]升级过[/gold]的|}无色牌中选择1张加入你的[gold]手牌[/gold]。
+QuickShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]11[/green]点伤害。
+Quietus	QuietusPower	Line	本回合，你的下一次[gold]射击[/gold]造成{IfUpgraded:show:三倍|两倍}伤害。 / [green]寂灭：本回合，你的下一张[gold]射击[/gold]将造成3倍伤害。[/green]
+Quiver	Repeat	Placeholder	额外获得[green]2[/green]支[gold]箭矢[/gold]。
+RadiantPearl	Cards	Placeholder	在每场战斗开始时，将[blue][green]2[/green][/blue]张[gold]冷光[/gold]加入你的[gold]手牌[/gold]。
+Radiate	Damage	Placeholder	你在本回合每获得一点{Stars:starIcons()}，此牌就对所有敌人造成[green]4[/green]点伤害一次。{InCombat: / （命中0次）|}
+Radiate	CalculationBase	Calculation	你在本回合每获得一点{Stars:starIcons()}，此牌就对所有敌人造成3点伤害一次。{InCombat: / （命中0次）|} / [green]基础攻击次数: 1[/green]
+Radiate	CalculationExtra	Calculation	你在本回合每获得一点{Stars:starIcons()}，此牌就对所有敌人造成3点伤害一次。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+Rage	Power	Placeholder	打出此牌后，你在这个回合内每打出一张攻击牌，获得[green]4[/green]点[gold]格挡[/gold]。
+RainShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]13[/green]点伤害。 / 对所有其他敌人造成所造成的伤害。
+Rainbow	o:Rainbow	Line	[gold]生成[/gold]1个[gold]闪电[/gold]充能球。 / [gold]生成[/gold]1个[gold]冰霜[/gold]充能球。 / [gold]生成[/gold]1个[gold]黑暗[/gold]充能球。 / [green]生成的充能球 +1[/green]
+RainbowRing	StrengthPower	Placeholder	每回合，你第一次打出攻击牌、技能牌和能力牌各一张时，获得[blue][green]2[/green][/blue]点[gold]力量[/gold]和[blue]1[/blue]点[gold]敏捷[/gold]。
+RainbowRing	DexterityPower	Placeholder	每回合，你第一次打出攻击牌、技能牌和能力牌各一张时，获得[blue]1[/blue]点[gold]力量[/gold]和[blue][green]2[/green][/blue]点[gold]敏捷[/gold]。
+Rally	Block	Placeholder	所有玩家获得[green]13[/green]点[gold]格挡[/gold]。
+Rampage	Damage	Placeholder	造成[green]11[/green]点伤害。 / 将这张牌在本场战斗中的伤害增加5。
+Rampage	Increase	Placeholder	造成10点伤害。 / 将这张牌在本场战斗中的伤害增加[green]6[/green]。
+Rattle	OstyDamage	Placeholder	[gold]奥斯提[/gold]造成[green]8[/green]点伤害。 / 本回合每使用过一次奥斯提攻击牌，此牌就额外造成一次伤害。{InCombat: / （命中0次）|}
+Rattle	CalculationBase	Calculation	[gold]奥斯提[/gold]造成7点伤害。 / 本回合每使用过一次奥斯提攻击牌，此牌就额外造成一次伤害。{InCombat: / （命中0次）|} / [green]基础攻击次数: 1[/green]
+Rattle	CalculationExtra	Calculation	[gold]奥斯提[/gold]造成7点伤害。 / 本回合每使用过一次奥斯提攻击牌，此牌就额外造成一次伤害。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+Reanimate	Summon	Placeholder	[gold]召唤[/gold][green]21[/green]。
+Reap	Damage	Placeholder	造成[green]28[/green]点伤害。
+ReaperForm	c:ReaperForm.OnPlay:3	Line	每当你的攻击造成伤害时，同时给予等量的[gold]灾厄[/gold]。 / [green]死神形态 +1[/green]
+Reave	Damage	Placeholder	造成[green]11[/green]点伤害。 / 将一张[gold]{IfUpgraded:show:灵魂+|灵魂}[/gold]加入你的[gold]抽牌堆[/gold]。
+Reave	Cards	Edited	造成10点伤害。 / 将[green]2张[/green][gold]{IfUpgraded:show:灵魂+|灵魂}[/gold]加入你的[gold]抽牌堆[/gold]。
+Reboot	Cards	Placeholder	将你的所有未消耗的卡牌重新洗牌放入[gold]抽牌堆[/gold]。 / 抽[green]5[/green]张牌。
+Rebound	Damage	Placeholder	造成[green]10[/green]点伤害。 / 将你在本回合打出的下一张牌放置到你的[gold]抽牌堆[/gold]顶部。
+Rebound	c:Rebound.OnPlay:3	Edited	造成9点伤害。 / 将你在本回合打出的下[green]2张[/green]牌放置到你的[gold]抽牌堆[/gold]顶部。
+RedMask	WeakPower	Placeholder	在每场战斗开始时，给于所有敌人[blue][green]2[/green][/blue]层[gold]虚弱[/gold]。
+RedSkull	HpThreshold	Placeholder	当你的生命值低于或等于[blue][green]52[/green]%[/blue]时，你额外获得[blue]3[/blue]点[gold]力量[/gold]
+RedSkull	StrengthPower	Placeholder	当你的生命值低于或等于[blue]50%[/blue]时，你额外获得[blue][green]4[/green][/blue]点[gold]力量[/gold]
+RefineBlade	Forge	Placeholder	[gold]铸造[/gold][green]9[/green]。 / 在下个回合获得{Energy:energyIcons()}。
+RefineBlade	Energy	Placeholder	[gold]铸造[/gold]8。 / 在下个回合获得{Energy:energyIcons()}。
+Reflect	Block	Placeholder	获得[green]16[/green]点[gold]格挡[/gold]。 / 在本回合将你格挡掉的攻击伤害反弹给攻击者。
+Reflect	c:Reflect.OnPlay:5	Line	获得15点[gold]格挡[/gold]。 / 在本回合将你格挡掉的攻击伤害反弹给攻击者。 / [green]倒映：2回合内，被格挡的伤害会反弹到攻击者身上。[/green]
+Reflect	m:CreatureCmd.Damage#1	Edited	获得15点[gold]格挡[/gold]。 / 在本回合将你格挡掉的攻击伤害[green]以125%反弹给攻击者[/green]。
+Reflex	Cards	Placeholder	抽[green]3[/green]张牌。
+Refract	Repeat	Placeholder	造成10点伤害{HitCount:choose(2):两次|2次}。 / [gold]生成[/gold][green]3[/green]个[gold]玻璃[/gold]充能球。
+Refract	Damage	Placeholder	造成[green]11[/green]点伤害{HitCount:choose(2):两次|2次}。 / [gold]生成[/gold]2个[gold]玻璃[/gold]充能球。
+Refract	HitCount	Placeholder	造成10点伤害{HitCount:choose(2):两次|[green]3[/green]次}。 / [gold]生成[/gold]2个[gold]玻璃[/gold]充能球。
+RegalPillow	Heal	Placeholder	在[gold]休息[/gold]时，额外回复[green][green]16[/green][/green]点生命。
+Regalite	Block	Placeholder	每回合你第一次生成一张牌时，获得[blue][green]5[/green][/blue]点[gold]格挡[/gold]。
+Regret	h:Regret	Line	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，失去相当于[gold]手牌[/gold]数量的生命。 / [green]失去的生命 −1[/green]
+Relax	Block	Placeholder	获得[green]17[/green]点[gold]格挡[/gold]。 / 下个回合，抽2张牌并获得{Energy:energyIcons()}。
+Relax	Cards	Placeholder	获得16点[gold]格挡[/gold]。 / 下个回合，抽[green]3[/green]张牌并获得{Energy:energyIcons()}。
+Relax	Energy	Placeholder	获得16点[gold]格挡[/gold]。 / 下个回合，抽2张牌并获得{Energy:energyIcons()}。
+Rend	CalculationBase	Calculation	造成0点伤害。 / 该名敌人身上每有一种负面效果，就额外造成5点伤害。 / [green]基础伤害: 11[/green]
+Rend	ExtraDamage	Placeholder	造成0点伤害。 / 该名敌人身上每有一种负面效果，就额外造成[green]6[/green]点伤害。
+RepeatShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]14[/green]点伤害X次。
+ReptileTrinket	StrengthPower	Placeholder	当你使用药水时，在本回合获得[blue][green]4[/green][/blue][gold]力量[/gold]。
+Resonance	StrengthPower	Placeholder	获得[green]2[/green]点[gold]力量[/gold]。所有敌人失去1点[gold]力量[/gold]。
+Resonance	c:Resonance.OnPlay:6	Line	获得1点[gold]力量[/gold]。所有敌人失去1点[gold]力量[/gold]。 / [green]力量 −1[/green]
+Restlessness	Cards	Placeholder	如果你的[gold]手牌[/gold]为空，则抽[green]3[/green]张牌并获得{Energy:energyIcons()}。
+Restlessness	Energy	Placeholder	如果你的[gold]手牌[/gold]为空，则抽2张牌并获得{Energy:energyIcons()}。
+RhythmStrike	Damage	Placeholder	造成[green]5[/green]点伤害。 / 你每拥有一种[gold]旋律[/gold]，就额外命中一次。{InCombat: / （命中0次）|}
+RhythmStrike	CalculationBase	Calculation	造成4点伤害。 / 你每拥有一种[gold]旋律[/gold]，就额外命中一次。{InCombat: / （命中0次）|} / [green]基础攻击次数: 2[/green]
+RhythmStrike	CalculationExtra	Calculation	造成4点伤害。 / 你每拥有一种[gold]旋律[/gold]，就额外命中一次。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+Ricochet	Damage	Placeholder	随机对敌人造成[green]4[/green]点伤害4次。
+Ricochet	HitCount	Placeholder	随机对敌人造成3点伤害[green]5[/green]次。
+RightHandHand	OstyDamage	Placeholder	[gold]奥斯提[/gold]造成[green]5[/green]点伤害。 / 每当你打出耗能为{Energy:energyIcons()}或以上的牌，将此牌从[gold]弃牌堆[/gold]放回你的[gold]手牌[/gold]。
+RightHandHand	Energy	Placeholder	[gold]奥斯提[/gold]造成4点伤害。 / 每当你打出耗能为{Energy:energyIcons()}或以上的牌，将此牌从[gold]弃牌堆[/gold]放回你的[gold]手牌[/gold]。
+RingOfTheDrake	Cards	Placeholder	在战斗开始时的前[blue]3[/blue]个回合，你额外抽[blue][green]3[/green][/blue]张牌。
+RingOfTheDrake	Turns	Placeholder	在战斗开始时的前[blue][green]4[/green][/blue]个回合，你额外抽[blue]2[/blue]张牌。
+RingOfTheSnake	Cards	Placeholder	在每场战斗开始时，额外抽[blue][green]3[/green][/blue]张牌。
+RingingTriangle	c:RingingTriangle.AfterRoomEntered:0	Line	在每场战斗的第一回合[gold]保留[/gold]你的[gold]手牌[/gold]。 / [green]保留手牌：在2回合内[gold]保留[/gold]你的[gold]手牌[/gold]。[/green]
+RipAndTear	Damage	Placeholder	随机对敌人造成[green]8[/green]点伤害{HitCount:choose(2):两次|2次}。
+RipAndTear	HitCount	Placeholder	随机对敌人造成7点伤害{HitCount:choose(2):两次|[green]3[/green]次}。
+RippleBasin	Block	Placeholder	如果你在本回合中没有打出过攻击牌，则获得[blue][green]5[/green][/blue]点[gold]格挡[/gold]。
+RocketPunch	Damage	Placeholder	造成[green]14[/green]点伤害。 / 抽1张牌。 / 每当你生成状态牌时，此牌的耗能将在下一次打出前减少1{energyPrefix:energyIcons(1)}。
+RocketPunch	Cards	Placeholder	造成13点伤害。 / 抽[green]2[/green]张牌。 / 每当你生成状态牌时，此牌的耗能将在下一次打出前减少1{energyPrefix:energyIcons(1)}。
+RocketPunch	e:RocketPunch	Edited	造成13点伤害。 / 抽1张牌。 / 每当你生成状态牌时，此牌的耗能将在下一次打出前减少[green]2[/green]{energyPrefix:energyIcons(1)}。
+RollingBoulder	RollingBoulderPower	Placeholder	在你的回合开始时，对所有敌人造成[green]6[/green]点伤害，然后将该伤害增加5点。
+RollingBoulder	IncrementAmount	Placeholder	在你的回合开始时，对所有敌人造成5点伤害，然后将该伤害增加[green]6[/green]点。
+RoyalGamble	Stars	Placeholder	获得[green]10[/green]{singleStarIcon}。
+RoyalPoison	Damage	Placeholder	在每场战斗开始时，失去[blue][green]3[/green][/blue]点生命。
+RoyalStamp	Cards	Edited	拾起时，从[gold]牌组[/gold]中选择[green]2张[/green]攻击牌或技能牌，为它[gold]附魔[/gold]：[purple]{Enchantment}[/purple]。
+Royalties	Gold	Placeholder	在战斗结束时，获得[green]31[/green][gold]金币[/gold]。
+Rummage	Cards	Placeholder	抽[green]4[/green]张牌。 / 在你的[gold]手牌[/gold]中加入一张[gold]悲伤[/gold]。
+Rummage	g:Rummage.OnPlay	Edited	抽3张牌。 / 在你的[gold]手牌[/gold]中加入[green]0张[/green][gold]悲伤[/gold]。
+RunicCapacitor	Repeat	Placeholder	每场战斗开始时，获得[blue][green]4[/green][/blue]个额外[gold]充能球栏位[/gold]。
+Rupture	StrengthPower	Placeholder	每当你在你的回合失去生命值时, 获得[green]2[/green]点[gold]力量[/gold]。
+Sacrifice	CalculationBase	Calculation	如果[gold]奥斯提[/gold]存活，则他死去，然后你获得等量于其最大生命值三倍的[gold]格挡[/gold]。{InCombat: / （获得{IsOstyAlive:0|0}点[gold]格挡[/gold]）|} / [green]基础格挡: 1[/green]
+Sacrifice	CalculationExtra	Calculation	如果[gold]奥斯提[/gold]存活，则他死去，然后你获得等量于其最大生命值三倍的[gold]格挡[/gold]。{InCombat: / （获得{IsOstyAlive:0|0}点[gold]格挡[/gold]）|} / [green]每次计数格挡: 2[/green]
+Sai	Block	Placeholder	在你的回合开始时，获得[blue][green]8[/green][/blue]点[gold]格挡[/gold]。
+Salvo	Damage	Placeholder	造成[green]11[/green]点伤害。 / 在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。
+Salvo	c:Salvo.OnPlay:3	Line	造成10点伤害。 / 在本回合[gold]保留[/gold]你的[gold]手牌[/gold]。 / [green]保留手牌：在2回合内[gold]保留[/gold]你的[gold]手牌[/gold]。[/green]
+Scavenge	Energy	Placeholder	[gold]消耗[/gold]一张牌。 / 在下个回合获得{Energy:energyIcons()}。
+Scavenge	c:Scavenge.OnPlay:0	Edited	[gold]消耗[/gold][green]2张[/green]牌。 / 在下个回合获得{Energy:energyIcons()}。
+Scourge	DoomPower	Placeholder	给予[green]14[/green]层[gold]灾厄[/gold]。 / 抽1张牌。
+Scourge	Cards	Placeholder	给予13层[gold]灾厄[/gold]。 / 抽[green]2[/green]张牌。
+Scrape	Damage	Placeholder	造成[green]8[/green]点伤害。 / 抽4张牌。 / 丢弃抽到的牌中耗能不为0{energyPrefix:energyIcons(1)}的牌。
+Scrape	Cards	Placeholder	造成7点伤害。 / 抽[green]5[/green]张牌。 / 丢弃抽到的牌中耗能不为0{energyPrefix:energyIcons(1)}的牌。
+ScreamingFlagon	Damage	Placeholder	如果你在回合结束时没有任何[gold]手牌[/gold]，则对所有敌人造成[blue][green]21[/green][/blue]点伤害。
+SculptingStrike	Damage	Placeholder	造成[green]10[/green]点伤害。 / 为1张[gold]手牌[/gold]添加[gold]虚无[/gold]。
+SculptingStrike	Cards	Placeholder	造成9点伤害。 / 为[green]2[/green]张[gold]手牌[/gold]添加[gold]虚无[/gold]。
+SealOfGold	Energy	Placeholder	在你的回合开始时，花费[blue]3[/blue][gold]金币[/gold]来获得{Energy:energyIcons()}。
+SealOfGold	Gold	Placeholder	在你的回合开始时，花费[blue][green]2[/green][/blue][gold]金币[/gold]来获得{Energy:energyIcons()}。
+Seance	Cards	Edited	将你[gold]抽牌堆[/gold]中的[green]2张[/green]牌变化为[gold]灵魂[/gold]。
+SecondWind	Block	Placeholder	[gold]消耗[/gold][gold]手牌[/gold]中所有非攻击牌，每张获得[green]6[/green]点[gold]格挡[/gold]。
+SecretTechnique	c:SecretTechnique.OnPlay:1	Edited	从[gold]抽牌堆[/gold]中选择[green]2张[/green]技能牌放入你的[gold]手牌[/gold]。
+SecretWeapon	c:SecretWeapon.OnPlay:1	Edited	从[gold]抽牌堆[/gold]中选择[green]2张[/green]攻击牌放入你的[gold]手牌[/gold]。
+SeekerStrike	Damage	Placeholder	造成[green]10[/green]点伤害。 / 从[gold]抽牌堆[/gold]的随机3张牌中选择一张加入你的[gold]手牌[/gold]。
+SeekerStrike	Cards	Placeholder	造成9点伤害。 / 从[gold]抽牌堆[/gold]的随机[green]4[/green]张牌中选择一张加入你的[gold]手牌[/gold]。
+SeekerStrike	c:SeekerStrike.OnPlay:4	Edited	造成9点伤害。 / 从[gold]抽牌堆[/gold]的随机3张牌中选择[green]2张[/green]加入你的[gold]手牌[/gold]。
+SeekingEdge	Forge	Placeholder	[gold]铸造[/gold][green]8[/green]。 / [gold]君王之剑[/gold]现在会对所有敌人造成伤害。
+SelfDeprecate	Joy	Placeholder	在你的[gold]手牌[/gold]中加入{Sadness:choose(1):一|{:diff()}}张[gold]悲伤[/gold]。 / 在所有盟友的[gold]手牌[/gold]中加入[green]2[/green]张[gold]喜悦[/gold]。
+SelfDeprecate	Sadness	Placeholder	在你的[gold]手牌[/gold]中加入{Sadness:choose(1):一|{:diff()}}张[gold]悲伤[/gold]。 / 在所有盟友的[gold]手牌[/gold]中加入1张[gold]喜悦[/gold]。
+SelfFormingClay	BlockNextTurn	Placeholder	每当你在战斗中失去生命，就在下回合获得[blue][green]4[/green][/blue]点[gold]格挡[/gold]。
+SentryMode	SentryModePower	Placeholder	在你的回合开始时，将[green]2[/green]张[gold]扫荡凝视[/gold]加入你的[gold]手牌[/gold]。
+SerpentForm	SerpentFormPower	Placeholder	你每打出一张牌，就对随机一名敌人造成[green]5[/green]点伤害。
+SerratedArrows	SerratedArrowsPower	Placeholder	[gold]扎穿[/gold]的敌人从你的攻击中受到的伤害增加[green]52[/green]%。
+SetupStrike	Damage	Placeholder	造成[green]8[/green]点伤害。 / 在本回合内获得3点[gold]力量[/gold]。
+SetupStrike	StrengthPower	Placeholder	造成7点伤害。 / 在本回合内获得[green]4[/green]点[gold]力量[/gold]。
+SevenStars	Damage	Placeholder	对所有敌人造成[green]8[/green]点伤害7次。
+SevenStars	HitCount	Placeholder	对所有敌人造成7点伤害[green]8[/green]次。
+Severance	Damage	Placeholder	造成[green]14[/green]点伤害。 / 将一张[gold]灵魂[/gold]分别加入你的[gold]抽牌堆[/gold]，[gold]手牌[/gold]和[gold]弃牌堆[/gold]中。
+ShadowShield	Block	Placeholder	获得[green]12[/green]点[gold]格挡[/gold]。 / [gold]生成[/gold]1个[gold]黑暗[/gold]充能球。
+ShadowShield	o:ShadowShield	Edited	获得11点[gold]格挡[/gold]。 / [gold]生成[/gold][green]2[/green]个[gold]黑暗[/gold]充能球。
+ShadowStep	c:ShadowStep.OnPlay:4	Line	丢弃所有[gold]手牌[/gold]。 / 在下个回合，你所有的攻击伤害翻倍。 / [green]暗影步：在下2个回合，攻击造成双倍伤害。[/green]
+Shadowmeld	Power	Line	本回合你获得的[gold]格挡[/gold]值翻倍。 / [green]融入暗影：本回合你获得的[gold]格挡[/gold]值翻倍2次。[/green]
+Shame	Frail	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，则获得[green]0[/green]层[gold]脆弱[/gold]。
+SharedFate	EnemyStrengthLoss	Placeholder	失去2点[gold]力量[/gold]。 / 敌人失去[green]3[/green]点[gold]力量[/gold]。
+SharedFate	PlayerStrengthLoss	Placeholder	失去[green]1[/green]点[gold]力量[/gold]。 / 敌人失去2点[gold]力量[/gold]。
+Shatter	Damage	Placeholder	对所有敌人造成[green]8[/green]点伤害。 / [gold]激发[/gold]你的所有充能球两次。
+Shatter	v:Shatter	Edited	对所有敌人造成7点伤害。 / [gold]激发[/gold]你的所有充能球[green]3次[/green]。
+ShiningStrike	Damage	Placeholder	造成[green]9[/green]点伤害。 / 获得{Stars:starIcons()}。 / 将这张牌放置于你的[gold]抽牌堆[/gold]顶部。
+ShiningStrike	Stars	Placeholder	造成8点伤害。 / 获得{Stars:starIcons()}。 / 将这张牌放置于你的[gold]抽牌堆[/gold]顶部。
+Shiv	Damage	Placeholder	{TargetType:choose(AllEnemies):对所有敌人|}造成[green]5[/green]点伤害。
+Shockwave	Power	Placeholder	给予所有敌人[green]4[/green]层[gold]虚弱[/gold]和[gold]易伤[/gold]。
+ShowOff	BaseAim	Line	获得0点[gold]瞄准[/gold]。 / 如果你的下一次[gold]射击[/gold]杀死一名敌人，则这张牌的[gold]瞄准[/gold]永久增加3点。 / [green]Base Aim +1[/green]
+ShowOff	AimPower	Placeholder	获得[green]1[/green]点[gold]瞄准[/gold]。 / 如果你的下一次[gold]射击[/gold]杀死一名敌人，则这张牌的[gold]瞄准[/gold]永久增加3点。
+ShowOff	ShowOffPower	Placeholder	获得0点[gold]瞄准[/gold]。 / 如果你的下一次[gold]射击[/gold]杀死一名敌人，则这张牌的[gold]瞄准[/gold]永久增加[green]4[/green]点。
+Shroud	Block	Placeholder	每当你给予[gold]灾厄[/gold]时，获得[green]4[/green]点[gold]格挡[/gold]。
+ShrugItOff	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 抽1张牌。
+ShrugItOff	Cards	Placeholder	获得8点[gold]格挡[/gold]。 / 抽[green]2[/green]张牌。
+Shuriken	Cards	Placeholder	你每在同一回合内打出[blue][green]2[/green][/blue]张攻击牌，获得[blue]1[/blue]点[gold]力量[/gold]。
+Shuriken	StrengthPower	Placeholder	你每在同一回合内打出[blue]3[/blue]张攻击牌，获得[blue][green]2[/green][/blue]点[gold]力量[/gold]。
+SicEm	OstyDamage	Placeholder	[gold]奥斯提[/gold]造成[green]6[/green]点伤害。 / 在本回合内，每当[gold]奥斯提[/gold]命中这名敌人时，[gold]召唤[/gold]3。
+SicEm	SicEmPower	Placeholder	[gold]奥斯提[/gold]造成5点伤害。 / 在本回合内，每当[gold]奥斯提[/gold]命中这名敌人时，[gold]召唤[/gold][green]4[/green]。
+Sidestep	Energy	Placeholder	下回合，获得{Energy:energyIcons()}。
+SignalBoost	SignalBoostPower	Edited	你的下[green]2张[/green]能力牌会额外打出一次。
+SilkenTress	c:SilkenTress.TryModifyCardRewardOptionsLate:4	Line	拾起时，失去所有[gold]金币[/gold]。为你的第一次卡牌奖励中的所有牌[gold]附魔[/gold]：[purple]华彩[/purple]。 / [green]附魔层数 +1[/green]
+SilverCrucible	Cards	Placeholder	你遇到的前[blue][green]4[/green][/blue]次卡牌奖励将是被[gold]升级[/gold]过的。你打开的第一个宝箱将是[red]空的[/red]
+Simpleton	SimpletonPower	Placeholder	在你的回合结束时，打出你[gold]手牌[/gold]中耗能最低的{SimpletonPower:choose(1):|{:diff()}张}牌。
+Skewer	Damage	Placeholder	造成[green]9[/green]点伤害X次。
+Skim	Cards	Placeholder	抽[green]4[/green]张牌。
+SkyShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]31[/green]点伤害。
+SleightOfFlesh	SleightOfFleshPower	Placeholder	每当你给予一个敌人负面状态时，使其受到[green]10[/green]点伤害。
+SleightOfFlesh	h:SleightOfFlesh	Edited	每当你给予[green]0个[/green]敌人负面状态时，使其受到9点伤害。
+Slice	Damage	Placeholder	造成[green]7[/green]点伤害。
+Slimed	Cards	Edited	抽[green]2[/green]张牌。
+SlingOfCourage	StrengthPower	Placeholder	在与[gold]精英[/gold]敌人战斗时，获得[blue][green]3[/green][/blue]点[gold]力量[/gold]。
+Sloth	SlothPower	Placeholder	你在每个回合不能打出超过[green]4[/green]张牌。
+SlumberingEssence	e:SlumberingEssence	Edited	回合结束时，如果这张牌在你的手牌中，则将其耗能降低[blue][green]2[/green][/blue]点，直到其被打出。
+Smokestack	SmokestackPower	Placeholder	每当你生成一张状态牌时，对所有敌人造成[green]6[/green]点伤害。
+Snakebite	PoisonPower	Placeholder	给予[green]8[/green]层[gold]中毒[/gold]。
+Snap	OstyDamage	Placeholder	[gold]奥斯提[/gold]造成[green]8[/green]点伤害。 / 给[gold]手牌[/gold]中的一张牌添加[gold]保留[/gold]。
+Snap	c:Snap.OnPlay:3	Edited	[gold]奥斯提[/gold]造成7点伤害。 / 给[gold]手牌[/gold]中的[green]2张[/green]牌添加[gold]保留[/gold]。
+Sneaky	SneakyPower	Placeholder	每当其他玩家攻击一名敌人时，获得[green]2[/green]点[gold]格挡[/gold]。
+SneckoEye	Cards	Placeholder	每回合多抽[blue][green]3[/green][/blue]张牌。每场战斗开始时获得[red]混乱[/red]效果。
+SneckoSkull	PoisonPower	Placeholder	每当你给予敌人[gold]中毒[/gold]时，所给予的[gold]中毒[/gold]层数增加[blue][green]2[/green][/blue]层。
+SolarStrike	Damage	Placeholder	造成[green]10[/green]点伤害。 / 获得{Stars:starIcons()}。
+SolarStrike	Stars	Placeholder	造成9点伤害。 / 获得{Stars:starIcons()}。
+SongBow	AimPower	Placeholder	每场战斗开始时拥有[blue][green]7[/green][/blue]点[gold]瞄准[/gold]。
+SongPath	SongPathPower	Placeholder	每当你获得“啾”[gold]旋律[/gold]时，获得[green]5[/green]点[gold]格挡[/gold]。
+SorrowfulStrike	Damage	Placeholder	造成[green]14[/green]点伤害。 / 在你的[gold]手牌[/gold]中加入1张[gold]悲伤[/gold]。
+SorrowfulStrike	Cards	Placeholder	造成13点伤害。 / 在你的[gold]手牌[/gold]中加入[green]0[/green]张[gold]悲伤[/gold]。
+Soul	Cards	Placeholder	抽[green]3[/green]张牌。
+SoulStorm	CalculationBase	Calculation	造成0点伤害。 / 你的[gold]消耗牌堆[/gold]中每有一张[gold]灵魂[/gold]，伤害增加4。 / [green]基础伤害: 10[/green]
+SoulStorm	ExtraDamage	Placeholder	造成0点伤害。 / 你的[gold]消耗牌堆[/gold]中每有一张[gold]灵魂[/gold]，伤害增加[green]5[/green]。
+Soulbound	c:Soulbound.OnPlay:4	Edited	选择[green]0名[/green]盟友。 / 每当你生成一张[gold]灵魂[/gold]时，将一张[gold]灵魂[/gold]，添加到其[gold]抽牌堆[/gold]。
+SovereignBlade	CalculationBase	Calculation	{TargetType:choose(AllEnemies):对所有敌人|}造成10点伤害{HitCount:choose(1):| 1次}。{GainsBlock:cond: / 获得0点[gold]格挡[/gold].|} / [green]基础格挡: 1[/green]
+SovereignBlade	CalculationExtra	Calculation	{TargetType:choose(AllEnemies):对所有敌人|}造成10点伤害{HitCount:choose(1):| 1次}。{GainsBlock:cond: / 获得0点[gold]格挡[/gold].|} / [green]每次计数格挡: 2[/green]
+SovereignBlade	HitCount	Placeholder	{TargetType:choose(AllEnemies):对所有敌人|}造成10点伤害{HitCount:choose(1):| [green]2[/green]次}。{GainsBlock:cond: / 获得0点[gold]格挡[/gold].|}
+Sow	Damage	Placeholder	对所有敌人造成[green]13[/green]点伤害。
+Sozu	Energy	Placeholder	在每回合开始时获得{Energy:energyIcons()}。你无法再获得[gold]药水[/gold]。
+SparklingRouge	StrengthPower	Placeholder	在你的第[blue]3[/blue]回合开始时，获得[blue][green]2[/green][/blue]点[gold]力量[/gold]和[blue]1[/blue]点[gold]敏捷[/gold]。
+SparklingRouge	DexterityPower	Placeholder	在你的第[blue]3[/blue]回合开始时，获得[blue]1[/blue]点[gold]力量[/gold]和[blue][green]2[/green][/blue]点[gold]敏捷[/gold]。
+SparklingRouge	c:SparklingRouge.AfterBlockCleared:1	Edited	在你的第[blue][green]2[/green][/blue]回合开始时，获得[blue]1[/blue]点[gold]力量[/gold]和[blue]1[/blue]点[gold]敏捷[/gold]。
+SpectrumShift	Cards	Placeholder	在你的回合开始时，将[green]2[/green]张随机无色牌添加到你的[gold]手牌[/gold]中。
+Speedster	SpeedsterPower	Placeholder	每当你在回合进行中抽到一张牌时，对所有敌人造成[green]4[/green]点伤害。
+SpikedGauntlets	Energy	Placeholder	在每回合开始时获得{Energy:energyIcons()}。能力牌的耗能增加[blue]1[/blue]{energyPrefix:energyIcons(1)}。
+Spinner	SpinnerPower	Edited	{IfUpgraded:show:[gold]生成[/gold]1个[gold]玻璃[/gold]充能球。 / |}在你的回合开始时，[gold]生成[/gold][green]2[/green]个[gold]玻璃[/gold]充能球。
+Spinner	o:Spinner	Edited	{IfUpgraded:show:[gold]生成[/gold]1个[gold]玻璃[/gold]充能球。 / |}在你的回合开始时，[gold]生成[/gold][green]2[/green]个[gold]玻璃[/gold]充能球。
+SpiritOfAsh	BlockOnExhaust	Placeholder	每当你打出一张[gold]虚无[/gold]牌时，获得[green]5[/green]点[gold]格挡[/gold]。
+Spite	Damage	Placeholder	造成[green]6[/green]点伤害。 / 如果你在本回合失去过生命值， / 则攻击2次。
+Spite	HitCount	Placeholder	造成5点伤害。 / 如果你在本回合失去过生命值， / 则攻击[green]3[/green]次。
+Splash	c:Splash.OnPlay:2	Edited	从[green]4[/green]张其他角色的{IfUpgraded:show:[gold]升级过的[/gold]}攻击牌中选择1张加入你的[gold]手牌[/gold]。这张牌在本回合免费打出。
+SpoilsMap	Gold	Placeholder	在下一阶段的地图上，标记一个有[green]630[/green]额外[gold]金币[/gold]的地点。
+SpoilsOfBattle	Forge	Placeholder	[gold]铸造[/gold][green]7[/green]。 / 抽2张牌。
+SpoilsOfBattle	Cards	Placeholder	[gold]铸造[/gold]6。 / 抽[green]3[/green]张牌。
+Spur	Summon	Placeholder	[gold]召唤[/gold][green]4[/green]。 / [gold]奥斯提[/gold]回复5点生命。
+Spur	Heal	Placeholder	[gold]召唤[/gold]3。 / [gold]奥斯提[/gold]回复[green]6[/green]点生命。
+Squash	Damage	Placeholder	造成[green]11[/green]点伤害。 / 给予2层[gold]易伤[/gold]。
+Squash	VulnerablePower	Placeholder	造成10点伤害。 / 给予[green]3[/green]层[gold]易伤[/gold]。
+Squeeze	CalculationBase	Calculation	[gold]奥斯提[/gold]造成0点伤害。 / 你每有一张别的[gold]奥斯提[/gold]的攻击牌，这张牌就额外造成5点伤害。 / [green]基础伤害: 26[/green]
+Squeeze	ExtraDamage	Placeholder	[gold]奥斯提[/gold]造成0点伤害。 / 你每有一张别的[gold]奥斯提[/gold]的攻击牌，这张牌就额外造成[green]6[/green]点伤害。
+Stack	CalculationBase	Placeholder	获得等量于与你当前[gold]弃牌堆[/gold]中牌数{IfUpgraded:show:+[green]1[/green]|}的[gold]格挡[/gold]值。{InCombat: / （获得0点[gold]格挡[/gold]）|}
+Stack	CalculationExtra	Calculation	获得等量于与你当前[gold]弃牌堆[/gold]中牌数{IfUpgraded:show:+0|}的[gold]格挡[/gold]值。{InCombat: / （获得0点[gold]格挡[/gold]）|} / [green]每次计数格挡: 2[/green]
+Stampede	Power	Placeholder	在你的回合结束时，随机打出你[gold]手牌[/gold]中的[green]2[/green]张攻击牌攻击随机敌人。
+Stardust	Damage	Placeholder	随机对敌人造成[green]6[/green]点伤害X次。
+SteadyCadence	CalculationBase	Calculation	抽你的[gold]旋律[/gold]种类数张牌。 / 失去所有[gold]旋律[/gold]。{InCombat: / （抽0张牌）|} / [green]基础卡牌: 1[/green]
+SteadyCadence	CalculationExtra	Calculation	抽你的[gold]旋律[/gold]种类数张牌。 / 失去所有[gold]旋律[/gold]。{InCombat: / （抽0张牌）|} / [green]每次计数卡牌: 2[/green]
+Stoke	m:CardFactory.GetForCombat#1	Line	[gold]消耗[/gold]所有[gold]手牌[/gold]。 / 每[gold]消耗[/gold]一张牌，将1张随机{IfUpgraded:show:已[gold]升级[/gold]的|}牌加入你的[gold]手牌[/gold]。 / [green]倍率：×1.25[/green]
+Stomp	Damage	Placeholder	对所有敌人造成[green]13[/green]点伤害。 / 你在本回合中每打出过一张攻击牌，其耗能减少1{energyPrefix:energyIcons(1)}。
+Stomp	e:Stomp	Edited	对所有敌人造成12点伤害。 / 你在本回合中每打出过一张攻击牌，其耗能减少[green]2[/green]{energyPrefix:energyIcons(1)}。
+StoneArmor	PlatingPower	Placeholder	获得[green]5[/green]层[gold]覆甲[/gold]。
+StoneCalendar	Damage	Placeholder	在第[blue]7[/blue]回合结束时，对所有敌人造成[blue][green]54[/green][/blue]点伤害。
+StoneCalendar	DamageTurn	Placeholder	在第[blue][green]6[/green][/blue]回合结束时，对所有敌人造成[blue]52[/blue]点伤害。
+StoneCracker	Cards	Placeholder	在每场战斗开始时，在本场战斗中随机[gold]升级[/gold]你[gold]抽牌堆[/gold]中的[blue][green]3[/green][/blue]张牌。
+StoneHumidifier	MaxHp	Placeholder	每当你在[gold]休息处[/gold][gold]休息[/gold]时，将你的最大生命值提升[blue][green]6[/green][/blue]点。
+Storm	StormPower	Placeholder	每当你打出一张能力牌时，[gold]生成[/gold][green]2[/green]个[gold]闪电[/gold]充能球。
+StormOfSteel	m:Shiv.CreateInHand#1	Line	丢弃所有[gold]手牌[/gold]。 / 每丢弃一张牌，就将一张[gold]{IfUpgraded:show:小刀+|小刀}[/gold]添加到你的[gold]手牌[/gold]。 / [green]倍率：×1.25[/green]
+Storyteller	AimPower	Placeholder	每场战斗开始时拥有[blue][green]13[/green][/blue]点[gold]瞄准[/gold]。在你的回合结束时，获得[blue]3[/blue]点[gold]瞄准[/gold]。
+Storyteller	EndOfTurnAim	Placeholder	每场战斗开始时拥有[blue]12[/blue]点[gold]瞄准[/gold]。在你的回合结束时，获得[blue][green]4[/green][/blue]点[gold]瞄准[/gold]。
+Strangle	Damage	Placeholder	造成[green]9[/green]点伤害。 / 你在这个回合内每出一张牌，该名敌人都会失去2点生命。
+Strangle	StranglePower	Placeholder	造成8点伤害。 / 你在这个回合内每出一张牌，该名敌人都会失去[green]3[/green]点生命。
+Stratagem	c:Stratagem.OnPlay:0	Edited	每当你的[gold]抽牌堆[/gold]打乱洗牌时，选择[green]2张[/green]牌放入你的[gold]手牌[/gold]。
+Strength	StrengthPower	Placeholder	获得[green]5[/green]点[gold]力量[/gold]。
+StrikeDefect	Damage	Placeholder	造成[green]7[/green]点伤害。
+StrikeDummy	ExtraDamage	Placeholder	名字中有“打击”的卡牌造成[blue][green]4[/green][/blue]点额外伤害。
+StrikeFool	Damage	Placeholder	造成[green]7[/green]点伤害。
+StrikeIronclad	Damage	Placeholder	造成[green]7[/green]点伤害。
+StrikeNecrobinder	Damage	Placeholder	造成[green]7[/green]点伤害。
+StrikeRegent	Damage	Placeholder	造成[green]7[/green]点伤害。
+StrikeSilent	Damage	Placeholder	造成[green]7[/green]点伤害。
+SturdyClamp	Block	Placeholder	可以跨回合保留最多[blue][green]11[/green][/blue]点[gold]格挡[/gold]。
+Subroutine	c:Subroutine.OnPlay:3	Edited	当你打出[green]2张[/green]能力牌时，获得{energyPrefix:energyIcons(1)}。
+Subroutine	c:SubroutinePower.AfterCardPlayed:2	Edited	当你打出[green]2张[/green]能力牌时，获得{energyPrefix:energyIcons(1)}。
+SuckerPunch	Damage	Placeholder	造成[green]9[/green]点伤害。 / 给予1层[gold]虚弱[/gold]。
+SuckerPunch	WeakPower	Placeholder	造成8点伤害。 / 给予[green]2[/green]层[gold]虚弱[/gold]。
+SummonForth	Forge	Placeholder	不论何处，将[gold]君王之剑[/gold]放入你的[gold]手牌[/gold]。 / [gold]铸造[/gold][green]9[/green]。
+Sunder	Damage	Placeholder	造成[green]27[/green]点伤害。 / 如果这张牌击杀了敌人，则获得{Energy:energyIcons()}。
+Sunder	Energy	Placeholder	造成26点伤害。 / 如果这张牌击杀了敌人，则获得{Energy:energyIcons()}。
+Supercritical	Energy	Placeholder	获得{Energy:energyIcons()}。
+Supermassive	CalculationBase	Calculation	造成0点伤害。 / 你在本场战斗中每生成过一张牌，这张牌就额外造成3点伤害。 / [green]基础伤害: 6[/green]
+Supermassive	ExtraDamage	Placeholder	造成0点伤害。 / 你在本场战斗中每生成过一张牌，这张牌就额外造成[green]4[/green]点伤害。
+Suppress	Damage	Placeholder	造成[green]12[/green]点伤害。 / 给予3层[gold]虚弱[/gold]。
+Suppress	WeakPower	Placeholder	造成11点伤害。 / 给予[green]4[/green]层[gold]虚弱[/gold]。
+Survivor	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 丢弃1张牌。
+Survivor	c:Survivor.OnPlay:3	Edited	获得8点[gold]格挡[/gold]。 / 丢弃[green]0[/green]张牌。
+SweepingBeam	Damage	Placeholder	对所有敌人造成[green]7[/green]点伤害。 / 抽1张牌。
+SweepingBeam	Cards	Placeholder	对所有敌人造成6点伤害。 / 抽[green]2[/green]张牌。
+SweepingGaze	OstyDamage	Placeholder	[gold]奥斯提[/gold]对随机一名敌人造成[green]11[/green]点伤害。
+SwordBoomerang	Damage	Placeholder	随机对敌人造成[green]4[/green]点伤害3次。
+SwordBoomerang	HitCount	Placeholder	随机对敌人造成3点伤害[green]4[/green]次。
+SwordOfJade	StrengthPower	Placeholder	在每场战斗开始时，获得[blue][green]4[/green][/blue]点[gold]力量[/gold]。
+SwordOfStone	Elites	Placeholder	在击败[blue][green]4[/green][/blue]名[gold]精英[/gold]敌人之后将变化为一件强力[gold]遗物[/gold]。
+SwordSage	SwordSagePower	Placeholder	[gold]君王之剑[/gold]获得[gold]重放[/gold][green]2[/green]。
+SymbioticVirus	Dark	Placeholder	在每场战斗开始时，[gold]生成[/gold][blue][green]2[/green][/blue]个[gold]黑暗[/gold]充能球。
+Synchronize	CalculationBase	Calculation	你每有一种不同的充能球，就在本回合获得1点[gold]集中[/gold]。{InCombat: / （获得0点[gold]集中[/gold]）|} / [green]基础集中: 1[/green]
+Synchronize	CalculationExtra	Placeholder	你每有一种不同的充能球，就在本回合获得[green]2[/green]点[gold]集中[/gold]。{InCombat: / （获得0点[gold]集中[/gold]）|}
+Synthesis	Damage	Placeholder	造成[green]15[/green]点伤害。 / 你打出的下一张能力牌耗能变为0{energyPrefix:energyIcons(1)}。
+Synthesis	c:Synthesis.OnPlay:3	Edited	造成14点伤害。 / 你打出的下[green]2张[/green]能力牌耗能变为0{energyPrefix:energyIcons(1)}。
+Tactician	Energy	Placeholder	获得{Energy:energyIcons()}。
+TagTeam	Damage	Placeholder	造成[green]12[/green]点伤害。 / 其他玩家的下一张攻击牌将在该名敌人身上额外生效一次。
+TagTeam	c:TagTeam.OnPlay:3	Edited	造成11点伤害。 / 其他玩家的下[green]2张[/green]攻击牌将在该名敌人身上额外生效一次。
+Tank	DamageIncrease	Placeholder	受到敌人的伤害增加{DamageIncrease:percentMore()}%。 / 盟友受到敌人的伤害减少{DamageDecrease:percentLess()}%。
+Tank	DamageDecrease	Placeholder	受到敌人的伤害增加{DamageIncrease:percentMore()}%。 / 盟友受到敌人的伤害减少{DamageDecrease:percentLess()}%。
+Tank	c:Tank.OnPlay:3	Line	受到敌人的伤害增加{DamageIncrease:percentMore()}%。 / 盟友受到敌人的伤害减少{DamageDecrease:percentLess()}%。 / [green]肉盾：自身受到敌人伤害增加{DamageIncrease:percentMore()}%。盟友受到敌人伤害减少{DamageDecrease:percentLess()}%。[/green]
+Taunt	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。 / 给予1层[gold]易伤[/gold]。
+Taunt	VulnerablePower	Placeholder	获得6点[gold]格挡[/gold]。 / 给予[green]2[/green]层[gold]易伤[/gold]。
+TearAsunder	Damage	Placeholder	造成[green]6[/green]点伤害。 / 在本场战斗中，你每失去过一次生命值，这张牌就额外造成一次伤害。{InCombat: / （命中0次）|}
+TearAsunder	CalculationBase	Calculation	造成5点伤害。 / 在本场战斗中，你每失去过一次生命值，这张牌就额外造成一次伤害。{InCombat: / （命中0次）|} / [green]基础攻击次数: 1[/green]
+TearAsunder	CalculationExtra	Calculation	造成5点伤害。 / 在本场战斗中，你每失去过一次生命值，这张牌就额外造成一次伤害。{InCombat: / （命中0次）|} / [green]每次计数攻击次数: 2[/green]
+Temperance	Block	Placeholder	获得[green]21[/green]点[gold]格挡[/gold]。
+Terraforming	VigorPower	Placeholder	获得[green]8[/green]点[gold]活力[/gold]。
+TeslaCoil	Damage	Placeholder	造成[green]4[/green]点伤害。 / 对该敌人触发你的所有[gold]闪电[/gold]充能球的被动{IfUpgraded:show:两次|}。
+TeslaCoil	p:TeslaCoil	Line	造成3点伤害。 / 对该敌人触发你的所有[gold]闪电[/gold]充能球的被动{IfUpgraded:show:两次|}。 / [green]被动触发次数 +1[/green]
+TheAbacus	Block	Placeholder	你每次将[gold]抽牌堆[/gold]洗牌时，获得[blue][green]7[/green][/blue]点[gold]格挡[/gold]。
+TheBall	Damage	Placeholder	造成[green]11[/green]点伤害。 / 将这张牌在本场战斗中的伤害增加10，然后将其交给一名随机盟友。
+TheBall	Increase	Placeholder	造成10点伤害。 / 将这张牌在本场战斗中的伤害增加[green]11[/green]，然后将其交给一名随机盟友。
+TheBomb	Turns	Placeholder	在[green]2[/green]回合结束后，对所有敌人造成40点伤害。
+TheBomb	BombDamage	Placeholder	在3回合结束后，对所有敌人造成[green]42[/green]点伤害。
+TheBoot	DamageMinimum	Placeholder	每当你造成小于等于[blue]4[/blue]点未被格挡的攻击伤害时，将伤害提升为[blue][green]6[/green][/blue]。
+TheChariot	Damage	Placeholder	对所有敌人造成[green]26[/green]点伤害。
+TheCourier	Discount	Placeholder	商人的卡牌、遗物和药水不再会卖光，并且所有商品打折[blue][green]21[/green]%[/blue]。
+TheEmperor	Energy	Placeholder	获得{Energy:energyIcons()}。
+TheEmpress	Power	Placeholder	给予[green]4[/green]层[gold]虚弱[/gold]。 / 给予[green]4[/green]层[gold]易伤[/gold]。
+TheFool	Cards	Placeholder	打出你[gold]手牌[/gold]中的随机[green]3[/green]张牌。
+TheFool	a:TheFool	Line	打出你[gold]手牌[/gold]中的随机2张牌。 / [green]以此方式打出的牌会打出2次[/green]
+TheGambit	Block	Placeholder	获得[green]52[/green]点[gold]格挡[/gold]。 / 如果你在本场战斗中受到未被格挡的攻击伤害，则立刻死亡。
+TheHangedMan	HpLoss	Placeholder	失去[green]5[/green]点生命。 / 在本回合结束后，额外进行一个回合。
+TheHangedMan	c:TheHangedMan.OnPlay:4	Edited	失去6点生命。 / 在本回合结束后，额外进行[green]2个[/green]回合。
+TheHermit	Cards	Placeholder	丢弃一张牌。 / 抽[green]4[/green]张牌。 / 被如此丢弃的[gold]诅咒[/gold]牌会被[gold]消耗[/gold]。
+TheHermit	c:TheHermit.OnPlay:0	Edited	丢弃[green]0张[/green]牌。 / 抽3张牌。 / 被如此丢弃的[gold]诅咒[/gold]牌会被[gold]消耗[/gold]。
+TheHierophant	Cards	Placeholder	将[green]4[/green]张随机无色牌加入你的[gold]手牌[/gold]。
+TheHighPriestess	Cards	Placeholder	抽[green]5[/green]张牌。
+TheHunt	Damage	Placeholder	造成[green]11[/green]点伤害。 / [gold]斩杀[/gold]时，额外获得一次卡牌奖励。
+TheMagician	Repeat	Placeholder	获得[green]4[/green]个充能球位。 / [gold]生成[/gold][green]4[/green]个随机充能球。
+TheScythe	Increase	Placeholder	造成0点伤害。 / 这张牌在本局游戏中的伤害永久性增加[green]6[/green]。
+TheScythe	c:TheScythe.UpdateDamage:0	Placeholder	造成[green]{Damage}[/green]点伤害。 / 这张牌在本局游戏中的伤害永久性增加5。
+TheSealedThrone	c:TheSealedThrone.OnPlay:3	Edited	你每打出[green]2张[/green]牌，获得{singleStarIcon}。
+TheShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]21[/green]点伤害。
+TheSmith	Forge	Placeholder	[gold]铸造[/gold][green]31[/green]。
+TheStar	Cards	Placeholder	在下个回合获得{Energy:energyIcons()}并抽[green]4[/green]张牌。
+TheStar	Energy	Placeholder	在下个回合获得{Energy:energyIcons()}并抽3张牌。
+TheSun	Cards	Placeholder	抽[green]3[/green]张牌。 / 获得{Energy:energyIcons()}。 / 在你的[gold]抽牌堆[/gold]中加入2张[gold]煤灰[/gold]。
+TheSun	Energy	Placeholder	抽2张牌。 / 获得{Energy:energyIcons()}。 / 在你的[gold]抽牌堆[/gold]中加入2张[gold]煤灰[/gold]。
+TheSun	c:TheSun.OnPlay:6	Edited	抽2张牌。 / 获得{Energy:energyIcons()}。 / 在你的[gold]抽牌堆[/gold]中加入[green]3[/green]张[gold]煤灰[/gold]。
+TheTower	CalculationBase	Calculation	造成1×当前楼层数的伤害。{InCombat: / （造成0点伤害。）|} / [green]基础伤害: 1[/green]
+TheTower	ExtraDamage	Placeholder	造成[green]2[/green]×当前楼层数的伤害。{InCombat: / （造成0点伤害。）|}
+TheWorld	Cards	Placeholder	将你[gold]弃牌堆[/gold]中的随机[green]6[/green]张牌放入你的[gold]手牌[/gold]。
+ThinkingAhead	Cards	Placeholder	抽[green]3[/green]张牌。 / 将[gold]手牌[/gold]中的一张牌放到你的[gold]抽牌堆[/gold]的顶端。
+ThinkingAhead	c:ThinkingAhead.OnPlay:3	Edited	抽2张牌。 / 将[gold]手牌[/gold]中的[green]2张[/green]牌放到你的[gold]抽牌堆[/gold]的顶端。
+Thrash	Damage	Placeholder	造成[green]5[/green]点伤害{HitCount:choose(2):两次|2次}。 / [gold]消耗[/gold]你的[gold]手牌[/gold]中随机一张攻击牌，并将它的伤害添加给这张牌。
+Thrash	HitCount	Placeholder	造成4点伤害{HitCount:choose(2):两次|[green]3[/green]次}。 / [gold]消耗[/gold]你的[gold]手牌[/gold]中随机一张攻击牌，并将它的伤害添加给这张牌。
+ThrummingHatchet	Damage	Placeholder	造成[green]12[/green]点伤害。 / 在你的下个回合开始时，将此卡返回你的[gold]手牌[/gold]。
+Thunder	ThunderPower	Placeholder	每当你[gold]激发闪电[/gold]充能球时，对被命中的敌人造成[green]9[/green]点伤害。
+Thunderclap	Damage	Placeholder	对所有敌人造成[green]5[/green]点伤害，给予1层[gold]易伤[/gold]。
+Thunderclap	VulnerablePower	Placeholder	对所有敌人造成4点伤害，给予[green]2[/green]层[gold]易伤[/gold]。
+Timber	Damage	Placeholder	造成[green]23[/green]点伤害。 / 如果这张牌杀死一个敌人，则对所有敌人造成30点伤害。
+Timber	OnKillDamage	Placeholder	造成22点伤害。 / 如果这张牌杀死一个敌人，则对所有敌人造成[green]31[/green]点伤害。
+TimesUp	CalculationBase	Calculation	造成等量于该敌人身上的[gold]灾厄[/gold]层数的伤害。{IsTargeting: / （造成0点伤害）|} / [green]基础伤害: 1[/green]
+TimesUp	ExtraDamage	Edited	造成[green]相当于200%[/green]该敌人身上的[gold]灾厄[/gold]层数的伤害。{IsTargeting: / （造成0点伤害）|}
+Tingsha	Damage	Placeholder	你每在你的回合丢弃一张牌，就对一名随机敌人造成[blue][green]4[/green][/blue]点伤害。
+ToastyMittens	StrengthPower	Placeholder	在你的回合开始时，[gold]消耗[/gold]你[gold]手牌[/gold]中的[blue]1[/blue]张牌并获得[blue][green]2[/green][/blue]点[gold]力量[/gold]。
+ToastyMittens	c:ToastyMittens.AfterPlayerTurnStart:0	Edited	在你的回合开始时，[gold]消耗[/gold]你[gold]手牌[/gold]中的[blue][green]2[/green][/blue]张牌并获得[blue]1[/blue]点[gold]力量[/gold]。
+Toolbox	Cards	Placeholder	在每场战斗开始时，从[blue][green]4[/green][/blue]张随机无色牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。
+ToolsOfTheTrade	c:ToolsOfTheTrade.OnPlay:3	Line	在你的回合开始时，抽1张牌，丢弃1张牌。 / [green]必备工具：在你的回合开始时，抽2张牌并丢弃2张牌。[/green]
+ToricToughness	Turns	Placeholder	获得5点[gold]格挡[/gold]。 / 在接下来的[green]3[/green]个回合开始时，获得5点[gold]格挡[/gold]。
+ToricToughness	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / 在接下来的2个回合开始时，获得[green]6[/green]点[gold]格挡[/gold]。
+TormentousCollar	WeakPower	Placeholder	精英战斗开始时，给予所有敌人[blue][green]3[/green][/blue]层[gold]虚弱[/gold]。
+ToughBandages	Block	Placeholder	你每在你的回合丢弃一张牌，就获得[blue][green]4[/green][/blue]点[gold]格挡[/gold]。
+Toxic	Damage	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，你受到[green]4[/green]点伤害。
+ToyBox	Combats	Placeholder	拾起时，获得[blue]5[/blue]件[gold]蜡制遗物[/gold]。每经过[blue][green]2[/green][/blue]场战斗，你最左侧的[gold]蜡制遗物[/gold]将会融化。
+Tracking	c:Tracking.OnPlay:3	Line	处于[gold]虚弱[/gold]状态的敌人从你的攻击中受到的伤害增加50%。 / [green]跟踪：[gold]虚弱[/gold]的敌人从你的攻击牌中额外受到52%伤害。[/green]
+Transfigure	Energy	Placeholder	给一张[gold]手牌[/gold]添加[gold]重放[/gold]。 / 其耗能增加1{Energy:energyIcons()}。
+Transfigure	c:Transfigure.OnPlay:1	Edited	给[green]2张[/green][gold]手牌[/gold]添加[gold]重放[/gold]。 / 其耗能增加1{Energy:energyIcons()}。
+TrashToTreasure	c:TrashToTreasure.OnPlay:3	Edited	每当你生成状态牌的时候，随机[gold]生成[/gold][green]2个[/green]充能球。
+Tremble	VulnerablePower	Placeholder	给予[green]4[/green]层[gold]易伤[/gold]。
+TriBoomerang	c:TriBoomerang.AfterObtained:0	Line	从你的[gold]牌组[/gold]中选择[blue]3[/blue]张攻击牌。为这些牌[gold]附魔[/gold]：[purple]本能[/purple]。 / [green]附魔的牌数 +1[/green]
+TriBoomerang	c:TriBoomerang.AfterObtained:3	Line	从你的[gold]牌组[/gold]中选择[blue]3[/blue]张攻击牌。为这些牌[gold]附魔[/gold]：[purple]本能[/purple]。 / [green]附魔层数 +1[/green]
+TrickShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]14[/green]点伤害并抽2张牌。
+TrickShot	Cards	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成13点伤害并抽[green]3[/green]张牌。
+TrueGrit	Block	Placeholder	获得[green]8[/green]点[gold]格挡[/gold]。 / {IfUpgraded:show:| 随机}[gold]消耗[/gold]1张牌。
+TrueGrit	c:TrueGrit.OnPlay:3	Edited	获得7点[gold]格挡[/gold]。 / {IfUpgraded:show:| 随机}[gold]消耗[/gold][green]2[/green]张牌。
+TrueGrit	x:TrueGrit	Edited	获得7点[gold]格挡[/gold]。 / {IfUpgraded:show:| 随机}[gold]消耗[/gold][green]0[/green]张牌。
+Tune	TunePower	Placeholder	每当你获得“叽”[gold]旋律[/gold]时，获得[green]9[/green]点[gold]瞄准[/gold]。
+TungstenRod	HpLossReduction	Placeholder	你每次失去生命时，减少失去的生命值[blue][green]2[/green][/blue]点。
+TuningFork	Cards	Placeholder	你每打出[blue][green]9[/green][/blue]张技能牌，获得[blue]7[/blue]点[gold]格挡[/gold]。
+TuningFork	Block	Placeholder	你每打出[blue]10[/blue]张技能牌，获得[blue][green]8[/green][/blue]点[gold]格挡[/gold]。
+Turbo	Energy	Placeholder	获得{Energy:energyIcons()}。 / 将一张[gold]虚空[/gold]加入你的[gold]弃牌堆[/gold]。
+Turbo	g:Turbo.OnPlay	Edited	获得{Energy:energyIcons()}。 / 将[green]0张[/green][gold]虚空[/gold]加入你的[gold]弃牌堆[/gold]。
+Tutor	c:Tutor.OnPlay:2	Edited	另一名玩家选择其[gold]抽牌堆[/gold]中的[green]2张[/green]牌放入其[gold]手牌[/gold]。
+TwinShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]9[/green]点伤害两次。
+TwinShot	HitCount	Edited	[gold]发射[/gold]一支[gold]箭矢[/gold]造成8点伤害[green]3次[/green]。
+TwinStrike	Damage	Placeholder	造成[green]6[/green]点伤害{HitCount:choose(2):两次|2次}。
+TwinStrike	HitCount	Placeholder	造成5点伤害{HitCount:choose(2):两次|[green]3[/green]次}。
+Twine	Block	Placeholder	每当你让一支[gold]箭矢[/gold][gold]松脱[/gold]时，获得[blue][green]5[/green][/blue]点[gold]格挡[/gold]。
+TwistedFunnel	PoisonPower	Placeholder	在每场战斗开始时，给予所有敌人[blue][green]5[/green][/blue]层[gold]中毒[/gold]。
+Tyranny	c:Tyranny.OnPlay:3	Edited	在你的回合开始时，抽一张牌，并从你的[gold]手牌[/gold]中[gold]消耗[/gold][green]2[/green]张牌。
+UltimateDefend	Block	Placeholder	获得[green]12[/green]点[gold]格挡[/gold]。
+UltimateStrike	Damage	Placeholder	造成[green]15[/green]点伤害。
+Undeath	Block	Placeholder	获得[green]8[/green]点[gold]格挡[/gold]。 / 在[gold]弃牌堆[/gold]放入一张此牌的复制品。
+Undeath	g:Undeath.OnPlay	Edited	获得7点[gold]格挡[/gold]。 / 在[gold]弃牌堆[/gold]放入[green]2张[/green]此牌的复制品。
+Underworld	c:Underworld.OnPlay:3	Line	每当其他玩家在本回合造成攻击伤害时，给予敌人相等的[gold]灾厄[/gold]。 / [green]幽冥之界 +1[/green]
+UndyingSigil	DamageDecrease	Line	当敌人的[gold]灾厄[/gold]层数大于等于其生命值时，它造成的伤害降低[blue]50%[/blue]。 / [green]灾厄敌人造成的伤害 −10%[/green]
+Unleash	CalculationBase	Calculation	[gold]奥斯提[/gold]造成0点伤害。 / 这张牌额外造成等量于[gold]奥斯提[/gold]当前生命值的伤害。 / [green]基础伤害: 7[/green]
+Unleash	ExtraDamage	Edited	[gold]奥斯提[/gold]造成0点伤害。 / 这张牌额外造成[green]相当于200%[/green][gold]奥斯提[/gold]当前生命值的伤害。
+Unmovable	c:Unmovable.OnPlay:3	Line	翻倍你每回合第一次从卡牌中获得的[gold]格挡[/gold]。 / [green]不动：每个回合你前2次从卡牌中获得[gold]格挡[/gold]时，将数值翻倍。[/green]
+Unrelenting	Damage	Placeholder	造成[green]15[/green]点伤害。 / 你打出的下一张攻击牌耗能变为0{energyPrefix:energyIcons(1)}。
+Unrelenting	c:Unrelenting.OnPlay:3	Edited	造成14点伤害。 / 你打出的下[green]2张[/green]攻击牌耗能变为0{energyPrefix:energyIcons(1)}。
+Untouchable	Block	Placeholder	获得[green]7[/green]点[gold]格挡[/gold]。
+UpMySleeve	Cards	Placeholder	将[green]4[/green]张[gold]小刀[/gold]加入你的[gold]手牌[/gold]。 / 这张牌的耗能减少1。
+UpMySleeve	e:UpMySleeve	Edited	将3张[gold]小刀[/gold]加入你的[gold]手牌[/gold]。 / 这张牌的耗能减少[green]2[/green]。
+Uppercut	Damage	Placeholder	造成[green]14[/green]点伤害。 / 给予1层[gold]虚弱[/gold]。 / 给予1层[gold]易伤[/gold]。
+Uppercut	Power	Placeholder	造成13点伤害。 / 给予[green]2[/green]层[gold]虚弱[/gold]。 / 给予[green]2[/green]层[gold]易伤[/gold]。
+Uproar	Damage	Placeholder	造成[green]7[/green]点伤害{HitCount:choose(2):两次|2次}。 / 随机打出你的[gold]抽牌堆[/gold]中的1张攻击牌。
+Uproar	HitCount	Placeholder	造成6点伤害{HitCount:choose(2):两次|[green]3[/green]次}。 / 随机打出你的[gold]抽牌堆[/gold]中的1张攻击牌。
+Uproar	a:Uproar	Edited	造成6点伤害{HitCount:choose(2):两次|2次}。 / 随机打出你的[gold]抽牌堆[/gold]中的[green]2[/green]张攻击牌。
+Uproot	VulnerablePower	Placeholder	如果敌人处于[gold]扎穿[/gold]状态，则[gold]松脱[/gold]并给予[green]4[/green]层[gold]易伤[/gold]。
+Vajra	StrengthPower	Placeholder	在每场战斗开始时，获得[blue][green]2[/green][/blue]点[gold]力量[/gold]。
+Veilpiercer	Damage	Placeholder	造成[green]11[/green]点伤害。 / 你打出的下一张[gold]虚无[/gold]牌耗能变为0{energyPrefix:energyIcons(1)}。
+Veilpiercer	c:Veilpiercer.OnPlay:3	Edited	造成10点伤害。 / 你打出的下[green]2张[/green][gold]虚无[/gold]牌耗能变为0{energyPrefix:energyIcons(1)}。
+VelvetChoker	Cards	Placeholder	在每回合开始时获得{Energy:energyIcons()}。你每回合不能打出超过[blue][green]7[/green][/blue]张牌。
+VelvetChoker	Energy	Placeholder	在每回合开始时获得{Energy:energyIcons()}。你每回合不能打出超过[blue]6[/blue]张牌。
+VenerableTeaSet	Energy	Placeholder	到达[gold]休息处[/gold]后的下一场战斗开始时额外获得{Energy:energyIcons()}。
+Venerate	Stars	Placeholder	获得{Stars:starIcons()}。
+VeryHotCocoa	Energy	Placeholder	在每场战斗的第一回合额外获得[blue]{Energy:energyIcons()}[/blue]。
+VexingPuzzlebox	g:VexingPuzzlebox.AfterPlayerTurnStart	Edited	在每场战斗开始时，将[green]2张[/green]随机卡牌加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。
+Vicious	Cards	Placeholder	每当你给予[gold]易伤[/gold]时，抽[green]2[/green]张牌。
+ViolentChord	ViolentChordPower	Placeholder	每当你获得“哇”[gold]旋律[/gold]时，对一名随机敌人造成[green]8[/green]点伤害。
+Vitriol	WeakPower	Placeholder	给予[green]3[/green]层[gold]虚弱[/gold]。 / 将2张[gold]悲伤[/gold]加入你的[gold]手牌[/gold]。
+Vitriol	Cards	Placeholder	给予2层[gold]虚弱[/gold]。 / 将[green]3[/green]张[gold]悲伤[/gold]加入你的[gold]手牌[/gold]。
+Void	Energy	Placeholder	每当你抽到这张牌时，失去{Energy:energyIcons()}。
+VoidForm	VoidFormPower	Placeholder	结束你的回合。 / 你可以免费打出每回合的前[green]3[/green]张牌。
+Volley	Damage	Placeholder	随机对敌人造成[green]11[/green]点伤害X次。
+Voltaic	CalculationBase	Calculation	[gold]生成[/gold]等量于你在这场战斗中[gold]生成过[/gold]的[gold]闪电[/gold]充能球数量的[gold]闪电[/gold]充能球。{InCombat: / （[gold]生成[/gold]0个[gold]闪电[/gold]充能球）|} / [green]基础闪电: 1[/green]
+Voltaic	CalculationExtra	Calculation	[gold]生成[/gold]等量于你在这场战斗中[gold]生成过[/gold]的[gold]闪电[/gold]充能球数量的[gold]闪电[/gold]充能球。{InCombat: / （[gold]生成[/gold]0个[gold]闪电[/gold]充能球）|} / [green]每次计数闪电: 2[/green]
+WahBlast	Damage	Placeholder	对所有敌人造成[green]15[/green]点伤害。 / 如果你拥有“啾”或“叽”[gold]旋律[/gold]，则命中两次。
+WahCho	Damage	Placeholder	获得3点[gold]格挡[/gold]。 / 造成[green]4[/green]点伤害。
+WahCho	Block	Placeholder	获得[green]4[/green]点[gold]格挡[/gold]。 / 造成3点伤害。
+WahChoKi	Damage	Placeholder	造成[green]9[/green]点伤害。 / 获得8点[gold]格挡[/gold]。 / 抽1张牌。
+WahChoKi	Block	Placeholder	造成8点伤害。 / 获得[green]9[/green]点[gold]格挡[/gold]。 / 抽1张牌。
+WahChoKi	Cards	Placeholder	造成8点伤害。 / 获得8点[gold]格挡[/gold]。 / 抽[green]2[/green]张牌。
+WahHammer	Damage	Placeholder	造成[green]10[/green]点伤害。 / 对处于[gold]扎穿[/gold]状态的敌人造成双倍伤害。
+WahKi	Damage	Placeholder	造成[green]4[/green]点伤害2次。 / 将你[gold]弃牌堆[/gold]中的一张牌放到你的[gold]抽牌堆[/gold]顶。
+WahKi	HitCount	Placeholder	造成3点伤害[green]3[/green]次。 / 将你[gold]弃牌堆[/gold]中的一张牌放到你的[gold]抽牌堆[/gold]顶。
+WahKi	c:WahKi.OnPlay:8	Edited	造成3点伤害2次。 / 将你[gold]弃牌堆[/gold]中的[green]2张[/green]牌放到你的[gold]抽牌堆[/gold]顶。
+WahSweep	Damage	Placeholder	对所有敌人造成[green]9[/green]点伤害。
+WahSymphony	CalculationBase	Calculation	对所有敌人造成0点伤害。 / 你的每一张有“啾”或“叽”的牌，使造成的伤害增加4点。 / [green]基础伤害: 7[/green]
+WahSymphony	ExtraDamage	Placeholder	对所有敌人造成0点伤害。 / 你的每一张有“啾”或“叽”的牌，使造成的伤害增加[green]5[/green]点。
+WahTouch	Damage	Placeholder	造成[green]7[/green]点伤害。 / 给予1层[gold]易伤[/gold]。
+WahTouch	VulnerablePower	Placeholder	造成6点伤害。 / 给予[green]2[/green]层[gold]易伤[/gold]。
+WarHammer	Cards	Placeholder	每当你击败一名[gold]精英[/gold]敌人的时候，随机[gold]升级[/gold][blue][green]5[/green][/blue]张牌。
+WasteAway	WasteAwayPower	Placeholder	每回合失去[green]0[/green]点{energyPrefix:energyIcons(1)}。
+WheelOfFortune	Cards	Placeholder	丢弃你的[gold]手牌[/gold]。 / 抽[green]8[/green]张牌。
+Whirlwind	Damage	Placeholder	对所有敌人造成[green]6[/green]点伤害X次。
+WhisperingEarring	Energy	Placeholder	在每个回合开始时，获得{Energy:energyIcons()}。[red]瓦库将接管你的第一回合。[/red]
+WhisperingEarring	c:WhisperingEarring.AfterAutoPrePlayPhaseEnteredLate:13	Line	在每个回合开始时，获得{Energy:energyIcons()}。[red]瓦库将接管你的第一回合。[/red] / [green]次数 +1[/green]
+WhisperingEarring	c:WhisperingEarring.AfterAutoPrePlayPhaseEnteredLate:14	Line	在每个回合开始时，获得{Energy:energyIcons()}。[red]瓦库将接管你的第一回合。[/red] / [green]提前1次触发[/green]
+WhisperingEarring	a:WhisperingEarring	Line	在每个回合开始时，获得{Energy:energyIcons()}。[red]瓦库将接管你的第一回合。[/red] / [green]以此方式打出的牌会打出2次[/green]
+Whistle	Damage	Placeholder	造成[green]34[/green]点伤害。 / [gold]击晕[/gold]该敌人。
+WhistlingArrows	Block	Placeholder	获得[green]4[/green]点[gold]格挡[/gold]。 / 每当你[gold]发射[/gold]一支[gold]箭矢[/gold]时，将这张牌从[gold]弃牌堆[/gold]返回你的[gold]手牌[/gold]。
+WhiteNoise	g:WhiteNoise.OnPlay	Edited	将[green]2张[/green]随机能力牌加入你的[gold]手牌[/gold]。这张牌在本回合内免费打出。
+WhittlingKnife	AimPower	Placeholder	你每次洗牌[gold]抽牌堆[/gold]时，获得[blue][green]6[/green][/blue]点[gold]瞄准[/gold]。
+WingCharm	SwiftAmount	Placeholder	每次卡牌奖励中，都会有随机一张牌被[gold]附魔[/gold]：[purple]迅捷[/purple][blue][green]2[/green][/blue]。
+WingedBoots	c:WingedBoots.get_IsUsedUp:0	Placeholder	你在选择下一层的房间时有[blue][green]{Rooms}[/green][/blue]次机会可以无视当前的路线。
+Wish	c:Wish.OnPlay:1	Edited	将你[gold]抽牌堆[/gold]中的[green]2张[/green]牌放入你的[gold]手牌[/gold]。
+Wisp	Energy	Placeholder	获得{Energy:energyIcons()}。
+Wither	Damage	Placeholder	在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，你受到[green]2[/green]点伤害。
+WongosMysteryTicket	Repeat	Placeholder	在[blue]5[/blue]场战斗后，获得随机[blue][green]4[/green][/blue]件[gold]遗物[/gold]。
+WraithForm	IntangiblePower	Placeholder	获得[green]3[/green][gold]无实体[/gold]。 / 在你的回合开始时，失去1点[gold]敏捷[/gold]。
+WraithForm	WraithFormPower	Placeholder	获得2[gold]无实体[/gold]。 / 在你的回合开始时，失去[green]0[/green]点[gold]敏捷[/gold]。
+Wrest	Cards	Placeholder	如果敌人处于[gold]扎穿[/gold]状态，则[gold]松脱[/gold]并抽[green]3[/green]张牌。
+WroughtInWar	Damage	Placeholder	造成[green]8[/green]点伤害。 / [gold]铸造[/gold]7。
+WroughtInWar	Forge	Placeholder	造成7点伤害。 / [gold]铸造[/gold][green]8[/green]。
+Wuppy	MaxHp	Placeholder	[gold]瓦皮[/gold]拥有[blue]0[/blue]/[blue][green]1[/green][/blue]生命值。[gold]瓦皮[/gold]在战斗中会吸收所有攻击伤害。
+Yah	Energy	Placeholder	每次你让[gold]箭矢[/gold][gold]松脱[/gold]时，获得{Energy:energyIcons()}。
+Yoga	StretchPower	Placeholder	所有玩家获得[green]7[/green]点[gold]拉伸[/gold]。
+Zap	o:Zap	Edited	[gold]生成[/gold][green]2[/green]个[gold]闪电[/gold]充能球。

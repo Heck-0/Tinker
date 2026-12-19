@@ -7,6 +7,9 @@
     "GoldRate": "Gold per upgrade", "EnchantmentsOn": "Sell enchantments", "Settings": "Workshop",
     "draw": "Cards drawn", "choose": "Cards to choose", "discard": "Cards discarded", "repeat": "Times", "hits": "Hits",
     "threshold": "Needed", "damage": "Damage", "block": "Block", "energy": "Energy", "cost": "Energy cost", "cardsMade": "Cards created", "costCut": "Cost reduction per trigger", "costRise": "Cost increase per play", "targetCost": "Cost set to", "autoPlays": "Plays per automatic play", "orbs": "Orbs channeled", "evokes": "Evokes per orb", "passives": "Passive triggers", "hpLoss": "HP lost", "upgrades": "Cards upgraded", "randomExhaust": "Random Exhausts", "discardLess": "Cards discarded", "options": "Cards to choose from", "share": "Share given", "DamageDecrease": "Damage taken", "potions": "Potions created", "statuses": "Statuses added", "vulnerableBonus": "Vulnerable bonus", "weakReduction": "Weak reduction", "damageTaken": "Damage from Doomed enemies", "amount": "Amount", "count": "Count",
+    "Enchant": "Enchantment amount", "FromDeckForEnchantment": "Cards to enchant",
+    // Lines under the text for a value it can't write in: {0} the new value, {1} the change, {2} the label, {3} the change's size.
+    "line:autoPlays": "Cards played this way are played {0} times", "powerLine": "{0}: {1}", "line:multiplier": "{2}: ×{0}", "line:threshold": "Triggers {3} sooner",
     "multiplier": "Multiplier",
     // A calculated number's two parts (base + per count × count), named after what it calculates (CalculatedDamage...).
     "calculationBase": "Base {0}", "calculationExtra": "{0} per count",
@@ -25,6 +28,12 @@
     { "find": "second", "value": 2, "replace": "#{n}" },
     { "find": "third", "value": 3, "replace": "#{n}" },
     { "find": "fourth", "value": 4, "replace": "#{n}" },
-    { "find": "equal to", "value": 1, "replace": "equal to {p}% of" }
+    { "find": "equal to", "value": 1, "replace": "equal to {p}% of" },
+    // Multipliers ({p}: percent, {t}: the new total, "Double" at +25% → "2.25×", {x}: the factor).
+    { "find": "Double", "value": 1, "replace": "{t}×" },
+    { "find": "twice as effective", "value": 1, "replace": "{t}× as effective" },
+    { "find": "any debuffs", "value": 1, "replace": "{p}% of any debuffs" },
+    { "find": "reflected", "value": 1, "replace": "reflected at {p}%" },
+    { "find": "for each card", "value": 1, "replace": "×{x} for each card" }
   ]
 }

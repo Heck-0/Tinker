@@ -43,6 +43,7 @@
   "Tank.DamageIncrease": -1,                    // damage you take (×1.5); fractional, see SteppedValues
   "Tank.DamageDecrease": -1,                    // damage your allies take (×0.5); fractional, see SteppedValues
   "BigMushroom.Cards": -1,                      // drawback
+  "WingedBoots.c:WingedBoots.get_IsUsedUp:0": { "sign": 1, "shows": "Rooms" }, // rooms it skips paths for: more is better
   "BrilliantScarf.Cards": -1,                   // threshold
   "Brimstone.EnemyStrength": -1,                // drawback
   "Brimstone.SelfStrength": 1,                  // scaling

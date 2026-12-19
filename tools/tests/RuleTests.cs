@@ -43,7 +43,7 @@ public class RuleTests
 		return rows;
 	}
 
-	private static void Check(string file, List<string> rows)
+	internal static void Check(string file, List<string> rows)
 	{
 		string path = Repo.Data(file);
 		if (Environment.GetEnvironmentVariable("TINKER_UPDATE_BASELINE") == "1" || !File.Exists(path))
