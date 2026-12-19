@@ -1,21 +1,19 @@
 // Directions the rules get wrong or can't tell: "Item.value": +1 (higher is better), -1 (lower is better) or 0
 // (never upgraded). Only values where the engine's own answer differs (tools/tests checks every row is needed).
+// A row can also be an object: { "sign", "min", "max" (limits), "neutral" (the value with no effect, for prices),
+// "label" (Tinker's word for it; a line under the description when the text has no placeholder for it), "shows" (the
+// named value that displays a hard-coded number), "refresh" (run the method holding the number again after a purchase) }.
+// A key "Item.c:Owner.Method:n" names a hard-coded number (the rules don't offer it, or offer it the wrong way).
 {
-  "Blur.Blur": 1,                               // turns Block is kept
   "BrightenUp.Sadness": -1,                     // the Jester: Sadness added (unplayable status); only lowering is offered
   "BulkUp.OrbSlots": -1,                        // orb slots lost
-  "Colossus.Colossus": 1,                       // duration, not a percentage
-  "Corruption.Power": 1,                        // rules can't tell (unknown)
-  "CreativeAi.CreativeAi": 1,                   // rules can't tell (unknown)
   "DanseMacabre.Energy": -1,                    // the power's effective threshold; minimum 1
   "Debt.Gold": -1,                              // gold lost
   "Demesne.Energy": 1,                          // separate extra Energy, keeping the old combined bonus
   "Dominate.StrengthPerVulnerable": 1,          // effective multiplier when applying Strength
-  "EchoForm.EchoForm": 1,                       // rules can't tell (unknown)
   "Encore.EncorePower": 1,                      // the Jester (v0.113)
-  "Equilibrium.Equilibrium": 1,                 // turns retained
-  "FightMe.EnemyStrength": -1,                  // rules can't tell (unknown)
-  "GeneticAlgorithm.Block": 0,                  // rewrites its Block when played
+  "GeneticAlgorithm.Block": 0,                  // rewrites its Block when played: the base below is upgraded instead
+  "GeneticAlgorithm.c:GeneticAlgorithm.UpdateBlock:0": { "sign": 1, "label": "block", "shows": "Block", "refresh": true }, // Block = 1 + growth
   "Glimmer.PutBack": -1,                        // required put-backs, separate from the draw
   "HeavenlyDrill.Energy": -1,                   // Energy threshold for doubling X
   "HiddenDaggers.Cards": -1,                    // required discards; Shivs is a separate number
@@ -24,29 +22,23 @@
   "Hyperbeam.FocusPower": 1,                    // rules can't tell (power (target unclear))
   "Jest.Cards": -1,                             // the Jester: Sadness added (unplayable status); only lowering is offered
   "MadScience.ChokingDamage": 1,                // rules can't tell (power (target unclear))
-  "MadScience.CuriousReduction": 1,             // rules can't tell (unknown)
   "MadScience.SappingVulnerable": 1,            // rules can't tell (power (target unclear))
   "MadScience.SappingWeak": 1,                  // rules can't tell (power (target unclear))
-  "MonarchsGaze.StrengthLoss": 1,               // rules can't tell (unknown)
   "Monologue.Power": 1,                         // Strength per card played
   "NoEscape.DoomThreshold": -1,                 // Doom divisor; minimum 1
   "PactsEnd.Cards": -1,                         // Exhausts required to attack
   "PaleBlueDot.CardPlay": -1,                   // the power's effective threshold; minimum 1
-  "PanicButton.Turns": -1,                      // turns without gaining Block; minimum 1
   "PhotonCut.PutBack": -1,                      // required put-backs, separate from the draw and damage
   "RightHandHand.Energy": -1,                   // cost threshold for retrieving the card
   "RollingBoulder.IncrementAmount": 1,          // sets the created power's DamageVar
   "SelfDeprecate.Sadness": -1,                  // the Jester: Sadness added (unplayable status); only lowering is offered
-  "Shame.Frail": -1,                            // rules can't tell (unknown)
-  "SharedFate.PlayerStrengthLoss": -1,          // rules can't tell (unknown)
   "ShowOff.BaseAim": 1,                         // the Jester (v0.113)
   "Sloth.SlothPower": 1,                        // rules say -1 (power (debuff on self))
   "SorrowfulStrike.Cards": -1,                  // the Jester: Sadness added (unplayable status); only lowering is offered
   "SovereignBlade.Damage": 0,                   // rewrites its damage when played
-  "Stampede.Power": 1,                          // rules can't tell (unknown)
-  "TheBomb.Turns": -1,                          // turns until it explodes; minimum 1
-  "TheScythe.Damage": 0,                        // rewrites its damage when played
-  "ToricToughness.Turns": 1,                    // rules can't tell (unknown)
+  "TheBomb.Turns": { "sign": -1, "min": 1 },   // turns until it explodes (a countdown); at least 1
+  "TheScythe.Damage": 0,                        // rewrites its damage when played: the base below is upgraded instead
+  "TheScythe.c:TheScythe.UpdateDamage:0": { "sign": 1, "label": "damage", "shows": "Damage", "refresh": true }, // damage = 13 + growth
   "Transfigure.Energy": -1,                     // effective surcharge in AddThisCombat
   "Tank.DamageIncrease": -1,                    // damage you take (×1.5); fractional, see SteppedValues
   "Tank.DamageDecrease": -1,                    // damage your allies take (×0.5); fractional, see SteppedValues
@@ -75,7 +67,6 @@
   "RedSkull.StrengthPower": 1,                  // scaling
   "ReptileTrinket.StrengthPower": 1,            // scaling
   "RingOfTheDrake.Turns": 1,                    // duration
-  "SelfFormingClay.BlockNextTurn": 1,           // block
   "SneckoSkull.PoisonPower": 1,                 // power
   "StoneCalendar.DamageTurn": -1,               // threshold
   "StrikeDummy.ExtraDamage": 1,                 // damage
@@ -91,5 +82,15 @@
   "SwordOfStone.Elites": -1,                    // elites to defeat before it transforms
   "SymbioticVirus.Dark": 1,                     // Dark orbs channelled at combat start (a loop count)
   "TheBoot.DamageMinimum": 1,                   // low attacks are raised to this
-  "WingCharm.SwiftAmount": 1                    // Swift put on a card reward
+  "WingCharm.SwiftAmount": 1,                   // Swift put on a card reward
+  "BowlerHat.GoldIncrease": { "sign": 1, "max": 3 },                    // gold gained ×1.25; at most ×3 (1.9's limit)
+  "UndyingSigil.DamageDecrease": { "sign": -1, "min": 0.1, "label": "damageTaken" }, // Doomed enemies deal ×0.5; the text writes "50%"
+  "PaperPhrog.c:PaperPhrog.ModifyVulnerableMultiplier:4": { "sign": 1, "max": 1, "neutral": 0, "label": "vulnerableBonus" }, // hard-coded +0.25
+  "PaperKrane.c:PaperKrane.ModifyWeakMultiplier:4": { "sign": 1, "max": 0.75, "neutral": 0, "label": "weakReduction" },   // hard-coded −0.15
+  "KnifeTrap.CalculationBase": 0,               // only the "(Plays N Shivs)" count
+  "KnifeTrap.CalculationExtra": 0,
+  "Normality.CalculationBase": 0,               // only the "(N cards left)" count; follows the limit below
+  "Normality.CalculationExtra": 0,
+  "Normality.c:Normality.get_ShouldPreventCardPlay:0": { "sign": 1, "shows": "CalculationBase" }, // a curse's limit: more cards is better
+  "Hellraiser.c:HellraiserPower.AfterCardDrawnEarly:2": 0  // a cap on endless auto-plays, not a count the card shows
 }

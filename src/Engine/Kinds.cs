@@ -78,9 +78,13 @@ public static class Kinds
 		return tiers.Count == 0 ? null : TierKinds[tiers.Min(StringComparer.Ordinal)];
 	}
 
-	/// <summary>A power's tier: the hooks where it reads its own Amount.</summary>
+	/// <summary>
+	/// A power's tier: the hooks where it reads its own Amount. A power that never reads it but counts it down at the
+	/// start or end of a turn lasts that many turns: "duration".
+	/// </summary>
 	public static string PowerKind(ItemCode power) => power == null ? null : TriggerKind(power.Methods.Where(m => !m.Name.StartsWith("get_", StringComparison.Ordinal)
-		&& m.Body.Any(x => x.IsCall && x.Method is "get_Amount" or "get_AmountOnTurnStart")));
+		&& m.Body.Any(x => x.IsCall && x.Method is "get_Amount" or "get_AmountOnTurnStart")))
+		?? (power.Methods.Any(m => TurnPhaseHooks.Contains(m.Owner) && m.Body.Any(x => x.IsCall && x.Type == "PowerCmd" && x.Method == "Decrement")) ? "duration" : null);
 
 	private static bool ChecksTurn(MethodCode m) => m.Body.Any(x => (x.IsCall && x.Method != null && (x.Method is "get_TurnNumber" or "get_RoundNumber" || x.Method.Contains("TurnsSeen")))
 		|| (x.Str != null && x.Str.Contains("TurnsSeen")));
@@ -133,8 +137,14 @@ public static class Kinds
 			VarInfo info = item.Vars.FirstOrDefault(x => x.Name == v.Key);
 			List<Read> uses = reads.Where(r => r.Var == v.Key && r.Method.Name != "OnUpgrade" && !r.Method.Name.StartsWith("get_", StringComparison.Ordinal)).ToList();
 			string power = info?.Power ?? (v.Feeds.EndsWith("Power", StringComparison.Ordinal) ? v.Feeds : null);
+			// A plain value passed as the amount of a power that lasts N turns (Blur, Equilibrium) is priced as a duration.
+			if (power == null && info?.Class == "DynamicVar" && v.Sign > 0
+				&& uses.Select(r => Rules.AppliedPower(r).Power).FirstOrDefault(p => p != null) is string applied && PowerKind(powerCode(applied)) == "duration")
+			{
+				power = applied;
+			}
 			string kind = v.Sign < 0 ? (v.Kind == "threshold" ? "threshold" : "drawback")
-				: v.Kind is "threshold" or "repeat" or "selection" or "multiplier" ? v.Kind
+				: v.Kind is "threshold" or "repeat" or "selection" or "multiplier" or "generation" or "cost" ? v.Kind
 				: info != null && UseKind(item, info, uses) is string use ? use
 				: power != null ? PowerKind(powerCode(power))
 				: info != null ? UseKind(item, info, uses) ?? TriggerKind(uses.Select(r => r.Method))

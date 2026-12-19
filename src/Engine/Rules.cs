@@ -67,14 +67,9 @@ public static class Rules
 		}
 		if (item.Modded && v.Class == "DynamicVar")
 		{
-			foreach (Read r in uses)
+			if (PowerAmount(uses, powerType) is Verdict amount)
 			{
-				(string applied, string on) = AppliedPower(r);
-				int kind = applied == null ? 0 : powerType(applied);
-				if (kind != 0 && on != "?")
-				{
-					return new Verdict((kind == 1) == (on == "self") ? 1 : -1, "power amount (" + applied + " on " + on + ")");
-				}
+				return amount;
 			}
 			if (uses.Count > 0 && uses.All(r => IsDamageTaken(item, r)))
 			{
@@ -85,6 +80,11 @@ public static class Rules
 			{
 				return new Verdict(byName, "name");
 			}
+		}
+		else if (v.Class == "DynamicVar" && PowerAmount(uses, powerType) is Verdict amount)
+		{
+			// A plain value the card passes as a power's amount (Shadowmeld's doublings).
+			return amount;
 		}
 		if (reads.Any(r => Il.IsSubtract(r.Method.Body.ElementAtOrDefault(Il.SkipCasts(r.Method.Body, r.End + 1)) ?? new Instr())))
 		{
@@ -110,6 +110,34 @@ public static class Rules
 		}
 		return new Verdict(0, "unknown");
 	}
+
+	/// <summary>
+	/// The value is passed as the amount of a power with a known type and target: a buff on you or a debuff on an enemy
+	/// is better higher (the other way round when the code negates it first: "lose X Strength").
+	/// </summary>
+	private static Verdict? PowerAmount(IEnumerable<Read> uses, Func<string, int> powerType)
+	{
+		foreach (Read r in uses)
+		{
+			(string applied, string on) = AppliedPower(r);
+			int kind = applied == null ? 0 : powerType(applied);
+			if (kind != 0 && on != "?")
+			{
+				Instr next = r.Method.Body.ElementAtOrDefault(Il.SkipCasts(r.Method.Body, r.End + 1)) ?? new Instr();
+				bool negated = next.Op == "neg" || next.IsCall && next.Type == "Decimal" && next.Method == "op_UnaryNegation";
+				int sign = ((kind == 1) == (on == "self") ? 1 : -1) * (negated ? -1 : 1);
+				return new Verdict(sign, "power amount (" + applied + " on " + on + (negated ? ", negated" : "") + ")");
+			}
+		}
+		return null;
+	}
+
+	/// <summary>
+	/// A power's amount does something: its code reads it (Amount, AmountOnTurnStart) or counts it down
+	/// (PowerCmd.Decrement: uses or turns left, as for "your next Skill is free" or "Retain your hand this turn").
+	/// </summary>
+	public static bool AmountMatters(ItemCode power) => power?.Methods.Any(m => !m.Name.StartsWith("get_", StringComparison.Ordinal)
+		&& m.Body.Any(x => x.IsCall && (x.Method is "get_Amount" or "get_AmountOnTurnStart" || x.Type == "PowerCmd" && x.Method == "Decrement"))) == true;
 
 	// ---------------------------------------------------------------- a plain value's name (mods)
 

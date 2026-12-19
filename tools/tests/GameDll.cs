@@ -113,10 +113,6 @@ public sealed class GameDll
 		return item;
 	}
 
-	/// <summary>The class overrides HasEnergyCostX to return true.</summary>
-	public bool CostsX(TypeDefinition type) => Chain(type).Select(d => d.Methods.FirstOrDefault(m => m.Name == "get_HasEnergyCostX" && m.HasBody)).FirstOrDefault(m => m != null)
-		?.Body.Instructions.Any(i => i.OpCode.Code == Code.Ldc_I4_1) == true;
-
 	public ItemCode PowerCode(string name)
 	{
 		if (!_powers.TryGetValue(name, out ItemCode code))
@@ -189,6 +185,24 @@ public sealed class GameDll
 			&& m.Parameters.Select(p => p.ParameterType.Name).SequenceEqual(ctor.Parameters.Select(p => p.ParameterType.Name)))
 			?.Body?.Instructions.FirstOrDefault(x => x.OpCode.Code == Code.Ldstr)?.Operand as string;
 
+	/// <summary>A card class's CardType number (4 status, 5 curse...): the type argument its constructor passes to CardModel's; 0 if unknown.</summary>
+	public int CardType(string name)
+	{
+		TypeDefinition card = Type("MegaCrit.Sts2.Core.Models.Cards." + name) ?? (_modTypes.TryGetValue(name, out TypeDefinition m) ? m : null)
+			?? _types.Values.FirstOrDefault(t => t.Name == name);
+		MethodDefinition ctor = card?.Methods.FirstOrDefault(x => x.IsConstructor && !x.IsStatic && x.HasBody);
+		List<Instruction> code = ctor?.Body.Instructions.ToList() ?? new List<Instruction>();
+		int call = code.FindIndex(i => i.Operand is MethodReference mr && mr.Name == ".ctor" && mr.Parameters.Count >= 2 && mr.Parameters[1].Name == "type");
+		if (call < 0)
+		{
+			return 0;
+		}
+		// The pushes after `this`: energy cost, then type.
+		List<Instruction> pushes = code.Take(call).SkipWhile(i => i.OpCode.Code != Code.Ldarg_0).Skip(1).ToList();
+		Instruction t = pushes.ElementAtOrDefault(1);
+		return t == null ? 0 : t.Operand is int n ? n : t.Operand is sbyte s ? s : t.OpCode.Code.ToString().StartsWith("Ldc_I4_") && int.TryParse(t.OpCode.Code.ToString().Substring(7), out int k) ? k : 0;
+	}
+
 	/// <summary>1 buff, -1 debuff, 0 unknown, from the nearest Type getter (or IsPositive) up the class chain.</summary>
 	public int PowerType(string name)
 	{
@@ -222,16 +236,20 @@ public sealed class GameDll
 		}
 	}
 
-	private static void AddMethods(TypeDefinition t, string owner, List<MethodCode> into)
+	/// <param name="ownClass">For a nested class of its own (a power's Data): its constructor is owned by the class, so it
+	/// isn't taken for the outer class's (and holds a counter's start).</param>
+	private static void AddMethods(TypeDefinition t, string owner, List<MethodCode> into, string ownClass = null)
 	{
 		foreach (MethodDefinition m in t.Methods.Where(m => m.HasBody))
 		{
-			into.Add(new MethodCode { Name = m.Name, Owner = owner ?? m.Name, Body = Convert(m) });
+			into.Add(new MethodCode { Name = m.Name, Owner = ownClass != null && m.IsConstructor ? ownClass : owner ?? m.Name, Body = Convert(m) });
 		}
 		foreach (TypeDefinition n in t.NestedTypes)
 		{
+			// A compiler-made class belongs to the method it was made for; a nested class of its own (a power's Data,
+			// which holds a counter's start) is its own owner.
 			Match om = Regex.Match(n.Name, @"^<(\w+)>");
-			AddMethods(n, om.Success ? om.Groups[1].Value : owner, into);
+			AddMethods(n, om.Success ? om.Groups[1].Value : owner, into, n.Name.StartsWith("<", StringComparison.Ordinal) ? null : n.Name);
 		}
 	}
 

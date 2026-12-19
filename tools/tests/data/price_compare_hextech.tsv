@@ -227,7 +227,7 @@ SacrificeRune	CountPerEnemy	triggerTurn	triggerTurn	31	31	1.00
 SerpentsFangRune	PoisonPerHit	triggerConstant	triggerConstant	36	36	1.00
 ServantMasterRune	NecroMasteryPower	triggerTurn	triggerTurn	51	51	1.00
 ServantMasterRune	Summon	triggerTurn	triggerTurn	38	38	1.00
-ShrinkForge	ShrinkPower	power	power	34	34	1.00
+ShrinkForge	ShrinkPower	power	duration	34	48	1.41
 ShrinkRayRune	ShrinkPower	power	power	34	34	1.00
 SilverAttackForge	DamageMultiplier	generic	generic	34	34	1.00
 SilverHpForge	MaxHpPercent	percentage	generic	26	34	1.31

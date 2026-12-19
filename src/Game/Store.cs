@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using BaseLib.Patches.Saves;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -25,7 +27,33 @@ public static class Store
 
 	public const string SaveKey = "tinker";
 
+	/// <summary>The key of a card's energy cost value (each unit lowers the cost by 1, down to 0).</summary>
+	public const string CostKey = "cost";
+
 	public static IReadOnlyDictionary<string, int> Of(AbstractModel model) => Units.TryGetValue(model, out Dictionary<string, int> u) ? u : new Dictionary<string, int>();
+
+	/// <summary>The card's energy cost before this turn's or this combat's changes; null for an X cost.</summary>
+	public static int? CostOf(CardModel card) => card == null || card.EnergyCost.CostsX ? null : card.EnergyCost.GetWithModifiers(CostModifiers.None);
+
+	/// <summary>
+	/// How many more units the item can take of <paramref name="v"/>, the usual way or (<paramref name="direction"/> -1,
+	/// two-way values only) the other way: the energy cost stops at 0, any other value at its limits.
+	/// </summary>
+	public static int Room(AbstractModel model, ValueDef v, int direction = 1) => v.Key == CostKey ? (direction > 0 && CostOf(model as CardModel) is int cost ? Math.Max(0, cost) : 0)
+		: v.Room(Of(model).TryGetValue(v.Key, out int have) ? have : 0, direction);
+
+	private static void Set(AbstractModel model, string key, int units)
+	{
+		Dictionary<string, int> u = Units.GetValue(model, _ => new Dictionary<string, int>());
+		if (units != 0)
+		{
+			u[key] = units;
+		}
+		else
+		{
+			u.Remove(key);
+		}
+	}
 
 	public static void Register()
 	{
@@ -40,6 +68,7 @@ public static class Store
 		}
 	}
 
+	/// <summary>Saved as "key:units"; a two-way value bought the other way has negative units.</summary>
 	private static string Save(AbstractModel model) => Units.TryGetValue(model, out Dictionary<string, int> u) && u.Count > 0 ? string.Join(",", u.Select(p => p.Key + ":" + p.Value)) : null;
 
 	/// <summary>Restores what was bought; anything the engine no longer offers is dropped.</summary>
@@ -50,31 +79,43 @@ public static class Store
 		foreach (string part in (saved ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
 		{
 			int colon = part.LastIndexOf(':');
-			if (colon > 0 && int.TryParse(part.Substring(colon + 1), out int units) && units > 0 && values.TryGetValue(part.Substring(0, colon), out ValueDef v))
+			if (colon > 0 && int.TryParse(part.Substring(colon + 1), out int units) && units != 0 && values.TryGetValue(part.Substring(0, colon), out ValueDef v))
 			{
 				Add(model, v, units);
 			}
 		}
 	}
 
-	/// <summary>Adds bought units to a value and writes the change into the item.</summary>
+	/// <summary>Adds bought units to a value (below 0: a two-way value the other way) and writes the change into the item.</summary>
 	public static void Add(AbstractModel model, ValueDef v, int units)
 	{
-		Dictionary<string, int> u = Units.GetValue(model, _ => new Dictionary<string, int>());
-		u[v.Key] = (u.TryGetValue(v.Key, out int had) ? had : 0) + units;
+		units = units > 0 ? Math.Min(units, Room(model, v)) : -Math.Min(-units, Room(model, v, -1));
+		if (units == 0)
+		{
+			return;
+		}
+		Set(model, v.Key, (Of(model).TryGetValue(v.Key, out int had) ? had : 0) + units);
 		Write(model, v, units);
 	}
 
 	/// <summary>Moves a named value (and the display value that shows it) by <paramref name="units"/>.</summary>
 	private static void Write(AbstractModel model, ValueDef v, int units)
 	{
+		if (v.Key == CostKey)
+		{
+			if (model is CardModel card && CostOf(card) is int cost)
+			{
+				card.EnergyCost.SetCustomBaseCost(Math.Max(0, cost - units));
+			}
+			return;
+		}
 		DynamicVarSet vars = (model as CardModel)?.DynamicVars ?? (model as RelicModel)?.DynamicVars ?? (model as EnchantmentModel)?.DynamicVars;
 		if (vars == null)
 		{
 			return;
 		}
 		decimal delta = units * v.Step * v.Sign;
-		if (vars.TryGetValue(v.Key, out DynamicVar own) && v.Sites.Count == 0 && v.Key != "xhits")
+		if (vars.TryGetValue(v.Key, out DynamicVar own) && v.Sites.Count == 0)
 		{
 			own.BaseValue += delta;
 		}
@@ -87,14 +128,45 @@ public static class Store
 			display.BaseValue += v.PairMode == 1 ? delta : delta * 100;
 		}
 		vars.RecalculateForUpgradeOrEnchant();
+		if (v.Refresh)
+		{
+			Refresh(model, v);
+		}
+	}
+
+	/// <summary>Runs the method that holds the constant again (directions table "refresh"): it rebuilds a value from it, e.g. a card's Block from its base.</summary>
+	private static void Refresh(AbstractModel model, ValueDef v)
+	{
+		foreach (Site s in v.Sites)
+		{
+			if (Catalog.Bodies.TryGetValue((s.Code, s.Method, s.Owner), out MethodBase m) && m is MethodInfo method && !method.IsStatic
+				&& method.GetParameters().Length == 0 && method.DeclaringType != null && method.DeclaringType.IsInstanceOfType(model))
+			{
+				try
+				{
+					method.Invoke(model, null);
+				}
+				catch (Exception ex)
+				{
+					Log.Warn($"Could not refresh {model.GetType().Name}.{method.Name}: {ex.GetBaseException().Message}");
+				}
+			}
+		}
 	}
 
 	/// <summary>Writes every bought value into the item again (after the game rebuilt its values, e.g. a downgrade).</summary>
 	public static void Rewrite(AbstractModel model)
 	{
-		foreach (ValueDef v in Catalog.ValuesOf(model).Where(v => Of(model).ContainsKey(v.Key)))
+		foreach (ValueDef v in Catalog.ValuesOf(model).Where(v => Of(model).ContainsKey(v.Key)).ToList())
 		{
-			Write(model, v, Of(model)[v.Key]);
+			int units = Of(model)[v.Key];
+			if (v.Key == CostKey)
+			{
+				// The rebuilt cost may be lower than the discount bought on it.
+				units = Math.Min(units, Room(model, v));
+				Set(model, v.Key, units);
+			}
+			Write(model, v, units);
 		}
 	}
 
@@ -118,11 +190,36 @@ public static class Store
 	public static float ConstF(float original, object self, string key) => (float)Const((decimal)original, self, key);
 	public static double ConstD(double original, object self, string key) => (double)Const((decimal)original, self, key);
 
-	/// <summary>A multiplier row's argument times the bought multiplier (×1 + 0.25 per unit).</summary>
+	/// <summary>A multiplier row's argument times the bought multiplier (×1 + 0.25 per unit); also self HP loss (×1 → ×0).</summary>
 	public static decimal Mul(decimal amount, object self, string key) => amount * Const(1m, self, key);
 
-	/// <summary>Extra hits bought on an X-cost attack, added where X sets the hit count.</summary>
-	public static int XHits(int hits, object self) => hits + (self is CardModel c && Of(c).TryGetValue("xhits", out int u) ? u : 0);
+	public static int MulI(int amount, object self, string key) => (int)Math.Round(amount * Const(1m, self, key));
+
+	/// <summary>A card's change to its own cost, scaled: a discount ×2, ×3..., a surcharge ×0.</summary>
+	public static int ScaleI(int amount, object self, string key) => (int)Math.Round(amount * Const(1m, self, key));
+
+	/// <summary>A count lowered by the units bought (Prepared's discard), not below 0.</summary>
+	public static int LessI(int count, object self, string key) => Math.Max(0, count - (int)Math.Round(1m - Const(1m, self, key)));
+
+	/// <summary>A power the card applies for the first time takes the card's bought values for its own vars (a counter's start).</summary>
+	private static void StartVars(PowerModel power, CardModel card)
+	{
+		foreach (ValueDef v in Catalog.ValuesOf(card).Where(v => v.PowerVar != null && v.PowerVar.StartsWith(power.GetType().Name + ".", StringComparison.Ordinal)))
+		{
+			if (!Of(card).TryGetValue(v.Key, out int units) || units == 0)
+			{
+				continue;
+			}
+			try
+			{
+				power.DynamicVars[v.PowerVar.Substring(v.PowerVar.IndexOf('.') + 1)].BaseValue = v.After(units);
+			}
+			catch (Exception ex)
+			{
+				Log.Warn($"Could not set {v.PowerVar} from {card.Id.Entry}: {ex.GetBaseException().Message}");
+			}
+		}
+	}
 
 	[HarmonyPatch(typeof(AbstractModel), nameof(AbstractModel.MutableClone))]
 	private static class ClonePatch
@@ -132,6 +229,33 @@ public static class Store
 			if (Units.TryGetValue(__instance, out Dictionary<string, int> u))
 			{
 				Units.AddOrUpdate(__result, new Dictionary<string, int>(u));
+			}
+		}
+	}
+
+	/// <summary>
+	/// The game's own upgrade changes the cost from the unbought one: the discount comes off before it and goes back on
+	/// after, no more than the new cost.
+	/// </summary>
+	[HarmonyPatch(typeof(CardModel), "UpgradeInternal")]
+	private static class UpgradeCostPatch
+	{
+		private static void Prefix(CardModel __instance, out int __state)
+		{
+			__state = Of(__instance).TryGetValue(CostKey, out int units) ? units : 0;
+			if (__state > 0 && CostOf(__instance) is int cost)
+			{
+				__instance.EnergyCost.SetCustomBaseCost(cost + __state);
+			}
+		}
+
+		private static void Postfix(CardModel __instance, int __state)
+		{
+			if (__state > 0 && CostOf(__instance) is int cost)
+			{
+				int units = Math.Min(__state, cost);
+				Set(__instance, CostKey, units);
+				__instance.EnergyCost.SetCustomBaseCost(cost - units);
 			}
 		}
 	}
@@ -150,7 +274,12 @@ public static class Store
 		{
 			if (power != null && cardSource != null)
 			{
+				bool first = !Sources.TryGetValue(power, out _);
 				Sources.AddOrUpdate(power, cardSource);
+				if (first)
+				{
+					StartVars(power, cardSource);
+				}
 			}
 		}
 	}

@@ -11,13 +11,13 @@ namespace Tinker.Game;
 
 /// <summary>
 /// Rewrites the game's code so upgrades take effect: each upgradable constant is followed by a call to
-/// <see cref="Store.Const"/>, X fed to a hit count gets <see cref="Store.XHits"/>, and a multiplier row's argument
-/// gets <see cref="Store.Mul"/>. Runs once, after the game has loaded every card, relic and power.
+/// <see cref="Store.Const"/>, a multiplier row's argument gets <see cref="Store.Mul"/>, and a call value's calls
+/// (<see cref="Hooks"/>, creation) go through <see cref="Create"/> or have their number adjusted by the store. Runs once, after the game has loaded every card, relic and power.
 /// </summary>
 [HarmonyPatch(typeof(ModelDb), nameof(ModelDb.Preload))]
 public static class Patch
 {
-	private enum Kind { Const, XHits, Mul }
+	private enum Kind { Const, Mul, Call }
 
 	private sealed record Edit(Kind Kind, int Ordinal, string Key, string Arg);
 
@@ -68,15 +68,9 @@ public static class Patch
 				{
 					Add(Catalog.Bodies.GetValueOrDefault((s.Code, s.Method, s.Owner)), new Edit(Kind.Const, s.Index, v.Key, null));
 				}
-				if (v.Key == "xhits")
+				foreach (Site call in v.Calls)
 				{
-					foreach (var (key, m) in Catalog.Bodies.Where(b => b.Key.Item1 == model.GetType().Name))
-					{
-						if (Values.XFeedsHits(Catalog.Convert(m)))
-						{
-							Add(m, new Edit(Kind.XHits, 0, v.Key, null));
-						}
-					}
+					Add(Catalog.Bodies.GetValueOrDefault((call.Code, call.Method, call.Owner)), new Edit(Kind.Call, 0, v.Key, v.Make));
 				}
 				if (v.Row != null)
 				{
@@ -120,24 +114,55 @@ public static class Patch
 					: list[end].opcode.Name.StartsWith("ldc.i4") ? nameof(Store.ConstI) : nameof(Store.Const);
 				inserts.Add((end + 1, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), method))).ToList()));
 			}
-			else if (e.Kind == Kind.XHits)
+			else if (e.Kind == Kind.Call)
 			{
-				for (int i = 0; i < body.Count; i++)
+				for (int at = 0; at < body.Count; at++)
 				{
-					(int s, int en) = body[i].Method == "WithHitCount" ? Il.ArgSpan(body, i, 0) : (-1, -1);
-					if (s >= 0 && Enumerable.Range(s, en - s + 1).Any(k => Values.FromX(body, k)))
+					if (!Hooks.Matches(body, at, e.Arg))
 					{
-						inserts.Add((i, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), nameof(Store.XHits)))).ToList()));
+						continue;
 					}
+					string make = e.Arg.Split(':')[0];
+					if (make is "cost" or "selfDamage" or "lessDiscard")
+					{
+						// A number the call takes: the cost change, the HP lost, the discard count.
+						int arg = make switch { "cost" => 0, "selfDamage" => 2, _ => 1 };
+						(int s, int end) = Il.ArgSpan(body, at, arg);
+						string adjust = make switch { "cost" => nameof(Store.ScaleI), "selfDamage" => nameof(Store.Mul), _ => nameof(Store.LessI) };
+						if (end >= 0)
+						{
+							inserts.Add((end + 1, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), adjust))).ToList()));
+						}
+						continue;
+					}
+					// The call's own arguments stay on the stack; the item and the key go after them, then Tinker's version runs.
+					MethodInfo wrapper = AccessTools.Method(typeof(Create), make switch
+					{
+						"copy" or "random" or "status" => nameof(Create.Card), "potion" => nameof(Create.Potion), "autoplay" => nameof(Create.Play), "channel" => nameof(Create.Channel),
+						"evoke" => nameof(Create.Evoke), "passive" => nameof(Create.Passive), "upgradePick" => nameof(Create.UpgradePick), _ => nameof(Create.Exhaust)
+					});
+					if (wrapper.IsGenericMethodDefinition)
+					{
+						if (list[at].operand is not MethodInfo { IsGenericMethod: true } original)
+						{
+							continue;
+						}
+						wrapper = wrapper.MakeGenericMethod(original.GetGenericArguments());
+					}
+					list[at].opcode = OpCodes.Call;
+					list[at].operand = wrapper;
+					inserts.Add((at, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).ToList()));
 				}
 			}
 			else if (e.Kind == Kind.Mul)
 			{
-				int arg = Array.IndexOf(body[e.Ordinal].ParamNames, e.Arg);
-				(int s, int end) = arg < 0 ? (-1, -1) : Il.ArgSpan(body, e.Ordinal, arg);
-				if (end >= 0 && body[e.Ordinal].ParamTypes[arg] == "Decimal")
+				// The argument by name, or by position ("#1") for a call whose parameters have none (Decimal's operators).
+				int arg = e.Arg.StartsWith("#", StringComparison.Ordinal) && int.TryParse(e.Arg.Substring(1), out int n) ? n : Array.IndexOf(body[e.Ordinal].ParamNames, e.Arg);
+				(int s, int end) = arg < 0 || arg >= body[e.Ordinal].ParamTypes.Length ? (-1, -1) : Il.ArgSpan(body, e.Ordinal, arg);
+				if (end >= 0 && body[e.Ordinal].ParamTypes[arg] is "Decimal" or "Int32")
 				{
-					inserts.Add((end + 1, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), nameof(Store.Mul)))).ToList()));
+					string mul = body[e.Ordinal].ParamTypes[arg] == "Decimal" ? nameof(Store.Mul) : nameof(Store.MulI);
+					inserts.Add((end + 1, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), mul))).ToList()));
 				}
 			}
 		}

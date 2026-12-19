@@ -1,1243 +1,1345 @@
-kind	item	key	sign	base	step	kind	feeds	paired	why
-card	Abrasive	ThornsPower	1	4	1	triggerTurn	ThornsPower		upgrade
-card	Abrasive	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)
-card	Accelerant	Accelerant	1	1	1	generic	DynamicVar		upgrade
-card	Accuracy	AccuracyPower	1	4	1	triggerConstant	AccuracyPower		upgrade
-card	Acrobatics	Cards	1	3	1	draw	CardsVar		upgrade
-card	Acrobatics	c:Acrobatics.OnPlay:3	-1	1	1	drawback	discard		constant (discard)
-card	AdaptiveStrike	Damage	1	18	1	damage	DamageVar		upgrade
-card	Adrenaline	Energy	1	1	1	energy	EnergyVar		upgrade
-card	Adrenaline	Cards	1	2	1	draw	CardsVar		type
-enchantment	Adroit	Block	1	0	1	block	BlockVar		type
-card	Afterimage	AfterimagePower	1	1	1	triggerConstant	AfterimagePower		power (buff on self)
-card	Afterlife	Summon	1	6	1	resource	SummonVar		upgrade
-card	Aggression	c:Aggression.OnPlay:3	1	1	1	triggerTurn	AggressionPower		constant (AggressionPower)
-relic	Akabeko	VigorPower	1	8	1	triggerConstant	VigorPower		power (buff on self)
-card	Alignment	Energy	1	2	1	energy	EnergyVar		upgrade
-card	AllForOne	Damage	1	10	1	damage	DamageVar		upgrade
-card	AllIsWell	AllIsWellPower	1	4	1	triggerConstant	AllIsWellPower		upgrade
-relic	AmethystAubergine	Gold	1	15	1	triggerRun	GoldVar		type
-card	Amnesia	AmnesiaPower	-1	1	1	drawback	AmnesiaPower		power (debuff on self)
-card	Amnesia	c:AmnesiaPower.AfterPlayerTurnStart:0	-1	1	1	drawback	energy		constant (energy)
-relic	Anchor	Block	1	10	1	triggerCombat	BlockVar		type
-card	Anger	Damage	1	6	1	damage	DamageVar		upgrade
-card	Anguish	CalculationBase	1	6	1	generic	CalculationBaseVar		upgrade
-card	Anguish	ExtraDamage	1	6	1	multiplier	ExtraDamageVar		upgrade
-card	Anticipate	DexterityPower	1	2	1	triggerConstant	DexterityPower		upgrade
-card	Apparition	IntangiblePower	1	1	1	power	IntangiblePower		power (buff on self)
-card	Archery	AimPower	1	6	1	triggerConstant	AimPower		upgrade
-card	Armaments	Block	1	5	1	block	BlockVar		type
-card	ArrowStab	Damage	1	14	1	damage	DamageVar		upgrade
-card	ArrowStab	AimPower	1	6	1	triggerConstant	AimPower		upgrade
-card	Arsenal	ArsenalPower	1	1	1	triggerConstant	ArsenalPower		power (buff on self)
-relic	ArtOfWar	Energy	1	1	1	triggerCombat	EnergyVar		type
-card	AshenStrike	CalculationBase	1	6	1	generic	CalculationBaseVar		type
-card	AshenStrike	ExtraDamage	1	3	1	multiplier	ExtraDamageVar		upgrade
-card	Assassinate	Damage	1	10	1	damage	DamageVar		upgrade
-card	Assassinate	VulnerablePower	1	1	1	power	VulnerablePower		upgrade
-card	AstralPulse	Damage	1	6	1	damage	DamageVar		upgrade
-card	AstralPulse	HitCount	1	2	1	repeat	HitCountVar		type
-card	Automation	Energy	1	1	1	energy	EnergyVar		type
-card	Backflip	Block	1	5	1	block	BlockVar		upgrade
-card	Backflip	Cards	1	2	1	draw	CardsVar		type
-card	Backstab	Damage	1	11	1	damage	DamageVar		upgrade
-card	BadLuck	HpLoss	-1	13	1	drawback	HpLossVar		hurts you
-relic	BagOfMarbles	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)
-relic	BagOfPreparation	Cards	1	2	1	triggerCombat	CardsVar		type
-card	BallLightning	Damage	1	7	1	damage	DamageVar		upgrade
-card	BansheesCry	Damage	1	33	1	damage	DamageVar		type
-card	BansheesCry	Energy	1	2	1	triggerConstant	EnergyVar		type
-card	Barrage	Damage	1	5	1	damage	DamageVar		upgrade
-card	Barrage	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Barrage	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Bash	Damage	1	8	1	damage	DamageVar		upgrade
-card	Bash	VulnerablePower	1	2	1	power	VulnerablePower		upgrade
-relic	BathTowel	Heal	1	8	1	triggerCombat	HealVar		type
-card	BattleTrance	Cards	1	3	1	draw	CardsVar		upgrade
-card	BeamCell	Damage	1	3	1	damage	DamageVar		upgrade
-card	BeamCell	VulnerablePower	1	1	1	power	VulnerablePower		upgrade
-card	BeatDown	Cards	1	3	1	draw	CardsVar		upgrade
-card	BeatIntoShape	Damage	1	5	1	damage	DamageVar		upgrade
-card	BeatIntoShape	CalculationBase	1	5	1	generic	CalculationBaseVar		upgrade
-card	BeatIntoShape	CalculationExtra	1	5	1	multiplier	CalculationExtraVar		upgrade
-relic	BeatingRemnant	MaxHpLoss	-1	20	1	drawback	DynamicVar		directions table
-card	Beckon	HpLoss	-1	6	1	drawback	HpLossVar		hurts you
-card	Begone	c:Begone.OnPlay:1	1	1	1	selection	choose		constant (choose)
-card	BelieveInYou	Energy	1	2	1	energy	EnergyVar		upgrade
-relic	BeltBuckle	DexterityPower	1	2	1	triggerConstant	DexterityPower		power (buff on self)
-card	BiasedCognition	FocusPower	1	5	1	triggerTurn	FocusPower		upgrade
-card	BiasedCognition	BiasedCognitionPower	-1	1	1	drawback	BiasedCognitionPower		power (debuff on self)
-card	BigBang	Cards	1	1	1	draw	CardsVar		type
-card	BigBang	Energy	1	1	1	energy	EnergyVar		type
-card	BigBang	Stars	1	1	1	resource	StarsVar		type
-card	BigBang	Forge	1	5	1	resource	ForgeVar		type
-relic	BigHat	Cards	1	2	1	triggerCombat	CardsVar		type
-relic	BigMushroom	Cards	-1	2	1	drawback	CardsVar		directions table
-relic	BlackBlood	Heal	1	12	1	triggerCombat	HealVar		type
-card	BlackHole	BlackHolePower	1	3	1	power	BlackHolePower		upgrade
-card	BladeDance	Cards	1	3	1	draw	CardsVar		upgrade
-card	BladeOfInk	Cards	1	2	1	draw	CardsVar		upgrade
-card	BladeOfInk	c:BladeOfInk.OnPlay:2	1	1	1	generic	Enchant		constant (Enchant)
-card	BladeSymphony	Cards	1	2	1	draw	CardsVar		type
-card	Blaze	StrengthPower	1	5	1	triggerConstant	StrengthPower		upgrade
-relic	BlessedAntler	Energy	1	1	1	persistentEnergy	EnergyVar		type
-relic	BlessedAntler	Cards	-1	3	1	drawback	CardsVar		directions table
-card	BlightStrike	Damage	1	9	1	damage	DamageVar		upgrade
-relic	BloodSoakedRose	Energy	1	1	1	persistentEnergy	EnergyVar		type
-relic	BloodVial	Heal	1	2	1	triggerCombat	HealVar		type
-card	BloodWall	HpLoss	-1	2	1	drawback	HpLossVar		hurts you
-card	BloodWall	Block	1	16	1	block	BlockVar		upgrade
-card	Bloodletting	HpLoss	-1	3	1	drawback	HpLossVar		hurts you
-card	Bloodletting	Energy	1	2	1	energy	EnergyVar		upgrade
-card	BlossomShot	Damage	1	14	1	damage	DamageVar		upgrade
-card	Bludgeon	Damage	1	32	1	damage	DamageVar		upgrade
-card	Blur	Block	1	5	1	block	BlockVar		upgrade
-card	Blur	Blur	1	1	1	generic	DynamicVar		directions table
-card	BodySlam	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	BodySlam	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type
-card	Bodyguard	Summon	1	5	1	resource	SummonVar		upgrade
-card	Bolas	Damage	1	3	1	damage	DamageVar		upgrade
-card	Bombardment	Damage	1	18	1	damage	DamageVar		upgrade
-relic	BoneFlute	Block	1	2	1	triggerConstant	BlockVar		type
-card	BoneShards	OstyDamage	1	9	1	damage	OstyDamageVar		upgrade
-card	BoneShards	Block	1	9	1	block	BlockVar		upgrade
-relic	BookOfFiveRings	Cards	-1	5	1	drawback	CardsVar		every N / threshold
-relic	BookOfFiveRings	Heal	1	20	1	triggerConstant	HealVar		type
-relic	BookRepairKnife	Heal	1	3	1	triggerOccasional	HealVar		type
-relic	BoomingConch	Cards	1	2	1	triggerCombat	CardsVar		type
-relic	BoomingConch	Energy	1	1	1	triggerCombat	EnergyVar		type
-card	BoostAway	Block	1	6	1	block	BlockVar		upgrade
-card	BootSequence	Block	1	10	1	block	BlockVar		upgrade
-card	BorrowedTime	Energy	1	4	1	energy	EnergyVar		upgrade
-card	BorrowedTime	ExtraCost	1	1	1	generic	EnergyVar		type
-card	Bounce	StretchPower	1	8	1	triggerConstant	StretchPower		upgrade
-card	BouncingFlask	PoisonPower	1	3	1	power	PoisonPower		power (debuff on enemy)
-card	BouncingFlask	Repeat	1	3	1	repeat	RepeatVar		upgrade
-relic	BoundPhylactery	Summon	1	1	1	resource	SummonVar		type
-card	BowSmack	Damage	1	8	1	damage	DamageVar		upgrade
-card	BowSmack	Energy	1	1	1	energy	EnergyVar		type
-card	Brace	AimPower	1	8	1	triggerConstant	AimPower		upgrade
-card	Brand	HpLoss	-1	1	1	drawback	HpLossVar		hurts you
-card	Brand	StrengthPower	1	1	1	triggerConstant	StrengthPower		upgrade
-card	Brand	c:Brand.OnPlay:6	1	1	1	selection	choose		constant (choose)
-relic	Bread	GainEnergy	1	1	1	triggerCombat	EnergyVar		type
-relic	Bread	LoseEnergy	-1	2	1	drawback	EnergyVar		hurts you
-card	Break	Damage	1	20	1	damage	DamageVar		upgrade
-card	Break	VulnerablePower	1	5	1	power	VulnerablePower		upgrade
-card	Breakthrough	Damage	1	9	1	damage	DamageVar		upgrade
-card	Breakthrough	HpLoss	-1	1	1	drawback	HpLossVar		hurts you
-card	BrightenUp	Joy	1	2	1	generic	DynamicVar		upgrade
-card	BrightenUp	Sadness	-1	2	1	drawback	DynamicVar		directions table
-card	BrightestFlame	MaxHp	1	2	1	resource	MaxHpVar		type
-card	BrightestFlame	Energy	1	2	1	energy	EnergyVar		upgrade
-card	BrightestFlame	Cards	1	2	1	draw	CardsVar		upgrade
-relic	BrilliantScarf	Cards	-1	6	1	drawback	CardsVar		directions table
-relic	Brimstone	SelfStrength	1	2	1	triggerConstant	StrengthPower		directions table
-relic	Brimstone	EnemyStrength	-1	1	1	drawback	StrengthPower		directions table
-relic	BronzeScales	ThornsPower	1	3	1	triggerTurn	ThornsPower		power (buff on self)
-card	BubbleBubble	PoisonPower	1	9	1	power	PoisonPower		upgrade
-card	Buffer	BufferPower	1	1	1	power	BufferPower		upgrade
-card	BulkUp	OrbSlots	-1	1	1	drawback	DynamicVar		directions table
-card	BulkUp	StrengthPower	1	2	1	triggerConstant	StrengthPower		upgrade
-card	BulkUp	DexterityPower	1	2	1	triggerConstant	DexterityPower		upgrade
-card	Bully	CalculationBase	1	4	1	generic	CalculationBaseVar		type
-card	Bully	ExtraDamage	1	2	1	multiplier	ExtraDamageVar		upgrade
-card	Bulwark	Block	1	12	1	block	BlockVar		upgrade
-card	Bulwark	Forge	1	10	1	resource	ForgeVar		upgrade
-card	BundleOfJoy	Cards	1	3	1	draw	CardsVar		upgrade
-card	Burn	Damage	-1	2	1	drawback	DamageVar		hurts you
-relic	BurningBlood	Heal	1	6	1	triggerCombat	HealVar		type
-card	BurningPact	Cards	1	2	1	draw	CardsVar		upgrade
-card	BurningPact	c:BurningPact.OnPlay:0	1	1	1	selection	choose		constant (choose)
-card	Burst	Skills	1	1	1	generic	DynamicVar		upgrade
-card	Bury	Damage	1	52	1	damage	DamageVar		upgrade
-card	ByrdSwoop	Damage	1	14	1	damage	DamageVar		upgrade
-relic	Byrdpip	Repeat	1	6	1	repeat	Repeat	Repeat	shown by Repeat
-card	Cacophony	Damage	1	66	1	damage	DamageVar		upgrade
-card	Calamity	c:Calamity.OnPlay:0	1	1	1	triggerConstant	CalamityPower		constant (CalamityPower)
-card	Calcify	CalcifyPower	1	4	1	triggerConstant	CalcifyPower		upgrade
-card	CallOfTheVoid	Cards	1	1	1	draw	CardsVar		type
-card	Caltrops	ThornsPower	1	3	1	triggerTurn	ThornsPower		upgrade
-relic	Candelabra	Energy	1	2	1	triggerCombat	EnergyVar		type
-relic	Candelabra	c:Candelabra.AfterSideTurnStart:0	-1	2	1	threshold	threshold		constant (threshold)
-card	Capacitor	Repeat	1	2	1	repeat	RepeatVar		upgrade
-relic	CaptainsWheel	Block	1	18	1	triggerCombat	BlockVar		type
-relic	CaptainsWheel	c:CaptainsWheel.AfterBlockCleared:0	-1	3	1	threshold	threshold		constant (threshold)
-card	CaptureSpirit	Damage	1	3	1	damage	DamageVar		upgrade
-card	CaptureSpirit	Cards	1	3	1	draw	CardsVar		upgrade
-card	Catastrophe	Cards	1	2	1	draw	CardsVar		upgrade
-card	CelestialMight	Damage	1	6	1	damage	DamageVar		type
-card	CelestialMight	HitCount	1	3	1	repeat	HitCountVar		upgrade
-relic	CentennialPuzzle	Cards	1	3	1	triggerTurn	CardsVar		type
-relic	Chandelier	Energy	1	3	1	triggerCombat	EnergyVar		type
-relic	Chandelier	c:Chandelier.AfterSideTurnStart:0	-1	3	1	threshold	threshold		constant (threshold)
-card	Chaos	Repeat	1	1	1	repeat	RepeatVar		upgrade
-card	Charge	Cards	1	2	1	draw	CardsVar		type
-card	ChargeBattery	Block	1	7	1	block	BlockVar		upgrade
-card	ChargeBattery	Energy	1	1	1	energy	EnergyVar		type
-relic	CharonsAshes	Damage	1	3	1	triggerOccasional	DamageVar		type
-relic	ChemicalX	Increase	1	2	1	triggerConstant	DynamicVar		directions table
-card	ChildOfTheStars	BlockForStars	1	2	1	generic	DynamicVar		upgrade
-card	ChoBarbs	Block	1	8	1	block	BlockVar		upgrade
-card	ChoBarbs	ChoBarbsPower	1	2	1	power	ChoBarbsPower		upgrade
-card	ChoChorus	Block	1	10	1	block	BlockVar		upgrade
-card	ChoFirm	Block	1	5	1	block	BlockVar		upgrade
-card	ChoKi	Block	1	8	1	block	BlockVar		upgrade
-card	ChoLimbs	Block	1	5	1	block	BlockVar		upgrade
-card	ChoLimbs	c:ChoLimbs.OnPlay:10	1	2	1	repeat	repeat		constant (repeat)
-card	ChoReady	Block	1	7	1	block	BlockVar		upgrade
-card	ChoReady	AimPower	1	3	1	triggerConstant	AimPower		upgrade
-relic	ChoicesParadox	Cards	1	5	1	triggerCombat	CardsVar		type
-relic	ChoicesParadox	c:ChoicesParadox.AfterPlayerTurnStart:7	1	1	1	selection	choose		constant (choose)
-relic	ChosenCheese	MaxHp	1	1	1	permanentGrowth	MaxHpVar		type
-card	Cinder	Damage	1	18	1	damage	DamageVar		upgrade
-card	Clash	Damage	1	14	1	damage	DamageVar		upgrade
-card	Claw	Damage	1	3	1	damage	DamageVar		upgrade
-card	Claw	Increase	1	2	1	generic	DynamicVar		upgrade
-card	Cleanse	Summon	1	3	1	resource	SummonVar		upgrade
-card	Cleanse	c:Cleanse.OnPlay:5	1	1	1	selection	choose		constant (choose)
-card	CloakAndDagger	Block	1	6	1	block	BlockVar		type
-card	CloakAndDagger	Cards	1	1	1	draw	CardsVar		upgrade
-relic	CloakClasp	Block	1	1	1	triggerTurn	BlockVar		type
-card	CloakOfStars	Block	1	7	1	block	BlockVar		upgrade
-card	Coda	Damage	1	45	1	damage	DamageVar		upgrade
-card	ColdSnap	Damage	1	6	1	damage	DamageVar		upgrade
-card	CollisionCourse	Damage	1	10	1	damage	DamageVar		upgrade
-card	Colossus	Block	1	4	1	block	BlockVar		upgrade
-card	Colossus	Colossus	1	1	1	generic	DynamicVar		directions table
-card	Comet	Damage	1	33	1	damage	DamageVar		upgrade
-card	Comet	VulnerablePower	1	3	1	power	VulnerablePower		power (debuff on enemy)
-card	Comet	WeakPower	1	3	1	power	WeakPower		power (debuff on enemy)
-card	Compact	Block	1	6	1	block	BlockVar		upgrade
-card	CompileDriver	Damage	1	7	1	damage	DamageVar		upgrade
-card	CompileDriver	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	CompileDriver	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Compost	Energy	1	1	1	energy	EnergyVar		upgrade
-card	Concoct	ConcoctPower	1	3	1	triggerConstant	ConcoctPower		upgrade
-card	Conflagration	Damage	1	2	1	damage	DamageVar		type
-card	Conflagration	HitCount	1	4	1	repeat	HitCountVar		upgrade
-card	Conqueror	Forge	1	3	1	resource	ForgeVar		upgrade
-card	Constellation	Cards	1	1	1	draw	CardsVar		type
-card	Constellation	Energy	1	1	1	energy	EnergyVar		type
-card	Constellation	Block	1	9	1	block	BlockVar		upgrade
-card	ConsumingShadow	Repeat	1	2	1	repeat	RepeatVar		upgrade
-card	ConsumingShadow	ConsumingShadowPower	1	1	1	triggerTurn	ConsumingShadowPower		power (buff on self)
-card	Convergence	Energy	1	1	1	energy	EnergyVar		type
-card	Convergence	Stars	1	1	1	resource	StarsVar		upgrade
-card	Coolant	CoolantPower	1	2	1	triggerTurn	CoolantPower		upgrade
-card	Coolheaded	Cards	1	1	1	draw	CardsVar		upgrade
-card	Coordinate	StrengthPower	1	5	1	triggerConstant	StrengthPower		upgrade
-card	CorrosiveWave	CorrosiveWave	1	2	1	generic	DynamicVar		upgrade
-enchantment	Corrupted	c:Corrupted.OnPlay:0	-1	2	1	drawback	self damage		constant (self damage)
-card	Corruption	Power	1	1	1	power	DynamicVar		directions table
-card	CosmicIndifference	Block	1	6	1	block	BlockVar		upgrade
-card	CosmicIndifference	c:CosmicIndifference.OnPlay:3	1	1	1	selection	choose		constant (choose)
-card	Countdown	CountdownPower	1	6	1	triggerTurn	CountdownPower		upgrade
-card	CoveringFire	CoveringFirePower	1	8	1	triggerTurn	CoveringFirePower		upgrade
-relic	CrackedCore	Lightning	1	1	1	triggerCombat	DynamicVar		directions table
-card	CrashLanding	Damage	1	21	1	damage	DamageVar		upgrade
-card	CreativeAi	CreativeAi	1	1	1	generic	DynamicVar		directions table
-card	CrescentSpear	CalculationBase	1	8	1	generic	CalculationBaseVar		type
-card	CrescentSpear	ExtraDamage	1	2	1	multiplier	ExtraDamageVar		upgrade
-card	CrimsonMantle	CrimsonMantlePower	1	7	1	triggerTurn	CrimsonMantlePower		upgrade
-card	Cruelty	CrueltyPower	1	25	1	power	CrueltyPower		upgrade
-card	CrushUnder	Damage	1	8	1	damage	DamageVar		upgrade
-card	CrushUnder	StrengthLoss	1	1	1	generic	DynamicVar		upgrade
-card	DaggerSpray	Damage	1	4	1	damage	DamageVar		upgrade
-card	DaggerSpray	HitCount	1	2	1	repeat	HitCountVar		type
-card	DaggerThrow	Damage	1	9	1	damage	DamageVar		upgrade
-card	DaggerThrow	c:DaggerThrow.OnPlay:2	1	1	1	draw	draw		constant (draw)
-card	DaggerThrow	c:DaggerThrow.OnPlay:6	-1	1	1	drawback	discard		constant (discard)
-card	DanseMacabre	DanseMacabrePower	1	4	1	triggerConstant	DanseMacabrePower		upgrade
-card	DanseMacabre	Energy	-1	2	1	drawback	EnergyVar		directions table
-card	DarkEmbrace	c:DarkEmbrace.OnPlay:3	1	1	1	triggerOccasional	DarkEmbracePower		constant (DarkEmbracePower)
-card	DarkShackles	StrengthLoss	1	9	1	generic	DynamicVar		upgrade
-relic	DarkstonePeriapt	MaxHp	1	6	1	permanentGrowth	MaxHpVar		type
-card	Dash	Damage	1	10	1	damage	DamageVar		upgrade
-card	Dash	Block	1	10	1	block	BlockVar		upgrade
-relic	DataDisk	FocusPower	1	1	1	triggerTurn	FocusPower		power (buff on self)
-relic	DaughterOfTheWind	Block	1	1	1	triggerConstant	BlockVar		type
-card	DeadlyPoison	PoisonPower	1	5	1	power	PoisonPower		upgrade
-card	Death	DoomPower	1	66	1	power	DoomPower		upgrade
-card	DeathMarch	CalculationBase	1	4	1	generic	CalculationBaseVar		upgrade
-card	DeathMarch	ExtraDamage	1	4	1	multiplier	ExtraDamageVar		upgrade
-card	Deathbringer	DoomPower	1	21	1	power	DoomPower		upgrade
-card	Deathbringer	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)
-card	DeathsDoor	Block	1	6	1	block	BlockVar		upgrade
-card	DeathsDoor	Repeat	1	2	1	repeat	RepeatVar		type
-card	Debilitate	Damage	1	10	1	damage	DamageVar		upgrade
-card	Debilitate	DebilitatePower	1	2	1	power	DebilitatePower		upgrade
-card	Debt	Gold	-1	10	1	drawback	GoldVar		directions table
-card	Decay	Damage	-1	2	1	drawback	DamageVar		hurts you
-card	DecisionsDecisions	Cards	1	3	1	draw	CardsVar		upgrade
-card	DecisionsDecisions	Repeat	1	3	1	repeat	RepeatVar		type
-card	DecisionsDecisions	c:DecisionsDecisions.OnPlay:5	1	1	1	selection	choose		constant (choose)
-card	DeepStretch	Cards	1	1	1	draw	CardsVar		type
-card	DeepStretch	StretchPower	1	7	1	triggerConstant	StretchPower		upgrade
-card	DefendDefect	Block	1	5	1	block	BlockVar		upgrade
-card	DefendFool	Block	1	5	1	block	BlockVar		upgrade
-card	DefendIronclad	Block	1	5	1	block	BlockVar		upgrade
-card	DefendNecrobinder	Block	1	5	1	block	BlockVar		upgrade
-card	DefendRegent	Block	1	5	1	block	BlockVar		upgrade
-card	DefendSilent	Block	1	5	1	block	BlockVar		upgrade
-card	Defile	Damage	1	13	1	damage	DamageVar		upgrade
-card	Deflect	Block	1	4	1	block	BlockVar		upgrade
-card	Defragment	FocusPower	1	1	1	triggerTurn	FocusPower		upgrade
-card	Defy	Block	1	6	1	block	BlockVar		upgrade
-card	Defy	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)
-card	Delay	Block	1	11	1	block	BlockVar		upgrade
-card	Delay	Energy	1	1	1	energy	EnergyVar		upgrade
-card	Demesne	Energy	1	1	1	energy	EnergyVar		directions table
-card	Demesne	Cards	1	1	1	draw	CardsVar		type
-card	DemonForm	StrengthPower	1	3	1	triggerConstant	StrengthPower		upgrade
-card	DemonicShield	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	DemonicShield	HpLoss	-1	1	1	drawback	HpLossVar		hurts you
-card	DemonicShield	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	DeprecatedCard	c:DeprecatedCard.OnPlay:1	1	1	1	draw	draw		constant (draw)
-card	Devastate	Damage	1	35	1	damage	DamageVar		upgrade
-card	DevourLife	DevourLifePower	1	1	1	triggerConstant	DevourLifePower		upgrade
-relic	DiamondDiadem	Block	1	20	1	triggerCombat	BlockVar		type
-card	DingyDagger	Damage	1	7	1	damage	DamageVar		upgrade
-card	Dirge	Summon	1	3	1	resource	SummonVar		upgrade
-card	Disintegration	DisintegrationPower	-1	6	1	drawback	DisintegrationPower		power (debuff on self)
-card	DislikeYou	Damage	1	8	1	damage	DamageVar		upgrade
-card	DislikeYou	DislikeYouPower	1	50	1	triggerConstant	DislikeYouPower		upgrade
-card	Dismantle	Damage	1	8	1	damage	DamageVar		upgrade
-card	Dismantle	HitCount	1	2	1	repeat	HitCountVar		type
-relic	DivineDestiny	Stars	1	7	1	triggerCombat	StarsVar		type
-relic	DivineRight	Stars	1	3	1	triggerRun	StarsVar		type
-card	DivineShot	Damage	1	40	1	damage	DamageVar		upgrade
-card	DodgeAndRoll	Block	1	4	1	block	BlockVar		upgrade
-relic	DollysMirror	c:DollysMirror.AfterObtained:1	1	1	1	selection	choose		constant (choose)
-card	Dominate	VulnerablePower	1	1	1	power	VulnerablePower		upgrade
-card	Dominate	StrengthPerVulnerable	1	1	1	generic	DynamicVar		directions table
-card	Doubt	WeakPower	-1	1	1	drawback	WeakPower		power (debuff on self)
-relic	DragonFruit	MaxHp	1	1	1	permanentGrowth	MaxHpVar		type
-card	DrainPower	Damage	1	10	1	damage	DamageVar		upgrade
-card	DrainPower	Cards	1	2	1	draw	CardsVar		upgrade
-card	DramaticEntrance	Damage	1	11	1	damage	DamageVar		upgrade
-card	Dredge	Cards	1	3	1	draw	CardsVar		type
-card	DrumOfBattle	Cards	1	2	1	draw	CardsVar		type
-card	DrumOfBattle	Energy	1	2	1	triggerOccasional	EnergyVar		upgrade
-card	DualWield	Cards	1	1	1	draw	CardsVar		upgrade
-card	DualWield	c:DualWield.OnPlay:1	1	1	1	selection	choose		constant (choose)
-card	DyingStar	Damage	1	9	1	damage	DamageVar		upgrade
-card	DyingStar	StrengthLoss	1	9	1	generic	DynamicVar		upgrade
-card	EchoForm	EchoForm	1	1	1	generic	DynamicVar		directions table
-card	EchoingSlash	Damage	1	10	1	damage	DamageVar		upgrade
-card	Ecstasy	Cards	1	1	1	draw	CardsVar		type
-relic	Ectoplasm	Energy	1	1	1	persistentEnergy	EnergyVar		type
-relic	ElectricShrymp	c:ElectricShrymp.AfterObtained:0	1	1	1	selection	choose		constant (choose)
-relic	ElectricShrymp	c:ElectricShrymp.AfterObtained:1	1	1	1	generic	FromDeckForEnchantment		constant (FromDeckForEnchantment)
-relic	ElectricShrymp	c:ElectricShrymp.AfterObtained:4	1	1	1	generic	Enchant		constant (Enchant)
-relic	EmberTea	StrengthPower	1	2	1	triggerConstant	StrengthPower		power (buff on self)
-card	Encore	Energy	1	1	1	energy	EnergyVar		type
-card	Encore	Cards	1	2	1	draw	CardsVar		upgrade
-card	Encore	EncorePower	1	1	1	triggerConstant	EncorePower		directions table
-card	EndOfDays	DoomPower	1	29	1	power	DoomPower		upgrade
-card	EnergySurge	Energy	1	2	1	energy	EnergyVar		upgrade
-card	EnfeeblingTouch	StrengthLoss	1	8	1	generic	DynamicVar		upgrade
-card	Ennui	EnnuiPower	1	2	1	triggerTurn	EnnuiPower		upgrade
-card	Enrapture	VigorPower	1	6	1	triggerConstant	VigorPower		upgrade
-card	Enrapture	StretchPower	1	6	1	triggerConstant	StretchPower		upgrade
-card	Ensemble	Cards	1	4	1	draw	CardsVar		upgrade
-card	Entropy	Cards	1	1	1	draw	CardsVar		type
-card	Envenom	EnvenomPower	1	1	1	triggerConstant	EnvenomPower		upgrade
-card	EpicRetrieval	Damage	1	16	1	damage	DamageVar		upgrade
-card	EpicRetrieval	Energy	1	3	1	triggerTurn	EnergyVar		upgrade
-card	Equilibrium	Block	1	13	1	block	BlockVar		upgrade
-card	Equilibrium	Equilibrium	1	1	1	generic	DynamicVar		directions table
-card	Eradicate	Damage	1	11	1	damage	DamageVar		upgrade
-card	Eradicate	xhits	1	0	1	repeat	hits		X hits
-card	EscapePlan	Block	1	3	1	block	BlockVar		upgrade
-card	EscapePlan	c:EscapePlan.OnPlay:1	1	1	1	draw	draw		constant (draw)
-card	EternalArmor	PlatingPower	1	9	1	triggerTurn	PlatingPower		upgrade
-relic	EternalFeather	Cards	-1	5	1	drawback	CardsVar		every N / threshold
-relic	EternalFeather	Heal	1	3	1	triggerRun	HealVar		type
-card	EvilEye	Block	1	8	1	block	BlockVar		upgrade
-relic	ExerciseMat	StretchPower	1	6	1	triggerConstant	StretchPower		power (buff on self)
-card	ExpectAFight	Block	1	15	1	block	BlockVar		upgrade
-card	ExpectAFight	Energy	1	1	1	energy	EnergyVar		type
-card	Expertise	Cards	1	2	1	draw	CardsVar		upgrade
-card	ExplosiveArrows	ExplosiveArrowsPower	1	8	1	triggerTurn	ExplosiveArrowsPower		upgrade
-card	Expose	Power	1	2	1	power	DynamicVar		upgrade
-card	Exterminate	Damage	1	3	1	damage	DamageVar		upgrade
-card	Exterminate	HitCount	1	4	1	repeat	HitCountVar		type
-card	Fade	DexterityPower	1	6	1	triggerConstant	DexterityPower		upgrade
-relic	FakeAnchor	Block	1	4	1	triggerCombat	BlockVar		type
-relic	FakeBloodVial	Heal	1	1	1	triggerCombat	HealVar		type
-relic	FakeHappyFlower	Energy	1	1	1	energy	EnergyVar		type
-relic	FakeHappyFlower	Turns	-1	5	1	drawback	DynamicVar		every N / threshold
-relic	FakeOrichalcum	Block	1	3	1	triggerTurn	BlockVar		type
-relic	FakeStrikeDummy	ExtraDamage	1	1	1	triggerConstant	DynamicVar		directions table
-relic	FakeVenerableTeaSet	Energy	1	1	1	triggerTurn	EnergyVar		type
-card	FallingStar	Damage	1	8	1	damage	DamageVar		upgrade
-card	FallingStar	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)
-card	FallingStar	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)
-card	FanOfKnives	Shivs	1	4	1	generic	CardsVar		upgrade
-card	Fasten	ExtraBlock	1	4	1	generic	DynamicVar		upgrade
-card	Fear	VulnerablePower	1	2	1	power	VulnerablePower		upgrade
-card	Feed	Damage	1	10	1	damage	DamageVar		upgrade
-card	Feed	MaxHp	1	3	1	permanentGrowth	MaxHpVar		upgrade
-card	FeedingFrenzy	StrengthPower	1	5	1	triggerConstant	StrengthPower		upgrade
-card	FeelNoPain	Power	1	3	1	power	DynamicVar		upgrade
-relic	FencingManual	Forge	1	10	1	triggerCombat	ForgeVar		type
-card	Feral	FeralPower	1	1	1	triggerConstant	FeralPower		power (buff on self)
-relic	Fertilizer	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)
-relic	FestivePopper	Damage	1	9	1	triggerCombat	DamageVar		type
-card	Fetch	OstyDamage	1	3	1	damage	OstyDamageVar		upgrade
-card	Fetch	Cards	1	1	1	draw	CardsVar		type
-relic	Fiddle	Cards	1	2	1	persistentDraw	CardsVar		type
-card	FiendFire	Damage	1	7	1	damage	DamageVar		upgrade
-card	FiendFire	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	FiendFire	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	FightMe	Damage	1	5	1	damage	DamageVar		upgrade
-card	FightMe	HitCount	1	2	1	repeat	HitCountVar		type
-card	FightMe	StrengthPower	1	3	1	triggerConstant	StrengthPower		upgrade
-card	FightMe	EnemyStrength	-1	1	1	drawback	DynamicVar		directions table
-card	FightThrough	Block	1	13	1	block	BlockVar		upgrade
-card	FightThrough	c:FightThrough.OnPlay:12	1	2	1	repeat	repeat		constant (repeat)
-card	Finesse	Block	1	4	1	block	BlockVar		upgrade
-card	Finesse	Cards	1	1	1	draw	CardsVar		type
-card	Finisher	Damage	1	6	1	damage	DamageVar		upgrade
-card	Finisher	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Finisher	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-relic	FishingRod	Combats	-1	3	1	drawback	DynamicVar		every N / threshold
-card	Fisticuffs	Damage	1	7	1	damage	DamageVar		upgrade
-card	FlakCannon	Damage	1	8	1	damage	DamageVar		upgrade
-card	FlakCannon	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	FlakCannon	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	FlameBarrier	Block	1	12	1	block	BlockVar		upgrade
-card	FlameBarrier	DamageBack	1	4	1	generic	DynamicVar		upgrade
-card	Flanking	c:Flanking.OnPlay:3	1	2	1	triggerConstant	FlankingPower		constant (FlankingPower)
-card	FlashOfSteel	Damage	1	5	1	damage	DamageVar		upgrade
-card	FlashOfSteel	Cards	1	1	1	draw	CardsVar		type
-card	Flatten	OstyDamage	1	12	1	damage	OstyDamageVar		upgrade
-card	Flechettes	Damage	1	5	1	damage	DamageVar		upgrade
-card	Flechettes	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Flechettes	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	FlickFlack	Damage	1	7	1	damage	DamageVar		upgrade
-card	Florescence	c:Florescence.OnPlay:1	1	1	1	selection	choose		constant (choose)
-card	FocusedStrike	Damage	1	9	1	damage	DamageVar		upgrade
-card	FocusedStrike	FocusPower	1	1	1	triggerTurn	FocusPower		upgrade
-card	FoolishShot	Damage	1	15	1	damage	DamageVar		upgrade
-card	Footwork	DexterityPower	1	2	1	triggerConstant	DexterityPower		upgrade
-card	ForbiddenGrimoire	c:ForbiddenGrimoire.OnPlay:3	1	1	1	triggerCombat	ForbiddenGrimoirePower		constant (ForbiddenGrimoirePower)
-card	ForegoneConclusion	Cards	1	2	1	draw	CardsVar		upgrade
-card	ForgottenRitual	Energy	1	3	1	energy	EnergyVar		upgrade
-relic	ForgottenSoul	Damage	1	1	1	triggerOccasional	DamageVar		type
-relic	FresnelLens	NimbleAmount	1	2	1	generic	DynamicVar		directions table
-card	Friendship	StrengthPower	-1	2	1	drawback	StrengthPower		upgrade
-card	Friendship	Energy	1	1	1	energy	EnergyVar		type
-card	Ftl	Damage	1	5	1	damage	DamageVar		upgrade
-card	Ftl	PlayMax	1	3	1	generic	IntVar		upgrade
-card	Ftl	Cards	1	1	1	draw	CardsVar		type
-card	Fuel	Energy	1	1	1	energy	EnergyVar		upgrade
-relic	FuneraryMask	Cards	1	3	1	triggerCombat	CardsVar		type
-relic	FurCoat	c:FurCoat.AfterCreatureAddedToCombat:2	1	1	1	triggerOccasional	SetCurrentHp		constant (SetCurrentHp)
-card	Furnace	Forge	1	5	1	resource	ForgeVar		upgrade
-relic	GalacticDust	Stars	-1	10	1	drawback	StarsVar		every N / threshold
-relic	GalacticDust	Block	1	10	1	triggerTurn	BlockVar		type
-relic	GamePiece	Cards	1	1	1	triggerConstant	CardsVar		type
-card	GammaBlast	Damage	1	13	1	damage	DamageVar		upgrade
-card	GammaBlast	VulnerablePower	1	2	1	power	VulnerablePower		power (debuff on enemy)
-card	GammaBlast	WeakPower	1	2	1	power	WeakPower		power (debuff on enemy)
-card	GangUp	CalculationBase	1	5	1	generic	CalculationBaseVar		type
-card	GangUp	ExtraDamage	1	5	1	multiplier	ExtraDamageVar		upgrade
-card	GatherLight	Block	1	8	1	block	BlockVar		upgrade
-card	GatherLight	Stars	1	1	1	resource	StarsVar		type
-card	Genesis	StarsPerTurn	1	2	1	generic	DynamicVar		upgrade
-card	GeneticAlgorithm	Increase	1	3	1	generic	IntVar		upgrade
-card	GiantRock	Damage	1	20	1	damage	DamageVar		upgrade
-relic	Girya	c:Girya.TryModifyRestSiteOptions:1	-1	3	1	threshold	threshold		constant (threshold)
-card	Glacier	Block	1	6	1	block	BlockVar		upgrade
-card	Glacier	c:Glacier.OnPlay:9	1	2	1	repeat	repeat		constant (repeat)
-card	Glasswork	Block	1	5	1	block	BlockVar		upgrade
-card	Glimmer	Cards	1	3	1	draw	CardsVar		upgrade
-card	Glimmer	PutBack	-1	1	1	drawback	DynamicVar		directions table
-card	GlimpseBeyond	Cards	1	3	1	draw	CardsVar		upgrade
-relic	Glitter	c:Glitter.TryModifyCardRewardOptionsLate:1	1	1	1	triggerRun	Enchant		constant (Enchant)
-card	Glitterstream	Block	1	11	1	block	BlockVar		upgrade
-card	Glitterstream	BlockNextTurn	1	5	1	generic	BlockVar		upgrade
-card	Glow	Stars	1	1	1	resource	StarsVar		upgrade
-card	Glow	Cards	1	1	1	draw	CardsVar		type
-card	GoForTheEyes	Damage	1	3	1	damage	DamageVar		upgrade
-card	GoForTheEyes	WeakPower	1	1	1	power	WeakPower		upgrade
-card	GodByrd	Damage	1	30	1	damage	DamageVar		upgrade
-card	GoldAxe	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	GoldAxe	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type
-relic	Gorget	PlatingPower	1	4	1	triggerTurn	PlatingPower		power (buff on self)
-card	GrandFinale	Damage	1	60	1	damage	DamageVar		upgrade
-card	GraveWarden	Block	1	8	1	block	BlockVar		upgrade
-card	GraveWarden	Cards	1	1	1	draw	CardsVar		type
-card	Graveblast	Damage	1	4	1	damage	DamageVar		upgrade
-card	Graveblast	c:Graveblast.OnPlay:2	1	1	1	selection	choose		constant (choose)
-relic	GremlinHorn	Energy	1	1	1	triggerOccasional	EnergyVar		type
-relic	GremlinHorn	Cards	1	1	1	triggerOccasional	CardsVar		type
-card	Growth	Block	1	9	1	block	BlockVar		upgrade
-card	GuidingStar	Damage	1	12	1	damage	DamageVar		upgrade
-card	GuidingStar	Cards	1	2	1	draw	CardsVar		upgrade
-card	Guilty	c:Guilty.AfterCombatEnd:4	-1	5	1	threshold	threshold		constant (threshold)
-card	GunkUp	Damage	1	4	1	damage	DamageVar		upgrade
-card	GunkUp	HitCount	1	3	1	repeat	HitCountVar		type
-card	Hailstorm	HailstormPower	1	6	1	triggerTurn	HailstormPower		upgrade
-relic	HandDrill	VulnerablePower	1	2	1	power	VulnerablePower		directions table
-card	HandOfGreed	Damage	1	20	1	damage	DamageVar		upgrade
-card	HandOfGreed	Gold	1	20	1	resource	DynamicVar		upgrade
-card	HandTrick	Block	1	7	1	block	BlockVar		upgrade
-card	HandTrick	c:HandTrick.OnPlay:4	1	1	1	selection	choose		constant (choose)
-card	Hang	Damage	1	10	1	damage	DamageVar		upgrade
-relic	HappyFlower	Energy	1	1	1	energy	EnergyVar		type
-relic	HappyFlower	Turns	-1	3	1	drawback	DynamicVar		every N / threshold
-card	HarmonicShield	Block	1	5	1	block	BlockVar		upgrade
-card	HarmonicShield	CalculationBase	1	1	1	generic	CalculationBaseVar		type
-card	HarmonicShield	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Haunt	HpLoss	1	7	1	generic	HpLossVar		upgrade
-card	Havoc	c:Havoc.OnPlay:0	1	1	1	repeat	repeat		constant (repeat)
-card	Haze	PoisonPower	1	4	1	power	PoisonPower		upgrade
-card	Haze	WeakPower	1	1	1	power	WeakPower		upgrade
-card	Headbutt	Damage	1	9	1	damage	DamageVar		upgrade
-card	Headbutt	c:Headbutt.OnPlay:2	1	1	1	selection	choose		constant (choose)
-card	HeavenlyDrill	Damage	1	8	1	damage	DamageVar		upgrade
-card	HeavenlyDrill	Energy	-1	4	1	drawback	EnergyVar		directions table
-card	HeavyShot	Damage	1	16	1	damage	DamageVar		upgrade
-card	HeavyShot	AimMultiplier	1	3	1	generic	DynamicVar		upgrade
-card	Hegemony	Damage	1	15	1	damage	DamageVar		upgrade
-card	Hegemony	Energy	1	2	1	energy	EnergyVar		upgrade
-card	HeirloomHammer	Damage	1	20	1	damage	DamageVar		upgrade
-card	HeirloomHammer	Repeat	1	1	1	repeat	RepeatVar		type
-card	HeirloomHammer	c:HeirloomHammer.OnPlay:2	1	1	1	selection	choose		constant (choose)
-relic	HelicalDart	DexterityPower	1	1	1	triggerConstant	DexterityPower		directions table
-card	HelixDrill	Damage	1	3	1	damage	DamageVar		upgrade
-card	HelixDrill	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	HelixDrill	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Hellraiser	c:HellraiserPower.AfterCardDrawnEarly:2	-1	9	1	threshold	threshold		constant (threshold)
-card	Hemokinesis	HpLoss	-1	2	1	drawback	HpLossVar		hurts you
-card	Hemokinesis	Damage	1	15	1	damage	DamageVar		upgrade
-card	Hibernate	Repeat	1	2	1	repeat	RepeatVar		upgrade
-card	HiddenCache	Stars	1	1	1	resource	StarsVar		type
-card	HiddenCache	StarNextTurnPower	1	3	1	triggerTurn	StarNextTurnPower		upgrade
-card	HiddenDaggers	Cards	-1	2	1	drawback	CardsVar		directions table
-card	HiddenDaggers	Shivs	1	2	1	generic	DynamicVar		directions table
-card	HiddenGem	Replay	1	2	1	repeat	IntVar		upgrade
-card	HiddenRoots	HiddenRootsPower	1	3	1	triggerTurn	HiddenRootsPower		upgrade
-card	HighFive	OstyDamage	1	11	1	damage	OstyDamageVar		upgrade
-card	HighFive	VulnerablePower	1	2	1	power	VulnerablePower		upgrade
-card	HobblingShot	Damage	1	12	1	damage	DamageVar		upgrade
-card	HobblingShot	Power	1	1	1	power	DynamicVar		upgrade
-card	Hologram	Block	1	3	1	block	BlockVar		upgrade
-card	Hologram	c:Hologram.OnPlay:3	1	1	1	selection	choose		constant (choose)
-card	Honing	HoningPower	1	100	1	triggerConstant	HoningPower		power (buff on self)
-relic	HornCleat	Block	1	14	1	triggerCombat	BlockVar		type
-relic	HornCleat	c:HornCleat.AfterBlockCleared:0	-1	2	1	threshold	threshold		constant (threshold)
-card	Hotfix	FocusPower	1	2	1	triggerTurn	FocusPower		directions table
-card	HowlFromBeyond	Damage	1	18	1	damage	DamageVar		upgrade
-card	HuddleUp	Cards	1	2	1	draw	CardsVar		upgrade
-card	Hyperbeam	Damage	1	24	1	damage	DamageVar		upgrade
-card	Hyperbeam	FocusPower	1	3	1	triggerTurn	FocusPower		directions table
-card	IAmInvincible	Block	1	10	1	block	BlockVar		upgrade
-card	IAmInvincible	c:IAmInvincible.AfterAutoPostPlayPhaseEntered:1	1	1	1	repeat	repeat		constant (repeat)
-card	IceLance	Damage	1	19	1	damage	DamageVar		upgrade
-card	IceLance	Repeat	1	3	1	repeat	RepeatVar		type
-card	ImitationLearning	ImitationLearningPower	1	2	1	power	ImitationLearningPower		upgrade
-card	Impatience	Cards	1	2	1	draw	CardsVar		upgrade
-card	Impervious	Block	1	30	1	block	BlockVar		upgrade
-card	Infection	Damage	-1	3	1	drawback	DamageVar		hurts you
-card	Inferno	InfernoPower	1	6	1	triggerTurn	InfernoPower		upgrade
-card	InfiniteBlades	c:InfiniteBlades.OnPlay:3	1	1	1	triggerTurn	InfiniteBladesPower		constant (InfiniteBladesPower)
-card	Inflame	StrengthPower	1	2	1	triggerConstant	StrengthPower		upgrade
-relic	InfusedCore	Lightning	1	3	1	triggerCombat	DynamicVar		directions table
-relic	InfusedCore	ExtraDamage	1	1	1	triggerTurn	DynamicVar		directions table
-enchantment	Inky	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)
-card	Intercept	Block	1	9	1	block	BlockVar		upgrade
-relic	IntimidatingHelmet	Block	1	4	1	triggerConstant	BlockVar		type
-relic	IntimidatingHelmet	Energy	-1	2	1	drawback	EnergyVar		directions table
-card	Invoke	Summon	1	2	1	resource	SummonVar		upgrade
-card	Invoke	Energy	1	2	1	energy	EnergyVar		upgrade
-relic	IronClub	Cards	-1	4	1	drawback	CardsVar		every N / threshold
-relic	IronClub	c:IronClub.AfterCardPlayed:1	1	1	1	triggerConstant	draw		constant (draw)
-card	IronWave	Damage	1	5	1	damage	DamageVar		upgrade
-card	IronWave	Block	1	5	1	block	BlockVar		upgrade
-card	Iteration	IterationPower	1	2	1	triggerConstant	IterationPower		upgrade
-relic	IvoryTile	Energy	1	1	1	triggerConstant	EnergyVar		type
-relic	IvoryTile	EnergyThreshold	-1	3	1	drawback	EnergyVar		directions table
-card	JackOfAllTrades	Cards	1	1	1	draw	CardsVar		upgrade
-card	Jackpot	Damage	1	25	1	damage	DamageVar		upgrade
-card	Jackpot	Cards	1	3	1	draw	CardsVar		type
-card	Jest	Block	1	15	1	block	BlockVar		upgrade
-card	Jest	Cards	-1	1	1	drawback	CardsVar		directions table
-relic	JossPaper	ExhaustAmount	-1	5	1	drawback	DynamicVar		every N / threshold
-card	Joy	Energy	1	1	1	energy	EnergyVar		upgrade
-card	Joy	Cards	1	1	1	draw	CardsVar		type
-card	Judgement	Threshold	1	30	1	generic	IntVar		upgrade
-card	Juggernaut	JuggernautPower	1	6	1	triggerConstant	JuggernautPower		upgrade
-card	Juggling	c:Juggling.OnPlay:3	1	1	1	triggerConstant	JugglingPower		constant (JugglingPower)
-card	Juggling	c:JugglingPower.BeforeCardPlayed:2	-1	3	1	threshold	threshold		constant (threshold)
-card	Justice	Damage	1	30	1	damage	DamageVar		upgrade
-card	KiChant	Cards	1	3	1	draw	CardsVar		upgrade
-card	KiChant	c:KiChant.OnPlay:14	1	1	1	selection	choose		constant (choose)
-card	KiHop	Damage	1	7	1	damage	DamageVar		upgrade
-card	KiHop	Cards	1	2	1	draw	CardsVar		upgrade
-card	KiRest	Energy	1	4	1	energy	EnergyVar		upgrade
-card	KiVerse	KiVersePower	1	1	1	power	KiVersePower		upgrade
-card	KiWhip	Damage	1	5	1	damage	DamageVar		upgrade
-card	KiWhip	Energy	1	2	1	energy	EnergyVar		upgrade
-relic	Kifuda	c:Kifuda.AfterObtained:3	1	3	1	generic	FromDeckForEnchantment		constant (FromDeckForEnchantment)
-relic	Kifuda	c:Kifuda.AfterObtained:6	1	3	1	generic	Enchant		constant (Enchant)
-card	KinglyKick	Damage	1	27	1	damage	DamageVar		upgrade
-card	KinglyPunch	Damage	1	8	1	triggerConstant	DamageVar		upgrade
-card	KinglyPunch	Increase	1	4	1	triggerConstant	DynamicVar		upgrade
-card	KnifeTrap	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	KnifeTrap	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Knockdown	Damage	1	10	1	damage	DamageVar		upgrade
-card	Knockdown	KnockdownPower	1	2	1	triggerConstant	KnockdownPower		upgrade
-card	KnockoutBlow	Damage	1	30	1	damage	DamageVar		upgrade
-card	KnockoutBlow	Stars	1	5	1	resource	StarsVar		type
-card	KnowThyPlace	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)
-card	KnowThyPlace	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)
-relic	Kunai	Cards	-1	3	1	drawback	CardsVar		every N / threshold
-relic	Kunai	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)
-relic	Kusarigama	Cards	-1	3	1	drawback	CardsVar		every N / threshold
-relic	Kusarigama	Damage	1	6	1	triggerConstant	DamageVar		type
-relic	Lantern	Energy	1	1	1	triggerCombat	EnergyVar		type
-relic	LavaRock	Relics	1	2	1	triggerRun	DynamicVar		directions table
-card	LeadingStrike	Shivs	1	2	1	generic	CardsVar		type
-card	LeadingStrike	Damage	1	3	1	damage	DamageVar		upgrade
-card	Leap	Block	1	9	1	block	BlockVar		upgrade
-card	LegSweep	Block	1	11	1	block	BlockVar		upgrade
-card	LegSweep	WeakPower	1	2	1	power	WeakPower		upgrade
-card	LegionOfBone	Summon	1	6	1	resource	SummonVar		upgrade
-card	Lethality	LethalityPower	1	50	1	triggerConstant	LethalityPower		upgrade
-relic	LetterOpener	Cards	-1	3	1	drawback	CardsVar		every N / threshold
-relic	LetterOpener	Damage	1	5	1	triggerConstant	DamageVar		type
-card	Lift	Block	1	11	1	block	BlockVar		upgrade
-card	LightningRod	Block	1	4	1	block	BlockVar		upgrade
-card	LightningRod	LightningRodPower	1	2	1	power	LightningRodPower		power (buff on self)
-relic	LizardTail	Heal	1	50	1	triggerOccasional	HealVar		type
-card	LockedIn	c:LockedIn.OnPlay:1	1	1	1	selection	choose		constant (choose)
-card	Loop	Loop	1	1	1	scaling	DynamicVar		upgrade
-card	LostLute	LostLutePower	1	1	1	triggerConstant	LostLutePower		power (buff on self)
-relic	LostWisp	Damage	1	8	1	triggerConstant	DamageVar		type
-relic	LuckyFysh	Gold	1	15	1	triggerConstant	GoldVar		type
-card	Lullaby	LullabyPower	1	16	1	triggerConstant	LullabyPower		upgrade
-card	Luminesce	Energy	1	2	1	energy	EnergyVar		upgrade
-card	LunarBlast	Damage	1	4	1	damage	DamageVar		upgrade
-card	LunarBlast	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	LunarBlast	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-relic	LunarPastry	Stars	1	1	1	triggerTurn	StarsVar		type
-card	MachineLearning	Cards	1	1	1	draw	CardsVar		type
-card	MadScience	Damage	1	12	1	damage	DamageVar		type
-card	MadScience	Block	1	8	1	block	BlockVar		type
-card	MadScience	SappingWeak	1	2	1	generic	WeakPower		directions table
-card	MadScience	SappingVulnerable	1	2	1	generic	VulnerablePower		directions table
-card	MadScience	ViolenceHits	1	3	1	generic	HitCountVar		type
-card	MadScience	ChokingDamage	1	6	1	triggerConstant	StranglePower		directions table
-card	MadScience	EnergizedEnergy	1	2	1	generic	EnergyVar		type
-card	MadScience	WisdomCards	1	3	1	generic	CardsVar		type
-card	MadScience	ExpertiseStrength	1	2	1	triggerConstant	StrengthPower		power (buff on self)
-card	MadScience	ExpertiseDexterity	1	2	1	triggerConstant	DexterityPower		power (buff on self)
-card	MadScience	CuriousReduction	1	1	1	generic	DynamicVar		directions table
-card	MadScience	c:MadScience.ExecutePower:12	1	1	1	triggerCombat	ImprovementPower		constant (ImprovementPower)
-card	MakeItSo	Damage	1	6	1	damage	DamageVar		upgrade
-card	MakeItSo	Cards	-1	3	1	drawback	CardsVar		every N / threshold
-card	Mangle	Damage	1	20	1	damage	DamageVar		upgrade
-card	Mangle	StrengthLoss	1	10	1	generic	DynamicVar		upgrade
-card	ManifestAuthority	Block	1	7	1	block	BlockVar		upgrade
-card	MasterOfStrategy	Cards	1	3	1	draw	CardsVar		upgrade
-card	Maul	Damage	1	5	1	damage	DamageVar		upgrade
-card	Maul	HitCount	1	2	1	repeat	HitCountVar		type
-card	Maul	Increase	1	2	1	generic	DynamicVar		upgrade
-relic	MawBank	Gold	1	12	1	triggerRun	GoldVar		type
-card	Mayhem	c:Mayhem.OnPlay:0	1	1	1	triggerTurn	MayhemPower		constant (MayhemPower)
-relic	MealTicket	Heal	1	15	1	triggerRun	HealVar		type
-relic	MeatOnTheBone	HpThreshold	1	50	1	generic	DynamicVar		directions table
-relic	MeatOnTheBone	Heal	1	12	1	triggerCombat	HealVar		type
-card	Melancholy	Block	1	13	1	block	BlockVar		upgrade
-card	Melancholy	Energy	1	1	1	triggerOccasional	EnergyVar		type
-card	MelodicShot	Damage	1	12	1	damage	DamageVar		upgrade
-card	MelodicShot	CalculationBase	1	1	1	generic	CalculationBaseVar		type
-card	MelodicShot	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-relic	MembershipCard	Discount	-1	50	1	drawback	DynamicVar		directions table
-card	MementoMori	Damage	1	19	1	damage	DamageVar		upgrade
-relic	MercuryHourglass	Damage	1	3	1	triggerTurn	DamageVar		type
-card	Metamorphosis	Cards	1	3	1	draw	CardsVar		upgrade
-card	MeteorShower	Damage	1	14	1	damage	DamageVar		upgrade
-card	MeteorShower	VulnerablePower	1	2	1	power	VulnerablePower		power (debuff on enemy)
-card	MeteorShower	WeakPower	1	2	1	power	WeakPower		power (debuff on enemy)
-card	MeteorStrike	Damage	1	24	1	damage	DamageVar		upgrade
-card	MeteorStrike	c:MeteorStrike.OnPlay:9	1	3	1	repeat	repeat		constant (repeat)
-relic	Metronome	Damage	1	30	1	triggerTurn	DamageVar		type
-relic	Metronome	OrbCount	-1	7	1	drawback	DynamicVar		directions table
-card	Midnight	Damage	1	60	1	damage	DamageVar		upgrade
-card	MightyShield	Block	1	20	1	block	BlockVar		upgrade
-card	MightyShield	Cards	1	3	1	draw	CardsVar		type
-card	MightyWeapon	Damage	1	25	1	damage	DamageVar		upgrade
-card	MightyWeapon	Cards	1	2	1	draw	CardsVar		type
-relic	MightyWings	DamageThreshold	-1	30	1	drawback	DynamicVar		directions table
-relic	MightyWings	StrengthPower	1	2	1	triggerConstant	StrengthPower		power (buff on self)
-card	Mimic	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Mimic	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	MindBlast	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	MindBlast	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type
-card	MindRot	MindRotPower	-1	1	1	drawback	MindRotPower		power (debuff on self)
-relic	MiniRegent	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)
-relic	MiniatureCannon	ExtraDamage	1	3	1	triggerConstant	DynamicVar		directions table
-card	MinionDiveBomb	Damage	1	11	1	damage	DamageVar		upgrade
-card	MinionSacrifice	Block	1	7	1	block	BlockVar		upgrade
-card	MinionStrike	Damage	1	6	1	damage	DamageVar		upgrade
-card	MinionStrike	Cards	1	1	1	draw	CardsVar		type
-card	Mirage	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Mirage	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Misery	Damage	1	7	1	damage	DamageVar		upgrade
-card	Modded	Repeat	1	1	1	repeat	RepeatVar		type
-card	Modded	Cards	1	1	1	draw	CardsVar		upgrade
-card	MoltenFist	Damage	1	10	1	damage	DamageVar		upgrade
-card	MomentumStrike	Damage	1	11	1	damage	DamageVar		upgrade
-card	MonarchsGaze	StrengthLoss	1	1	1	generic	DynamicVar		directions table
-card	Monologue	Power	1	1	1	power	DynamicVar		directions table
-card	Motif	MotifPower	1	1	1	triggerConstant	MotifPower		power (buff on self)
-card	MourningBlow	Damage	1	10	1	damage	DamageVar		upgrade
-card	Murder	CalculationBase	1	1	1	generic	CalculationBaseVar		type
-card	Murder	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type
-card	MyShinies	Damage	1	2	1	damage	DamageVar		upgrade
-card	MyShinies	CalculationBase	1	1	1	generic	CalculationBaseVar		type
-card	MyShinies	Gold	-1	25	1	drawback	GoldVar		every N / threshold
-card	MyShinies	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-relic	MysticLighter	Damage	1	9	1	triggerConstant	DamageVar		type
-card	MythicForm	c:MythicForm.OnPlay:3	1	1	1	triggerTurn	MythicFormPower		constant (MythicFormPower)
-card	Nail	Damage	1	25	1	damage	DamageVar		upgrade
-card	Nail	Power	1	2	1	power	DynamicVar		upgrade
-card	NecroMastery	Summon	1	5	1	resource	SummonVar		upgrade
-card	NecroMastery	c:NecroMastery.OnPlay:4	1	1	1	triggerTurn	NecroMasteryPower		constant (NecroMasteryPower)
-card	NegativePulse	Block	1	5	1	block	BlockVar		upgrade
-card	NegativePulse	DoomPower	1	7	1	power	DoomPower		upgrade
-card	NeowsFury	Damage	1	10	1	damage	DamageVar		upgrade
-card	NeowsFury	Cards	1	2	1	draw	CardsVar		upgrade
-card	Neurosurge	NeurosurgePower	-1	3	1	drawback	NeurosurgePower		power (debuff on self)
-card	Neurosurge	Energy	1	3	1	energy	EnergyVar		upgrade
-card	Neurosurge	Cards	1	2	1	draw	CardsVar		type
-card	Neutralize	Damage	1	3	1	damage	DamageVar		upgrade
-card	Neutralize	WeakPower	1	1	1	power	WeakPower		upgrade
-card	NeutronAegis	PlatingPower	1	8	1	triggerTurn	PlatingPower		upgrade
-card	Nightmare	c:Nightmare.OnPlay:0	1	1	1	selection	choose		constant (choose)
-card	Nightmare	c:Nightmare.OnPlay:18	1	3	1	triggerTurn	NightmarePower		constant (NightmarePower)
-relic	NinjaScroll	Shivs	1	3	1	triggerCombat	DynamicVar		directions table
-card	NoEscape	DoomThreshold	-1	10	1	drawback	DynamicVar		directions table
-card	NoEscape	CalculationBase	1	10	1	generic	CalculationBaseVar		upgrade
-card	NoEscape	CalculationExtra	1	5	1	multiplier	CalculationExtraVar		type
-card	Nock	AimPower	1	5	1	triggerConstant	AimPower		upgrade
-card	Normality	CalculationBase	1	3	1	generic	CalculationBaseVar		type
-card	Normality	CalculationExtra	1	-1	1	multiplier	CalculationExtraVar		type
-card	Normality	c:Normality.get_ShouldPreventCardPlay:0	-1	3	1	threshold	threshold		constant (threshold)
-card	Nostalgia	c:Nostalgia.OnPlay:0	1	1	1	triggerConstant	NostalgiaPower		constant (NostalgiaPower)
-card	NotYet	Heal	1	10	1	resource	HealVar		upgrade
-card	NoxiousFumes	PoisonPerTurn	1	2	1	generic	DynamicVar		upgrade
-card	Null	Damage	1	10	1	damage	DamageVar		upgrade
-card	Null	WeakPower	1	1	1	power	WeakPower		upgrade
-relic	Nunchaku	Cards	-1	10	1	drawback	CardsVar		every N / threshold
-relic	Nunchaku	Energy	1	1	1	triggerConstant	EnergyVar		type
-relic	NutritiousSoup	c:NutritiousSoup.AfterObtained:3	1	1	1	generic	Enchant		constant (Enchant)
-card	Oblivion	DoomPower	1	3	1	power	DoomPower		upgrade
-relic	ObsidianVice	Damage	1	1	1	triggerTurn	DamageVar		type
-relic	OddlySmoothStone	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)
-card	Offering	HpLoss	-1	6	1	drawback	HpLossVar		hurts you
-card	Offering	Energy	1	2	1	energy	EnergyVar		type
-card	Offering	Cards	1	3	1	draw	CardsVar		upgrade
-card	Omnislice	Damage	1	8	1	damage	DamageVar		upgrade
-card	OneForAll	OneForAllPower	1	3	1	triggerConstant	OneForAllPower		upgrade
-card	OneTwoPunch	Attacks	1	1	1	generic	DynamicVar		upgrade
-card	Optimism	Cards	1	1	1	draw	CardsVar		upgrade
-relic	OrangeDough	Cards	1	2	1	triggerCombat	CardsVar		type
-card	Orbit	Energy	1	1	1	energy	EnergyVar		type
-relic	Orichalcum	Block	1	6	1	triggerTurn	BlockVar		type
-relic	OrnamentalFan	Cards	-1	3	1	drawback	CardsVar		every N / threshold
-relic	OrnamentalFan	Block	1	4	1	triggerConstant	BlockVar		type
-card	Outbreak	PoisonPower	1	9	1	power	PoisonPower		upgrade
-card	Outmaneuver	Energy	1	2	1	energy	EnergyVar		upgrade
-card	Outrage	Damage	1	9	1	damage	DamageVar		upgrade
-card	Overclock	Cards	1	2	1	draw	CardsVar		upgrade
-card	PactsEnd	Damage	1	18	1	damage	DamageVar		upgrade
-card	PactsEnd	Cards	-1	3	1	drawback	CardsVar		directions table
-relic	PaelsBlood	Cards	1	1	1	persistentDraw	CardsVar		type
-relic	PaelsClaw	c:PaelsClaw.AfterObtained:1	1	1	1	generic	Enchant		constant (Enchant)
-relic	PaelsFlesh	Energy	1	1	1	triggerCombat	EnergyVar		type
-relic	PaelsFlesh	c:PaelsFlesh.ModifyMaxEnergy:0	-1	3	1	threshold	threshold		constant (threshold)
-relic	PaelsGrowth	c:PaelsGrowth.AfterObtained:0	1	1	1	selection	choose		constant (choose)
-relic	PaelsGrowth	c:PaelsGrowth.AfterObtained:1	1	1	1	generic	FromDeckForEnchantment		constant (FromDeckForEnchantment)
-relic	PaelsGrowth	c:PaelsGrowth.AfterObtained:4	1	4	1	generic	Enchant		constant (Enchant)
-relic	PaelsHorn	c:PaelsHorn.AfterObtained:7	1	2	1	repeat	repeat		constant (repeat)
-relic	PaelsLegion	Turns	-1	2	1	drawback	DynamicVar		directions table
-relic	PaelsTears	Energy	1	2	1	triggerTurn	EnergyVar		type
-relic	PaelsWing	Sacrifices	-1	2	1	drawback	DynamicVar		every N / threshold
-card	Pagestorm	Cards	1	1	1	draw	CardsVar		type
-card	PaleBlueDot	Cards	1	1	1	draw	CardsVar		upgrade
-card	PaleBlueDot	CardPlay	-1	5	1	drawback	DynamicVar		directions table
-card	PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	-1	5	1	threshold	threshold		constant (threshold)
-card	Panache	PanacheDamage	1	10	1	generic	DynamicVar		upgrade
-card	PanicButton	Block	1	30	1	block	BlockVar		upgrade
-card	PanicButton	Turns	-1	2	1	drawback	DynamicVar		directions table
-relic	Pantograph	Heal	1	25	1	triggerCombat	HealVar		type
-card	Parry	ParryPower	1	10	1	power	ParryPower		upgrade
-relic	ParryingShield	Block	1	10	1	triggerTurn	BlockVar		directions table
-relic	ParryingShield	Damage	1	6	1	triggerTurn	DamageVar		type
-card	Parse	Cards	1	3	1	draw	CardsVar		upgrade
-card	ParticleWall	Block	1	9	1	block	BlockVar		upgrade
-card	Patter	Block	1	8	1	block	BlockVar		upgrade
-card	Patter	VigorPower	1	2	1	triggerConstant	VigorPower		upgrade
-card	Peck	Damage	1	2	1	damage	DamageVar		type
-card	Peck	HitCount	1	3	1	repeat	HitCountVar		upgrade
-relic	PenNib	c:PenNib.UpdateDisplay:1	-1	9	1	threshold	threshold		constant (threshold)
-relic	Pendulum	Cards	1	1	1	triggerCombat	CardsVar		type
-relic	Pendulum	Turns	-1	3	1	drawback	DynamicVar		every N / threshold
-card	PerfectedStrike	CalculationBase	1	6	1	generic	CalculationBaseVar		type
-card	PerfectedStrike	ExtraDamage	1	2	1	multiplier	ExtraDamageVar		upgrade
-relic	Permafrost	Block	1	7	1	triggerConstant	BlockVar		type
-card	PhantomBlades	PhantomBladesPower	1	8	1	triggerConstant	PhantomBladesPower		upgrade
-relic	PhilosophersStone	Energy	1	1	1	persistentEnergy	EnergyVar		type
-card	PhotonCut	Damage	1	10	1	damage	DamageVar		upgrade
-card	PhotonCut	Cards	1	1	1	draw	CardsVar		upgrade
-card	PhotonCut	PutBack	-1	1	1	drawback	DynamicVar		directions table
-relic	PhylacteryUnbound	StartOfCombat	1	5	1	triggerCombat	SummonVar		type
-relic	PhylacteryUnbound	StartOfTurn	1	2	1	triggerTurn	SummonVar		type
-card	PiercingWail	StrengthLoss	1	6	1	generic	DynamicVar		upgrade
-card	Pillage	Damage	1	6	1	damage	DamageVar		upgrade
-card	PillarOfCreation	Block	1	2	1	block	BlockVar		upgrade
-card	Pinpoint	Damage	1	15	1	damage	DamageVar		upgrade
-relic	Planisphere	Heal	1	5	1	triggerRun	HealVar		type
-card	Plot	Cards	1	2	1	draw	CardsVar		upgrade
-relic	Pocketwatch	Cards	1	3	1	triggerCombat	CardsVar		type
-card	PoisonedStab	Damage	1	6	1	damage	DamageVar		upgrade
-card	PoisonedStab	PoisonPower	1	3	1	power	PoisonPower		upgrade
-card	Poke	OstyDamage	1	6	1	damage	OstyDamageVar		upgrade
-relic	PollinousCore	Cards	1	2	1	triggerCombat	CardsVar		type
-relic	PollinousCore	Turns	-1	4	1	drawback	DynamicVar		directions table
-card	PommelStrike	Damage	1	9	1	damage	DamageVar		upgrade
-card	PommelStrike	Cards	1	1	1	draw	CardsVar		upgrade
-card	Pounce	Damage	1	14	1	damage	DamageVar		upgrade
-relic	PowerCell	Cards	1	2	1	triggerCombat	CardsVar		type
-card	PreciseCut	CalculationBase	1	13	1	generic	CalculationBaseVar		upgrade
-card	PreciseCut	ExtraDamage	1	2	1	multiplier	ExtraDamageVar		type
-card	Predator	Damage	1	15	1	damage	DamageVar		upgrade
-card	Predator	c:Predator.OnPlay:3	1	2	1	triggerTurn	DrawCardsNextTurnPower		constant (DrawCardsNextTurnPower)
-card	PrepTime	PrepTimePower	1	4	1	triggerTurn	PrepTimePower		upgrade
-card	Prepared	Cards	1	1	1	draw	CardsVar		upgrade
-relic	PrismaticGem	Energy	1	1	1	persistentEnergy	EnergyVar		type
-card	Production	Energy	1	2	1	energy	EnergyVar		upgrade
-card	Prophesize	Cards	1	6	1	draw	CardsVar		upgrade
-card	Protector	CalculationBase	1	10	1	generic	CalculationBaseVar		upgrade
-card	Protector	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type
-card	Prowess	StrengthPower	1	1	1	triggerConstant	StrengthPower		upgrade
-card	Prowess	DexterityPower	1	1	1	triggerConstant	DexterityPower		upgrade
-card	PullAggro	Summon	1	4	1	resource	SummonVar		upgrade
-card	PullAggro	Block	1	7	1	block	BlockVar		upgrade
-card	PullFromBelow	Damage	1	5	1	damage	DamageVar		upgrade
-card	PullFromBelow	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	PullFromBelow	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-relic	PumpkinCandle	Energy	1	1	1	persistentEnergy	EnergyVar		type
-relic	PumpkinCandle	CombatCount	1	5	1	generic	CombatCount	CombatCount	shown by CombatCount
-relic	PunchDagger	c:PunchDagger.AfterObtained:0	1	1	1	selection	choose		constant (choose)
-card	PunchOfJoy	Damage	1	14	1	damage	DamageVar		upgrade
-card	PunchOfJoy	Cards	1	1	1	draw	CardsVar		upgrade
-card	Purity	Cards	1	3	1	draw	CardsVar		upgrade
-card	Putrefy	Power	1	2	1	power	DynamicVar		upgrade
-card	Pyre	Energy	1	1	1	energy	EnergyVar		upgrade
-card	Quadcast	Repeat	1	4	1	repeat	RepeatVar		type
-card	QuickShot	Damage	1	10	1	damage	DamageVar		upgrade
-card	Quietus	QuietusPower	1	2	1	triggerConstant	QuietusPower		upgrade
-card	Quiver	Repeat	1	1	1	repeat	RepeatVar		type
-relic	RadiantPearl	Cards	1	1	1	triggerCombat	CardsVar		type
-card	Radiate	Damage	1	3	1	damage	DamageVar		upgrade
-card	Radiate	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Radiate	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Rage	Power	1	3	1	power	DynamicVar		upgrade
-card	RainShot	Damage	1	12	1	damage	DamageVar		upgrade
-relic	RainbowRing	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)
-relic	RainbowRing	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)
-card	Rally	Block	1	12	1	block	BlockVar		upgrade
-card	Rampage	Damage	1	10	1	damage	DamageVar		type
-card	Rampage	Increase	1	5	1	generic	DynamicVar		upgrade
-card	Rattle	OstyDamage	1	7	1	damage	OstyDamageVar		upgrade
-card	Rattle	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Rattle	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Reanimate	Summon	1	20	1	resource	SummonVar		upgrade
-card	Reap	Damage	1	27	1	damage	DamageVar		upgrade
-card	ReaperForm	c:ReaperForm.OnPlay:3	1	1	1	triggerConstant	ReaperFormPower		constant (ReaperFormPower)
-card	Reave	Damage	1	10	1	damage	DamageVar		upgrade
-card	Reave	Cards	1	1	1	draw	CardsVar		type
-card	Reboot	Cards	1	4	1	draw	CardsVar		upgrade
-card	Rebound	Damage	1	9	1	damage	DamageVar		upgrade
-relic	RedMask	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)
-relic	RedSkull	HpThreshold	1	50	1	generic	DynamicVar		directions table
-relic	RedSkull	StrengthPower	1	3	1	triggerConstant	StrengthPower		directions table
-card	RefineBlade	Forge	1	8	1	resource	ForgeVar		upgrade
-card	RefineBlade	Energy	1	1	1	energy	EnergyVar		type
-card	Reflect	Block	1	15	1	block	BlockVar		upgrade
-card	Reflex	Cards	1	2	1	draw	CardsVar		upgrade
-card	Refract	Repeat	1	2	1	repeat	RepeatVar		type
-card	Refract	Damage	1	10	1	damage	DamageVar		upgrade
-card	Refract	HitCount	1	2	1	repeat	HitCountVar		type
-relic	RegalPillow	Heal	1	15	1	triggerRun	HealVar		type
-relic	Regalite	Block	1	4	1	triggerConstant	BlockVar		type
-card	Relax	Block	1	16	1	block	BlockVar		upgrade
-card	Relax	Cards	1	2	1	draw	CardsVar		upgrade
-card	Relax	Energy	1	2	1	energy	EnergyVar		upgrade
-card	Rend	CalculationBase	1	10	1	generic	CalculationBaseVar		upgrade
-card	Rend	ExtraDamage	1	5	1	multiplier	ExtraDamageVar		upgrade
-card	RepeatShot	Damage	1	13	1	damage	DamageVar		upgrade
-card	RepeatShot	xhits	1	0	1	repeat	hits		X hits
-relic	ReptileTrinket	StrengthPower	1	3	1	triggerConstant	StrengthPower		directions table
-card	Resonance	StrengthPower	1	1	1	triggerConstant	StrengthPower		upgrade
-card	Resonance	c:Resonance.OnPlay:6	-1	-1	1	drawback	StrengthPower		constant (StrengthPower)
-card	Restlessness	Cards	1	2	1	draw	CardsVar		upgrade
-card	Restlessness	Energy	1	2	1	energy	EnergyVar		upgrade
-card	RhythmStrike	Damage	1	4	1	damage	DamageVar		upgrade
-card	RhythmStrike	CalculationBase	1	1	1	generic	CalculationBaseVar		type
-card	RhythmStrike	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Ricochet	Damage	1	3	1	damage	DamageVar		type
-card	Ricochet	HitCount	1	4	1	repeat	HitCountVar		upgrade
-card	RightHandHand	OstyDamage	1	4	1	damage	OstyDamageVar		upgrade
-card	RightHandHand	Energy	-1	2	1	drawback	EnergyVar		directions table
-relic	RingOfTheDrake	Cards	1	2	1	triggerCombat	CardsVar		type
-relic	RingOfTheDrake	Turns	1	3	1	triggerCombat	DynamicVar		directions table
-relic	RingOfTheSnake	Cards	1	2	1	triggerCombat	CardsVar		type
-card	RipAndTear	Damage	1	7	1	damage	DamageVar		upgrade
-card	RipAndTear	HitCount	1	2	1	repeat	HitCountVar		type
-relic	RippleBasin	Block	1	4	1	triggerTurn	BlockVar		type
-card	RocketPunch	Damage	1	13	1	damage	DamageVar		upgrade
-card	RocketPunch	Cards	1	1	1	draw	CardsVar		upgrade
-card	RollingBoulder	RollingBoulderPower	1	5	1	triggerTurn	RollingBoulderPower		upgrade
-card	RollingBoulder	IncrementAmount	1	5	1	generic	DynamicVar		directions table
-card	RoyalGamble	Stars	1	9	1	resource	StarsVar		type
-relic	RoyalPoison	Damage	-1	4	1	drawback	DamageVar		hurts you
-relic	RoyalStamp	Cards	1	1	1	draw	Cards	Cards	shown by Cards
-card	Royalties	Gold	1	30	1	resource	GoldVar		upgrade
-card	Rummage	Cards	1	3	1	draw	CardsVar		upgrade
-relic	RunicCapacitor	Repeat	1	3	1	triggerCombat	RepeatVar		type
-card	Rupture	StrengthPower	1	1	1	triggerConstant	StrengthPower		upgrade
-card	Sacrifice	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Sacrifice	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-relic	Sai	Block	1	7	1	triggerTurn	BlockVar		type
-card	Salvo	Damage	1	10	1	damage	DamageVar		upgrade
-card	Scavenge	Energy	1	2	1	energy	EnergyVar		upgrade
-card	Scavenge	c:Scavenge.OnPlay:0	1	1	1	selection	choose		constant (choose)
-card	Scourge	DoomPower	1	13	1	power	DoomPower		upgrade
-card	Scourge	Cards	1	1	1	draw	CardsVar		upgrade
-card	Scrape	Damage	1	7	1	damage	DamageVar		upgrade
-card	Scrape	Cards	1	4	1	draw	CardsVar		upgrade
-relic	ScreamingFlagon	Damage	1	20	1	triggerTurn	DamageVar		type
-card	SculptingStrike	Damage	1	9	1	damage	DamageVar		upgrade
-card	SculptingStrike	Cards	1	1	1	draw	CardsVar		upgrade
-relic	SealOfGold	Energy	1	1	1	triggerTurn	EnergyVar		type
-relic	SealOfGold	Gold	-1	3	1	drawback	GoldVar		hurts you
-card	Seance	Cards	1	1	1	draw	CardsVar		type
-card	SecondWind	Block	1	5	1	block	BlockVar		upgrade
-card	SecretTechnique	c:SecretTechnique.OnPlay:1	1	1	1	selection	choose		constant (choose)
-card	SecretWeapon	c:SecretWeapon.OnPlay:1	1	1	1	selection	choose		constant (choose)
-card	SeekerStrike	Damage	1	9	1	damage	DamageVar		upgrade
-card	SeekerStrike	Cards	1	3	1	draw	CardsVar		type
-card	SeekerStrike	c:SeekerStrike.OnPlay:4	1	1	1	selection	choose		constant (choose)
-card	SeekingEdge	Forge	1	7	1	resource	ForgeVar		upgrade
-card	SelfDeprecate	Joy	1	1	1	generic	DynamicVar		upgrade
-card	SelfDeprecate	Sadness	-1	1	1	drawback	DynamicVar		directions table
-relic	SelfFormingClay	BlockNextTurn	1	3	1	triggerTurn	DynamicVar		directions table
-card	SentryMode	SentryModePower	1	1	1	triggerTurn	SentryModePower		power (buff on self)
-card	SerpentForm	SerpentFormPower	1	4	1	triggerConstant	SerpentFormPower		upgrade
-card	SerratedArrows	SerratedArrowsPower	1	50	1	triggerConstant	SerratedArrowsPower		upgrade
-card	SetupStrike	Damage	1	7	1	damage	DamageVar		upgrade
-card	SetupStrike	StrengthPower	1	3	1	triggerConstant	StrengthPower		upgrade
-card	SevenStars	Damage	1	7	1	damage	DamageVar		type
-card	SevenStars	HitCount	1	7	1	repeat	HitCountVar		type
-card	Severance	Damage	1	13	1	damage	DamageVar		upgrade
-card	ShadowShield	Block	1	11	1	block	BlockVar		upgrade
-card	ShadowStep	c:ShadowStep.OnPlay:4	1	1	1	triggerTurn	ShadowStepPower		constant (ShadowStepPower)
-card	Shame	Frail	-1	1	1	drawback	DynamicVar		directions table
-card	SharedFate	EnemyStrengthLoss	1	2	1	generic	DynamicVar		upgrade
-card	SharedFate	PlayerStrengthLoss	-1	2	1	drawback	DynamicVar		directions table
-card	Shatter	Damage	1	7	1	damage	DamageVar		upgrade
-card	ShiningStrike	Damage	1	8	1	damage	DamageVar		upgrade
-card	ShiningStrike	Stars	1	2	1	resource	StarsVar		type
-card	Shiv	Damage	1	4	1	damage	DamageVar		upgrade
-card	Shockwave	Power	1	3	1	power	DynamicVar		upgrade
-card	ShowOff	BaseAim	1	5	1	generic	IntVar		directions table
-card	ShowOff	AimPower	1	0	1	triggerConstant	AimPower		power (buff on self)
-card	ShowOff	ShowOffPower	1	3	1	triggerOccasional	ShowOffPower		upgrade
-card	Shroud	Block	1	3	1	block	BlockVar		upgrade
-card	ShrugItOff	Block	1	8	1	block	BlockVar		upgrade
-card	ShrugItOff	Cards	1	1	1	draw	CardsVar		type
-relic	Shuriken	Cards	-1	3	1	drawback	CardsVar		every N / threshold
-relic	Shuriken	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)
-card	SicEm	OstyDamage	1	5	1	damage	OstyDamageVar		upgrade
-card	SicEm	SicEmPower	1	3	1	triggerConstant	SicEmPower		upgrade
-card	Sidestep	Energy	1	1	1	energy	EnergyVar		upgrade
-card	SignalBoost	SignalBoostPower	1	1	1	power	SignalBoostPower		power (buff on self)
-relic	SilkenTress	c:SilkenTress.TryModifyCardRewardOptionsLate:4	1	1	1	triggerRun	Enchant		constant (Enchant)
-relic	SilverCrucible	Cards	1	3	1	triggerRun	CardsVar		directions table
-card	Simpleton	SimpletonPower	1	1	1	triggerTurn	SimpletonPower		upgrade
-card	Skewer	Damage	1	8	1	damage	DamageVar		upgrade
-card	Skewer	xhits	1	0	1	repeat	hits		X hits
-card	Skim	Cards	1	3	1	draw	CardsVar		upgrade
-card	SkyShot	Damage	1	30	1	damage	DamageVar		upgrade
-card	SleightOfFlesh	SleightOfFleshPower	1	9	1	triggerTurn	SleightOfFleshPower		upgrade
-card	Slice	Damage	1	6	1	damage	DamageVar		upgrade
-card	Slimed	Cards	1	1	1	draw	CardsVar		type
-relic	SlingOfCourage	StrengthPower	1	2	1	triggerConstant	StrengthPower		power (buff on self)
-card	Sloth	SlothPower	1	3	1	triggerConstant	SlothPower		directions table
-card	Smokestack	SmokestackPower	1	5	1	triggerConstant	SmokestackPower		upgrade
-card	Snakebite	PoisonPower	1	7	1	power	PoisonPower		upgrade
-card	Snap	OstyDamage	1	7	1	damage	OstyDamageVar		upgrade
-card	Snap	c:Snap.OnPlay:3	1	1	1	selection	choose		constant (choose)
-card	Sneaky	SneakyPower	1	1	1	triggerConstant	SneakyPower		upgrade
-relic	SneckoEye	Cards	1	2	1	persistentDraw	CardsVar		type
-relic	SneckoSkull	PoisonPower	1	1	1	power	PoisonPower		directions table
-card	SolarStrike	Damage	1	9	1	damage	DamageVar		upgrade
-card	SolarStrike	Stars	1	1	1	resource	StarsVar		upgrade
-relic	SongBow	AimPower	1	6	1	triggerConstant	AimPower		power (buff on self)
-card	SongPath	SongPathPower	1	4	1	triggerConstant	SongPathPower		upgrade
-card	SorrowfulStrike	Damage	1	13	1	damage	DamageVar		upgrade
-card	SorrowfulStrike	Cards	-1	1	1	drawback	CardsVar		directions table
-card	Soul	Cards	1	2	1	draw	CardsVar		upgrade
-card	SoulStorm	CalculationBase	1	9	1	generic	CalculationBaseVar		type
-card	SoulStorm	ExtraDamage	1	4	1	multiplier	ExtraDamageVar		upgrade
-card	Soulbound	c:Soulbound.OnPlay:4	-1	1	1	drawback	SoulboundPower		constant (SoulboundPower)
-card	SovereignBlade	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	SovereignBlade	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	SovereignBlade	HitCount	1	1	1	repeat	HitCountVar		type
-card	Sow	Damage	1	12	1	damage	DamageVar		upgrade
-relic	Sozu	Energy	1	1	1	persistentEnergy	EnergyVar		type
-relic	SparklingRouge	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)
-relic	SparklingRouge	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)
-relic	SparklingRouge	c:SparklingRouge.AfterBlockCleared:1	-1	3	1	threshold	threshold		constant (threshold)
-card	SpectrumShift	Cards	1	1	1	draw	CardsVar		type
-card	Speedster	SpeedsterPower	1	3	1	triggerConstant	SpeedsterPower		power (buff on self)
-relic	SpikedGauntlets	Energy	1	1	1	persistentEnergy	EnergyVar		type
-card	Spinner	SpinnerPower	1	1	1	triggerTurn	SpinnerPower		power (buff on self)
-card	SpiritOfAsh	BlockOnExhaust	1	4	1	generic	DynamicVar		upgrade
-card	Spite	Damage	1	5	1	damage	DamageVar		type
-card	Spite	HitCount	1	2	1	repeat	HitCountVar		upgrade
-card	SpoilsMap	Gold	1	600	1	resource	GoldVar		type
-card	SpoilsOfBattle	Forge	1	6	1	resource	ForgeVar		upgrade
-card	SpoilsOfBattle	Cards	1	2	1	draw	CardsVar		type
-card	Spur	Summon	1	3	1	resource	SummonVar		upgrade
-card	Spur	Heal	1	5	1	resource	HealVar		upgrade
-card	Squash	Damage	1	10	1	damage	DamageVar		upgrade
-card	Squash	VulnerablePower	1	2	1	power	VulnerablePower		upgrade
-card	Squeeze	CalculationBase	1	25	1	generic	CalculationBaseVar		upgrade
-card	Squeeze	ExtraDamage	1	5	1	multiplier	ExtraDamageVar		upgrade
-card	Stack	CalculationBase	1	0	1	generic	CalculationBaseVar		upgrade
-card	Stack	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Stampede	Power	1	1	1	power	DynamicVar		directions table
-card	Stardust	Damage	1	5	1	damage	DamageVar		upgrade
-card	SteadyCadence	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	SteadyCadence	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Stomp	Damage	1	12	1	damage	DamageVar		upgrade
-card	StoneArmor	PlatingPower	1	4	1	triggerTurn	PlatingPower		upgrade
-relic	StoneCalendar	Damage	1	52	1	triggerCombat	DamageVar		type
-relic	StoneCalendar	DamageTurn	-1	7	1	drawback	DynamicVar		directions table
-relic	StoneCracker	Cards	1	2	1	triggerRun	CardsVar		type
-relic	StoneHumidifier	MaxHp	1	5	1	permanentGrowth	MaxHpVar		type
-card	Storm	StormPower	1	1	1	triggerConstant	StormPower		upgrade
-relic	Storyteller	AimPower	1	12	1	triggerConstant	AimPower		power (buff on self)
-relic	Storyteller	EndOfTurnAim	1	3	1	triggerConstant	AimPower		power (buff on self)
-card	Strangle	Damage	1	8	1	damage	DamageVar		upgrade
-card	Strangle	StranglePower	1	2	1	triggerConstant	StranglePower		upgrade
-card	Stratagem	c:Stratagem.OnPlay:0	1	1	1	triggerConstant	StratagemPower		constant (StratagemPower)
-card	Strength	StrengthPower	1	4	1	triggerConstant	StrengthPower		upgrade
-card	StrikeDefect	Damage	1	6	1	damage	DamageVar		upgrade
-relic	StrikeDummy	ExtraDamage	1	3	1	triggerConstant	DynamicVar		directions table
-card	StrikeFool	Damage	1	6	1	damage	DamageVar		upgrade
-card	StrikeIronclad	Damage	1	6	1	damage	DamageVar		upgrade
-card	StrikeNecrobinder	Damage	1	6	1	damage	DamageVar		upgrade
-card	StrikeRegent	Damage	1	6	1	damage	DamageVar		upgrade
-card	StrikeSilent	Damage	1	6	1	damage	DamageVar		upgrade
-relic	SturdyClamp	Block	1	10	1	block	Block	Block	shown by Block
-card	Subroutine	c:Subroutine.OnPlay:3	1	1	1	triggerConstant	SubroutinePower		constant (SubroutinePower)
-card	Subroutine	c:SubroutinePower.AfterCardPlayed:2	1	1	1	triggerConstant	energy		constant (energy)
-card	SuckerPunch	Damage	1	8	1	damage	DamageVar		upgrade
-card	SuckerPunch	WeakPower	1	1	1	power	WeakPower		upgrade
-card	SummonForth	Forge	1	8	1	resource	ForgeVar		upgrade
-card	Sunder	Damage	1	26	1	damage	DamageVar		upgrade
-card	Sunder	Energy	1	3	1	energy	EnergyVar		type
-card	Supercritical	Energy	1	4	1	energy	EnergyVar		upgrade
-card	Supermassive	CalculationBase	1	5	1	generic	CalculationBaseVar		type
-card	Supermassive	ExtraDamage	1	3	1	multiplier	ExtraDamageVar		upgrade
-card	Suppress	Damage	1	11	1	damage	DamageVar		upgrade
-card	Suppress	WeakPower	1	3	1	power	WeakPower		upgrade
-card	Survivor	Block	1	8	1	block	BlockVar		upgrade
-card	Survivor	c:Survivor.OnPlay:3	-1	1	1	drawback	discard		constant (discard)
-card	SweepingBeam	Damage	1	6	1	damage	DamageVar		upgrade
-card	SweepingBeam	Cards	1	1	1	draw	CardsVar		type
-card	SweepingGaze	OstyDamage	1	10	1	damage	OstyDamageVar		upgrade
-card	SwordBoomerang	Damage	1	3	1	damage	DamageVar		type
-card	SwordBoomerang	HitCount	1	3	1	repeat	HitCountVar		upgrade
-relic	SwordOfJade	StrengthPower	1	3	1	triggerConstant	StrengthPower		power (buff on self)
-relic	SwordOfStone	Elites	-1	5	1	drawback	DynamicVar		directions table
-card	SwordSage	SwordSagePower	1	1	1	triggerConstant	SwordSagePower		power (buff on self)
-relic	SymbioticVirus	Dark	1	1	1	triggerCombat	DynamicVar		directions table
-card	Synchronize	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Synchronize	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		upgrade
-card	Synthesis	Damage	1	14	1	damage	DamageVar		upgrade
-card	Tactician	Energy	1	1	1	energy	EnergyVar		upgrade
-card	TagTeam	Damage	1	11	1	damage	DamageVar		upgrade
-card	TagTeam	c:TagTeam.OnPlay:3	1	1	1	triggerConstant	TagTeamPower		constant (TagTeamPower)
-card	Tank	DamageIncrease	-1	1.5	0.1	drawback	DynamicVar		directions table
-card	Tank	DamageDecrease	-1	0.5	0.1	drawback	DynamicVar		directions table
-card	Tank	c:Tank.OnPlay:3	1	1	1	power	TankPower		constant (TankPower)
-card	Taunt	Block	1	6	1	block	BlockVar		upgrade
-card	Taunt	VulnerablePower	1	1	1	power	VulnerablePower		upgrade
-card	TearAsunder	Damage	1	5	1	damage	DamageVar		upgrade
-card	TearAsunder	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	TearAsunder	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	Temperance	Block	1	20	1	block	BlockVar		upgrade
-card	Terraforming	VigorPower	1	7	1	triggerConstant	VigorPower		upgrade
-card	TeslaCoil	Damage	1	3	1	damage	DamageVar		upgrade
-relic	TheAbacus	Block	1	6	1	triggerConstant	BlockVar		type
-card	TheBall	Damage	1	10	1	damage	DamageVar		type
-card	TheBall	Increase	1	10	1	generic	DynamicVar		upgrade
-card	TheBomb	Turns	-1	3	1	drawback	DynamicVar		directions table
-card	TheBomb	BombDamage	1	40	1	generic	DynamicVar		upgrade
-relic	TheBoot	DamageMinimum	1	5	1	triggerTurn	DynamicVar		directions table
-card	TheChariot	Damage	1	25	1	damage	DamageVar		upgrade
-relic	TheCourier	Discount	1	20	1	triggerRun	DynamicVar		directions table
-card	TheEmperor	Energy	1	3	1	energy	EnergyVar		upgrade
-card	TheEmpress	Power	1	3	1	power	DynamicVar		upgrade
-card	TheFool	Cards	1	2	1	draw	CardsVar		upgrade
-card	TheGambit	Block	1	50	1	block	BlockVar		upgrade
-card	TheHangedMan	HpLoss	-1	6	1	drawback	HpLossVar		upgrade
-card	TheHangedMan	c:TheHangedMan.OnPlay:4	1	1	1	triggerTurn	ExtraTurnPower		constant (ExtraTurnPower)
-card	TheHermit	Cards	1	3	1	draw	CardsVar		upgrade
-card	TheHermit	c:TheHermit.OnPlay:0	-1	1	1	drawback	discard		constant (discard)
-card	TheHierophant	Cards	1	3	1	draw	CardsVar		upgrade
-card	TheHighPriestess	Cards	1	4	1	draw	CardsVar		upgrade
-card	TheHunt	Damage	1	10	1	damage	DamageVar		upgrade
-card	TheMagician	Repeat	1	3	1	repeat	RepeatVar		upgrade
-card	TheScythe	Increase	1	5	1	generic	IntVar		upgrade
-card	TheSealedThrone	c:TheSealedThrone.OnPlay:3	1	1	1	triggerConstant	TheSealedThronePower		constant (TheSealedThronePower)
-card	TheShot	Damage	1	20	1	damage	DamageVar		upgrade
-card	TheSmith	Forge	1	30	1	resource	ForgeVar		upgrade
-card	TheStar	Cards	1	3	1	draw	CardsVar		upgrade
-card	TheStar	Energy	1	3	1	energy	EnergyVar		upgrade
-card	TheSun	Cards	1	2	1	draw	CardsVar		upgrade
-card	TheSun	Energy	1	2	1	energy	EnergyVar		upgrade
-card	TheSun	c:TheSun.OnPlay:6	1	2	1	generic	AddToCombatAndPreview		constant (AddToCombatAndPreview)
-card	TheTower	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	TheTower	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		upgrade
-card	TheWorld	Cards	1	5	1	draw	CardsVar		upgrade
-card	ThinkingAhead	Cards	1	2	1	draw	CardsVar		type
-card	ThinkingAhead	c:ThinkingAhead.OnPlay:3	1	1	1	selection	choose		constant (choose)
-card	Thrash	Damage	1	4	1	damage	DamageVar		upgrade
-card	Thrash	HitCount	1	2	1	repeat	HitCountVar		type
-card	ThrummingHatchet	Damage	1	11	1	damage	DamageVar		upgrade
-card	Thunder	ThunderPower	1	8	1	triggerTurn	ThunderPower		upgrade
-card	Thunderclap	Damage	1	4	1	damage	DamageVar		upgrade
-card	Thunderclap	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)
-card	Timber	Damage	1	22	1	damage	DamageVar		upgrade
-card	Timber	OnKillDamage	1	30	1	generic	DamageVar		upgrade
-card	TimesUp	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	TimesUp	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type
-relic	Tingsha	Damage	1	3	1	triggerOccasional	DamageVar		type
-relic	ToastyMittens	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)
-relic	ToastyMittens	c:ToastyMittens.AfterPlayerTurnStart:0	1	1	1	selection	choose		constant (choose)
-relic	Toolbox	Cards	1	3	1	triggerCombat	CardsVar		type
-card	ToolsOfTheTrade	c:ToolsOfTheTrade.OnPlay:3	1	1	1	triggerTurn	ToolsOfTheTradePower		constant (ToolsOfTheTradePower)
-card	ToricToughness	Turns	1	2	1	generic	DynamicVar		directions table
-card	ToricToughness	Block	1	5	1	block	BlockVar		upgrade
-relic	TormentousCollar	WeakPower	1	2	1	power	WeakPower		power (debuff on enemy)
-relic	ToughBandages	Block	1	3	1	triggerOccasional	BlockVar		type
-card	Toxic	Damage	-1	5	1	drawback	DamageVar		hurts you
-relic	ToyBox	Combats	-1	3	1	drawback	DynamicVar		every N / threshold
-card	Tracking	c:Tracking.OnPlay:3	1	50	1	triggerConstant	TrackingPower		constant (TrackingPower)
-card	Transfigure	Energy	-1	1	1	drawback	EnergyVar		directions table
-card	Transfigure	c:Transfigure.OnPlay:1	1	1	1	selection	choose		constant (choose)
-card	TrashToTreasure	c:TrashToTreasure.OnPlay:3	1	1	1	triggerConstant	TrashToTreasurePower		constant (TrashToTreasurePower)
-card	Tremble	VulnerablePower	1	3	1	power	VulnerablePower		upgrade
-relic	TriBoomerang	c:TriBoomerang.AfterObtained:0	1	1	1	generic	FromDeckForEnchantment		constant (FromDeckForEnchantment)
-relic	TriBoomerang	c:TriBoomerang.AfterObtained:3	1	1	1	generic	Enchant		constant (Enchant)
-card	TrickShot	Damage	1	13	1	damage	DamageVar		upgrade
-card	TrickShot	Cards	1	2	1	draw	CardsVar		upgrade
-card	TrueGrit	Block	1	7	1	block	BlockVar		upgrade
-card	TrueGrit	c:TrueGrit.OnPlay:3	1	1	1	selection	choose		constant (choose)
-card	Tune	TunePower	1	8	1	triggerConstant	TunePower		upgrade
-relic	TungstenRod	HpLossReduction	1	1	1	triggerTurn	DynamicVar		directions table
-relic	TuningFork	Cards	-1	10	1	drawback	CardsVar		every N / threshold
-relic	TuningFork	Block	1	7	1	triggerConstant	BlockVar		type
-card	Turbo	Energy	1	2	1	energy	EnergyVar		upgrade
-card	Tutor	c:Tutor.OnPlay:2	1	1	1	selection	choose		constant (choose)
-card	TwinShot	Damage	1	8	1	damage	DamageVar		upgrade
-card	TwinShot	HitCount	1	2	1	repeat	HitCountVar		type
-card	TwinStrike	Damage	1	5	1	damage	DamageVar		upgrade
-card	TwinStrike	HitCount	1	2	1	repeat	HitCountVar		type
-relic	Twine	Block	1	4	1	triggerTurn	BlockVar		type
-relic	TwistedFunnel	PoisonPower	1	4	1	power	PoisonPower		power (debuff on enemy)
-card	Tyranny	c:Tyranny.OnPlay:3	1	1	1	triggerTurn	TyrannyPower		constant (TyrannyPower)
-card	UltimateDefend	Block	1	11	1	block	BlockVar		upgrade
-card	UltimateStrike	Damage	1	14	1	damage	DamageVar		upgrade
-card	Undeath	Block	1	7	1	block	BlockVar		upgrade
-card	Underworld	c:Underworld.OnPlay:3	1	1	1	triggerConstant	UnderworldPower		constant (UnderworldPower)
-card	Unleash	CalculationBase	1	6	1	generic	CalculationBaseVar		upgrade
-card	Unleash	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type
-card	Unmovable	c:Unmovable.OnPlay:3	1	1	1	triggerConstant	UnmovablePower		constant (UnmovablePower)
-card	Unrelenting	Damage	1	14	1	damage	DamageVar		upgrade
-card	Untouchable	Block	1	6	1	block	BlockVar		upgrade
-card	UpMySleeve	Cards	1	3	1	draw	CardsVar		upgrade
-card	Uppercut	Damage	1	13	1	damage	DamageVar		type
-card	Uppercut	Power	1	1	1	power	DynamicVar		upgrade
-card	Uproar	Damage	1	6	1	damage	DamageVar		upgrade
-card	Uproar	HitCount	1	2	1	repeat	HitCountVar		type
-card	Uproot	VulnerablePower	1	3	1	power	VulnerablePower		upgrade
-relic	Vajra	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)
-card	Veilpiercer	Damage	1	10	1	damage	DamageVar		upgrade
-relic	VelvetChoker	Cards	1	6	1	draw	CardsVar		directions table
-relic	VelvetChoker	Energy	1	1	1	persistentEnergy	EnergyVar		type
-relic	VenerableTeaSet	Energy	1	2	1	triggerTurn	EnergyVar		type
-card	Venerate	Stars	1	2	1	resource	StarsVar		upgrade
-relic	VeryHotCocoa	Energy	1	4	1	triggerCombat	EnergyVar		type
-card	Vicious	Cards	1	1	1	draw	CardsVar		upgrade
-card	ViolentChord	ViolentChordPower	1	7	1	triggerConstant	ViolentChordPower		upgrade
-card	Vitriol	WeakPower	1	2	1	power	WeakPower		upgrade
-card	Vitriol	Cards	1	2	1	draw	CardsVar		type
-card	Void	Energy	-1	1	1	drawback	EnergyVar		hurts you
-card	VoidForm	VoidFormPower	1	2	1	triggerConstant	VoidFormPower		power (buff on self)
-card	Volley	Damage	1	10	1	damage	DamageVar		upgrade
-card	Volley	xhits	1	0	1	repeat	hits		X hits
-card	Voltaic	CalculationBase	1	0	1	generic	CalculationBaseVar		type
-card	Voltaic	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type
-card	WahBlast	Damage	1	14	1	damage	DamageVar		upgrade
-card	WahCho	Damage	1	3	1	damage	DamageVar		upgrade
-card	WahCho	Block	1	3	1	block	BlockVar		upgrade
-card	WahChoKi	Damage	1	8	1	damage	DamageVar		upgrade
-card	WahChoKi	Block	1	8	1	block	BlockVar		upgrade
-card	WahChoKi	Cards	1	1	1	draw	CardsVar		upgrade
-card	WahHammer	Damage	1	9	1	damage	DamageVar		upgrade
-card	WahKi	Damage	1	3	1	damage	DamageVar		upgrade
-card	WahKi	HitCount	1	2	1	repeat	HitCountVar		type
-card	WahKi	c:WahKi.OnPlay:8	1	1	1	selection	choose		constant (choose)
-card	WahSweep	Damage	1	8	1	damage	DamageVar		upgrade
-card	WahSymphony	CalculationBase	1	6	1	generic	CalculationBaseVar		type
-card	WahSymphony	ExtraDamage	1	4	1	multiplier	ExtraDamageVar		upgrade
-card	WahTouch	Damage	1	6	1	damage	DamageVar		upgrade
-card	WahTouch	VulnerablePower	1	1	1	power	VulnerablePower		upgrade
-relic	WarHammer	Cards	1	4	1	triggerCombat	CardsVar		type
-card	WasteAway	WasteAwayPower	-1	1	1	drawback	WasteAwayPower		power (debuff on self)
-card	WheelOfFortune	Cards	1	7	1	draw	CardsVar		upgrade
-card	Whirlwind	Damage	1	5	1	damage	DamageVar		upgrade
-card	Whirlwind	xhits	1	0	1	repeat	hits		X hits
-relic	WhisperingEarring	Energy	1	1	1	persistentEnergy	EnergyVar		type
-relic	WhisperingEarring	c:WhisperingEarring.AfterAutoPrePlayPhaseEnteredLate:13	1	13	1	repeat	repeat		constant (repeat)
-relic	WhisperingEarring	c:WhisperingEarring.AfterAutoPrePlayPhaseEnteredLate:14	-1	13	1	threshold	threshold		constant (threshold)
-card	Whistle	Damage	1	33	1	damage	DamageVar		upgrade
-card	WhistlingArrows	Block	1	3	1	block	BlockVar		upgrade
-relic	WhittlingKnife	AimPower	1	5	1	triggerConstant	AimPower		power (buff on self)
-relic	WingCharm	SwiftAmount	1	1	1	triggerRun	DynamicVar		directions table
-relic	WingedBoots	c:WingedBoots.get_IsUsedUp:0	-1	3	1	threshold	threshold		constant (threshold)
-card	Wish	c:Wish.OnPlay:1	1	1	1	selection	choose		constant (choose)
-card	Wisp	Energy	1	1	1	energy	EnergyVar		type
-card	Wither	Damage	-1	3	1	drawback	DamageVar		hurts you
-relic	WongosMysteryTicket	Repeat	1	3	1	triggerRun	RepeatVar		type
-card	WraithForm	IntangiblePower	1	2	1	power	IntangiblePower		upgrade
-card	WraithForm	WraithFormPower	-1	1	1	drawback	WraithFormPower		power (debuff on self)
-card	Wrest	Cards	1	2	1	draw	CardsVar		upgrade
-card	WroughtInWar	Damage	1	7	1	damage	DamageVar		upgrade
-card	WroughtInWar	Forge	1	7	1	resource	ForgeVar		upgrade
-relic	Wuppy	MaxHp	1	0	1	resource	MaxHpVar		type
-card	Yah	Energy	1	1	1	energy	EnergyVar		type
-card	Yoga	StretchPower	1	6	1	triggerConstant	StretchPower		upgrade
+kind	item	key	sign	base	step	kind	feeds	paired	why	twoWay
+card	Abrasive	ThornsPower	1	4	1	triggerTurn	ThornsPower		upgrade	
+card	Abrasive	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)	
+card	Abundance	c:Abundance.OnPlay:1	1	3	1	selection	options		constant (options)	
+card	Accelerant	Accelerant	1	1	1	generic	DynamicVar		upgrade	
+card	Accuracy	AccuracyPower	1	4	1	triggerConstant	AccuracyPower		upgrade	
+card	Acrobatics	Cards	1	3	1	draw	CardsVar		upgrade	
+card	Acrobatics	c:Acrobatics.OnPlay:3	-1	1	1	drawback	discard		constant (discard)	both
+card	AdaptiveStrike	Damage	1	18	1	damage	DamageVar		upgrade	
+card	AdaptiveStrike	g:AdaptiveStrike.OnPlay	1	1	1	generation	cardsMade		creates one (copy)	
+card	Adrenaline	Energy	1	1	1	energy	EnergyVar		upgrade	
+card	Adrenaline	Cards	1	2	1	draw	CardsVar		type	
+enchantment	Adroit	Block	1	0	1	block	BlockVar		type	
+card	Afterimage	AfterimagePower	1	1	1	triggerConstant	AfterimagePower		power (buff on self)	
+card	Afterlife	Summon	1	6	1	resource	SummonVar		upgrade	
+card	Aggression	c:Aggression.OnPlay:3	1	1	1	triggerTurn	AggressionPower		constant (AggressionPower)	
+relic	Akabeko	VigorPower	1	8	1	triggerConstant	VigorPower		power (buff on self)	
+card	Alchemize	g:Alchemize.OnPlay	1	1	1	generation	potions		creates one (potion)	
+card	Alignment	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	AllForOne	Damage	1	10	1	damage	DamageVar		upgrade	
+card	AllIsWell	AllIsWellPower	1	4	1	triggerConstant	AllIsWellPower		upgrade	
+relic	AmethystAubergine	Gold	1	15	1	triggerRun	GoldVar		type	
+card	Amnesia	AmnesiaPower	-1	1	1	drawback	AmnesiaPower		power (debuff on self)	
+card	Amnesia	c:AmnesiaPower.AfterPlayerTurnStart:0	-1	1	1	drawback	energy		constant (energy)	
+relic	Anchor	Block	1	10	1	triggerCombat	BlockVar		type	
+card	Anger	Damage	1	6	1	damage	DamageVar		upgrade	
+card	Anger	g:Anger.OnPlay	1	1	1	generation	cardsMade		creates one (copy)	
+card	Anguish	CalculationBase	1	6	1	generic	CalculationBaseVar		upgrade	
+card	Anguish	ExtraDamage	1	6	1	multiplier	ExtraDamageVar		upgrade	
+card	Anticipate	DexterityPower	1	2	1	triggerConstant	DexterityPower		upgrade	
+card	Apparition	IntangiblePower	1	1	1	duration	IntangiblePower		power (buff on self)	
+card	Archery	AimPower	1	6	1	triggerConstant	AimPower		upgrade	
+card	Armaments	Block	1	5	1	block	BlockVar		type	
+card	Armaments	u:Armaments	1	1	1	selection	upgrades		calls (upgradePick)	
+card	ArrowStab	Damage	1	14	1	damage	DamageVar		upgrade	
+card	ArrowStab	AimPower	1	6	1	triggerConstant	AimPower		upgrade	
+card	Arsenal	ArsenalPower	1	1	1	triggerConstant	ArsenalPower		power (buff on self)	
+relic	ArtOfWar	Energy	1	1	1	triggerCombat	EnergyVar		type	
+card	AshenStrike	CalculationBase	1	6	1	generic	CalculationBaseVar		type	
+card	AshenStrike	ExtraDamage	1	3	1	multiplier	ExtraDamageVar		upgrade	
+card	Assassinate	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Assassinate	VulnerablePower	1	1	1	power	VulnerablePower		upgrade	
+card	AstralPulse	Damage	1	6	1	damage	DamageVar		upgrade	
+card	AstralPulse	HitCount	1	2	1	repeat	HitCountVar		type	
+card	Automation	Energy	1	1	1	energy	EnergyVar		type	
+card	Automation	c:AutomationPower.Data/.ctor:0	-1	10	1	threshold	threshold		constant (counter)	
+card	Backflip	Block	1	5	1	block	BlockVar		upgrade	
+card	Backflip	Cards	1	2	1	draw	CardsVar		type	
+card	Backstab	Damage	1	11	1	damage	DamageVar		upgrade	
+card	BadLuck	HpLoss	-1	13	1	drawback	HpLossVar		hurts you	
+relic	BagOfMarbles	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)	
+relic	BagOfPreparation	Cards	1	2	1	triggerCombat	CardsVar		type	
+card	BallLightning	Damage	1	7	1	damage	DamageVar		upgrade	
+card	BallLightning	o:BallLightning	1	1	1	repeat	orbs		calls (channel)	
+card	BansheesCry	Damage	1	33	1	damage	DamageVar		type	
+card	BansheesCry	Energy	1	2	1	triggerConstant	EnergyVar		type	
+card	BansheesCry	e:BansheesCry	1	1	1	cost	costCut		calls (cost)	
+card	Barrage	Damage	1	5	1	damage	DamageVar		upgrade	
+card	Barrage	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Barrage	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Bash	Damage	1	8	1	damage	DamageVar		upgrade	
+card	Bash	VulnerablePower	1	2	1	power	VulnerablePower		upgrade	
+relic	BathTowel	Heal	1	8	1	triggerCombat	HealVar		type	
+card	BattleTrance	Cards	1	3	1	draw	CardsVar		upgrade	
+card	BeaconOfHope	c:BeaconOfHopePower.AfterBlockGained:5	1	0.5	0.1	multiplier	share		constant (share)	
+card	BeamCell	Damage	1	3	1	damage	DamageVar		upgrade	
+card	BeamCell	VulnerablePower	1	1	1	power	VulnerablePower		upgrade	
+card	BeatDown	Cards	1	3	1	draw	CardsVar		upgrade	
+card	BeatDown	a:BeatDown	1	1	1	repeat	autoPlays		calls (autoplay)	
+card	BeatIntoShape	Damage	1	5	1	damage	DamageVar		upgrade	
+card	BeatIntoShape	CalculationBase	1	5	1	generic	CalculationBaseVar		upgrade	
+card	BeatIntoShape	CalculationExtra	1	5	1	multiplier	CalculationExtraVar		upgrade	
+relic	BeatingRemnant	MaxHpLoss	-1	20	1	drawback	DynamicVar		directions table	
+card	Beckon	HpLoss	-1	6	1	drawback	HpLossVar		hurts you	
+card	Begone	c:Begone.OnPlay:1	1	1	1	selection	choose		constant (choose)	
+card	BelieveInYou	Energy	1	2	1	energy	EnergyVar		upgrade	
+relic	BeltBuckle	DexterityPower	1	2	1	triggerConstant	DexterityPower		power (buff on self)	
+card	BiasedCognition	FocusPower	1	5	1	triggerTurn	FocusPower		upgrade	
+card	BiasedCognition	BiasedCognitionPower	-1	1	1	drawback	BiasedCognitionPower		power (debuff on self)	
+card	BigBang	Cards	1	1	1	draw	CardsVar		type	
+card	BigBang	Energy	1	1	1	energy	EnergyVar		type	
+card	BigBang	Stars	1	1	1	resource	StarsVar		type	
+card	BigBang	Forge	1	5	1	resource	ForgeVar		type	
+relic	BigHat	Cards	1	2	1	triggerCombat	CardsVar		type	
+relic	BigMushroom	Cards	-1	2	1	drawback	CardsVar		directions table	
+relic	BiiigHug	g:BiiigHug.AfterShuffle	-1	1	1	drawback	statuses		creates one (status)	
+relic	BlackBlood	Heal	1	12	1	triggerCombat	HealVar		type	
+card	BlackHole	BlackHolePower	1	3	1	power	BlackHolePower		upgrade	
+card	BladeDance	Cards	1	3	1	draw	CardsVar		upgrade	
+card	BladeOfInk	Cards	1	2	1	draw	CardsVar		upgrade	
+card	BladeOfInk	c:BladeOfInk.OnPlay:2	1	1	1	generic	Enchant		constant (Enchant)	
+card	BladeSymphony	Cards	1	2	1	draw	CardsVar		type	
+card	Blaze	StrengthPower	1	5	1	triggerConstant	StrengthPower		upgrade	
+relic	BlessedAntler	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+relic	BlessedAntler	Cards	-1	3	1	drawback	CardsVar		directions table	
+card	BlightStrike	Damage	1	9	1	damage	DamageVar		upgrade	
+relic	BloodSoakedRose	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+relic	BloodVial	Heal	1	2	1	triggerCombat	HealVar		type	
+card	BloodWall	HpLoss	-1	2	1	drawback	HpLossVar		hurts you	
+card	BloodWall	Block	1	16	1	block	BlockVar		upgrade	
+card	Bloodletting	HpLoss	-1	3	1	drawback	HpLossVar		hurts you	
+card	Bloodletting	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	BlossomShot	Damage	1	14	1	damage	DamageVar		upgrade	
+card	BlotOutTheSky	g:BlotOutTheSky.OnPlay	1	1	1	generation	cardsMade		creates one (random:turn, filter <OnPlay>b__3_0)	
+card	Bludgeon	Damage	1	32	1	damage	DamageVar		upgrade	
+card	Blur	Block	1	5	1	block	BlockVar		upgrade	
+card	Blur	Blur	1	1	1	duration	DynamicVar		power amount (BlurPower on self)	
+card	BodySlam	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	BodySlam	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type	
+card	Bodyguard	Summon	1	5	1	resource	SummonVar		upgrade	
+card	Bolas	Damage	1	3	1	damage	DamageVar		upgrade	
+card	Bombardment	Damage	1	18	1	damage	DamageVar		upgrade	
+card	Bombardment	a:Bombardment	1	1	1	repeat	autoPlays		calls (autoplay)	
+relic	BoneFlute	Block	1	2	1	triggerConstant	BlockVar		type	
+card	BoneShards	OstyDamage	1	9	1	damage	OstyDamageVar		upgrade	
+card	BoneShards	Block	1	9	1	block	BlockVar		upgrade	
+relic	BookOfFiveRings	Cards	-1	5	1	drawback	CardsVar		every N / threshold	
+relic	BookOfFiveRings	Heal	1	20	1	triggerConstant	HealVar		type	
+relic	BookRepairKnife	Heal	1	3	1	triggerOccasional	HealVar		type	
+relic	BoomingConch	Cards	1	2	1	triggerCombat	CardsVar		type	
+relic	BoomingConch	Energy	1	1	1	triggerCombat	EnergyVar		type	
+card	BoostAway	Block	1	6	1	block	BlockVar		upgrade	
+card	BoostAway	g:BoostAway.OnPlay	-1	1	1	drawback	statuses		creates one (status)	
+card	BootSequence	Block	1	10	1	block	BlockVar		upgrade	
+card	BorrowedTime	Energy	1	4	1	energy	EnergyVar		upgrade	
+card	BorrowedTime	ExtraCost	1	1	1	generic	EnergyVar		type	
+card	Bounce	StretchPower	1	8	1	triggerConstant	StretchPower		upgrade	
+card	BouncingFlask	PoisonPower	1	3	1	power	PoisonPower		power (debuff on enemy)	
+card	BouncingFlask	Repeat	1	3	1	repeat	RepeatVar		upgrade	
+relic	BoundPhylactery	Summon	1	1	1	resource	SummonVar		type	
+card	BowSmack	Damage	1	8	1	damage	DamageVar		upgrade	
+card	BowSmack	Energy	1	1	1	energy	EnergyVar		type	
+relic	BowlerHat	GoldIncrease	1	1.25	0.01	triggerRun	DynamicVar		directions table	
+card	Brace	AimPower	1	8	1	triggerConstant	AimPower		upgrade	
+card	Brand	HpLoss	-1	1	1	drawback	HpLossVar		hurts you	
+card	Brand	StrengthPower	1	1	1	triggerConstant	StrengthPower		upgrade	
+card	Brand	c:Brand.OnPlay:6	1	1	1	selection	choose		constant (choose)	both
+relic	Bread	GainEnergy	1	1	1	triggerCombat	EnergyVar		type	
+relic	Bread	LoseEnergy	-1	2	1	drawback	EnergyVar		hurts you	
+card	Break	Damage	1	20	1	damage	DamageVar		upgrade	
+card	Break	VulnerablePower	1	5	1	power	VulnerablePower		upgrade	
+card	Breakthrough	Damage	1	9	1	damage	DamageVar		upgrade	
+card	Breakthrough	HpLoss	-1	1	1	drawback	HpLossVar		hurts you	
+card	BrightenUp	Joy	1	2	1	generic	DynamicVar		upgrade	
+card	BrightenUp	Sadness	-1	2	1	drawback	DynamicVar		directions table	
+card	BrightestFlame	MaxHp	1	2	1	resource	MaxHpVar		type	
+card	BrightestFlame	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	BrightestFlame	Cards	1	2	1	draw	CardsVar		upgrade	
+relic	BrilliantScarf	Cards	-1	6	1	drawback	CardsVar		directions table	
+relic	Brimstone	SelfStrength	1	2	1	triggerConstant	StrengthPower		directions table	
+relic	Brimstone	EnemyStrength	-1	1	1	drawback	StrengthPower		directions table	
+relic	BronzeScales	ThornsPower	1	3	1	triggerTurn	ThornsPower		power (buff on self)	
+card	BubbleBubble	PoisonPower	1	9	1	power	PoisonPower		upgrade	
+card	Buffer	BufferPower	1	1	1	power	BufferPower		upgrade	
+card	BulkUp	OrbSlots	-1	1	1	drawback	DynamicVar		directions table	
+card	BulkUp	StrengthPower	1	2	1	triggerConstant	StrengthPower		upgrade	
+card	BulkUp	DexterityPower	1	2	1	triggerConstant	DexterityPower		upgrade	
+card	Bully	CalculationBase	1	4	1	generic	CalculationBaseVar		type	
+card	Bully	ExtraDamage	1	2	1	multiplier	ExtraDamageVar		upgrade	
+card	Bulwark	Block	1	12	1	block	BlockVar		upgrade	
+card	Bulwark	Forge	1	10	1	resource	ForgeVar		upgrade	
+card	BundleOfJoy	Cards	1	3	1	draw	CardsVar		upgrade	
+card	Burn	Damage	-1	2	1	drawback	DamageVar		hurts you	
+relic	BurningBlood	Heal	1	6	1	triggerCombat	HealVar		type	
+card	BurningPact	Cards	1	2	1	draw	CardsVar		upgrade	
+card	BurningPact	c:BurningPact.OnPlay:0	1	1	1	selection	choose		constant (choose)	both
+relic	BurningSticks	g:BurningSticks.AfterCardExhausted	1	1	1	generation	cardsMade		creates one (copy)	
+card	Burst	Skills	1	1	1	generic	DynamicVar		upgrade	
+card	Bury	Damage	1	52	1	damage	DamageVar		upgrade	
+card	ByrdSwoop	Damage	1	14	1	damage	DamageVar		upgrade	
+relic	Byrdpip	Repeat	1	6	1	repeat	Repeat	Repeat	shown by Repeat	
+card	Cacophony	Damage	1	66	1	damage	DamageVar		upgrade	
+card	Cacophony	Cards	-1	33	1	threshold	threshold	Cards	shown by Cards	
+card	Calamity	c:Calamity.OnPlay:0	1	1	1	triggerConstant	CalamityPower		constant (CalamityPower)	
+card	Calcify	CalcifyPower	1	4	1	triggerConstant	CalcifyPower		upgrade	
+card	CallOfTheVoid	Cards	1	1	1	draw	CardsVar		type	
+card	Caltrops	ThornsPower	1	3	1	triggerTurn	ThornsPower		upgrade	
+relic	Candelabra	Energy	1	2	1	triggerCombat	EnergyVar		type	
+relic	Candelabra	c:Candelabra.AfterSideTurnStart:0	-1	2	1	threshold	threshold		constant (threshold)	
+card	Capacitor	Repeat	1	2	1	repeat	RepeatVar		upgrade	
+relic	CaptainsWheel	Block	1	18	1	triggerCombat	BlockVar		type	
+relic	CaptainsWheel	c:CaptainsWheel.AfterBlockCleared:0	-1	3	1	threshold	threshold		constant (threshold)	
+card	CaptureSpirit	Damage	1	3	1	damage	DamageVar		upgrade	
+card	CaptureSpirit	Cards	1	3	1	draw	CardsVar		upgrade	
+card	Catastrophe	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Catastrophe	a:Catastrophe	1	1	1	repeat	autoPlays		calls (autoplay:pick)	
+card	CelestialMight	Damage	1	6	1	damage	DamageVar		type	
+card	CelestialMight	HitCount	1	3	1	repeat	HitCountVar		upgrade	
+relic	CentennialPuzzle	Cards	1	3	1	triggerTurn	CardsVar		type	
+relic	Chandelier	Energy	1	3	1	triggerCombat	EnergyVar		type	
+relic	Chandelier	c:Chandelier.AfterSideTurnStart:0	-1	3	1	threshold	threshold		constant (threshold)	
+card	Chaos	Repeat	1	1	1	repeat	RepeatVar		upgrade	
+card	Charge	Cards	1	2	1	draw	CardsVar		type	
+card	ChargeBattery	Block	1	7	1	block	BlockVar		upgrade	
+card	ChargeBattery	Energy	1	1	1	energy	EnergyVar		type	
+relic	CharonsAshes	Damage	1	3	1	triggerOccasional	DamageVar		type	
+relic	ChemicalX	Increase	1	2	1	triggerConstant	DynamicVar		directions table	
+card	ChildOfTheStars	BlockForStars	1	2	1	generic	DynamicVar		upgrade	
+card	Chill	o:Chill	1	1	1	repeat	orbs		calls (channel)	
+card	ChoBarbs	Block	1	8	1	block	BlockVar		upgrade	
+card	ChoBarbs	ChoBarbsPower	1	2	1	power	ChoBarbsPower		upgrade	
+card	ChoChorus	Block	1	10	1	block	BlockVar		upgrade	
+card	ChoChorus	a:ChoChorus	1	1	1	repeat	autoPlays		calls (autoplay)	
+card	ChoFirm	Block	1	5	1	block	BlockVar		upgrade	
+card	ChoKi	Block	1	8	1	block	BlockVar		upgrade	
+card	ChoLimbs	Block	1	5	1	block	BlockVar		upgrade	
+card	ChoLimbs	c:ChoLimbs.OnPlay:10	1	2	1	repeat	repeat		constant (repeat)	
+card	ChoReady	Block	1	7	1	block	BlockVar		upgrade	
+card	ChoReady	AimPower	1	3	1	triggerConstant	AimPower		upgrade	
+relic	ChoicesParadox	Cards	1	5	1	triggerCombat	CardsVar		type	
+relic	ChoicesParadox	c:ChoicesParadox.AfterPlayerTurnStart:7	1	1	1	selection	choose		constant (choose)	
+relic	ChosenCheese	MaxHp	1	1	1	permanentGrowth	MaxHpVar		type	
+card	Cinder	Damage	1	18	1	damage	DamageVar		upgrade	
+card	Cinder	x:Cinder	-1	1	1	drawback	randomExhaust		calls (skipExhaust)	
+card	Clash	Damage	1	14	1	damage	DamageVar		upgrade	
+card	Claw	Damage	1	3	1	damage	DamageVar		upgrade	
+card	Claw	Increase	1	2	1	generic	DynamicVar		upgrade	
+card	Cleanse	Summon	1	3	1	resource	SummonVar		upgrade	
+card	Cleanse	c:Cleanse.OnPlay:5	1	1	1	selection	choose		constant (choose)	both
+card	CloakAndDagger	Block	1	6	1	block	BlockVar		type	
+card	CloakAndDagger	Cards	1	1	1	draw	CardsVar		upgrade	
+relic	CloakClasp	Block	1	1	1	triggerTurn	BlockVar		type	
+card	CloakOfStars	Block	1	7	1	block	BlockVar		upgrade	
+card	Coda	Damage	1	45	1	damage	DamageVar		upgrade	
+card	ColdSnap	Damage	1	6	1	damage	DamageVar		upgrade	
+card	ColdSnap	o:ColdSnap	1	1	1	repeat	orbs		calls (channel)	
+card	CollisionCourse	Damage	1	10	1	damage	DamageVar		upgrade	
+card	CollisionCourse	g:CollisionCourse.OnPlay	-1	1	1	drawback	statuses		creates one (status)	
+card	Colossus	Block	1	4	1	block	BlockVar		upgrade	
+card	Colossus	Colossus	1	1	1	duration	DynamicVar		power amount (ColossusPower on self)	
+card	Colossus	pv:ColossusPower.DamageDecrease	-1	0.5	0.1	drawback	DamageDecrease		power var (ColossusPower)	
+card	Comet	Damage	1	33	1	damage	DamageVar		upgrade	
+card	Comet	VulnerablePower	1	3	1	power	VulnerablePower		power (debuff on enemy)	
+card	Comet	WeakPower	1	3	1	power	WeakPower		power (debuff on enemy)	
+card	Compact	Block	1	6	1	block	BlockVar		upgrade	
+card	CompileDriver	Damage	1	7	1	damage	DamageVar		upgrade	
+card	CompileDriver	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	CompileDriver	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Compost	Energy	1	1	1	energy	EnergyVar		upgrade	
+card	Concoct	ConcoctPower	1	3	1	triggerConstant	ConcoctPower		upgrade	
+relic	ConductorsBaton	pv:ConductorsBatonPower.DamageDecrease	-1	0.75	0.01	drawback	DamageDecrease		power var (ConductorsBatonPower)	
+card	Conflagration	Damage	1	2	1	damage	DamageVar		type	
+card	Conflagration	HitCount	1	4	1	repeat	HitCountVar		upgrade	
+card	Conqueror	Forge	1	3	1	resource	ForgeVar		upgrade	
+card	Conqueror	c:Conqueror.OnPlay:4	1	1	1	duration	ConquerorPower		constant (ConquerorPower)	
+card	Constellation	Cards	1	1	1	draw	CardsVar		type	
+card	Constellation	Energy	1	1	1	energy	EnergyVar		type	
+card	Constellation	Block	1	9	1	block	BlockVar		upgrade	
+card	ConsumingShadow	Repeat	1	2	1	repeat	RepeatVar		upgrade	
+card	ConsumingShadow	ConsumingShadowPower	1	1	1	triggerTurn	ConsumingShadowPower		power (buff on self)	
+card	Convergence	Energy	1	1	1	energy	EnergyVar		type	
+card	Convergence	Stars	1	1	1	resource	StarsVar		upgrade	
+card	Convergence	c:Convergence.OnPlay:2	1	1	1	duration	RetainHandPower		constant (RetainHandPower)	
+card	Coolant	CoolantPower	1	2	1	triggerTurn	CoolantPower		upgrade	
+card	Coolheaded	Cards	1	1	1	draw	CardsVar		upgrade	
+card	Coolheaded	o:Coolheaded	1	1	1	repeat	orbs		calls (channel)	
+card	Coordinate	StrengthPower	1	5	1	triggerConstant	StrengthPower		upgrade	
+card	CorrosiveWave	CorrosiveWave	1	2	1	generic	DynamicVar		upgrade	
+enchantment	Corrupted	c:Corrupted.OnPlay:0	-1	2	1	drawback	self damage		constant (self damage)	
+card	Corruption	Power	1	1	1	power	DynamicVar		power amount (CorruptionPower on self)	
+card	CosmicIndifference	Block	1	6	1	block	BlockVar		upgrade	
+card	CosmicIndifference	c:CosmicIndifference.OnPlay:3	1	1	1	selection	choose		constant (choose)	both
+card	Countdown	CountdownPower	1	6	1	triggerTurn	CountdownPower		upgrade	
+card	CoveringFire	CoveringFirePower	1	8	1	triggerTurn	CoveringFirePower		upgrade	
+relic	CrackedCore	Lightning	1	1	1	triggerCombat	DynamicVar		directions table	
+card	CrashLanding	Damage	1	21	1	damage	DamageVar		upgrade	
+card	CreativeAi	CreativeAi	1	1	1	generic	DynamicVar		power amount (CreativeAiPower on self)	
+card	CrescentSpear	CalculationBase	1	8	1	generic	CalculationBaseVar		type	
+card	CrescentSpear	ExtraDamage	1	2	1	multiplier	ExtraDamageVar		upgrade	
+card	CrimsonMantle	CrimsonMantlePower	1	7	1	triggerTurn	CrimsonMantlePower		upgrade	
+card	CrimsonMantle	h:CrimsonMantle	-1	1	1	drawback	hpLoss		calls (selfDamage)	
+card	Cruelty	CrueltyPower	1	25	1	power	CrueltyPower		upgrade	
+card	CrushUnder	Damage	1	8	1	damage	DamageVar		upgrade	
+card	CrushUnder	StrengthLoss	1	1	1	generic	DynamicVar		upgrade	
+card	DaggerSpray	Damage	1	4	1	damage	DamageVar		upgrade	
+card	DaggerSpray	HitCount	1	2	1	repeat	HitCountVar		type	
+card	DaggerThrow	Damage	1	9	1	damage	DamageVar		upgrade	
+card	DaggerThrow	c:DaggerThrow.OnPlay:2	1	1	1	draw	draw		constant (draw)	
+card	DaggerThrow	c:DaggerThrow.OnPlay:6	-1	1	1	drawback	discard		constant (discard)	both
+card	DanseMacabre	DanseMacabrePower	1	4	1	triggerConstant	DanseMacabrePower		upgrade	
+card	DanseMacabre	Energy	-1	2	1	drawback	EnergyVar		directions table	
+card	DarkEmbrace	c:DarkEmbrace.OnPlay:3	1	1	1	triggerOccasional	DarkEmbracePower		constant (DarkEmbracePower)	
+card	DarkShackles	StrengthLoss	1	9	1	generic	DynamicVar		upgrade	
+card	Darkness	o:Darkness	1	1	1	repeat	orbs		calls (channel)	
+card	Darkness	p:Darkness	1	1	1	repeat	passives		calls (passive)	
+relic	DarkstonePeriapt	MaxHp	1	6	1	permanentGrowth	MaxHpVar		type	
+card	Dash	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Dash	Block	1	10	1	block	BlockVar		upgrade	
+relic	DataDisk	FocusPower	1	1	1	triggerTurn	FocusPower		power (buff on self)	
+relic	DaughterOfTheWind	Block	1	1	1	triggerConstant	BlockVar		type	
+card	DeadlyPoison	PoisonPower	1	5	1	power	PoisonPower		upgrade	
+card	Death	DoomPower	1	66	1	power	DoomPower		upgrade	
+card	DeathMarch	CalculationBase	1	4	1	generic	CalculationBaseVar		upgrade	
+card	DeathMarch	ExtraDamage	1	4	1	multiplier	ExtraDamageVar		upgrade	
+card	Deathbringer	DoomPower	1	21	1	power	DoomPower		upgrade	
+card	Deathbringer	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)	
+card	DeathsDoor	Block	1	6	1	block	BlockVar		upgrade	
+card	DeathsDoor	Repeat	1	2	1	repeat	RepeatVar		type	
+card	Debilitate	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Debilitate	DebilitatePower	1	2	1	duration	DebilitatePower		upgrade	
+card	Debt	Gold	-1	10	1	drawback	GoldVar		directions table	
+card	Decay	Damage	-1	2	1	drawback	DamageVar		hurts you	
+card	DecisionsDecisions	Cards	1	3	1	draw	CardsVar		upgrade	
+card	DecisionsDecisions	Repeat	1	3	1	repeat	RepeatVar		type	
+card	DecisionsDecisions	c:DecisionsDecisions.OnPlay:5	1	1	1	selection	choose		constant (choose)	
+card	DecisionsDecisions	a:DecisionsDecisions	1	1	1	repeat	autoPlays		calls (autoplay)	
+card	DeepStretch	Cards	1	1	1	draw	CardsVar		type	
+card	DeepStretch	StretchPower	1	7	1	triggerConstant	StretchPower		upgrade	
+card	DefendDefect	Block	1	5	1	block	BlockVar		upgrade	
+card	DefendFool	Block	1	5	1	block	BlockVar		upgrade	
+card	DefendIronclad	Block	1	5	1	block	BlockVar		upgrade	
+card	DefendNecrobinder	Block	1	5	1	block	BlockVar		upgrade	
+card	DefendRegent	Block	1	5	1	block	BlockVar		upgrade	
+card	DefendSilent	Block	1	5	1	block	BlockVar		upgrade	
+card	Defile	Damage	1	13	1	damage	DamageVar		upgrade	
+card	Deflect	Block	1	4	1	block	BlockVar		upgrade	
+card	Defragment	FocusPower	1	1	1	triggerTurn	FocusPower		upgrade	
+card	Defy	Block	1	6	1	block	BlockVar		upgrade	
+card	Defy	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)	
+card	Delay	Block	1	11	1	block	BlockVar		upgrade	
+card	Delay	Energy	1	1	1	energy	EnergyVar		upgrade	
+relic	DelicateFrond	g:DelicateFrond.BeforeCombatStart	1	1	1	generation	potions		creates one (potion:out)	
+card	Demesne	Energy	1	1	1	energy	EnergyVar		directions table	
+card	Demesne	Cards	1	1	1	draw	CardsVar		type	
+card	DemonForm	StrengthPower	1	3	1	triggerConstant	StrengthPower		upgrade	
+card	DemonicShield	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	DemonicShield	HpLoss	-1	1	1	drawback	HpLossVar		hurts you	
+card	DemonicShield	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	DeprecatedCard	c:DeprecatedCard.OnPlay:1	1	1	1	draw	draw		constant (draw)	
+card	Devastate	Damage	1	35	1	damage	DamageVar		upgrade	
+card	DevourLife	DevourLifePower	1	1	1	triggerConstant	DevourLifePower		upgrade	
+relic	DiamondDiadem	Block	1	20	1	triggerCombat	BlockVar		type	
+relic	DiamondDiadem	c:DiamondDiadem.AfterSideTurnStart:5	1	1	1	duration	BlurPower		constant (BlurPower)	
+card	DingyDagger	Damage	1	7	1	damage	DamageVar		upgrade	
+card	Dirge	Summon	1	3	1	resource	SummonVar		upgrade	
+card	Discovery	c:Discovery.OnPlay:1	1	3	1	selection	options		constant (options)	
+card	Disintegration	DisintegrationPower	-1	6	1	drawback	DisintegrationPower		power (debuff on self)	
+card	DislikeYou	Damage	1	8	1	damage	DamageVar		upgrade	
+card	DislikeYou	DislikeYouPower	1	50	1	triggerConstant	DislikeYouPower		upgrade	
+card	Dismantle	Damage	1	8	1	damage	DamageVar		upgrade	
+card	Dismantle	HitCount	1	2	1	repeat	HitCountVar		type	
+card	Distraction	g:Distraction.OnPlay	1	1	1	generation	cardsMade		creates one (random:turn, filter <OnPlay>b__5_0)	
+relic	DivineDestiny	Stars	1	7	1	triggerCombat	StarsVar		type	
+relic	DivineRight	Stars	1	3	1	triggerRun	StarsVar		type	
+card	DivineShot	Damage	1	40	1	damage	DamageVar		upgrade	
+card	DodgeAndRoll	Block	1	4	1	block	BlockVar		upgrade	
+relic	DollysMirror	c:DollysMirror.AfterObtained:1	1	1	1	selection	choose		constant (choose)	
+card	Dominate	VulnerablePower	1	1	1	power	VulnerablePower		upgrade	
+card	Dominate	StrengthPerVulnerable	1	1	1	generic	DynamicVar		directions table	
+card	Doubt	WeakPower	-1	1	1	drawback	WeakPower		power (debuff on self)	
+relic	DragonFruit	MaxHp	1	1	1	permanentGrowth	MaxHpVar		type	
+card	DrainPower	Damage	1	10	1	damage	DamageVar		upgrade	
+card	DrainPower	Cards	1	2	1	draw	CardsVar		upgrade	
+card	DramaticEntrance	Damage	1	11	1	damage	DamageVar		upgrade	
+card	Dredge	Cards	1	3	1	draw	CardsVar		type	
+card	DrumOfBattle	Cards	1	2	1	draw	CardsVar		type	
+card	DrumOfBattle	Energy	1	2	1	triggerOccasional	EnergyVar		upgrade	
+card	DualWield	Cards	1	1	1	draw	CardsVar		upgrade	
+card	DualWield	c:DualWield.OnPlay:1	1	1	1	selection	choose		constant (choose)	
+card	DualWield	g:DualWield.OnPlay	1	1	1	generation	cardsMade		creates one (copy)	
+card	Dualcast	v:Dualcast	1	1	1	repeat	evokes		calls (evoke)	
+card	DyingStar	Damage	1	9	1	damage	DamageVar		upgrade	
+card	DyingStar	StrengthLoss	1	9	1	generic	DynamicVar		upgrade	
+card	EchoForm	EchoForm	1	1	1	generic	DynamicVar		power amount (EchoFormPower on self)	
+card	EchoingSlash	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Ecstasy	Cards	1	1	1	draw	CardsVar		type	
+relic	Ectoplasm	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+card	Eidolon	a:Eidolon	1	1	1	repeat	autoPlays		calls (autoplay)	
+relic	ElectricShrymp	c:ElectricShrymp.AfterObtained:0	1	1	1	selection	choose		constant (choose)	
+relic	ElectricShrymp	c:ElectricShrymp.AfterObtained:1	1	1	1	generic	FromDeckForEnchantment		constant (FromDeckForEnchantment)	
+relic	ElectricShrymp	c:ElectricShrymp.AfterObtained:4	1	1	1	generic	Enchant		constant (Enchant)	
+relic	EmberTea	StrengthPower	1	2	1	triggerConstant	StrengthPower		power (buff on self)	
+relic	EmotionChip	p:EmotionChip	1	1	1	repeat	passives		calls (passive)	
+card	Encore	Energy	1	1	1	energy	EnergyVar		type	
+card	Encore	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Encore	EncorePower	1	1	1	triggerConstant	EncorePower		directions table	
+card	EndOfDays	DoomPower	1	29	1	power	DoomPower		upgrade	
+card	EnergySurge	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	EnfeeblingTouch	StrengthLoss	1	8	1	generic	DynamicVar		upgrade	
+card	Enlightenment	c:Enlightenment.OnPlay:1	-1	1	1	drawback	targetCost		constant (targetCost)	
+card	Ennui	EnnuiPower	1	2	1	triggerTurn	EnnuiPower		upgrade	
+card	Enrapture	VigorPower	1	6	1	triggerConstant	VigorPower		upgrade	
+card	Enrapture	StretchPower	1	6	1	triggerConstant	StretchPower		upgrade	
+card	Ensemble	Cards	1	4	1	draw	CardsVar		upgrade	
+card	Entropy	Cards	1	1	1	draw	CardsVar		type	
+card	Envenom	EnvenomPower	1	1	1	triggerConstant	EnvenomPower		upgrade	
+card	EpicRetrieval	Damage	1	16	1	damage	DamageVar		upgrade	
+card	EpicRetrieval	Energy	1	3	1	triggerTurn	EnergyVar		upgrade	
+card	Equilibrium	Block	1	13	1	block	BlockVar		upgrade	
+card	Equilibrium	Equilibrium	1	1	1	duration	DynamicVar		power amount (RetainHandPower on self)	
+card	Eradicate	Damage	1	11	1	damage	DamageVar		upgrade	
+card	EscapePlan	Block	1	3	1	block	BlockVar		upgrade	
+card	EscapePlan	c:EscapePlan.OnPlay:1	1	1	1	draw	draw		constant (draw)	
+card	EternalArmor	PlatingPower	1	9	1	triggerTurn	PlatingPower		upgrade	
+relic	EternalFeather	Cards	-1	5	1	drawback	CardsVar		every N / threshold	
+relic	EternalFeather	Heal	1	3	1	triggerRun	HealVar		type	
+card	EvilEye	Block	1	8	1	block	BlockVar		upgrade	
+relic	ExerciseMat	StretchPower	1	6	1	triggerConstant	StretchPower		power (buff on self)	
+card	ExpectAFight	Block	1	15	1	block	BlockVar		upgrade	
+card	ExpectAFight	Energy	1	1	1	energy	EnergyVar		type	
+card	Expertise	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Expertise	c:Expertise.OnPlay:4	1	1	1	duration	RetainHandPower		constant (RetainHandPower)	
+card	ExplosiveArrows	ExplosiveArrowsPower	1	8	1	triggerTurn	ExplosiveArrowsPower		upgrade	
+card	Expose	Power	1	2	1	power	DynamicVar		upgrade	
+card	Exterminate	Damage	1	3	1	damage	DamageVar		upgrade	
+card	Exterminate	HitCount	1	4	1	repeat	HitCountVar		type	
+card	Fade	DexterityPower	1	6	1	triggerConstant	DexterityPower		upgrade	
+relic	FakeAnchor	Block	1	4	1	triggerCombat	BlockVar		type	
+relic	FakeBloodVial	Heal	1	1	1	triggerCombat	HealVar		type	
+relic	FakeHappyFlower	Energy	1	1	1	energy	EnergyVar		type	
+relic	FakeHappyFlower	Turns	-1	5	1	drawback	DynamicVar		every N / threshold	
+relic	FakeOrichalcum	Block	1	3	1	triggerTurn	BlockVar		type	
+relic	FakeStrikeDummy	ExtraDamage	1	1	1	triggerConstant	DynamicVar		directions table	
+relic	FakeVenerableTeaSet	Energy	1	1	1	triggerTurn	EnergyVar		type	
+card	FallingStar	Damage	1	8	1	damage	DamageVar		upgrade	
+card	FallingStar	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)	
+card	FallingStar	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)	
+card	FanOfKnives	Shivs	1	4	1	generic	CardsVar		upgrade	
+card	Fasten	ExtraBlock	1	4	1	generic	DynamicVar		upgrade	
+card	Fear	VulnerablePower	1	2	1	power	VulnerablePower		upgrade	
+card	Feed	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Feed	MaxHp	1	3	1	permanentGrowth	MaxHpVar		upgrade	
+card	FeedingFrenzy	StrengthPower	1	5	1	triggerConstant	StrengthPower		upgrade	
+card	FeelNoPain	Power	1	3	1	power	DynamicVar		upgrade	
+relic	FencingManual	Forge	1	10	1	triggerCombat	ForgeVar		type	
+card	Feral	FeralPower	1	1	1	triggerConstant	FeralPower		power (buff on self)	
+relic	Fertilizer	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
+relic	FestivePopper	Damage	1	9	1	triggerCombat	DamageVar		type	
+card	Fetch	OstyDamage	1	3	1	damage	OstyDamageVar		upgrade	
+card	Fetch	Cards	1	1	1	draw	CardsVar		type	
+relic	Fiddle	Cards	1	2	1	persistentDraw	CardsVar		type	
+card	FiendFire	Damage	1	7	1	damage	DamageVar		upgrade	
+card	FiendFire	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	FiendFire	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	FightMe	Damage	1	5	1	damage	DamageVar		upgrade	
+card	FightMe	HitCount	1	2	1	repeat	HitCountVar		type	
+card	FightMe	StrengthPower	1	3	1	triggerConstant	StrengthPower		upgrade	
+card	FightMe	EnemyStrength	-1	1	1	drawback	DynamicVar		power amount (StrengthPower on enemy)	
+card	FightThrough	Block	1	13	1	block	BlockVar		upgrade	
+card	FightThrough	c:FightThrough.OnPlay:12	-1	2	1	drawback	statuses		constant (statuses made in a loop)	
+card	Finesse	Block	1	4	1	block	BlockVar		upgrade	
+card	Finesse	Cards	1	1	1	draw	CardsVar		type	
+card	Finisher	Damage	1	6	1	damage	DamageVar		upgrade	
+card	Finisher	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Finisher	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+relic	FishingRod	Combats	-1	3	1	drawback	DynamicVar		every N / threshold	
+card	Fisticuffs	Damage	1	7	1	damage	DamageVar		upgrade	
+card	FlakCannon	Damage	1	8	1	damage	DamageVar		upgrade	
+card	FlakCannon	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	FlakCannon	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	FlameBarrier	Block	1	12	1	block	BlockVar		upgrade	
+card	FlameBarrier	DamageBack	1	4	1	generic	DynamicVar		upgrade	
+card	Flanking	c:Flanking.OnPlay:3	1	2	1	triggerConstant	FlankingPower		constant (FlankingPower)	
+card	FlashOfSteel	Damage	1	5	1	damage	DamageVar		upgrade	
+card	FlashOfSteel	Cards	1	1	1	draw	CardsVar		type	
+card	Flatten	OstyDamage	1	12	1	damage	OstyDamageVar		upgrade	
+card	Flechettes	Damage	1	5	1	damage	DamageVar		upgrade	
+card	Flechettes	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Flechettes	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	FlickFlack	Damage	1	7	1	damage	DamageVar		upgrade	
+card	Florescence	c:Florescence.OnPlay:1	1	1	1	selection	choose		constant (choose)	
+card	FocusedStrike	Damage	1	9	1	damage	DamageVar		upgrade	
+card	FocusedStrike	FocusPower	1	1	1	triggerTurn	FocusPower		upgrade	
+card	FoolishShot	Damage	1	15	1	damage	DamageVar		upgrade	
+card	Footwork	DexterityPower	1	2	1	triggerConstant	DexterityPower		upgrade	
+card	ForbiddenGrimoire	c:ForbiddenGrimoire.OnPlay:3	1	1	1	triggerCombat	ForbiddenGrimoirePower		constant (ForbiddenGrimoirePower)	
+card	ForegoneConclusion	Cards	1	2	1	draw	CardsVar		upgrade	
+card	ForgottenRitual	Energy	1	3	1	energy	EnergyVar		upgrade	
+relic	ForgottenSoul	Damage	1	1	1	triggerOccasional	DamageVar		type	
+card	FranticEscape	e:FranticEscape	-1	1	1	drawback	costRise		calls (cost)	
+relic	FresnelLens	NimbleAmount	1	2	1	generic	DynamicVar		directions table	
+card	Friendship	StrengthPower	-1	2	1	drawback	StrengthPower		upgrade	
+card	Friendship	Energy	1	1	1	energy	EnergyVar		type	
+card	Ftl	Damage	1	5	1	damage	DamageVar		upgrade	
+card	Ftl	PlayMax	1	3	1	generic	IntVar		upgrade	
+card	Ftl	Cards	1	1	1	draw	CardsVar		type	
+card	Fuel	Energy	1	1	1	energy	EnergyVar		upgrade	
+relic	FuneraryMask	Cards	1	3	1	triggerCombat	CardsVar		type	
+relic	FuneraryMask	g:FuneraryMask.BeforeHandDraw	1	1	1	generation	cardsMade		creates one (copy)	
+relic	FurCoat	c:FurCoat.AfterCreatureAddedToCombat:2	1	1	1	triggerOccasional	SetCurrentHp		constant (SetCurrentHp)	
+card	Furnace	Forge	1	5	1	resource	ForgeVar		upgrade	
+card	Fusion	o:Fusion	1	1	1	repeat	orbs		calls (channel)	
+relic	GalacticDust	Stars	-1	10	1	drawback	StarsVar		every N / threshold	
+relic	GalacticDust	Block	1	10	1	triggerTurn	BlockVar		type	
+relic	GamePiece	Cards	1	1	1	triggerConstant	CardsVar		type	
+card	GammaBlast	Damage	1	13	1	damage	DamageVar		upgrade	
+card	GammaBlast	VulnerablePower	1	2	1	power	VulnerablePower		power (debuff on enemy)	
+card	GammaBlast	WeakPower	1	2	1	power	WeakPower		power (debuff on enemy)	
+card	GangUp	CalculationBase	1	5	1	generic	CalculationBaseVar		type	
+card	GangUp	ExtraDamage	1	5	1	multiplier	ExtraDamageVar		upgrade	
+card	GatherLight	Block	1	8	1	block	BlockVar		upgrade	
+card	GatherLight	Stars	1	1	1	resource	StarsVar		type	
+card	Genesis	StarsPerTurn	1	2	1	generic	DynamicVar		upgrade	
+card	GeneticAlgorithm	Increase	1	3	1	generic	IntVar		upgrade	
+card	GeneticAlgorithm	c:GeneticAlgorithm.UpdateBlock:0	1	1	1	block	block	Block	directions table	
+card	GiantRock	Damage	1	20	1	damage	DamageVar		upgrade	
+relic	Girya	c:Girya.TryModifyRestSiteOptions:1	-1	3	1	threshold	threshold		constant (threshold)	
+card	Glacier	Block	1	6	1	block	BlockVar		upgrade	
+card	Glacier	c:Glacier.OnPlay:9	1	2	1	repeat	repeat		constant (repeat)	
+card	Glasswork	Block	1	5	1	block	BlockVar		upgrade	
+card	Glasswork	o:Glasswork	1	1	1	repeat	orbs		calls (channel)	
+card	Glimmer	Cards	1	3	1	draw	CardsVar		upgrade	
+card	Glimmer	PutBack	-1	1	1	drawback	DynamicVar		directions table	both
+card	GlimpseBeyond	Cards	1	3	1	draw	CardsVar		upgrade	
+relic	Glitter	c:Glitter.TryModifyCardRewardOptionsLate:1	1	1	1	triggerRun	Enchant		constant (Enchant)	
+card	Glitterstream	Block	1	11	1	block	BlockVar		upgrade	
+card	Glitterstream	BlockNextTurn	1	5	1	generic	BlockVar		upgrade	
+card	Glow	Stars	1	1	1	resource	StarsVar		upgrade	
+card	Glow	Cards	1	1	1	draw	CardsVar		type	
+card	GoForTheEyes	Damage	1	3	1	damage	DamageVar		upgrade	
+card	GoForTheEyes	WeakPower	1	1	1	power	WeakPower		upgrade	
+card	GodByrd	Damage	1	30	1	damage	DamageVar		upgrade	
+card	GoldAxe	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	GoldAxe	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type	
+relic	Gorget	PlatingPower	1	4	1	triggerTurn	PlatingPower		power (buff on self)	
+card	GrandFinale	Damage	1	60	1	damage	DamageVar		upgrade	
+card	GraveWarden	Block	1	8	1	block	BlockVar		upgrade	
+card	GraveWarden	Cards	1	1	1	draw	CardsVar		type	
+card	Graveblast	Damage	1	4	1	damage	DamageVar		upgrade	
+card	Graveblast	c:Graveblast.OnPlay:2	1	1	1	selection	choose		constant (choose)	
+relic	GremlinHorn	Energy	1	1	1	triggerOccasional	EnergyVar		type	
+relic	GremlinHorn	Cards	1	1	1	triggerOccasional	CardsVar		type	
+card	Growth	Block	1	9	1	block	BlockVar		upgrade	
+card	GuidingStar	Damage	1	12	1	damage	DamageVar		upgrade	
+card	GuidingStar	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Guilty	c:Guilty.AfterCombatEnd:4	-1	5	1	threshold	threshold		constant (threshold)	
+card	GunkUp	Damage	1	4	1	damage	DamageVar		upgrade	
+card	GunkUp	HitCount	1	3	1	repeat	HitCountVar		type	
+card	GunkUp	g:GunkUp.OnPlay	-1	1	1	drawback	statuses		creates one (status)	
+card	Hailstorm	HailstormPower	1	6	1	triggerTurn	HailstormPower		upgrade	
+relic	HandDrill	VulnerablePower	1	2	1	power	VulnerablePower		directions table	
+card	HandOfGreed	Damage	1	20	1	damage	DamageVar		upgrade	
+card	HandOfGreed	Gold	1	20	1	resource	DynamicVar		upgrade	
+card	HandTrick	Block	1	7	1	block	BlockVar		upgrade	
+card	HandTrick	c:HandTrick.OnPlay:4	1	1	1	selection	choose		constant (choose)	
+card	Hang	Damage	1	10	1	damage	DamageVar		upgrade	
+relic	HappyFlower	Energy	1	1	1	energy	EnergyVar		type	
+relic	HappyFlower	Turns	-1	3	1	drawback	DynamicVar		every N / threshold	
+card	HarmonicShield	Block	1	5	1	block	BlockVar		upgrade	
+card	HarmonicShield	CalculationBase	1	1	1	generic	CalculationBaseVar		type	
+card	HarmonicShield	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Haunt	HpLoss	1	7	1	generic	HpLossVar		upgrade	
+card	Havoc	c:Havoc.OnPlay:0	1	1	1	repeat	repeat		constant (repeat)	
+card	Haze	PoisonPower	1	4	1	power	PoisonPower		upgrade	
+card	Haze	WeakPower	1	1	1	power	WeakPower		upgrade	
+card	Headbutt	Damage	1	9	1	damage	DamageVar		upgrade	
+card	Headbutt	c:Headbutt.OnPlay:2	1	1	1	selection	choose		constant (choose)	both
+card	HeavenlyDrill	Damage	1	8	1	damage	DamageVar		upgrade	
+card	HeavenlyDrill	Energy	-1	4	1	drawback	EnergyVar		directions table	
+card	HeavyShot	Damage	1	16	1	damage	DamageVar		upgrade	
+card	HeavyShot	AimMultiplier	1	3	1	generic	DynamicVar		upgrade	
+card	Hegemony	Damage	1	15	1	damage	DamageVar		upgrade	
+card	Hegemony	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	HeirloomHammer	Damage	1	20	1	damage	DamageVar		upgrade	
+card	HeirloomHammer	Repeat	1	1	1	repeat	RepeatVar		type	
+card	HeirloomHammer	c:HeirloomHammer.OnPlay:2	1	1	1	selection	choose		constant (choose)	
+card	HeirloomHammer	g:HeirloomHammer.OnPlay	1	1	1	generation	cardsMade		creates one (copy)	
+relic	HelicalDart	DexterityPower	1	1	1	triggerConstant	DexterityPower		directions table	
+card	HelixDrill	Damage	1	3	1	damage	DamageVar		upgrade	
+card	HelixDrill	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	HelixDrill	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	HelloWorld	c:HelloWorld.OnPlay:3	1	1	1	triggerTurn	HelloWorldPower		constant (HelloWorldPower)	
+card	Hemokinesis	HpLoss	-1	2	1	drawback	HpLossVar		hurts you	
+card	Hemokinesis	Damage	1	15	1	damage	DamageVar		upgrade	
+card	Hibernate	Repeat	1	2	1	repeat	RepeatVar		upgrade	
+card	Hibernate	c:Hibernate.OnPlay:1	1	1	1	duration	HibernatePower		constant (HibernatePower)	
+card	HiddenCache	Stars	1	1	1	resource	StarsVar		type	
+card	HiddenCache	StarNextTurnPower	1	3	1	triggerTurn	StarNextTurnPower		upgrade	
+card	HiddenDaggers	Cards	-1	2	1	drawback	CardsVar		directions table	both
+card	HiddenDaggers	Shivs	1	2	1	generic	DynamicVar		directions table	
+card	HiddenGem	Replay	1	2	1	repeat	IntVar		upgrade	
+card	HiddenRoots	HiddenRootsPower	1	3	1	triggerTurn	HiddenRootsPower		upgrade	
+card	HighFive	OstyDamage	1	11	1	damage	OstyDamageVar		upgrade	
+card	HighFive	VulnerablePower	1	2	1	power	VulnerablePower		upgrade	
+relic	HistoryCourse	a:HistoryCourse	1	1	1	repeat	autoPlays		calls (autoplay)	
+card	HobblingShot	Damage	1	12	1	damage	DamageVar		upgrade	
+card	HobblingShot	Power	1	1	1	power	DynamicVar		upgrade	
+card	Hologram	Block	1	3	1	block	BlockVar		upgrade	
+card	Hologram	c:Hologram.OnPlay:3	1	1	1	selection	choose		constant (choose)	
+card	Honing	HoningPower	1	100	1	triggerConstant	HoningPower		power (buff on self)	
+relic	HornCleat	Block	1	14	1	triggerCombat	BlockVar		type	
+relic	HornCleat	c:HornCleat.AfterBlockCleared:0	-1	2	1	threshold	threshold		constant (threshold)	
+card	Hotfix	FocusPower	1	2	1	triggerTurn	FocusPower		directions table	
+card	HowlFromBeyond	Damage	1	18	1	damage	DamageVar		upgrade	
+card	HowlFromBeyond	a:HowlFromBeyond	1	1	1	repeat	autoPlays		calls (autoplay)	
+card	HuddleUp	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Hyperbeam	Damage	1	24	1	damage	DamageVar		upgrade	
+card	Hyperbeam	FocusPower	1	3	1	triggerTurn	FocusPower		directions table	
+card	IAmInvincible	Block	1	10	1	block	BlockVar		upgrade	
+card	IAmInvincible	c:IAmInvincible.AfterAutoPostPlayPhaseEntered:1	1	1	1	repeat	repeat		constant (repeat)	
+card	IceLance	Damage	1	19	1	damage	DamageVar		upgrade	
+card	IceLance	Repeat	1	3	1	repeat	RepeatVar		type	
+card	Ignition	o:Ignition	1	1	1	repeat	orbs		calls (channel)	
+enchantment	Imbued	a:Imbued	1	1	1	repeat	autoPlays		calls (autoplay)	
+card	ImitationLearning	ImitationLearningPower	1	2	1	power	ImitationLearningPower		upgrade	
+card	Impatience	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Impervious	Block	1	30	1	block	BlockVar		upgrade	
+card	Infection	Damage	-1	3	1	drawback	DamageVar		hurts you	
+card	InfernalBlade	g:InfernalBlade.OnPlay	1	1	1	generation	cardsMade		creates one (random:turn, filter <OnPlay>b__3_0)	
+card	Inferno	InfernoPower	1	6	1	triggerTurn	InfernoPower		upgrade	
+card	Inferno	h:Inferno	-1	1	1	drawback	hpLoss		calls (selfDamage)	
+card	InfiniteBlades	c:InfiniteBlades.OnPlay:3	1	1	1	triggerTurn	InfiniteBladesPower		constant (InfiniteBladesPower)	
+card	Inflame	StrengthPower	1	2	1	triggerConstant	StrengthPower		upgrade	
+relic	InfusedCore	Lightning	1	3	1	triggerCombat	DynamicVar		directions table	
+relic	InfusedCore	ExtraDamage	1	1	1	triggerTurn	DynamicVar		directions table	
+enchantment	Inky	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)	
+card	Intercept	Block	1	9	1	block	BlockVar		upgrade	
+relic	IntimidatingHelmet	Block	1	4	1	triggerConstant	BlockVar		type	
+relic	IntimidatingHelmet	Energy	-1	2	1	drawback	EnergyVar		directions table	
+card	Invoke	Summon	1	2	1	resource	SummonVar		upgrade	
+card	Invoke	Energy	1	2	1	energy	EnergyVar		upgrade	
+relic	IronClub	Cards	-1	4	1	drawback	CardsVar		every N / threshold	
+relic	IronClub	c:IronClub.AfterCardPlayed:1	1	1	1	triggerConstant	draw		constant (draw)	
+card	IronWave	Damage	1	5	1	damage	DamageVar		upgrade	
+card	IronWave	Block	1	5	1	block	BlockVar		upgrade	
+card	Iteration	IterationPower	1	2	1	triggerConstant	IterationPower		upgrade	
+relic	IvoryTile	Energy	1	1	1	triggerConstant	EnergyVar		type	
+relic	IvoryTile	EnergyThreshold	-1	3	1	drawback	EnergyVar		directions table	
+card	JackOfAllTrades	Cards	1	1	1	draw	CardsVar		upgrade	
+card	Jackpot	Damage	1	25	1	damage	DamageVar		upgrade	
+card	Jackpot	Cards	1	3	1	draw	CardsVar		type	
+card	Jest	Block	1	15	1	block	BlockVar		upgrade	
+card	Jest	Cards	-1	1	1	drawback	CardsVar		directions table	
+relic	JossPaper	ExhaustAmount	-1	5	1	drawback	DynamicVar		every N / threshold	
+card	Joy	Energy	1	1	1	energy	EnergyVar		upgrade	
+card	Joy	Cards	1	1	1	draw	CardsVar		type	
+card	Judgement	Threshold	1	30	1	generic	IntVar		upgrade	
+card	Juggernaut	JuggernautPower	1	6	1	triggerConstant	JuggernautPower		upgrade	
+card	Juggling	c:Juggling.OnPlay:3	1	1	1	triggerConstant	JugglingPower		constant (JugglingPower)	
+card	Juggling	c:JugglingPower.BeforeCardPlayed:2	-1	3	1	threshold	threshold		constant (threshold)	
+card	Justice	Damage	1	30	1	damage	DamageVar		upgrade	
+card	KiChant	Cards	1	3	1	draw	CardsVar		upgrade	
+card	KiChant	c:KiChant.OnPlay:14	1	1	1	selection	choose		constant (choose)	
+card	KiHop	Damage	1	7	1	damage	DamageVar		upgrade	
+card	KiHop	Cards	1	2	1	draw	CardsVar		upgrade	
+card	KiRest	Energy	1	4	1	energy	EnergyVar		upgrade	
+card	KiRest	c:KiRest.OnPlay:8	1	1	1	duration	RetainHandPower		constant (RetainHandPower)	
+card	KiVerse	KiVersePower	1	1	1	power	KiVersePower		upgrade	
+card	KiWhip	Damage	1	5	1	damage	DamageVar		upgrade	
+card	KiWhip	Energy	1	2	1	energy	EnergyVar		upgrade	
+relic	Kifuda	c:Kifuda.AfterObtained:3	1	3	1	generic	FromDeckForEnchantment		constant (FromDeckForEnchantment)	
+relic	Kifuda	c:Kifuda.AfterObtained:6	1	3	1	generic	Enchant		constant (Enchant)	
+card	KinglyKick	Damage	1	27	1	damage	DamageVar		upgrade	
+card	KinglyKick	e:KinglyKick	1	1	1	cost	costCut		calls (cost)	
+card	KinglyPunch	Damage	1	8	1	triggerConstant	DamageVar		upgrade	
+card	KinglyPunch	Increase	1	4	1	triggerConstant	DynamicVar		upgrade	
+card	KnifeTrap	a:KnifeTrap	1	1	1	repeat	autoPlays		calls (autoplay)	
+card	Knockdown	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Knockdown	KnockdownPower	1	2	1	triggerConstant	KnockdownPower		upgrade	
+card	KnockoutBlow	Damage	1	30	1	damage	DamageVar		upgrade	
+card	KnockoutBlow	Stars	1	5	1	resource	StarsVar		type	
+card	KnowThyPlace	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)	
+card	KnowThyPlace	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)	
+relic	Kunai	Cards	-1	3	1	drawback	CardsVar		every N / threshold	
+relic	Kunai	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)	
+relic	Kusarigama	Cards	-1	3	1	drawback	CardsVar		every N / threshold	
+relic	Kusarigama	Damage	1	6	1	triggerConstant	DamageVar		type	
+relic	Lantern	Energy	1	1	1	triggerCombat	EnergyVar		type	
+card	Largesse	g:Largesse.OnPlay	1	1	1	generation	cardsMade		creates one (random)	
+relic	LavaRock	Relics	1	2	1	triggerRun	DynamicVar		directions table	
+card	LeadingStrike	Shivs	1	2	1	generic	CardsVar		type	
+card	LeadingStrike	Damage	1	3	1	damage	DamageVar		upgrade	
+card	Leap	Block	1	9	1	block	BlockVar		upgrade	
+card	LegSweep	Block	1	11	1	block	BlockVar		upgrade	
+card	LegSweep	WeakPower	1	2	1	power	WeakPower		upgrade	
+card	LegionOfBone	Summon	1	6	1	resource	SummonVar		upgrade	
+card	Lethality	LethalityPower	1	50	1	triggerConstant	LethalityPower		upgrade	
+relic	LetterOpener	Cards	-1	3	1	drawback	CardsVar		every N / threshold	
+relic	LetterOpener	Damage	1	5	1	triggerConstant	DamageVar		type	
+card	Lift	Block	1	11	1	block	BlockVar		upgrade	
+card	LightningRod	Block	1	4	1	block	BlockVar		upgrade	
+card	LightningRod	LightningRodPower	1	2	1	power	LightningRodPower		power (buff on self)	
+relic	LizardTail	Heal	1	50	1	triggerOccasional	HealVar		type	
+card	LockedIn	c:LockedIn.OnPlay:1	1	1	1	selection	choose		constant (choose)	
+card	Loop	Loop	1	1	1	scaling	DynamicVar		upgrade	
+card	LostLute	LostLutePower	1	1	1	triggerConstant	LostLutePower		power (buff on self)	
+relic	LostWisp	Damage	1	8	1	triggerConstant	DamageVar		type	
+relic	LuckyFysh	Gold	1	15	1	triggerConstant	GoldVar		type	
+card	Lullaby	LullabyPower	1	16	1	triggerConstant	LullabyPower		upgrade	
+card	Luminesce	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	LunarBlast	Damage	1	4	1	damage	DamageVar		upgrade	
+card	LunarBlast	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	LunarBlast	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+relic	LunarPastry	Stars	1	1	1	triggerTurn	StarsVar		type	
+card	MachineLearning	Cards	1	1	1	draw	CardsVar		type	
+card	MadScience	Damage	1	12	1	damage	DamageVar		type	
+card	MadScience	Block	1	8	1	block	BlockVar		type	
+card	MadScience	SappingWeak	1	2	1	generic	WeakPower		directions table	
+card	MadScience	SappingVulnerable	1	2	1	generic	VulnerablePower		directions table	
+card	MadScience	ViolenceHits	1	3	1	generic	HitCountVar		type	
+card	MadScience	ChokingDamage	1	6	1	triggerConstant	StranglePower		directions table	
+card	MadScience	EnergizedEnergy	1	2	1	generic	EnergyVar		type	
+card	MadScience	WisdomCards	1	3	1	generic	CardsVar		type	
+card	MadScience	ExpertiseStrength	1	2	1	triggerConstant	StrengthPower		power (buff on self)	
+card	MadScience	ExpertiseDexterity	1	2	1	triggerConstant	DexterityPower		power (buff on self)	
+card	MadScience	CuriousReduction	1	1	1	generic	DynamicVar		power amount (CuriousPower on self)	
+card	MadScience	c:MadScience.ExecutePower:12	1	1	1	triggerCombat	ImprovementPower		constant (ImprovementPower)	
+card	MadScience	g:MadScience.ExecuteRider	1	1	1	generation	cardsMade		creates one (random:turn)	
+card	MakeItSo	Damage	1	6	1	damage	DamageVar		upgrade	
+card	MakeItSo	Cards	-1	3	1	drawback	CardsVar		every N / threshold	
+card	Mangle	Damage	1	20	1	damage	DamageVar		upgrade	
+card	Mangle	StrengthLoss	1	10	1	generic	DynamicVar		upgrade	
+card	ManifestAuthority	Block	1	7	1	block	BlockVar		upgrade	
+card	ManifestAuthority	g:ManifestAuthority.OnPlay	1	1	1	generation	cardsMade		creates one (random)	
+card	MasterOfStrategy	Cards	1	3	1	draw	CardsVar		upgrade	
+card	Maul	Damage	1	5	1	damage	DamageVar		upgrade	
+card	Maul	HitCount	1	2	1	repeat	HitCountVar		type	
+card	Maul	Increase	1	2	1	generic	DynamicVar		upgrade	
+relic	MawBank	Gold	1	12	1	triggerRun	GoldVar		type	
+card	Mayhem	c:Mayhem.OnPlay:0	1	1	1	triggerTurn	MayhemPower		constant (MayhemPower)	
+relic	MealTicket	Heal	1	15	1	triggerRun	HealVar		type	
+relic	MeatOnTheBone	HpThreshold	1	50	1	generic	DynamicVar		directions table	
+relic	MeatOnTheBone	Heal	1	12	1	triggerCombat	HealVar		type	
+card	Melancholy	Block	1	13	1	block	BlockVar		upgrade	
+card	Melancholy	Energy	1	1	1	triggerOccasional	EnergyVar		type	
+card	Melancholy	e:Melancholy	1	1	1	cost	costCut		calls (cost)	
+card	MelodicShot	Damage	1	12	1	damage	DamageVar		upgrade	
+card	MelodicShot	CalculationBase	1	1	1	generic	CalculationBaseVar		type	
+card	MelodicShot	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+relic	MembershipCard	Discount	-1	50	1	drawback	DynamicVar		directions table	
+card	MementoMori	Damage	1	19	1	damage	DamageVar		upgrade	
+relic	MercuryHourglass	Damage	1	3	1	triggerTurn	DamageVar		type	
+card	Metamorphosis	Cards	1	3	1	draw	CardsVar		upgrade	
+card	MeteorShower	Damage	1	14	1	damage	DamageVar		upgrade	
+card	MeteorShower	VulnerablePower	1	2	1	power	VulnerablePower		power (debuff on enemy)	
+card	MeteorShower	WeakPower	1	2	1	power	WeakPower		power (debuff on enemy)	
+card	MeteorStrike	Damage	1	24	1	damage	DamageVar		upgrade	
+card	MeteorStrike	c:MeteorStrike.OnPlay:9	1	3	1	repeat	repeat		constant (repeat)	
+relic	Metronome	Damage	1	30	1	triggerTurn	DamageVar		type	
+relic	Metronome	OrbCount	-1	7	1	drawback	DynamicVar		directions table	
+card	Midnight	Damage	1	60	1	damage	DamageVar		upgrade	
+card	Midnight	e:Midnight	1	1	1	cost	costCut		calls (cost)	
+card	MightyShield	Block	1	20	1	block	BlockVar		upgrade	
+card	MightyShield	Cards	1	3	1	draw	CardsVar		type	
+card	MightyShield	g:MightyShield.OnPlay	-1	1	1	drawback	statuses		creates one (status)	
+card	MightyWeapon	Damage	1	25	1	damage	DamageVar		upgrade	
+card	MightyWeapon	Cards	1	2	1	draw	CardsVar		type	
+card	MightyWeapon	g:MightyWeapon.OnPlay	-1	1	1	drawback	statuses		creates one (status)	
+relic	MightyWings	DamageThreshold	-1	30	1	drawback	DynamicVar		directions table	
+relic	MightyWings	StrengthPower	1	2	1	triggerConstant	StrengthPower		power (buff on self)	
+card	Mimic	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Mimic	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	MindBlast	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	MindBlast	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type	
+card	MindRot	MindRotPower	-1	1	1	drawback	MindRotPower		power (debuff on self)	
+relic	MiniRegent	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
+relic	MiniatureCannon	ExtraDamage	1	3	1	triggerConstant	DynamicVar		directions table	
+card	MinionDiveBomb	Damage	1	11	1	damage	DamageVar		upgrade	
+card	MinionSacrifice	Block	1	7	1	block	BlockVar		upgrade	
+card	MinionStrike	Damage	1	6	1	damage	DamageVar		upgrade	
+card	MinionStrike	Cards	1	1	1	draw	CardsVar		type	
+card	Mirage	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Mirage	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Misery	Damage	1	7	1	damage	DamageVar		upgrade	
+card	Modded	Repeat	1	1	1	repeat	RepeatVar		type	
+card	Modded	Cards	1	1	1	draw	CardsVar		upgrade	
+card	Modded	e:Modded	-1	1	1	drawback	costRise		calls (cost)	
+card	MoltenFist	Damage	1	10	1	damage	DamageVar		upgrade	
+card	MomentumStrike	Damage	1	11	1	damage	DamageVar		upgrade	
+card	MonarchsGaze	StrengthLoss	1	1	1	generic	DynamicVar		power amount (MonarchsGazePower on self)	
+card	Monologue	Power	1	1	1	power	DynamicVar		directions table	
+card	Motif	MotifPower	1	1	1	triggerConstant	MotifPower		power (buff on self)	
+card	MourningBlow	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Murder	CalculationBase	1	1	1	generic	CalculationBaseVar		type	
+card	Murder	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type	
+relic	MusicBox	g:MusicBox.AfterCardPlayed	1	1	1	generation	cardsMade		creates one (copy)	
+card	MyShinies	Damage	1	2	1	damage	DamageVar		upgrade	
+card	MyShinies	CalculationBase	1	1	1	generic	CalculationBaseVar		type	
+card	MyShinies	Gold	-1	25	1	drawback	GoldVar		every N / threshold	
+card	MyShinies	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+relic	MysticLighter	Damage	1	9	1	triggerConstant	DamageVar		type	
+card	MythicForm	c:MythicForm.OnPlay:3	1	1	1	triggerTurn	MythicFormPower		constant (MythicFormPower)	
+card	Nail	Damage	1	25	1	damage	DamageVar		upgrade	
+card	Nail	Power	1	2	1	power	DynamicVar		upgrade	
+card	NecroMastery	Summon	1	5	1	resource	SummonVar		upgrade	
+card	NecroMastery	c:NecroMastery.OnPlay:4	1	1	1	triggerTurn	NecroMasteryPower		constant (NecroMasteryPower)	
+card	NegativePulse	Block	1	5	1	block	BlockVar		upgrade	
+card	NegativePulse	DoomPower	1	7	1	power	DoomPower		upgrade	
+card	NeowsFury	Damage	1	10	1	damage	DamageVar		upgrade	
+card	NeowsFury	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Neurosurge	NeurosurgePower	-1	3	1	drawback	NeurosurgePower		power (debuff on self)	
+card	Neurosurge	Energy	1	3	1	energy	EnergyVar		upgrade	
+card	Neurosurge	Cards	1	2	1	draw	CardsVar		type	
+card	Neutralize	Damage	1	3	1	damage	DamageVar		upgrade	
+card	Neutralize	WeakPower	1	1	1	power	WeakPower		upgrade	
+card	NeutronAegis	PlatingPower	1	8	1	triggerTurn	PlatingPower		upgrade	
+card	Nightmare	c:Nightmare.OnPlay:0	1	1	1	selection	choose		constant (choose)	
+card	Nightmare	c:Nightmare.OnPlay:18	1	3	1	triggerTurn	NightmarePower		constant (NightmarePower)	
+relic	NinjaScroll	Shivs	1	3	1	triggerCombat	DynamicVar		directions table	
+card	NoEscape	DoomThreshold	-1	10	1	drawback	DynamicVar		directions table	
+card	NoEscape	CalculationBase	1	10	1	generic	CalculationBaseVar		upgrade	
+card	NoEscape	CalculationExtra	1	5	1	multiplier	CalculationExtraVar		type	
+card	Nock	AimPower	1	5	1	triggerConstant	AimPower		upgrade	
+card	Normality	c:Normality.get_ShouldPreventCardPlay:0	1	3	1	threshold	threshold	CalculationBase	directions table	
+card	Nostalgia	c:Nostalgia.OnPlay:0	1	1	1	triggerConstant	NostalgiaPower		constant (NostalgiaPower)	
+card	NotYet	Heal	1	10	1	resource	HealVar		upgrade	
+card	NoxiousFumes	PoisonPerTurn	1	2	1	generic	DynamicVar		upgrade	
+card	Null	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Null	WeakPower	1	1	1	power	WeakPower		upgrade	
+card	Null	o:Null	1	1	1	repeat	orbs		calls (channel)	
+relic	Nunchaku	Cards	-1	10	1	drawback	CardsVar		every N / threshold	
+relic	Nunchaku	Energy	1	1	1	triggerConstant	EnergyVar		type	
+relic	NutritiousSoup	c:NutritiousSoup.AfterObtained:3	1	1	1	generic	Enchant		constant (Enchant)	
+card	Oblivion	DoomPower	1	3	1	power	DoomPower		upgrade	
+relic	ObsidianVice	Damage	1	1	1	triggerTurn	DamageVar		type	
+relic	OddlySmoothStone	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)	
+card	Offering	HpLoss	-1	6	1	drawback	HpLossVar		hurts you	
+card	Offering	Energy	1	2	1	energy	EnergyVar		type	
+card	Offering	Cards	1	3	1	draw	CardsVar		upgrade	
+card	Omnislice	Damage	1	8	1	damage	DamageVar		upgrade	
+card	OneForAll	OneForAllPower	1	3	1	triggerConstant	OneForAllPower		upgrade	
+card	OneTwoPunch	Attacks	1	1	1	generic	DynamicVar		upgrade	
+card	Optimism	Cards	1	1	1	draw	CardsVar		upgrade	
+relic	OrangeDough	Cards	1	2	1	triggerCombat	CardsVar		type	
+card	Orbit	Energy	1	1	1	energy	EnergyVar		type	
+card	Orbit	c:OrbitPower.get_DisplayAmount:1	-1	4	1	threshold	threshold		constant (counter)	
+relic	Orichalcum	Block	1	6	1	triggerTurn	BlockVar		type	
+relic	OrnamentalFan	Cards	-1	3	1	drawback	CardsVar		every N / threshold	
+relic	OrnamentalFan	Block	1	4	1	triggerConstant	BlockVar		type	
+card	Outbreak	PoisonPower	1	9	1	power	PoisonPower		upgrade	
+card	Outmaneuver	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	Outrage	Damage	1	9	1	damage	DamageVar		upgrade	
+card	Outrage	g:Outrage.OnPlay	1	1	1	generation	cardsMade		creates one (copy)	
+card	Overclock	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Overclock	g:Overclock.OnPlay	-1	1	1	drawback	statuses		creates one (status)	
+card	PactsEnd	Damage	1	18	1	damage	DamageVar		upgrade	
+card	PactsEnd	Cards	-1	3	1	drawback	CardsVar		directions table	
+relic	PaelsBlood	Cards	1	1	1	persistentDraw	CardsVar		type	
+relic	PaelsClaw	c:PaelsClaw.AfterObtained:1	1	1	1	generic	Enchant		constant (Enchant)	
+relic	PaelsFlesh	Energy	1	1	1	triggerCombat	EnergyVar		type	
+relic	PaelsFlesh	c:PaelsFlesh.ModifyMaxEnergy:0	-1	3	1	threshold	threshold		constant (threshold)	
+relic	PaelsGrowth	c:PaelsGrowth.AfterObtained:0	1	1	1	selection	choose		constant (choose)	
+relic	PaelsGrowth	c:PaelsGrowth.AfterObtained:1	1	1	1	generic	FromDeckForEnchantment		constant (FromDeckForEnchantment)	
+relic	PaelsGrowth	c:PaelsGrowth.AfterObtained:4	1	4	1	generic	Enchant		constant (Enchant)	
+relic	PaelsHorn	c:PaelsHorn.AfterObtained:7	1	2	1	repeat	repeat		constant (repeat)	
+relic	PaelsLegion	Turns	-1	2	1	drawback	DynamicVar		directions table	
+relic	PaelsTears	Energy	1	2	1	triggerTurn	EnergyVar		type	
+relic	PaelsWing	Sacrifices	-1	2	1	drawback	DynamicVar		every N / threshold	
+card	Pagestorm	Cards	1	1	1	draw	CardsVar		type	
+card	PaleBlueDot	Cards	1	1	1	draw	CardsVar		upgrade	
+card	PaleBlueDot	CardPlay	-1	5	1	drawback	DynamicVar		directions table	
+card	PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	-1	5	1	threshold	threshold		constant (threshold)	
+card	Panache	PanacheDamage	1	10	1	generic	DynamicVar		upgrade	
+card	Panache	c:PanachePower.AfterSideTurnEnd:0	-1	5	1	threshold	threshold		constant (counter)	
+card	PanicButton	Block	1	30	1	block	BlockVar		upgrade	
+card	PanicButton	Turns	-1	2	1	drawback	DynamicVar		power amount (NoBlockPower on self)	
+relic	Pantograph	Heal	1	25	1	triggerCombat	HealVar		type	
+relic	PaperKrane	c:PaperKrane.ModifyWeakMultiplier:4	1	0.15	0.01	generic	weakReduction		directions table	
+relic	PaperPhrog	c:PaperPhrog.ModifyVulnerableMultiplier:4	1	0.25	0.01	generic	vulnerableBonus		directions table	
+card	Parry	ParryPower	1	10	1	power	ParryPower		upgrade	
+relic	ParryingShield	Block	1	10	1	triggerTurn	BlockVar		directions table	
+relic	ParryingShield	Damage	1	6	1	triggerTurn	DamageVar		type	
+card	Parse	Cards	1	3	1	draw	CardsVar		upgrade	
+card	ParticleWall	Block	1	9	1	block	BlockVar		upgrade	
+card	Patter	Block	1	8	1	block	BlockVar		upgrade	
+card	Patter	VigorPower	1	2	1	triggerConstant	VigorPower		upgrade	
+card	Peck	Damage	1	2	1	damage	DamageVar		type	
+card	Peck	HitCount	1	3	1	repeat	HitCountVar		upgrade	
+relic	PenNib	c:PenNib.UpdateDisplay:1	-1	9	1	threshold	threshold		constant (threshold)	
+relic	Pendulum	Cards	1	1	1	triggerCombat	CardsVar		type	
+relic	Pendulum	Turns	-1	3	1	drawback	DynamicVar		every N / threshold	
+card	PerfectedStrike	CalculationBase	1	6	1	generic	CalculationBaseVar		type	
+card	PerfectedStrike	ExtraDamage	1	2	1	multiplier	ExtraDamageVar		upgrade	
+relic	Permafrost	Block	1	7	1	triggerConstant	BlockVar		type	
+card	PhantomBlades	PhantomBladesPower	1	8	1	triggerConstant	PhantomBladesPower		upgrade	
+relic	PhilosophersStone	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+card	PhotonCut	Damage	1	10	1	damage	DamageVar		upgrade	
+card	PhotonCut	Cards	1	1	1	draw	CardsVar		upgrade	
+card	PhotonCut	PutBack	-1	1	1	drawback	DynamicVar		directions table	both
+relic	PhylacteryUnbound	StartOfCombat	1	5	1	triggerCombat	SummonVar		type	
+relic	PhylacteryUnbound	StartOfTurn	1	2	1	triggerTurn	SummonVar		type	
+card	PiercingWail	StrengthLoss	1	6	1	generic	DynamicVar		upgrade	
+card	Pillage	Damage	1	6	1	damage	DamageVar		upgrade	
+card	PillarOfCreation	Block	1	2	1	block	BlockVar		upgrade	
+card	Pinpoint	Damage	1	15	1	damage	DamageVar		upgrade	
+card	Pinpoint	e:Pinpoint	1	1	1	cost	costCut		calls (cost)	
+relic	Planisphere	Heal	1	5	1	triggerRun	HealVar		type	
+card	Plot	Cards	1	2	1	draw	CardsVar		upgrade	
+relic	Pocketwatch	Cards	1	3	1	triggerCombat	CardsVar		type	
+card	PoisonedStab	Damage	1	6	1	damage	DamageVar		upgrade	
+card	PoisonedStab	PoisonPower	1	3	1	power	PoisonPower		upgrade	
+card	Poke	OstyDamage	1	6	1	damage	OstyDamageVar		upgrade	
+relic	PollinousCore	Cards	1	2	1	triggerCombat	CardsVar		type	
+relic	PollinousCore	Turns	-1	4	1	drawback	DynamicVar		directions table	
+card	PommelStrike	Damage	1	9	1	damage	DamageVar		upgrade	
+card	PommelStrike	Cards	1	1	1	draw	CardsVar		upgrade	
+card	Pounce	Damage	1	14	1	damage	DamageVar		upgrade	
+card	Pounce	c:Pounce.OnPlay:3	1	1	1	power	FreeSkillPower		constant (FreeSkillPower)	
+relic	PowerCell	Cards	1	2	1	triggerCombat	CardsVar		type	
+card	PreciseCut	CalculationBase	1	13	1	generic	CalculationBaseVar		upgrade	
+card	PreciseCut	ExtraDamage	1	2	1	multiplier	ExtraDamageVar		type	
+card	Predator	Damage	1	15	1	damage	DamageVar		upgrade	
+card	Predator	c:Predator.OnPlay:3	1	2	1	triggerTurn	DrawCardsNextTurnPower		constant (DrawCardsNextTurnPower)	
+card	PrepTime	PrepTimePower	1	4	1	triggerTurn	PrepTimePower		upgrade	
+card	Prepared	Cards	1	1	1	draw	CardsVar		upgrade	
+card	Prepared	l:Prepared	-1	1	1	drawback	discardLess		calls (lessDiscard)	
+relic	PrismaticGem	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+card	Production	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	Prophesize	Cards	1	6	1	draw	CardsVar		upgrade	
+card	Protector	CalculationBase	1	10	1	generic	CalculationBaseVar		upgrade	
+card	Protector	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type	
+card	Prowess	StrengthPower	1	1	1	triggerConstant	StrengthPower		upgrade	
+card	Prowess	DexterityPower	1	1	1	triggerConstant	DexterityPower		upgrade	
+card	PullAggro	Summon	1	4	1	resource	SummonVar		upgrade	
+card	PullAggro	Block	1	7	1	block	BlockVar		upgrade	
+card	PullFromBelow	Damage	1	5	1	damage	DamageVar		upgrade	
+card	PullFromBelow	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	PullFromBelow	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+relic	PumpkinCandle	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+relic	PumpkinCandle	CombatCount	1	5	1	generic	CombatCount	CombatCount	shown by CombatCount	
+relic	PunchDagger	c:PunchDagger.AfterObtained:0	1	1	1	selection	choose		constant (choose)	
+card	PunchOfJoy	Damage	1	14	1	damage	DamageVar		upgrade	
+card	PunchOfJoy	Cards	1	1	1	draw	CardsVar		upgrade	
+card	Purity	Cards	1	3	1	draw	CardsVar		upgrade	both
+card	Putrefy	Power	1	2	1	power	DynamicVar		upgrade	
+card	Pyre	Energy	1	1	1	energy	EnergyVar		upgrade	
+card	Quadcast	Repeat	1	4	1	repeat	RepeatVar		type	
+card	Quasar	c:Quasar.OnPlay:1	1	3	1	selection	options		constant (options)	
+card	QuickShot	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Quietus	QuietusPower	1	2	1	triggerConstant	QuietusPower		upgrade	
+card	Quiver	Repeat	1	1	1	repeat	RepeatVar		type	
+relic	RadiantPearl	Cards	1	1	1	triggerCombat	CardsVar		type	
+card	Radiate	Damage	1	3	1	damage	DamageVar		upgrade	
+card	Radiate	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Radiate	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Rage	Power	1	3	1	power	DynamicVar		upgrade	
+card	RainShot	Damage	1	12	1	damage	DamageVar		upgrade	
+card	Rainbow	o:Rainbow	1	1	1	repeat	orbs		calls (channel)	
+relic	RainbowRing	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
+relic	RainbowRing	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)	
+card	Rally	Block	1	12	1	block	BlockVar		upgrade	
+card	Rampage	Damage	1	10	1	damage	DamageVar		type	
+card	Rampage	Increase	1	5	1	generic	DynamicVar		upgrade	
+card	Rattle	OstyDamage	1	7	1	damage	OstyDamageVar		upgrade	
+card	Rattle	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Rattle	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Reanimate	Summon	1	20	1	resource	SummonVar		upgrade	
+card	Reap	Damage	1	27	1	damage	DamageVar		upgrade	
+card	ReaperForm	c:ReaperForm.OnPlay:3	1	1	1	triggerConstant	ReaperFormPower		constant (ReaperFormPower)	
+card	Reave	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Reave	Cards	1	1	1	draw	CardsVar		type	
+card	Reboot	Cards	1	4	1	draw	CardsVar		upgrade	
+card	Rebound	Damage	1	9	1	damage	DamageVar		upgrade	
+card	Rebound	c:Rebound.OnPlay:3	1	1	1	power	ReboundPower		constant (ReboundPower)	
+relic	RedMask	WeakPower	1	1	1	power	WeakPower		power (debuff on enemy)	
+relic	RedSkull	HpThreshold	1	50	1	generic	DynamicVar		directions table	
+relic	RedSkull	StrengthPower	1	3	1	triggerConstant	StrengthPower		directions table	
+card	RefineBlade	Forge	1	8	1	resource	ForgeVar		upgrade	
+card	RefineBlade	Energy	1	1	1	energy	EnergyVar		type	
+card	Reflect	Block	1	15	1	block	BlockVar		upgrade	
+card	Reflect	c:Reflect.OnPlay:5	1	1	1	duration	ReflectPower		constant (ReflectPower)	
+card	Reflex	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Refract	Repeat	1	2	1	repeat	RepeatVar		type	
+card	Refract	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Refract	HitCount	1	2	1	repeat	HitCountVar		type	
+relic	RegalPillow	Heal	1	15	1	triggerRun	HealVar		type	
+relic	Regalite	Block	1	4	1	triggerConstant	BlockVar		type	
+card	Regret	h:Regret	-1	1	1	drawback	hpLoss		calls (selfDamage)	
+card	Relax	Block	1	16	1	block	BlockVar		upgrade	
+card	Relax	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Relax	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	Rend	CalculationBase	1	10	1	generic	CalculationBaseVar		upgrade	
+card	Rend	ExtraDamage	1	5	1	multiplier	ExtraDamageVar		upgrade	
+card	RepeatShot	Damage	1	13	1	damage	DamageVar		upgrade	
+relic	ReptileTrinket	StrengthPower	1	3	1	triggerConstant	StrengthPower		directions table	
+card	Resonance	StrengthPower	1	1	1	triggerConstant	StrengthPower		upgrade	
+card	Resonance	c:Resonance.OnPlay:6	-1	-1	1	drawback	StrengthPower		constant (StrengthPower)	
+card	Restlessness	Cards	1	2	1	draw	CardsVar		upgrade	
+card	Restlessness	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	RhythmStrike	Damage	1	4	1	damage	DamageVar		upgrade	
+card	RhythmStrike	CalculationBase	1	1	1	generic	CalculationBaseVar		type	
+card	RhythmStrike	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Ricochet	Damage	1	3	1	damage	DamageVar		type	
+card	Ricochet	HitCount	1	4	1	repeat	HitCountVar		upgrade	
+card	RightHandHand	OstyDamage	1	4	1	damage	OstyDamageVar		upgrade	
+card	RightHandHand	Energy	-1	2	1	drawback	EnergyVar		directions table	
+relic	RingOfTheDrake	Cards	1	2	1	triggerCombat	CardsVar		type	
+relic	RingOfTheDrake	Turns	1	3	1	triggerCombat	DynamicVar		directions table	
+relic	RingOfTheSnake	Cards	1	2	1	triggerCombat	CardsVar		type	
+relic	RingingTriangle	c:RingingTriangle.AfterRoomEntered:0	1	1	1	duration	RetainHandPower		constant (RetainHandPower)	
+card	RipAndTear	Damage	1	7	1	damage	DamageVar		upgrade	
+card	RipAndTear	HitCount	1	2	1	repeat	HitCountVar		type	
+relic	RippleBasin	Block	1	4	1	triggerTurn	BlockVar		type	
+card	RocketPunch	Damage	1	13	1	damage	DamageVar		upgrade	
+card	RocketPunch	Cards	1	1	1	draw	CardsVar		upgrade	
+card	RocketPunch	e:RocketPunch	1	1	1	cost	costCut		calls (cost)	
+card	RollingBoulder	RollingBoulderPower	1	5	1	triggerTurn	RollingBoulderPower		upgrade	
+card	RollingBoulder	IncrementAmount	1	5	1	generic	DynamicVar		directions table	
+card	RoyalGamble	Stars	1	9	1	resource	StarsVar		type	
+relic	RoyalPoison	Damage	-1	4	1	drawback	DamageVar		hurts you	
+relic	RoyalStamp	Cards	1	1	1	draw	Cards	Cards	shown by Cards	
+card	Royalties	Gold	1	30	1	resource	GoldVar		upgrade	
+card	Rummage	Cards	1	3	1	draw	CardsVar		upgrade	
+card	Rummage	g:Rummage.OnPlay	-1	1	1	drawback	statuses		creates one (status)	
+relic	RunicCapacitor	Repeat	1	3	1	triggerCombat	RepeatVar		type	
+card	Rupture	StrengthPower	1	1	1	triggerConstant	StrengthPower		upgrade	
+card	Sacrifice	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Sacrifice	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+relic	Sai	Block	1	7	1	triggerTurn	BlockVar		type	
+card	Salvo	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Salvo	c:Salvo.OnPlay:3	1	1	1	duration	RetainHandPower		constant (RetainHandPower)	
+card	Scavenge	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	Scavenge	c:Scavenge.OnPlay:0	1	1	1	selection	choose		constant (choose)	both
+card	Scourge	DoomPower	1	13	1	power	DoomPower		upgrade	
+card	Scourge	Cards	1	1	1	draw	CardsVar		upgrade	
+card	Scrape	Damage	1	7	1	damage	DamageVar		upgrade	
+card	Scrape	Cards	1	4	1	draw	CardsVar		upgrade	
+relic	ScreamingFlagon	Damage	1	20	1	triggerTurn	DamageVar		type	
+card	SculptingStrike	Damage	1	9	1	damage	DamageVar		upgrade	
+card	SculptingStrike	Cards	1	1	1	draw	CardsVar		upgrade	
+relic	SealOfGold	Energy	1	1	1	triggerTurn	EnergyVar		type	
+relic	SealOfGold	Gold	-1	3	1	drawback	GoldVar		hurts you	
+card	Seance	Cards	1	1	1	draw	CardsVar		type	
+card	SecondWind	Block	1	5	1	block	BlockVar		upgrade	
+card	SecretTechnique	c:SecretTechnique.OnPlay:1	1	1	1	selection	choose		constant (choose)	
+card	SecretWeapon	c:SecretWeapon.OnPlay:1	1	1	1	selection	choose		constant (choose)	
+card	SeekerStrike	Damage	1	9	1	damage	DamageVar		upgrade	
+card	SeekerStrike	Cards	1	3	1	draw	CardsVar		type	
+card	SeekerStrike	c:SeekerStrike.OnPlay:4	1	1	1	selection	choose		constant (choose)	
+card	SeekingEdge	Forge	1	7	1	resource	ForgeVar		upgrade	
+card	SelfDeprecate	Joy	1	1	1	generic	DynamicVar		upgrade	
+card	SelfDeprecate	Sadness	-1	1	1	drawback	DynamicVar		directions table	
+relic	SelfFormingClay	BlockNextTurn	1	3	1	triggerTurn	DynamicVar		power amount (SelfFormingClayPower on self)	
+card	SentryMode	SentryModePower	1	1	1	triggerTurn	SentryModePower		power (buff on self)	
+card	SerpentForm	SerpentFormPower	1	4	1	triggerConstant	SerpentFormPower		upgrade	
+card	SerratedArrows	SerratedArrowsPower	1	50	1	triggerConstant	SerratedArrowsPower		upgrade	
+card	SetupStrike	Damage	1	7	1	damage	DamageVar		upgrade	
+card	SetupStrike	StrengthPower	1	3	1	triggerConstant	StrengthPower		upgrade	
+card	SevenStars	Damage	1	7	1	damage	DamageVar		type	
+card	SevenStars	HitCount	1	7	1	repeat	HitCountVar		type	
+card	Severance	Damage	1	13	1	damage	DamageVar		upgrade	
+card	ShadowShield	Block	1	11	1	block	BlockVar		upgrade	
+card	ShadowShield	o:ShadowShield	1	1	1	repeat	orbs		calls (channel)	
+card	ShadowStep	c:ShadowStep.OnPlay:4	1	1	1	triggerTurn	ShadowStepPower		constant (ShadowStepPower)	
+card	Shadowmeld	Power	1	1	1	power	DynamicVar		power amount (ShadowmeldPower on self)	
+card	Shame	Frail	-1	1	1	drawback	DynamicVar		power amount (FrailPower on self)	
+card	SharedFate	EnemyStrengthLoss	1	2	1	generic	DynamicVar		upgrade	
+card	SharedFate	PlayerStrengthLoss	-1	2	1	drawback	DynamicVar		power amount (StrengthPower on self, negated)	
+card	Shatter	Damage	1	7	1	damage	DamageVar		upgrade	
+card	Shatter	v:Shatter	1	1	1	repeat	evokes		calls (evoke)	
+card	ShiningStrike	Damage	1	8	1	damage	DamageVar		upgrade	
+card	ShiningStrike	Stars	1	2	1	resource	StarsVar		type	
+card	Shiv	Damage	1	4	1	damage	DamageVar		upgrade	
+card	Shockwave	Power	1	3	1	power	DynamicVar		upgrade	
+card	ShowOff	BaseAim	1	5	1	generic	IntVar		directions table	
+card	ShowOff	AimPower	1	0	1	triggerConstant	AimPower		power (buff on self)	
+card	ShowOff	ShowOffPower	1	3	1	triggerOccasional	ShowOffPower		upgrade	
+card	Shroud	Block	1	3	1	block	BlockVar		upgrade	
+card	ShrugItOff	Block	1	8	1	block	BlockVar		upgrade	
+card	ShrugItOff	Cards	1	1	1	draw	CardsVar		type	
+relic	Shuriken	Cards	-1	3	1	drawback	CardsVar		every N / threshold	
+relic	Shuriken	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
+card	SicEm	OstyDamage	1	5	1	damage	OstyDamageVar		upgrade	
+card	SicEm	SicEmPower	1	3	1	triggerConstant	SicEmPower		upgrade	
+card	Sidestep	Energy	1	1	1	energy	EnergyVar		upgrade	
+card	SignalBoost	SignalBoostPower	1	1	1	power	SignalBoostPower		power (buff on self)	
+relic	SilkenTress	c:SilkenTress.TryModifyCardRewardOptionsLate:4	1	1	1	triggerRun	Enchant		constant (Enchant)	
+relic	SilverCrucible	Cards	1	3	1	triggerRun	CardsVar		directions table	
+card	Simpleton	SimpletonPower	1	1	1	triggerTurn	SimpletonPower		upgrade	
+card	Skewer	Damage	1	8	1	damage	DamageVar		upgrade	
+card	Skim	Cards	1	3	1	draw	CardsVar		upgrade	
+card	SkyShot	Damage	1	30	1	damage	DamageVar		upgrade	
+card	SleightOfFlesh	SleightOfFleshPower	1	9	1	triggerTurn	SleightOfFleshPower		upgrade	
+card	SleightOfFlesh	h:SleightOfFlesh	-1	1	1	drawback	hpLoss		calls (selfDamage)	
+card	Slice	Damage	1	6	1	damage	DamageVar		upgrade	
+card	Slimed	Cards	1	1	1	draw	CardsVar		type	
+relic	SlingOfCourage	StrengthPower	1	2	1	triggerConstant	StrengthPower		power (buff on self)	
+card	Sloth	SlothPower	1	3	1	triggerConstant	SlothPower		directions table	
+enchantment	SlumberingEssence	e:SlumberingEssence	1	1	1	cost	costCut		calls (cost)	
+card	Smokestack	SmokestackPower	1	5	1	triggerConstant	SmokestackPower		upgrade	
+card	Snakebite	PoisonPower	1	7	1	power	PoisonPower		upgrade	
+card	Snap	OstyDamage	1	7	1	damage	OstyDamageVar		upgrade	
+card	Snap	c:Snap.OnPlay:3	1	1	1	selection	choose		constant (choose)	
+card	Sneaky	SneakyPower	1	1	1	triggerConstant	SneakyPower		upgrade	
+relic	SneckoEye	Cards	1	2	1	persistentDraw	CardsVar		type	
+relic	SneckoSkull	PoisonPower	1	1	1	power	PoisonPower		directions table	
+card	SolarStrike	Damage	1	9	1	damage	DamageVar		upgrade	
+card	SolarStrike	Stars	1	1	1	resource	StarsVar		upgrade	
+relic	SongBow	AimPower	1	6	1	triggerConstant	AimPower		power (buff on self)	
+card	SongPath	SongPathPower	1	4	1	triggerConstant	SongPathPower		upgrade	
+card	SorrowfulStrike	Damage	1	13	1	damage	DamageVar		upgrade	
+card	SorrowfulStrike	Cards	-1	1	1	drawback	CardsVar		directions table	
+card	Soul	Cards	1	2	1	draw	CardsVar		upgrade	
+card	SoulStorm	CalculationBase	1	9	1	generic	CalculationBaseVar		type	
+card	SoulStorm	ExtraDamage	1	4	1	multiplier	ExtraDamageVar		upgrade	
+card	Soulbound	c:Soulbound.OnPlay:4	-1	1	1	drawback	SoulboundPower		constant (SoulboundPower)	
+card	SovereignBlade	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	SovereignBlade	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	SovereignBlade	HitCount	1	1	1	repeat	HitCountVar		type	
+card	Sow	Damage	1	12	1	damage	DamageVar		upgrade	
+relic	Sozu	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+relic	SparklingRouge	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
+relic	SparklingRouge	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)	
+relic	SparklingRouge	c:SparklingRouge.AfterBlockCleared:1	-1	3	1	threshold	threshold		constant (threshold)	
+card	SpectrumShift	Cards	1	1	1	draw	CardsVar		type	
+card	Speedster	SpeedsterPower	1	3	1	triggerConstant	SpeedsterPower		power (buff on self)	
+relic	SpikedGauntlets	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+card	Spinner	SpinnerPower	1	1	1	triggerTurn	SpinnerPower		power (buff on self)	
+card	Spinner	o:Spinner	1	1	1	repeat	orbs		calls (channel)	
+card	SpiritOfAsh	BlockOnExhaust	1	4	1	generic	DynamicVar		upgrade	
+card	Spite	Damage	1	5	1	damage	DamageVar		type	
+card	Spite	HitCount	1	2	1	repeat	HitCountVar		upgrade	
+card	Splash	c:Splash.OnPlay:2	1	3	1	selection	options		constant (options)	
+card	SpoilsMap	Gold	1	600	1	resource	GoldVar		type	
+card	SpoilsOfBattle	Forge	1	6	1	resource	ForgeVar		upgrade	
+card	SpoilsOfBattle	Cards	1	2	1	draw	CardsVar		type	
+card	Spur	Summon	1	3	1	resource	SummonVar		upgrade	
+card	Spur	Heal	1	5	1	resource	HealVar		upgrade	
+card	Squash	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Squash	VulnerablePower	1	2	1	power	VulnerablePower		upgrade	
+card	Squeeze	CalculationBase	1	25	1	generic	CalculationBaseVar		upgrade	
+card	Squeeze	ExtraDamage	1	5	1	multiplier	ExtraDamageVar		upgrade	
+card	Stack	CalculationBase	1	0	1	generic	CalculationBaseVar		upgrade	
+card	Stack	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Stampede	Power	1	1	1	power	DynamicVar		power amount (StampedePower on self)	
+card	Stardust	Damage	1	5	1	damage	DamageVar		upgrade	
+card	SteadyCadence	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	SteadyCadence	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Stomp	Damage	1	12	1	damage	DamageVar		upgrade	
+card	Stomp	e:Stomp	1	1	1	cost	costCut		calls (cost)	
+card	StoneArmor	PlatingPower	1	4	1	triggerTurn	PlatingPower		upgrade	
+relic	StoneCalendar	Damage	1	52	1	triggerCombat	DamageVar		type	
+relic	StoneCalendar	DamageTurn	-1	7	1	drawback	DynamicVar		directions table	
+relic	StoneCracker	Cards	1	2	1	triggerRun	CardsVar		type	
+relic	StoneHumidifier	MaxHp	1	5	1	permanentGrowth	MaxHpVar		type	
+card	Storm	StormPower	1	1	1	triggerConstant	StormPower		upgrade	
+relic	Storyteller	AimPower	1	12	1	triggerConstant	AimPower		power (buff on self)	
+relic	Storyteller	EndOfTurnAim	1	3	1	triggerConstant	AimPower		power (buff on self)	
+card	Strangle	Damage	1	8	1	damage	DamageVar		upgrade	
+card	Strangle	StranglePower	1	2	1	triggerConstant	StranglePower		upgrade	
+card	Stratagem	c:Stratagem.OnPlay:0	1	1	1	triggerConstant	StratagemPower		constant (StratagemPower)	
+card	Strength	StrengthPower	1	4	1	triggerConstant	StrengthPower		upgrade	
+card	StrikeDefect	Damage	1	6	1	damage	DamageVar		upgrade	
+relic	StrikeDummy	ExtraDamage	1	3	1	triggerConstant	DynamicVar		directions table	
+card	StrikeFool	Damage	1	6	1	damage	DamageVar		upgrade	
+card	StrikeIronclad	Damage	1	6	1	damage	DamageVar		upgrade	
+card	StrikeNecrobinder	Damage	1	6	1	damage	DamageVar		upgrade	
+card	StrikeRegent	Damage	1	6	1	damage	DamageVar		upgrade	
+card	StrikeSilent	Damage	1	6	1	damage	DamageVar		upgrade	
+relic	SturdyClamp	Block	1	10	1	block	Block	Block	shown by Block	
+card	Subroutine	c:Subroutine.OnPlay:3	1	1	1	triggerConstant	SubroutinePower		constant (SubroutinePower)	
+card	Subroutine	c:SubroutinePower.AfterCardPlayed:2	1	1	1	triggerConstant	energy		constant (energy)	
+card	SuckerPunch	Damage	1	8	1	damage	DamageVar		upgrade	
+card	SuckerPunch	WeakPower	1	1	1	power	WeakPower		upgrade	
+card	SummonForth	Forge	1	8	1	resource	ForgeVar		upgrade	
+card	Sunder	Damage	1	26	1	damage	DamageVar		upgrade	
+card	Sunder	Energy	1	3	1	energy	EnergyVar		type	
+card	Supercritical	Energy	1	4	1	energy	EnergyVar		upgrade	
+card	Supermassive	CalculationBase	1	5	1	generic	CalculationBaseVar		type	
+card	Supermassive	ExtraDamage	1	3	1	multiplier	ExtraDamageVar		upgrade	
+card	Suppress	Damage	1	11	1	damage	DamageVar		upgrade	
+card	Suppress	WeakPower	1	3	1	power	WeakPower		upgrade	
+card	Survivor	Block	1	8	1	block	BlockVar		upgrade	
+card	Survivor	c:Survivor.OnPlay:3	-1	1	1	drawback	discard		constant (discard)	both
+card	SweepingBeam	Damage	1	6	1	damage	DamageVar		upgrade	
+card	SweepingBeam	Cards	1	1	1	draw	CardsVar		type	
+card	SweepingGaze	OstyDamage	1	10	1	damage	OstyDamageVar		upgrade	
+card	SwordBoomerang	Damage	1	3	1	damage	DamageVar		type	
+card	SwordBoomerang	HitCount	1	3	1	repeat	HitCountVar		upgrade	
+relic	SwordOfJade	StrengthPower	1	3	1	triggerConstant	StrengthPower		power (buff on self)	
+relic	SwordOfStone	Elites	-1	5	1	drawback	DynamicVar		directions table	
+card	SwordSage	SwordSagePower	1	1	1	triggerConstant	SwordSagePower		power (buff on self)	
+relic	SymbioticVirus	Dark	1	1	1	triggerCombat	DynamicVar		directions table	
+card	Synchronize	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Synchronize	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		upgrade	
+card	Synthesis	Damage	1	14	1	damage	DamageVar		upgrade	
+card	Synthesis	c:Synthesis.OnPlay:3	1	1	1	power	FreePowerPower		constant (FreePowerPower)	
+card	Tactician	Energy	1	1	1	energy	EnergyVar		upgrade	
+card	TagTeam	Damage	1	11	1	damage	DamageVar		upgrade	
+card	TagTeam	c:TagTeam.OnPlay:3	1	1	1	triggerConstant	TagTeamPower		constant (TagTeamPower)	
+card	Tank	DamageIncrease	-1	1.5	0.1	drawback	DynamicVar		directions table	
+card	Tank	DamageDecrease	-1	0.5	0.1	drawback	DynamicVar		directions table	
+card	Tank	c:Tank.OnPlay:3	1	1	1	power	TankPower		constant (TankPower)	
+card	Taunt	Block	1	6	1	block	BlockVar		upgrade	
+card	Taunt	VulnerablePower	1	1	1	power	VulnerablePower		upgrade	
+card	TearAsunder	Damage	1	5	1	damage	DamageVar		upgrade	
+card	TearAsunder	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	TearAsunder	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	Temperance	Block	1	20	1	block	BlockVar		upgrade	
+card	Terraforming	VigorPower	1	7	1	triggerConstant	VigorPower		upgrade	
+card	TeslaCoil	Damage	1	3	1	damage	DamageVar		upgrade	
+card	TeslaCoil	p:TeslaCoil	1	1	1	repeat	passives		calls (passive)	
+relic	TheAbacus	Block	1	6	1	triggerConstant	BlockVar		type	
+card	TheBall	Damage	1	10	1	damage	DamageVar		type	
+card	TheBall	Increase	1	10	1	generic	DynamicVar		upgrade	
+card	TheBomb	Turns	-1	3	1	drawback	DynamicVar		directions table	
+card	TheBomb	BombDamage	1	40	1	generic	DynamicVar		upgrade	
+relic	TheBoot	DamageMinimum	1	5	1	triggerTurn	DynamicVar		directions table	
+card	TheChariot	Damage	1	25	1	damage	DamageVar		upgrade	
+relic	TheCourier	Discount	1	20	1	triggerRun	DynamicVar		directions table	
+card	TheEmperor	Energy	1	3	1	energy	EnergyVar		upgrade	
+card	TheEmpress	Power	1	3	1	power	DynamicVar		upgrade	
+card	TheFool	Cards	1	2	1	draw	CardsVar		upgrade	
+card	TheFool	a:TheFool	1	1	1	repeat	autoPlays		calls (autoplay:pick)	
+card	TheGambit	Block	1	50	1	block	BlockVar		upgrade	
+card	TheHangedMan	HpLoss	-1	6	1	drawback	HpLossVar		upgrade	
+card	TheHangedMan	c:TheHangedMan.OnPlay:4	1	1	1	triggerTurn	ExtraTurnPower		constant (ExtraTurnPower)	
+card	TheHermit	Cards	1	3	1	draw	CardsVar		upgrade	
+card	TheHermit	c:TheHermit.OnPlay:0	-1	1	1	drawback	discard		constant (discard)	both
+card	TheHierophant	Cards	1	3	1	draw	CardsVar		upgrade	
+card	TheHighPriestess	Cards	1	4	1	draw	CardsVar		upgrade	
+card	TheHunt	Damage	1	10	1	damage	DamageVar		upgrade	
+card	TheMagician	Repeat	1	3	1	repeat	RepeatVar		upgrade	
+card	TheScythe	Increase	1	5	1	generic	IntVar		upgrade	
+card	TheScythe	c:TheScythe.UpdateDamage:0	1	13	1	damage	damage	Damage	directions table	
+card	TheSealedThrone	c:TheSealedThrone.OnPlay:3	1	1	1	triggerConstant	TheSealedThronePower		constant (TheSealedThronePower)	
+card	TheShot	Damage	1	20	1	damage	DamageVar		upgrade	
+card	TheSmith	Forge	1	30	1	resource	ForgeVar		upgrade	
+card	TheStar	Cards	1	3	1	draw	CardsVar		upgrade	
+card	TheStar	Energy	1	3	1	energy	EnergyVar		upgrade	
+card	TheSun	Cards	1	2	1	draw	CardsVar		upgrade	
+card	TheSun	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	TheSun	c:TheSun.OnPlay:6	1	2	1	generic	AddToCombatAndPreview		constant (AddToCombatAndPreview)	
+card	TheTower	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	TheTower	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		upgrade	
+card	TheWorld	Cards	1	5	1	draw	CardsVar		upgrade	
+card	ThinkingAhead	Cards	1	2	1	draw	CardsVar		type	
+card	ThinkingAhead	c:ThinkingAhead.OnPlay:3	1	1	1	selection	choose		constant (choose)	both
+card	Thrash	Damage	1	4	1	damage	DamageVar		upgrade	
+card	Thrash	HitCount	1	2	1	repeat	HitCountVar		type	
+card	ThrummingHatchet	Damage	1	11	1	damage	DamageVar		upgrade	
+card	Thunder	ThunderPower	1	8	1	triggerTurn	ThunderPower		upgrade	
+card	Thunderclap	Damage	1	4	1	damage	DamageVar		upgrade	
+card	Thunderclap	VulnerablePower	1	1	1	power	VulnerablePower		power (debuff on enemy)	
+card	Timber	Damage	1	22	1	damage	DamageVar		upgrade	
+card	Timber	OnKillDamage	1	30	1	generic	DamageVar		upgrade	
+card	TimesUp	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	TimesUp	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type	
+relic	Tingsha	Damage	1	3	1	triggerOccasional	DamageVar		type	
+relic	ToastyMittens	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
+relic	ToastyMittens	c:ToastyMittens.AfterPlayerTurnStart:0	1	1	1	selection	choose		constant (choose)	both
+relic	Toolbox	Cards	1	3	1	triggerCombat	CardsVar		type	
+card	ToolsOfTheTrade	c:ToolsOfTheTrade.OnPlay:3	1	1	1	triggerTurn	ToolsOfTheTradePower		constant (ToolsOfTheTradePower)	
+card	ToricToughness	Turns	1	2	1	generic	DynamicVar		power amount (ToricToughnessPower on self)	
+card	ToricToughness	Block	1	5	1	block	BlockVar		upgrade	
+relic	TormentousCollar	WeakPower	1	2	1	power	WeakPower		power (debuff on enemy)	
+relic	ToughBandages	Block	1	3	1	triggerOccasional	BlockVar		type	
+card	Toxic	Damage	-1	5	1	drawback	DamageVar		hurts you	
+relic	ToyBox	Combats	-1	3	1	drawback	DynamicVar		every N / threshold	
+card	Tracking	c:Tracking.OnPlay:3	1	50	1	triggerConstant	TrackingPower		constant (TrackingPower)	
+card	Transfigure	Energy	-1	1	1	drawback	EnergyVar		directions table	
+card	Transfigure	c:Transfigure.OnPlay:1	1	1	1	selection	choose		constant (choose)	
+card	TrashToTreasure	c:TrashToTreasure.OnPlay:3	1	1	1	triggerConstant	TrashToTreasurePower		constant (TrashToTreasurePower)	
+card	Tremble	VulnerablePower	1	3	1	power	VulnerablePower		upgrade	
+relic	TriBoomerang	c:TriBoomerang.AfterObtained:0	1	1	1	generic	FromDeckForEnchantment		constant (FromDeckForEnchantment)	
+relic	TriBoomerang	c:TriBoomerang.AfterObtained:3	1	1	1	generic	Enchant		constant (Enchant)	
+card	TrickShot	Damage	1	13	1	damage	DamageVar		upgrade	
+card	TrickShot	Cards	1	2	1	draw	CardsVar		upgrade	
+card	TrueGrit	Block	1	7	1	block	BlockVar		upgrade	
+card	TrueGrit	c:TrueGrit.OnPlay:3	1	1	1	selection	choose		constant (choose)	both
+card	TrueGrit	x:TrueGrit	-1	1	1	drawback	randomExhaust		calls (skipExhaust)	
+card	Tune	TunePower	1	8	1	triggerConstant	TunePower		upgrade	
+relic	TungstenRod	HpLossReduction	1	1	1	triggerTurn	DynamicVar		directions table	
+relic	TuningFork	Cards	-1	10	1	drawback	CardsVar		every N / threshold	
+relic	TuningFork	Block	1	7	1	triggerConstant	BlockVar		type	
+card	Turbo	Energy	1	2	1	energy	EnergyVar		upgrade	
+card	Turbo	g:Turbo.OnPlay	-1	1	1	drawback	statuses		creates one (status)	
+card	Tutor	c:Tutor.OnPlay:2	1	1	1	selection	choose		constant (choose)	
+card	TwinShot	Damage	1	8	1	damage	DamageVar		upgrade	
+card	TwinShot	HitCount	1	2	1	repeat	HitCountVar		type	
+card	TwinStrike	Damage	1	5	1	damage	DamageVar		upgrade	
+card	TwinStrike	HitCount	1	2	1	repeat	HitCountVar		type	
+relic	Twine	Block	1	4	1	triggerTurn	BlockVar		type	
+relic	TwistedFunnel	PoisonPower	1	4	1	power	PoisonPower		power (debuff on enemy)	
+card	Tyranny	c:Tyranny.OnPlay:3	1	1	1	triggerTurn	TyrannyPower		constant (TyrannyPower)	
+card	UltimateDefend	Block	1	11	1	block	BlockVar		upgrade	
+card	UltimateStrike	Damage	1	14	1	damage	DamageVar		upgrade	
+card	Undeath	Block	1	7	1	block	BlockVar		upgrade	
+card	Undeath	g:Undeath.OnPlay	1	1	1	generation	cardsMade		creates one (copy)	
+card	Underworld	c:Underworld.OnPlay:3	1	1	1	triggerConstant	UnderworldPower		constant (UnderworldPower)	
+relic	UndyingSigil	DamageDecrease	-1	0.5	0.1	drawback	damageTaken		directions table	
+card	Unleash	CalculationBase	1	6	1	generic	CalculationBaseVar		upgrade	
+card	Unleash	ExtraDamage	1	1	1	multiplier	ExtraDamageVar		type	
+card	Unmovable	c:Unmovable.OnPlay:3	1	1	1	triggerConstant	UnmovablePower		constant (UnmovablePower)	
+card	Unrelenting	Damage	1	14	1	damage	DamageVar		upgrade	
+card	Unrelenting	c:Unrelenting.OnPlay:3	1	1	1	power	FreeAttackPower		constant (FreeAttackPower)	
+card	Untouchable	Block	1	6	1	block	BlockVar		upgrade	
+card	UpMySleeve	Cards	1	3	1	draw	CardsVar		upgrade	
+card	UpMySleeve	e:UpMySleeve	1	1	1	cost	costCut		calls (cost)	
+card	Uppercut	Damage	1	13	1	damage	DamageVar		type	
+card	Uppercut	Power	1	1	1	power	DynamicVar		upgrade	
+card	Uproar	Damage	1	6	1	damage	DamageVar		upgrade	
+card	Uproar	HitCount	1	2	1	repeat	HitCountVar		type	
+card	Uproar	a:Uproar	1	1	1	repeat	autoPlays		calls (autoplay:pick)	
+card	Uproot	VulnerablePower	1	3	1	power	VulnerablePower		upgrade	
+relic	Vajra	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)	
+card	Veilpiercer	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Veilpiercer	c:Veilpiercer.OnPlay:3	1	1	1	power	VeilpiercerPower		constant (VeilpiercerPower)	
+relic	VelvetChoker	Cards	1	6	1	draw	CardsVar		directions table	
+relic	VelvetChoker	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+relic	VenerableTeaSet	Energy	1	2	1	triggerTurn	EnergyVar		type	
+card	Venerate	Stars	1	2	1	resource	StarsVar		upgrade	
+relic	VeryHotCocoa	Energy	1	4	1	triggerCombat	EnergyVar		type	
+relic	VexingPuzzlebox	g:VexingPuzzlebox.AfterPlayerTurnStart	1	1	1	generation	cardsMade		creates one (random:turn)	
+card	Vicious	Cards	1	1	1	draw	CardsVar		upgrade	
+card	ViolentChord	ViolentChordPower	1	7	1	triggerConstant	ViolentChordPower		upgrade	
+card	Vitriol	WeakPower	1	2	1	power	WeakPower		upgrade	
+card	Vitriol	Cards	1	2	1	draw	CardsVar		type	
+card	Void	Energy	-1	1	1	drawback	EnergyVar		hurts you	
+card	VoidForm	VoidFormPower	1	2	1	triggerConstant	VoidFormPower		power (buff on self)	
+card	Volley	Damage	1	10	1	damage	DamageVar		upgrade	
+card	Voltaic	CalculationBase	1	0	1	generic	CalculationBaseVar		type	
+card	Voltaic	CalculationExtra	1	1	1	multiplier	CalculationExtraVar		type	
+card	WahBlast	Damage	1	14	1	damage	DamageVar		upgrade	
+card	WahCho	Damage	1	3	1	damage	DamageVar		upgrade	
+card	WahCho	Block	1	3	1	block	BlockVar		upgrade	
+card	WahChoKi	Damage	1	8	1	damage	DamageVar		upgrade	
+card	WahChoKi	Block	1	8	1	block	BlockVar		upgrade	
+card	WahChoKi	Cards	1	1	1	draw	CardsVar		upgrade	
+card	WahHammer	Damage	1	9	1	damage	DamageVar		upgrade	
+card	WahKi	Damage	1	3	1	damage	DamageVar		upgrade	
+card	WahKi	HitCount	1	2	1	repeat	HitCountVar		type	
+card	WahKi	c:WahKi.OnPlay:8	1	1	1	selection	choose		constant (choose)	both
+card	WahSweep	Damage	1	8	1	damage	DamageVar		upgrade	
+card	WahSymphony	CalculationBase	1	6	1	generic	CalculationBaseVar		type	
+card	WahSymphony	ExtraDamage	1	4	1	multiplier	ExtraDamageVar		upgrade	
+card	WahTouch	Damage	1	6	1	damage	DamageVar		upgrade	
+card	WahTouch	VulnerablePower	1	1	1	power	VulnerablePower		upgrade	
+relic	WarHammer	Cards	1	4	1	triggerCombat	CardsVar		type	
+card	WasteAway	WasteAwayPower	-1	1	1	drawback	WasteAwayPower		power (debuff on self)	
+card	WheelOfFortune	Cards	1	7	1	draw	CardsVar		upgrade	
+card	Whirlwind	Damage	1	5	1	damage	DamageVar		upgrade	
+relic	WhisperingEarring	Energy	1	1	1	persistentEnergy	EnergyVar		type	
+relic	WhisperingEarring	c:WhisperingEarring.AfterAutoPrePlayPhaseEnteredLate:13	1	13	1	repeat	repeat		constant (repeat)	
+relic	WhisperingEarring	c:WhisperingEarring.AfterAutoPrePlayPhaseEnteredLate:14	-1	13	1	threshold	threshold		constant (threshold)	
+relic	WhisperingEarring	a:WhisperingEarring	1	1	1	repeat	autoPlays		calls (autoplay)	
+card	Whistle	Damage	1	33	1	damage	DamageVar		upgrade	
+card	WhistlingArrows	Block	1	3	1	block	BlockVar		upgrade	
+card	WhiteNoise	g:WhiteNoise.OnPlay	1	1	1	generation	cardsMade		creates one (random:turn, filter <OnPlay>b__3_0)	
+relic	WhittlingKnife	AimPower	1	5	1	triggerConstant	AimPower		power (buff on self)	
+relic	WingCharm	SwiftAmount	1	1	1	triggerRun	DynamicVar		directions table	
+relic	WingedBoots	c:WingedBoots.get_IsUsedUp:0	-1	3	1	threshold	threshold		constant (threshold)	
+card	Wish	c:Wish.OnPlay:1	1	1	1	selection	choose		constant (choose)	
+card	Wisp	Energy	1	1	1	energy	EnergyVar		type	
+card	Wither	Damage	-1	3	1	drawback	DamageVar		hurts you	
+relic	WongosMysteryTicket	Repeat	1	3	1	triggerRun	RepeatVar		type	
+card	WraithForm	IntangiblePower	1	2	1	duration	IntangiblePower		upgrade	
+card	WraithForm	WraithFormPower	-1	1	1	drawback	WraithFormPower		power (debuff on self)	
+card	Wrest	Cards	1	2	1	draw	CardsVar		upgrade	
+card	WroughtInWar	Damage	1	7	1	damage	DamageVar		upgrade	
+card	WroughtInWar	Forge	1	7	1	resource	ForgeVar		upgrade	
+relic	Wuppy	MaxHp	1	0	1	resource	MaxHpVar		type	
+card	Yah	Energy	1	1	1	energy	EnergyVar		type	
+card	Yoga	StretchPower	1	6	1	triggerConstant	StretchPower		upgrade	
+card	Zap	o:Zap	1	1	1	repeat	orbs		calls (channel)	

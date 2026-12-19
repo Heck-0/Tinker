@@ -67,7 +67,7 @@ public class TextTests
 		foreach ((string kind, var type) in dll.Items(false).Where(i => i.Kind == "card"))
 		{
 			string raw = (string)cards[Snake(type.Name) + ".description"];
-			List<ValueDef> values = Values.Discover(dll.ItemFor(type), dll.PowerType, dll.PowerCode, dll.CostsX(type), null, rows).Where(v => v.Sites.Count > 0 && v.PairedVar == null || v.Key == "xhits" || v.Row != null).ToList();
+			List<ValueDef> values = Values.Discover(dll.ItemFor(type), dll.PowerType, dll.PowerCode, null, rows).Where(v => v.Sites.Count > 0 && v.PairedVar == null || v.Row != null).ToList();
 			if (raw == null || values.Count == 0)
 			{
 				continue;

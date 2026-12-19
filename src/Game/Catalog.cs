@@ -22,8 +22,8 @@ public static class Catalog
 
 	public static Engine.Balance Balance = new Engine.Balance();
 	public static List<MultiplierRow> Multipliers = new List<MultiplierRow>();
-	/// <summary>directions.jsonc: "Item.value" → sign, where the rules get it wrong or can't tell.</summary>
-	public static Dictionary<string, int> Directions = new Dictionary<string, int>();
+	/// <summary>directions.jsonc: "Item.value" → direction (and limits...), where the rules get it wrong or can't tell.</summary>
+	public static Dictionary<string, Direction> Directions = new Dictionary<string, Direction>();
 
 	/// <summary>The item's upgradable values (cards, relics, enchantments).</summary>
 	public static List<ValueDef> ValuesOf(AbstractModel model)
@@ -35,9 +35,14 @@ public static class Catalog
 			{
 				try
 				{
-					values = Values.Discover(ItemFor(type, VarsOf(model)), PowerType, PowerCode, model is CardModel c && c.EnergyCost.CostsX, Balance.Exceptions, Multipliers, Directions);
+					values = Values.Discover(ItemFor(type, VarsOf(model)), PowerType, PowerCode, Balance.Exceptions, Multipliers, Directions, CardType);
 					// Only a card can tell a power it applied which upgrades to use (see Store.SourceOf).
 					values.RemoveAll(v => v.Sites.Count > 0 && v.Sites[0].Code != type.Name && model is not CardModel);
+					// Energy cost: any card whose cost isn't X or 0 (measured on the unupgraded card) can lower it.
+					if (model is CardModel card && Store.CostOf(ModelDb.AllCards.FirstOrDefault(c => c.GetType() == type) ?? card) is int cost && cost > 0)
+					{
+						values.Add(new ValueDef { Key = Store.CostKey, Sign = -1, Base = cost, Step = 1m, Kind = "cost", Feeds = "cost", Why = "energy cost" });
+					}
 				}
 				catch (Exception ex)
 				{
@@ -52,7 +57,7 @@ public static class Catalog
 
 	private static IEnumerable<VarInfo> VarsOf(AbstractModel model)
 	{
-		DynamicVarSet vars = (model as CardModel)?.DynamicVars ?? (model as RelicModel)?.DynamicVars ?? (model as EnchantmentModel)?.DynamicVars;
+		DynamicVarSet vars = (model as CardModel)?.DynamicVars ?? (model as RelicModel)?.DynamicVars ?? (model as EnchantmentModel)?.DynamicVars ?? (model as PowerModel)?.DynamicVars;
 		foreach (string key in vars?.Keys ?? Enumerable.Empty<string>())
 		{
 			Type t = vars[key].GetType();
@@ -93,8 +98,12 @@ public static class Catalog
 				Powers[p.GetType().Name] = p;
 			}
 		}
-		return Powers.TryGetValue(name, out PowerModel m) ? ItemFor(m.GetType(), null) : null;
+		// With the power's own vars, as the tests' reader has them: its counters and fractions are found by name.
+		return Powers.TryGetValue(name, out PowerModel m) ? ItemFor(m.GetType(), VarsOf(m)) : null;
 	}
+
+	/// <summary>A card class's CardType number (4 status, 5 curse...), 0 if it isn't a card.</summary>
+	public static int CardType(string name) => (int?)ModelDb.AllCards.FirstOrDefault(c => c.GetType().Name == name)?.Type ?? 0;
 
 	public static int PowerType(string name)
 	{
@@ -104,15 +113,17 @@ public static class Catalog
 
 	private static string Clean(string name) => name.IndexOf('`') is int i && i >= 0 ? name.Substring(0, i) : name;
 
-	private static void AddMethods(Type type, string code, string owner, List<MethodCode> into)
+	/// <param name="ownClass">For a nested class of its own (a power's Data): its constructor is owned by the class, as in the tests' reader.</param>
+	private static void AddMethods(Type type, string code, string owner, List<MethodCode> into, string ownClass = null)
 	{
 		const BindingFlags all = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
 		foreach (MethodBase m in type.GetMethods(all).Cast<MethodBase>().Concat(type.GetConstructors(all)).Where(m => !m.IsAbstract && m.GetMethodBody() != null))
 		{
 			try
 			{
-				into.Add(new MethodCode { Name = m.Name, Owner = owner ?? m.Name, Body = Convert(m) });
-				Bodies[(code, m.Name, owner ?? m.Name)] = m;
+				string by = ownClass != null && m.IsConstructor ? ownClass : owner ?? m.Name;
+				into.Add(new MethodCode { Name = m.Name, Owner = by, Body = Convert(m) });
+				Bodies[(code, m.Name, by)] = m;
 			}
 			catch (Exception)
 			{
@@ -122,7 +133,7 @@ public static class Catalog
 		foreach (Type nested in type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic))
 		{
 			Match om = Regex.Match(nested.Name, @"^<(\w+)>");
-			AddMethods(nested, code, om.Success ? om.Groups[1].Value : owner, into);
+			AddMethods(nested, code, om.Success ? om.Groups[1].Value : owner, into, nested.Name.StartsWith("<", StringComparison.Ordinal) ? null : nested.Name);
 		}
 	}
 

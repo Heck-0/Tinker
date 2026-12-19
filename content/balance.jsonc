@@ -21,6 +21,7 @@
     "selection":         { "weight": 1.6,  "curve": 1.2,  "floor": 2 },  // cards to choose from / pick
     "permanentGrowth":   { "weight": 1.8,  "curve": 1.25, "floor": 2 },  // lasting max HP
     "threshold":         { "weight": 1.8,  "curve": 1.25, "floor": 2 },  // every Nth / on turn N: lower is sooner
+    "duration":          { "weight": 1.5,  "curve": 1.2,  "floor": 1 },  // turns a power lasts (counted down each turn; 1.9's curve)
     // Only through "exceptions".
     "persistentRepeat":  { "weight": 2.0,  "curve": 1.25, "floor": 1 },  // a power that replays cards every turn
     "persistentDefense": { "weight": 1.6,  "curve": 1.3,  "floor": 1 },  // Block every card / turn
@@ -30,6 +31,7 @@
     "block":      { "weight": 0.65, "curve": 1.0,  "floor": 5 },
     "draw":       { "weight": 1.05, "curve": 1.1,  "floor": 3 },
     "energy":     { "weight": 1.40, "curve": 1.2,  "floor": 2 },
+    "cost":       { "weight": 1.40, "curve": 1.2,  "floor": 1 },   // a card's energy cost, lowered (1.9's curve)
     "repeat":     { "weight": 1.30, "curve": 1.1,  "floor": 2 },   // hits, replays, extra plays
     "multiplier": { "weight": 1.40, "curve": 1.2,  "floor": 1 },   // "for each" / "equal to"
     "scaling":    { "weight": 1.30, "curve": 1.1,  "floor": 2 },   // Strength, Dexterity, Focus
@@ -44,7 +46,8 @@
     "AfterimagePower": "persistentDefense",
     "FeralPower": "persistentRepeat", "LostLutePower": "persistentRepeat", "MotifPower": "persistentRepeat",
     "SimpletonPower": "persistentRepeat", "ConsumingShadowPower": "persistentRepeat",
-    "Compost.Energy": "persistentEnergy", "Yah.Energy": "persistentEnergy", "Demesne.Cards": "persistentEnergy"
+    "Compost.Energy": "persistentEnergy", "Yah.Energy": "persistentEnergy", "Demesne.Cards": "persistentEnergy",
+    "ShrinkRayRune.ShrinkPower": "power"
   },
   // The game's enchantments the Workshop sells for cards (one per card, only where the game allows it).
   // price: gold; amount: how strong it comes. A price of 0 removes it.

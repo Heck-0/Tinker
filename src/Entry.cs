@@ -46,7 +46,7 @@ public static class Entry
 		Catalog.Balance = LocalBalance();
 		Catalog.Multipliers = (Text.File("multipliers.jsonc") as JsonArray ?? new JsonArray())
 			.Select(r => new MultiplierRow((string)r["item"], (string)r["in"], (string)r["call"], (string)r["arg"], (int)r["nth"], (string)r["phrase"])).ToList();
-		Catalog.Directions = (Text.File("directions.jsonc") as JsonObject ?? new JsonObject()).ToDictionary(p => p.Key, p => (int)p.Value);
+		Catalog.Directions = Direction.Table(Text.File("directions.jsonc")?.ToJsonString());
 		Store.Register();
 		foreach (Type t in AccessTools.GetTypesFromAssembly(typeof(Entry).Assembly).Where(t => t.GetCustomAttributes(typeof(HarmonyPatch), true).Length > 0))
 		{

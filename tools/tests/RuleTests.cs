@@ -14,18 +14,17 @@ namespace Tinker.Tests;
 /// </summary>
 public class RuleTests
 {
-	public static Dictionary<string, int> Directions() => System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "content", "directions.jsonc")), null,
-		new System.Text.Json.JsonDocumentOptions { CommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true }).AsObject().ToDictionary(p => p.Key, p => (int)p.Value);
+	public static Dictionary<string, Direction> Directions() => Direction.Table(File.ReadAllText(Path.Combine(Repo.Root, "content", "directions.jsonc")));
 
 	public static List<string> Table(GameDll dll, bool mods)
 	{
-		List<string> rows = new List<string> { "kind\titem\tkey\tsign\tbase\tstep\tkind\tfeeds\tpaired\twhy" };
+		List<string> rows = new List<string> { "kind\titem\tkey\tsign\tbase\tstep\tkind\tfeeds\tpaired\twhy\ttwoWay" };
 		foreach ((string kind, var type) in dll.Items(mods))
 		{
 			ItemCode item = dll.ItemFor(type);
-			foreach (ValueDef v in Values.Discover(item, dll.PowerType, dll.PowerCode, dll.CostsX(type), null, null, Directions()))
+			foreach (ValueDef v in Values.Discover(item, dll.PowerType, dll.PowerCode, null, null, Directions(), dll.CardType))
 			{
-				rows.Add($"{kind}\t{type.Name}\t{v.Key}\t{v.Sign}\t{v.Base}\t{v.Step}\t{v.Kind}\t{v.Feeds}\t{v.PairedVar}\t{v.Why}");
+				rows.Add($"{kind}\t{type.Name}\t{v.Key}\t{v.Sign}\t{v.Base}\t{v.Step}\t{v.Kind}\t{v.Feeds}\t{v.PairedVar}\t{v.Why}\t{(v.TwoWay ? "both" : "")}");
 			}
 		}
 		return rows;
@@ -58,19 +57,44 @@ public class RuleTests
 		Check("values_hextech.tsv", Table(new GameDll(Repo.GameDll, Repo.HextechDll), true));
 	}
 
-	/// <summary>Every row of directions.jsonc names a real value and changes the rules' answer.</summary>
+	/// <summary>
+	/// Every row of directions.jsonc names a real value (a named value, or a constant "Item.c:...") and is needed: it
+	/// changes the rules' direction, or it adds something the rules can't (limits, a label...).
+	/// </summary>
 	[SkippableFact]
 	public void EveryDirectionOverrideIsNeeded()
 	{
 		Skip.If(Repo.GameDll == null, "game not installed");
 		GameDll dll = Repo.HextechDll == null ? new GameDll(Repo.GameDll) : new GameDll(Repo.GameDll, Repo.HextechDll);
 		Dictionary<string, (ItemCode Item, VarInfo Var)> all = new Dictionary<string, (ItemCode, VarInfo)>();
+		Dictionary<string, (ItemCode Item, string Key)> constants = new Dictionary<string, (ItemCode, string)>();
 		foreach ((string kind, var type) in dll.Items(false).Concat(Repo.HextechDll == null ? Enumerable.Empty<(string, Mono.Cecil.TypeDefinition)>() : dll.Items(true)))
 		{
 			ItemCode item = dll.ItemFor(type);
 			item.Vars.ForEach(v => all[type.Name + "." + v.Name] = (item, v));
+			// The item's own constants, and those of the powers it applies (Hellraiser's lives in HellraiserPower).
+			IEnumerable<ItemCode> powers = item.Methods.SelectMany(m => m.Body).Where(x => x.IsCall && Rules.IsApplyPower(x) && x.GenericArgs.Length == 1)
+				.Select(x => dll.PowerCode(x.GenericArgs[0])).Where(p => p != null);
+			foreach (var c in new[] { item }.Concat(powers).SelectMany(Values.AllConstants))
+			{
+				constants[type.Name + "." + c.Key] = (item, c.Key);
+			}
 		}
-		List<string> bad = Directions().Where(d => !all.TryGetValue(d.Key, out var x) || Rules.Decide(x.Item, x.Var, dll.PowerType).Sign == d.Value).Select(d => d.Key).ToList();
+		bool Extra(Direction d) => d.Min != null || d.Max != null || d.Neutral != null || d.Label != null || d.Shows != null || d.Refresh;
+		bool Needed(KeyValuePair<string, Direction> d)
+		{
+			if (all.TryGetValue(d.Key, out var x))
+			{
+				return Extra(d.Value) || Rules.Decide(x.Item, x.Var, dll.PowerType).Sign != d.Value.Sign;
+			}
+			if (constants.TryGetValue(d.Key, out var c))
+			{
+				int now = Values.Discover(c.Item, dll.PowerType, dll.PowerCode).FirstOrDefault(v => v.Key == c.Key)?.Sign ?? 0;
+				return Extra(d.Value) || now != d.Value.Sign;
+			}
+			return false;
+		}
+		List<string> bad = Directions().Where(d => !Needed(d)).Select(d => d.Key).ToList();
 		Assert.True(bad.Count == 0, "Not needed or not found: " + string.Join(", ", bad));
 	}
 

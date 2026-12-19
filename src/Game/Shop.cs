@@ -91,12 +91,22 @@ public static class Shop
 	{
 		AbstractModel item = Find(player, target, index);
 		bool remote = !LocalContext.IsMe(player);
-		if (item == null || units < 1)
+		if (item == null || units == 0)
 		{
 			Log.Warn($"Workshop purchase {target} #{index} {key}: item not found; ignored.");
 			return;
 		}
 		ValueDef value = Catalog.ValuesOf(item).FirstOrDefault(v => v.Key == key);
+		if (value != null && Math.Abs(units) > Store.Room(item, value, Math.Sign(units)))
+		{
+			Log.Warn($"Workshop purchase {item.Id.Entry} {key} {units:+0;-0}: goes past the limit ({Store.Room(item, value, Math.Sign(units))} left); ignored.");
+			return;
+		}
+		if (units < 0 && (value == null || !value.TwoWay))
+		{
+			Log.Warn($"Workshop purchase {item.Id.Entry} {key} {units}: only a two-way value can be bought the other way; ignored.");
+			return;
+		}
 		(EnchantmentModel Model, ShopEnchantment Offer) offer = target == "enchant" ? EnchantmentsFor((CardModel)item).FirstOrDefault(e => "+" + e.Model.GetType().Name == key) : default;
 		int price = value != null ? PriceOf(item, value, units) : offer.Model != null ? offer.Offer.Price : -1;
 		if (price < 0 || price == int.MaxValue || (!remote && player.Gold < price))
@@ -126,7 +136,7 @@ public static class Shop
 				}
 			}
 		}
-		Log.Info($"Workshop: {item.Id.Entry} {key} +{units} for {price} gold.");
+		Log.Info($"Workshop: {item.Id.Entry} {key} {units:+0;-0} for {price} gold.");
 		Changed?.Invoke();
 	}
 

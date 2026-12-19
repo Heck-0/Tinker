@@ -25,7 +25,7 @@ namespace Tinker.Game;
 /// </summary>
 public sealed class Workshop
 {
-	private static readonly Color Ink = new Color("F4E8C8"), GoldInk = new Color("F2C24E"), Gold = new Color("E0A92E"),
+	private static readonly Color Ink = new Color("F4E8C8"), GoldInk = new Color("F2C24E"), Gold = new Color("E0A92E"), Dim = new Color(1, 1, 1, 0.25f),
 		Affordable = new Color("74DBA0"), Unaffordable = new Color("FF8F8F"), Rim = new Color("0E1733");
 	private static readonly Vector2 Left = new Vector2(375, 458), Right = new Vector2(1100, 458), Slot = new Vector2(250, 330), Middle = new Vector2(735, 455);
 	private const string Font = "res://themes/kreon_bold_shared.tres";
@@ -34,6 +34,8 @@ public sealed class Workshop
 	private readonly AbstractModel _item;
 	private readonly Control _root, _canvas;
 	private readonly Label _type, _change, _size, _cost, _gold;
+	/// <summary>The amount's ← / →: dimmed when pressing it would change nothing (← lights up for a value that can be bought the other way).</summary>
+	private TextureButton _less, _more;
 	private readonly VBoxContainer _enchantments;
 	private readonly NConfirmButton _confirm;
 	private readonly NBackButton _back;
@@ -47,10 +49,10 @@ public sealed class Workshop
 		_player = player;
 		_root = new Control { Name = "TinkerWorkshop", MouseFilter = Control.MouseFilterEnum.Stop };
 		screen.AddChild(_root);
-		_root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_root.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
 		ColorRect backdrop = new ColorRect { Color = new Color(0, 0, 0, 0.9f), MouseFilter = Control.MouseFilterEnum.Ignore };
 		_root.AddChild(backdrop);
-		backdrop.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		backdrop.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
 		_canvas = new Control { MouseFilter = Control.MouseFilterEnum.Ignore, Size = new Vector2(1920, 1080) };
 		_root.AddChild(_canvas);
 		// The page: a blue panel with the Before / After slots, and the gold and enchantments panel beside it.
@@ -66,7 +68,10 @@ public sealed class Workshop
 		_change = Label(54, Ink, "–");
 		Place(_change, Middle + new Vector2(0, -12), new Vector2(380, 70));
 		_size = Label(30, GoldInk, "");
-		_canvas.AddChild(Stepper(_size, () => Step(ref _units, -1, false), () => Step(ref _units, 1, false), 160, new Vector2(Middle.X, 580)));
+		Control amount = Stepper(_size, () => Step(ref _units, -1, false), () => Step(ref _units, 1, false), 160, new Vector2(Middle.X, 580));
+		_less = (TextureButton)amount.GetChild(0);
+		_more = (TextureButton)amount.GetChild(2);
+		_canvas.AddChild(amount);
 		_cost = Label(28, Affordable, "");
 		Place(_cost, new Vector2(Middle.X, 640), new Vector2(320, 40));
 		// Right: the gold like the top bar's counter, then the enchantments.
@@ -124,10 +129,14 @@ public sealed class Workshop
 		{
 			return;
 		}
-		field = type ? (field + delta + count) % count : Math.Max(1, Math.Min(999, field + delta));
 		if (type)
 		{
-			_units = 1;
+			field = (field + delta + count) % count;
+			_units = 0;
+		}
+		else
+		{
+			field = Stepped(delta);
 		}
 		SfxCmd.Play("event:/sfx/ui/clicks/ui_click");
 		Refresh();
@@ -135,7 +144,8 @@ public sealed class Workshop
 
 	private void Refresh()
 	{
-		_values = new[] { _item, (_item as CardModel)?.Enchantment }.Where(t => t != null).SelectMany(t => Catalog.ValuesOf(t).Select(v => (t, v))).ToList();
+		_values = new[] { _item, (_item as CardModel)?.Enchantment }.Where(t => t != null).SelectMany(t => Catalog.ValuesOf(t).Select(v => (t, v)))
+			.Where(p => Store.Room(p.t, p.v) > 0 || Store.Room(p.t, p.v, -1) > 0).ToList();
 		_index = _values.Count == 0 ? 0 : Math.Min(_index, _values.Count - 1);
 		_gold.Text = _player.Gold.ToString();
 		Show(_before, _item, default);
@@ -152,10 +162,15 @@ public sealed class Workshop
 		{
 			(AbstractModel target, ValueDef v) = _values[_index];
 			int have = Store.Of(target).TryGetValue(v.Key, out int h) ? h : 0;
+			_units = Clamp(target, v, _units);
 			int price = Shop.PriceOf(target, v, _units);
 			_type.Text = Text.Label(v);
-			_change.Text = $"{TextEdit.Format(Shown(v, have))} → {TextEdit.Format(Shown(v, have + _units))}";
-			_size.Text = (v.Sign < 0 ? "−" : "+") + _units;
+			// The energy cost shows the card's own cost now (an upgrade may have changed it), not the unupgraded one.
+			_change.Text = v.Key == Store.CostKey && Store.CostOf(target as CardModel) is int now ? $"{now} → {now - _units}"
+				: $"{TextEdit.Format(Shown(v, have))} → {TextEdit.Format(Shown(v, have + _units))}";
+			_size.Text = (v.Sign * _units < 0 ? "−" : "+") + Math.Abs(_units);
+			Light(_less, Stepped(-1) != _units);
+			Light(_more, Stepped(1) != _units);
 			bool affordable = price <= _player.Gold;
 			_cost.Text = price == int.MaxValue ? "—" : Text.T("Gold", price.ToString("N0"));
 			_cost.AddThemeColorOverride("font_color", affordable ? Affordable : Unaffordable);
@@ -202,6 +217,35 @@ public sealed class Workshop
 	}
 
 	/// <summary>The number the player sees: a paired value in its display units (25%), else the value itself.</summary>
+	/// <summary>The units to buy after pressing ← (-1) or → (1): fewer / more, and a two-way value goes past 1 to the other way.</summary>
+	private int Stepped(int delta)
+	{
+		(AbstractModel target, ValueDef v) = _values[_index];
+		int units = _units + delta;
+		return Clamp(target, v, units == 0 ? units + delta : units);
+	}
+
+	/// <summary>Lights an arrow that would change something, dims one that wouldn't.</summary>
+	private static void Light(TextureButton arrow, bool on)
+	{
+		arrow.Disabled = !on;
+		arrow.SelfModulate = on ? (arrow.IsHovered() ? GoldInk : Ink) : Dim;
+	}
+
+	/// <summary>
+	/// Units to buy, kept within what the value has room for: 1 to 999 the usual way, or -1 to -999 the other way (two-way
+	/// values only). 0 picks the usual way's first unit, or the other way's when the usual way is full.
+	/// </summary>
+	private static int Clamp(AbstractModel target, ValueDef v, int units)
+	{
+		int ahead = Math.Min(999, Store.Room(target, v)), back = Math.Min(999, Store.Room(target, v, -1));
+		if (units > 0 || units == 0 && ahead > 0)
+		{
+			return ahead > 0 ? Math.Max(1, Math.Min(units, ahead)) : -1;
+		}
+		return back > 0 ? -Math.Max(1, Math.Min(-units, back)) : 1;
+	}
+
 	private static decimal Shown(ValueDef v, int units) => v.PairMode == -100 ? (v.After(units) - 1) * 100 : v.PairMode == 100 ? v.After(units) * 100 : v.After(units);
 
 	private void Buy()
@@ -210,8 +254,11 @@ public sealed class Workshop
 		{
 			SfxCmd.Play("event:/sfx/ui/clicks/ui_click");
 			(AbstractModel target, ValueDef v) = _values[_index];
-			Shop.Request(_player, target, v.Key, _units);
-			_units = 1;
+			// Reset before the request: a purchase can apply (and refresh this page) inside Request, and a reset after it
+			// would leave 0 units to buy, which the next press would send and the shop would ignore.
+			int units = Clamp(target, v, _units);
+			_units = 0;
+			Shop.Request(_player, target, v.Key, units);
 		}
 	}
 
@@ -372,8 +419,8 @@ void fragment() {
 	private static TextureButton Arrow(string texture, Action pressed)
 	{
 		TextureButton b = new TextureButton { TextureNormal = ResourceLoader.Load<Texture2D>(texture), StretchMode = TextureButton.StretchModeEnum.KeepAspectCentered, IgnoreTextureSize = true, CustomMinimumSize = new Vector2(44, 44), SelfModulate = Ink };
-		b.MouseEntered += () => b.SelfModulate = GoldInk;
-		b.MouseExited += () => b.SelfModulate = Ink;
+		b.MouseEntered += () => b.SelfModulate = b.Disabled ? Dim : GoldInk;
+		b.MouseExited += () => b.SelfModulate = b.Disabled ? Dim : Ink;
 		b.Pressed += pressed;
 		return b;
 	}

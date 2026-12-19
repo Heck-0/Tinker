@@ -65,14 +65,23 @@ public static class Text
 	public static string Edit(AbstractModel model, string raw)
 	{
 		IReadOnlyDictionary<string, int> units = Store.Of(model);
-		List<(ValueDef, decimal)> changes = Catalog.ValuesOf(model).Where(v => units.ContainsKey(v.Key) && (v.Sites.Count > 0 && v.PairedVar == null || v.Key == "xhits" || v.Row != null))
+		// Also a labelled named value (directions table) whose number the text writes out instead of a placeholder.
+		List<(ValueDef, decimal)> changes = Catalog.ValuesOf(model).Where(v => units.ContainsKey(v.Key)
+				&& (v.Sites.Count > 0 && v.PairedVar == null || v.Row != null || v.Line && v.Sites.Count == 0 && !raw.Contains("{" + v.Key)))
 			.Select(v => (v, v.After(units[v.Key]))).ToList();
 		if (changes.Count == 0)
 		{
 			return raw;
 		}
 		(string text, List<ValueDef> unplaced) = TextEdit.Apply(raw, changes, Phrases, Anchors);
-		return text + string.Concat(unplaced.Select(v => $"\n[green]{Label(v)} {(v.Sign > 0 ? "+" : "−")}{TextEdit.Format(Math.Abs(v.After(units[v.Key]) - v.Base))}[/green]"));
+		// A fraction's change reads as percentage points ("+5%").
+		string Change(ValueDef v)
+		{
+			decimal moved = v.After(units[v.Key]) - v.Base;
+			decimal by = Math.Abs(moved);
+			return (moved > 0 ? "+" : "−") + (v.Step < 1 ? TextEdit.Format(by * 100) + "%" : TextEdit.Format(by));
+		}
+		return text + string.Concat(unplaced.Select(v => $"\n[green]{Label(v)} {Change(v)}[/green]"));
 	}
 
 	[HarmonyPatch(typeof(DynamicVarSet), nameof(DynamicVarSet.AddTo))]

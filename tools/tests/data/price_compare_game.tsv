@@ -84,6 +84,7 @@ Bloodletting	Energy	energy	energy	46	46	1.00
 BlossomShot	Damage	damage	damage	26	26	1.00
 Bludgeon	Damage	damage	damage	26	26	1.00
 Blur	Block	block	block	28	28	1.00
+Blur	Blur	duration	duration	112	112	1.00
 BodySlam	CalculationBase	generic	generic	34	34	1.00
 BodySlam	ExtraDamage	multiplier	multiplier	101	101	1.00
 Bodyguard	Summon	resource	resource	30	30	1.00
@@ -179,6 +180,7 @@ Coda	Damage	damage	damage	25	25	1.00
 ColdSnap	Damage	damage	damage	28	28	1.00
 CollisionCourse	Damage	damage	damage	27	27	1.00
 Colossus	Block	block	block	28	28	1.00
+Colossus	Colossus	duration	duration	112	112	1.00
 Comet	Damage	damage	damage	25	25	1.00
 Comet	VulnerablePower	power	power	34	34	1.00
 Comet	WeakPower	power	power	34	34	1.00
@@ -202,10 +204,12 @@ Coolant	CoolantPower	triggerTurn	triggerTurn	51	51	1.00
 Coolheaded	Cards	draw	draw	34	34	1.00
 Coordinate	StrengthPower	triggerConstant	triggerConstant	33	33	1.00
 CorrosiveWave	CorrosiveWave	generic	generic	34	34	1.00
+Corruption	Power	power	power	34	34	1.00
 CosmicIndifference	Block	block	block	28	28	1.00
 Countdown	CountdownPower	triggerTurn	triggerTurn	30	30	1.00
 CoveringFire	CoveringFirePower	triggerTurn	triggerTurn	28	28	1.00
 CrashLanding	Damage	damage	damage	26	26	1.00
+CreativeAi	CreativeAi	generic	generic	34	34	1.00
 CrescentSpear	CalculationBase	generic	generic	28	28	1.00
 CrescentSpear	ExtraDamage	multiplier	multiplier	46	46	1.00
 CrimsonMantle	CrimsonMantlePower	triggerTurn	triggerTurn	29	29	1.00
@@ -231,7 +235,7 @@ Deathbringer	WeakPower	power	power	34	34	1.00
 DeathsDoor	Block	block	block	28	28	1.00
 DeathsDoor	Repeat	repeat	repeat	46	46	1.00
 Debilitate	Damage	damage	damage	27	27	1.00
-Debilitate	DebilitatePower	power	power	34	34	1.00
+Debilitate	DebilitatePower	power	duration	34	48	1.41
 Debt	Gold	resource	resource	27	27	1.00
 Decay	Damage	drawback	drawback	44	44	1.00
 DecisionsDecisions	Cards	draw	draw	34	34	1.00
@@ -282,6 +286,7 @@ DrumOfBattle	Energy	energy	triggerOccasional	46	42	0.91
 DualWield	Cards	draw	draw	34	34	1.00
 DyingStar	Damage	damage	damage	27	27	1.00
 DyingStar	StrengthLoss	generic	generic	27	27	1.00
+EchoForm	EchoForm	repeat	generic	46	34	0.74
 EchoingSlash	Damage	damage	damage	27	27	1.00
 Ecstasy	Cards	generation	draw	48	34	0.71
 Ectoplasm	Energy	persistentEnergy	persistentEnergy	185	185	1.00
@@ -301,6 +306,7 @@ Envenom	EnvenomPower	triggerConstant	triggerConstant	61	61	1.00
 EpicRetrieval	Damage	damage	damage	26	26	1.00
 EpicRetrieval	Energy	energy	triggerTurn	36	38	1.06
 Equilibrium	Block	block	block	26	26	1.00
+Equilibrium	Equilibrium	duration	duration	112	112	1.00
 Eradicate	Damage	damage	damage	27	27	1.00
 EscapePlan	Block	block	block	28	28	1.00
 EternalArmor	PlatingPower	triggerTurn	triggerTurn	28	28	1.00
@@ -345,6 +351,7 @@ FiendFire	CalculationExtra	multiplier	multiplier	101	101	1.00
 FightMe	Damage	damage	damage	28	28	1.00
 FightMe	HitCount	repeat	repeat	46	46	1.00
 FightMe	StrengthPower	triggerConstant	triggerConstant	42	42	1.00
+FightMe	EnemyStrength	drawback	drawback	92	92	1.00
 FightThrough	Block	block	block	26	26	1.00
 Finesse	Block	block	block	28	28	1.00
 Finesse	Cards	draw	draw	34	34	1.00
@@ -544,6 +551,7 @@ MadScience	EnergizedEnergy	generic	generic	34	34	1.00
 MadScience	WisdomCards	generic	generic	34	34	1.00
 MadScience	ExpertiseStrength	triggerConstant	triggerConstant	61	61	1.00
 MadScience	ExpertiseDexterity	triggerConstant	triggerConstant	61	61	1.00
+MadScience	CuriousReduction	generic	generic	34	34	1.00
 MakeItSo	Damage	damage	damage	28	28	1.00
 MakeItSo	Cards	threshold	drawback	39	35	0.90
 Mangle	Damage	damage	damage	26	26	1.00
@@ -592,6 +600,7 @@ Modded	Repeat	repeat	repeat	46	46	1.00
 Modded	Cards	draw	draw	34	34	1.00
 MoltenFist	Damage	damage	damage	27	27	1.00
 MomentumStrike	Damage	damage	damage	27	27	1.00
+MonarchsGaze	StrengthLoss	generic	generic	34	34	1.00
 Motif	MotifPower	persistentRepeat	persistentRepeat	185	185	1.00
 MourningBlow	Damage	damage	damage	27	27	1.00
 Murder	CalculationBase	generic	generic	34	34	1.00
@@ -653,6 +662,7 @@ Pagestorm	Cards	draw	draw	34	34	1.00
 PaleBlueDot	Cards	draw	draw	34	34	1.00
 Panache	PanacheDamage	generic	generic	27	27	1.00
 PanicButton	Block	block	block	26	26	1.00
+PanicButton	Turns	drawback	drawback	44	44	1.00
 Pantograph	Heal	triggerCombat	triggerCombat	26	26	1.00
 Parry	ParryPower	power	power	27	27	1.00
 ParryingShield	Damage	triggerTurn	triggerTurn	30	30	1.00
@@ -794,6 +804,7 @@ SeekerStrike	Damage	damage	damage	27	27	1.00
 SeekerStrike	Cards	draw	draw	34	34	1.00
 SeekingEdge	Forge	resource	resource	28	28	1.00
 SelfDeprecate	Joy	generation	generic	48	34	0.71
+SelfFormingClay	BlockNextTurn	triggerTurn	triggerTurn	38	38	1.00
 SentryMode	SentryModePower	triggerTurn	triggerTurn	51	51	1.00
 SerpentForm	SerpentFormPower	triggerConstant	triggerConstant	36	36	1.00
 SerratedArrows	SerratedArrowsPower	percentage	triggerConstant	25	25	1.00
@@ -803,7 +814,10 @@ SevenStars	Damage	damage	damage	27	27	1.00
 SevenStars	HitCount	repeat	repeat	29	29	1.00
 Severance	Damage	damage	damage	26	26	1.00
 ShadowShield	Block	block	block	27	27	1.00
+Shadowmeld	Power	power	power	34	34	1.00
+Shame	Frail	drawback	drawback	92	92	1.00
 SharedFate	EnemyStrengthLoss	generic	generic	34	34	1.00
+SharedFate	PlayerStrengthLoss	drawback	drawback	44	44	1.00
 Shatter	Damage	damage	damage	27	27	1.00
 ShiningStrike	Damage	damage	damage	27	27	1.00
 ShiningStrike	Stars	resource	resource	34	34	1.00
@@ -869,6 +883,7 @@ Squeeze	CalculationBase	generic	generic	26	26	1.00
 Squeeze	ExtraDamage	multiplier	multiplier	31	31	1.00
 Stack	CalculationBase	generic	generic	34	34	1.00
 Stack	CalculationExtra	multiplier	multiplier	101	101	1.00
+Stampede	Power	power	power	34	34	1.00
 Stardust	Damage	damage	damage	28	28	1.00
 SteadyCadence	CalculationBase	generic	generic	34	34	1.00
 SteadyCadence	CalculationExtra	multiplier	multiplier	101	101	1.00
@@ -923,6 +938,7 @@ TeslaCoil	Damage	damage	damage	28	28	1.00
 TheAbacus	Block	triggerConstant	triggerConstant	31	31	1.00
 TheBall	Damage	damage	damage	27	27	1.00
 TheBall	Increase	generic	generic	27	27	1.00
+TheBomb	Turns	generic	generic	34	34	1.00
 TheBomb	BombDamage	generic	generic	25	25	1.00
 TheChariot	Damage	damage	damage	26	26	1.00
 TheEmperor	Energy	energy	energy	36	36	1.00
@@ -960,6 +976,7 @@ TimesUp	ExtraDamage	multiplier	multiplier	101	101	1.00
 Tingsha	Damage	triggerOccasional	triggerOccasional	34	34	1.00
 ToastyMittens	StrengthPower	triggerConstant	triggerConstant	61	61	1.00
 Toolbox	Cards	triggerCombat	triggerCombat	34	34	1.00
+ToricToughness	Turns	generic	generic	34	34	1.00
 ToricToughness	Block	block	block	28	28	1.00
 TormentousCollar	WeakPower	power	power	34	34	1.00
 ToughBandages	Block	triggerOccasional	triggerOccasional	34	34	1.00

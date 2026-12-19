@@ -6,7 +6,7 @@
     "Gold": "{0}金币", "NotEnough": "金币不足", "NothingToUpgrade": "这里没有可以升级的东西。",
     "GoldRate": "每次升级的金币", "EnchantmentsOn": "出售附魔", "Settings": "工坊",
     "draw": "抽牌数", "choose": "可选牌数", "discard": "丢弃牌数", "repeat": "次数", "hits": "攻击次数",
-    "threshold": "所需数量", "damage": "伤害", "block": "格挡", "energy": "能量", "amount": "数量", "count": "数量",
+    "threshold": "所需数量", "damage": "伤害", "block": "格挡", "energy": "能量", "cost": "能量消耗", "cardsMade": "生成的牌", "costCut": "每次减少的耗能", "costRise": "每次打出增加的耗能", "targetCost": "耗能变为", "autoPlays": "每次自动打出的次数", "orbs": "生成的充能球", "evokes": "每个充能球的激发次数", "passives": "被动触发次数", "hpLoss": "失去的生命", "upgrades": "升级的牌", "randomExhaust": "随机消耗的牌", "discardLess": "丢弃的牌", "options": "可选的牌", "share": "给予的比例", "DamageDecrease": "受到的伤害", "potions": "获得的药水", "statuses": "加入的状态牌", "vulnerableBonus": "易伤加成", "weakReduction": "虚弱减伤", "damageTaken": "灾厄敌人造成的伤害", "amount": "数量", "count": "数量",
     "multiplier": "倍率"
   },
   // 数字旁边表明其用途的词，用于区分多个相同的数字。

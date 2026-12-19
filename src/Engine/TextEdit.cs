@@ -16,6 +16,18 @@ public sealed record Phrase(string Find, decimal Value, string Replace);
 public static class TextEdit
 {
 	/// <summary>Placeholders ({Damage:diff()}, {IfUpgraded:show:a|b}) and tags are left alone; only plain text is searched.</summary>
+	/// <summary>
+	/// A number stands alone: no letter or digit touches it (12 isn't a 2, x2 isn't a 2), nor a % or a decimal point (1.5).
+	/// A full stop after it (by 1.) and Chinese characters around it (减少1。, 生成1个) don't count: Chinese writes numbers
+	/// right against its words.
+	/// </summary>
+	private const string NotInWord = @"(?<![^\W\u3400-\u9FFF]|[.%])", NotInWordAfter = @"(?![^\W\u3400-\u9FFF]|%|\.\d)";
+
+	/// <summary>A number right before an energy icon (增加1{Energy:energyIcons()}) is an energy amount: only an energy or cost value takes it.</summary>
+	private const string BeforeNoEnergy = @"(?!\s?\{[^{}]*energyIcons)";
+
+	private static bool AboutEnergy(ValueDef v) => v.Kind == "cost" || v.Feeds is "energy" or "EnergyVar" or "cost" or "costCut" or "costRise" or "targetCost";
+
 	private static readonly Regex Protected = new Regex(@"\{[^{}]*(\{[^{}]*\}[^{}]*)*\}|\[[^\]]*\]");
 
 	public static string Format(decimal n) => n.ToString(n == Math.Truncate(n) ? "0" : "0.##", CultureInfo.InvariantCulture);
@@ -31,9 +43,8 @@ public static class TextEdit
 		List<ValueDef> unplaced = new List<ValueDef>();
 		foreach ((ValueDef v, decimal now) in changes)
 		{
-			string replaced = v.Key == "xhits" ? ReplaceOnce(text, @"(?<![\w+])X(?![\w+])", "X+" + Format(now), null)
-				: v.Row != null ? Phrased(text, phrases.Where(p => p.Value == 1 && p.Replace.Contains("{p}")), now)
-				: ReplaceOnce(text, @"(?<![\w.%])" + Regex.Escape(Format(v.Base)) + @"(?![\w.%])", Format(now), anchors(v)) ?? Phrased(text, phrases.Where(p => p.Value == v.Base), now);
+			string replaced = v.Row != null ? Phrased(text, phrases.Where(p => p.Value == 1 && p.Replace.Contains("{p}")), now)
+				: ReplaceOnce(text, NotInWord + Regex.Escape(Format(v.Base)) + NotInWordAfter + (AboutEnergy(v) ? "" : BeforeNoEnergy), Format(now), anchors(v)) ?? Phrased(text, phrases.Where(p => p.Value == v.Base), now);
 			if (replaced == null)
 			{
 				unplaced.Add(v);

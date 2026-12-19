@@ -99,7 +99,7 @@ card	Bloodletting	Energy	EnergyVar	1	upgrade
 card	BlossomShot	Damage	DamageVar	1	upgrade		
 card	Bludgeon	Damage	DamageVar	1	upgrade		
 card	Blur	Block	BlockVar	1	upgrade		
-card	Blur	Blur	DynamicVar	0	unknown		
+card	Blur	Blur	DynamicVar	1	power amount (BlurPower on self)		
 card	BodySlam	CalculationBase	CalculationBaseVar	1	type		
 card	BodySlam	ExtraDamage	ExtraDamageVar	1	type		
 card	BodySlam	CalculatedDamage	CalculatedDamageVar	0	derived		
@@ -210,7 +210,7 @@ card	Coda	Damage	DamageVar	1	upgrade
 card	ColdSnap	Damage	DamageVar	1	upgrade		
 card	CollisionCourse	Damage	DamageVar	1	upgrade		
 card	Colossus	Block	BlockVar	1	upgrade		
-card	Colossus	Colossus	DynamicVar	0	unknown		
+card	Colossus	Colossus	DynamicVar	1	power amount (ColossusPower on self)		
 card	Comet	Damage	DamageVar	1	upgrade		
 card	Comet	VulnerablePower	PowerVar<VulnerablePower>	1	power (debuff on enemy)		
 card	Comet	WeakPower	PowerVar<WeakPower>	1	power (debuff on enemy)		
@@ -235,13 +235,13 @@ card	Coolant	CoolantPower	PowerVar<CoolantPower>	1	upgrade		triggerTurn
 card	Coolheaded	Cards	CardsVar	1	upgrade		
 card	Coordinate	StrengthPower	PowerVar<StrengthPower>	1	upgrade		triggerConstant
 card	CorrosiveWave	CorrosiveWave	DynamicVar	1	upgrade		
-card	Corruption	Power	DynamicVar	0	unknown		
+card	Corruption	Power	DynamicVar	1	power amount (CorruptionPower on self)		
 card	CosmicIndifference	Block	BlockVar	1	upgrade		
 card	Countdown	CountdownPower	PowerVar<CountdownPower>	1	upgrade		triggerTurn
 card	CoveringFire	CoveringFirePower	PowerVar<CoveringFirePower>	1	upgrade		triggerTurn
 relic	CrackedCore	Lightning	DynamicVar	0	unknown		triggerCombat
 card	CrashLanding	Damage	DamageVar	1	upgrade		
-card	CreativeAi	CreativeAi	DynamicVar	0	unknown		
+card	CreativeAi	CreativeAi	DynamicVar	1	power amount (CreativeAiPower on self)		
 card	CrescentSpear	CalculationBase	CalculationBaseVar	1	type		
 card	CrescentSpear	ExtraDamage	ExtraDamageVar	1	upgrade		
 card	CrescentSpear	CalculatedDamage	CalculatedDamageVar	0	derived		
@@ -328,7 +328,7 @@ card	DrumOfBattle	Energy	EnergyVar	1	upgrade
 card	DualWield	Cards	CardsVar	1	upgrade		
 card	DyingStar	Damage	DamageVar	1	upgrade		
 card	DyingStar	StrengthLoss	DynamicVar	1	upgrade		
-card	EchoForm	EchoForm	DynamicVar	0	unknown		
+card	EchoForm	EchoForm	DynamicVar	1	power amount (EchoFormPower on self)		
 card	EchoingSlash	Damage	DamageVar	1	upgrade		
 card	Ecstasy	Cards	CardsVar	1	type		
 relic	Ectoplasm	Energy	EnergyVar	1	type	persistentEnergy	triggerTurn
@@ -350,7 +350,7 @@ card	Envenom	EnvenomPower	PowerVar<EnvenomPower>	1	upgrade		triggerConstant
 card	EpicRetrieval	Damage	DamageVar	1	upgrade		
 card	EpicRetrieval	Energy	EnergyVar	1	upgrade		
 card	Equilibrium	Block	BlockVar	1	upgrade		
-card	Equilibrium	Equilibrium	DynamicVar	0	unknown		
+card	Equilibrium	Equilibrium	DynamicVar	1	power amount (RetainHandPower on self)		
 card	Eradicate	Damage	DamageVar	1	upgrade		
 card	EscapePlan	Block	BlockVar	1	upgrade		
 card	EternalArmor	PlatingPower	PowerVar<PlatingPower>	1	upgrade		triggerTurn
@@ -399,7 +399,7 @@ card	FiendFire	CalculatedHits	CalculatedHitCountVar	0	not read
 card	FightMe	Damage	DamageVar	1	upgrade		
 card	FightMe	HitCount	HitCountVar	1	type		
 card	FightMe	StrengthPower	PowerVar<StrengthPower>	1	upgrade		triggerConstant
-card	FightMe	EnemyStrength	DynamicVar	0	unknown		
+card	FightMe	EnemyStrength	DynamicVar	-1	power amount (StrengthPower on enemy)		
 card	FightThrough	Block	BlockVar	1	upgrade		
 card	Finesse	Block	BlockVar	1	upgrade		
 card	Finesse	Cards	CardsVar	1	type		
@@ -639,7 +639,7 @@ card	MadScience	EnergizedEnergy	EnergyVar	1	type
 card	MadScience	WisdomCards	CardsVar	1	type		
 card	MadScience	ExpertiseStrength	PowerVar<StrengthPower>	1	power (buff on self)		triggerConstant
 card	MadScience	ExpertiseDexterity	PowerVar<DexterityPower>	1	power (buff on self)		triggerConstant
-card	MadScience	CuriousReduction	DynamicVar	0	unknown		
+card	MadScience	CuriousReduction	DynamicVar	1	power amount (CuriousPower on self)		
 card	MakeItSo	Damage	DamageVar	1	upgrade		
 card	MakeItSo	Cards	CardsVar	-1	every N / threshold		
 card	Mangle	Damage	DamageVar	1	upgrade		
@@ -698,7 +698,7 @@ card	Modded	Repeat	RepeatVar	1	type
 card	Modded	Cards	CardsVar	1	upgrade		
 card	MoltenFist	Damage	DamageVar	1	upgrade		
 card	MomentumStrike	Damage	DamageVar	1	upgrade		
-card	MonarchsGaze	StrengthLoss	DynamicVar	0	unknown		
+card	MonarchsGaze	StrengthLoss	DynamicVar	1	power amount (MonarchsGazePower on self)		
 card	Monologue	Power	DynamicVar	0	unknown		
 card	Motif	MotifPower	PowerVar<MotifPower>	1	power (buff on self)		triggerConstant
 card	MourningBlow	Damage	DamageVar	1	upgrade		
@@ -778,7 +778,7 @@ card	PaleBlueDot	Cards	CardsVar	1	upgrade
 card	PaleBlueDot	CardPlay	DynamicVar	0	not read		
 card	Panache	PanacheDamage	DynamicVar	1	upgrade		
 card	PanicButton	Block	BlockVar	1	upgrade		
-card	PanicButton	Turns	DynamicVar	0	unknown		
+card	PanicButton	Turns	DynamicVar	-1	power amount (NoBlockPower on self)		
 relic	Pantograph	Heal	HealVar	1	type		triggerCombat
 card	Parry	ParryPower	PowerVar<ParryPower>	1	upgrade		
 relic	ParryingShield	Block	BlockVar	0	compared (threshold or limit?)		triggerTurn
@@ -956,7 +956,7 @@ card	SeekerStrike	Cards	CardsVar	1	type
 card	SeekingEdge	Forge	ForgeVar	1	upgrade		
 card	SelfDeprecate	Joy	DynamicVar	1	upgrade		
 card	SelfDeprecate	Sadness	DynamicVar	0	unknown		
-relic	SelfFormingClay	BlockNextTurn	DynamicVar	0	unknown		triggerTurn
+relic	SelfFormingClay	BlockNextTurn	DynamicVar	1	power amount (SelfFormingClayPower on self)		triggerTurn
 card	SentryMode	SentryModePower	PowerVar<SentryModePower>	1	power (buff on self)		triggerTurn
 relic	SereTalon	HpLoss	HpLossVar	0	only on pickup		
 relic	SereTalon	Wishes	DynamicVar	0	only on pickup		
@@ -969,10 +969,10 @@ card	SevenStars	HitCount	HitCountVar	1	type
 card	Severance	Damage	DamageVar	1	upgrade		
 card	ShadowShield	Block	BlockVar	1	upgrade		
 card	ShadowStep	Cards	CardsVar	0	not read		
-card	Shadowmeld	Power	DynamicVar	0	unknown		
-card	Shame	Frail	DynamicVar	0	unknown		
+card	Shadowmeld	Power	DynamicVar	1	power amount (ShadowmeldPower on self)		
+card	Shame	Frail	DynamicVar	-1	power amount (FrailPower on self)		
 card	SharedFate	EnemyStrengthLoss	DynamicVar	1	upgrade		
-card	SharedFate	PlayerStrengthLoss	DynamicVar	0	unknown		
+card	SharedFate	PlayerStrengthLoss	DynamicVar	-1	power amount (StrengthPower on self, negated)		
 card	Shatter	Damage	DamageVar	1	upgrade		
 card	ShiningStrike	Damage	DamageVar	1	upgrade		
 card	ShiningStrike	Stars	StarsVar	1	type		
@@ -1046,7 +1046,7 @@ card	Squeeze	CalculatedDamage	CalculatedDamageVar	0	derived
 card	Stack	CalculationBase	CalculationBaseVar	1	upgrade		
 card	Stack	CalculationExtra	CalculationExtraVar	1	type		
 card	Stack	CalculatedBlock	CalculatedBlockVar	0	derived		
-card	Stampede	Power	DynamicVar	0	unknown		
+card	Stampede	Power	DynamicVar	1	power amount (StampedePower on self)		
 card	Stardust	Damage	DamageVar	1	upgrade		
 card	SteadyCadence	CalculationBase	CalculationBaseVar	1	type		
 card	SteadyCadence	CalculationExtra	CalculationExtraVar	1	type		
@@ -1117,7 +1117,7 @@ card	TeslaCoil	Damage	DamageVar	1	upgrade
 relic	TheAbacus	Block	BlockVar	1	type		triggerConstant
 card	TheBall	Damage	DamageVar	1	type		
 card	TheBall	Increase	DynamicVar	1	upgrade		
-card	TheBomb	Turns	DynamicVar	0	unknown		
+card	TheBomb	Turns	DynamicVar	1	power amount (TheBombPower on self)		
 card	TheBomb	BombDamage	DynamicVar	1	upgrade		
 relic	TheBoot	DamageMinimum	DynamicVar	0	compared (threshold or limit?)		triggerTurn
 relic	TheBoot	DamageThreshold	DynamicVar	0	not read		
@@ -1160,7 +1160,7 @@ card	TimesUp	CalculatedDamage	CalculatedDamageVar	0	derived
 relic	Tingsha	Damage	DamageVar	1	type		triggerOccasional
 relic	ToastyMittens	StrengthPower	PowerVar<StrengthPower>	1	power (buff on self)		triggerConstant
 relic	Toolbox	Cards	CardsVar	1	type		triggerCombat
-card	ToricToughness	Turns	DynamicVar	0	unknown		
+card	ToricToughness	Turns	DynamicVar	1	power amount (ToricToughnessPower on self)		
 card	ToricToughness	Block	BlockVar	1	upgrade		
 relic	TormentousCollar	WeakPower	PowerVar<WeakPower>	1	power (debuff on enemy)		
 relic	ToughBandages	Block	BlockVar	1	type		triggerOccasional

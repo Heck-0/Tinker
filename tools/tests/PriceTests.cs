@@ -22,6 +22,23 @@ public class PriceTests
 		Assert.InRange(singles - atOnce, -3, 3);
 	}
 
+	/// <summary>A later unit never costs less than the one before it (the first used to pay ~the rate, the rest ~2 gold each).</summary>
+	[Fact]
+	public void UnitsNeverGetCheaper()
+	{
+		Balance b = Load(Path.Combine(Repo.Root, "content", "balance.jsonc"));
+		ValueDef dmg = new ValueDef { Key = "Damage", Sign = 1, Base = 27, Kind = "damage" };
+		List<ValueDef> all = new List<ValueDef> { dmg };
+		int last = 0;
+		for (int have = 0; have < 60; have++)
+		{
+			int unit = Price.Of(dmg, 1, all, have == 0 ? new Dictionary<string, int>() : new Dictionary<string, int> { ["Damage"] = have }, 1, b, 25);
+			Assert.True(unit >= last, $"unit {have + 1} costs {unit}, less than unit {have}'s {last}");
+			last = unit;
+		}
+		Assert.InRange(Price.Of(dmg, 1, all, new Dictionary<string, int>(), 1, b, 25), 25, 30);
+	}
+
 	[Fact]
 	public void StrainRaisesOtherValues()
 	{
@@ -29,6 +46,23 @@ public class PriceTests
 		ValueDef dmg = new ValueDef { Key = "Damage", Sign = 1, Base = 9, Kind = "damage" }, draw = new ValueDef { Key = "c:draw", Sign = 1, Base = 1, Kind = "draw" };
 		List<ValueDef> all = new List<ValueDef> { dmg, draw };
 		Assert.True(Price.Of(draw, 1, all, new Dictionary<string, int> { ["Damage"] = 3 }, 1, b, 25) > Price.Of(draw, 1, all, new Dictionary<string, int>(), 1, b, 25));
+	}
+
+	/// <summary>A two-way value costs the same either way, going back toward 0 costs the minimum, and it stops at 0.</summary>
+	[Fact]
+	public void TwoWayPricesBothWays()
+	{
+		Balance b = Load(Path.Combine(Repo.Root, "content", "balance.jsonc"));
+		ValueDef discard = new ValueDef { Key = "c:discard", Sign = -1, Base = 1, Kind = "drawback", TwoWay = true };
+		List<ValueDef> all = new List<ValueDef> { discard };
+		Dictionary<string, int> none = new Dictionary<string, int>();
+		Assert.Equal(Price.Of(discard, 1, all, none, 1, b, 25), Price.Of(discard, -1, all, none, 1, b, 25));
+		Assert.Equal(1, Price.Of(discard, 1, all, new Dictionary<string, int> { ["c:discard"] = -2 }, 1, b, 25));
+		Assert.Equal(Price.Of(discard, -1, all, none, 1, b, 25), Price.Of(discard, -2, all, new Dictionary<string, int> { ["c:discard"] = 1 }, 1, b, 25));
+		Assert.Equal(1, discard.Room(0));
+		Assert.Equal(0, discard.Room(1));
+		Assert.Equal(int.MaxValue, discard.Room(0, -1));
+		Assert.Equal(0, new ValueDef { Sign = -1, Base = 1 }.Room(0, -1));
 	}
 
 	// ------------------------------------------------------------------ [Legacy] old vs new, delete at cutover
@@ -82,7 +116,7 @@ public class PriceTests
 		foreach ((string kind, var type) in dll.Items(mods))
 		{
 			ItemCode item = dll.ItemFor(type);
-			foreach (ValueDef v in Values.Discover(item, dll.PowerType, dll.PowerCode, dll.CostsX(type), newB.Exceptions).Where(v => !v.Key.StartsWith("c:") && v.Key != "xhits" && v.Step == 1))
+			foreach (ValueDef v in Values.Discover(item, dll.PowerType, dll.PowerCode, newB.Exceptions).Where(v => !v.Key.StartsWith("c:") && v.Step == 1))
 			{
 				if (!legacy.TryGetValue((type.Name, v.Key), out string[] r) || r[4] == "0")
 				{

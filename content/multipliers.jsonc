@@ -8,5 +8,14 @@
   { "item": "BlightStrike","in": "BlightStrike", "call": "PowerCmd.Apply",         "arg": "amount", "nth": 1, "phrase": "equal to" },
   { "item": "Prolong",     "in": "Prolong",      "call": "PowerCmd.Apply",         "arg": "amount", "nth": 1, "phrase": "equal to" },
   { "item": "Misery",      "in": "Misery",       "call": "PowerCmd.Apply",         "arg": "amount", "nth": 1, "phrase": "any debuffs" },
-  { "item": "Reflect",     "in": "ReflectPower", "call": "CreatureCmd.Damage",     "arg": "amount", "nth": 1, "phrase": "reflected" }
+  { "item": "Reflect",     "in": "ReflectPower", "call": "CreatureCmd.Damage",     "arg": "amount", "nth": 1, "phrase": "reflected" },
+  { "item": "DoubleEnergy","in": "DoubleEnergy", "call": "PlayerCmd.GainEnergy",   "arg": "amount", "nth": 1, "phrase": "Double" },
+  { "item": "Entrench",    "in": "Entrench",     "call": "CreatureCmd.GainBlock",  "arg": "amount", "nth": 1, "phrase": "Double" },
+  { "item": "MoltenFist",  "in": "MoltenFist",   "call": "PowerCmd.Apply",         "arg": "amount", "nth": 1, "phrase": "Double" },
+  { "item": "Hang",        "in": "Hang",         "call": "PowerCmd.Apply",         "arg": "amount", "nth": 1, "phrase": "Double" },
+  { "item": "Stoke",       "in": "Stoke",        "call": "CardFactory.GetForCombat", "arg": "count", "nth": 1, "phrase": "for each card" },
+  { "item": "StormOfSteel","in": "StormOfSteel", "call": "Shiv.CreateInHand",      "arg": "count",  "nth": 1, "phrase": "for each card" },
+  // Debilitate's "twice as effective": the extra Vulnerable (amount − 1) and the extra Weak (1 − amount) it adds on.
+  { "item": "Debilitate",  "in": "DebilitatePower", "call": "Decimal.op_Addition",  "arg": "#1", "nth": 1, "phrase": "twice as effective" },
+  { "item": "Debilitate",  "in": "DebilitatePower", "call": "Decimal.op_Subtraction", "arg": "#1", "nth": 3, "phrase": "twice as effective" }
 ]

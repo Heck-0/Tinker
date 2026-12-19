@@ -50,8 +50,10 @@ public sealed class Balance
 
 /// <summary>
 /// The Workshop price. A value's total = rate × e^(weight × ratio^curve + strain), ratio = units × hits / max(|base|, floor),
-/// strain = what the item's other upgraded values would cost alone, summed, × strainFactor. A purchase pays total
-/// after − total before, so buying +4 at once costs the same as +1 four times.
+/// strain = what the item's other upgraded values would cost alone, summed, × strainFactor. Each unit costs the total's
+/// rise for it, but never less than the unit before it: the first unit pays the whole total from nothing (about the
+/// rate), so without that floor every later unit would only pay the curve's small rise (+1 damage on a 27-damage
+/// card: 78 gold, then 2 each). Buying +4 at once costs the same as +1 four times.
 /// </summary>
 public static class Price
 {
@@ -62,8 +64,10 @@ public static class Price
 		{
 			return ((double)Math.Abs(v.PairMode == -100 ? (v.Base - 1) * 100 : v.Base * 100), 1);
 		}
+		// Measured from the value with no effect: the directions table's, else 1 for a fraction (a multiplier), else 0.
 		bool fraction = v.Step < 1;
-		return fraction ? ((double)Math.Abs((v.Base - 1) * 100), (double)v.Step * 100) : ((double)Math.Abs(v.Base), (double)v.Step);
+		decimal size = Math.Abs(v.Base - (v.Neutral ?? (fraction ? 1m : 0m)));
+		return fraction ? ((double)size * 100, (double)v.Step * 100) : ((double)size, (double)v.Step);
 	}
 
 	public static double Risk(Curve c, double amount, double baseValue) => c.Weight * Math.Pow(amount / Math.Max(Math.Abs(baseValue), c.Floor), c.CurveExp);
@@ -71,7 +75,9 @@ public static class Price
 	private static double RiskOf(ValueDef v, int units, int hits, Balance b)
 	{
 		(double baseValue, double unit) = Scale(v);
-		return units <= 0 ? 0 : Risk(b.For(v.Kind), units * unit * Math.Max(1, v.Kind == "damage" ? hits : 1), baseValue);
+		// A two-way value bought the other way (units below 0) is priced by its size the same way.
+		units = Math.Abs(units);
+		return units == 0 ? 0 : Risk(b.For(v.Kind), units * unit * Math.Max(1, v.Kind == "damage" ? hits : 1), baseValue);
 	}
 
 	/// <summary>Total gold for an exponent; int.MaxValue when it overflows.</summary>
@@ -83,14 +89,55 @@ public static class Price
 
 	/// <summary>
 	/// The price of buying <paramref name="buy"/> more units of <paramref name="value"/>, given every value's units
-	/// already bought on the item (<paramref name="owned"/>) and the attack's hit count.
+	/// already bought on the item (<paramref name="owned"/>) and the attack's hit count. A two-way value's
+	/// <paramref name="buy"/> can be below 0 (the other way): going back toward 0 costs the minimum (1 gold, no
+	/// refund), and past 0 it's priced from 0.
 	/// </summary>
 	public static int Of(ValueDef value, int buy, IReadOnlyList<ValueDef> all, IReadOnlyDictionary<string, int> owned, int hits, Balance b, int rate)
 	{
 		int have = owned.TryGetValue(value.Key, out int h) ? h : 0;
+		int to = have + buy;
+		int from = Math.Sign(to) == Math.Sign(have) ? have : 0;
+		if (Math.Abs(to) <= Math.Abs(from))
+		{
+			return 1;
+		}
 		double strain = all.Where(o => o.Key != value.Key && owned.ContainsKey(o.Key)).Sum(o => RiskOf(o, owned[o.Key], hits, b)) * b.StrainFactor;
-		int after = Gold(RiskOf(value, have + buy, hits, b) + strain, rate);
-		int before = have == 0 ? 0 : Gold(RiskOf(value, have, hits, b) + strain, rate);
-		return after == int.MaxValue ? int.MaxValue : Math.Max(1, after - before);
+		int Total(int units) => units == 0 ? 0 : Gold(RiskOf(value, units, hits, b) + strain, rate);
+		// Unit k costs Total(k) − Total(k − 1), at least what unit k − 1 cost: from the first unit on, that floor is Total(1).
+		int first = Total(1);
+		if (first == int.MaxValue)
+		{
+			return int.MaxValue;
+		}
+		long price = 0;
+		int floor = first, before = first;
+		for (int k = 2; k <= Math.Abs(from); k++)
+		{
+			int total = Total(k);
+			if (total == int.MaxValue)
+			{
+				return int.MaxValue;
+			}
+			floor = Math.Max(floor, total - before);
+			before = total;
+		}
+		for (int k = Math.Abs(from) + 1; k <= Math.Abs(to); k++)
+		{
+			int total = Total(k);
+			if (total == int.MaxValue)
+			{
+				return int.MaxValue;
+			}
+			int unit = k == 1 ? first : Math.Max(floor, total - before);
+			floor = unit;
+			before = total;
+			price += unit;
+			if (price >= int.MaxValue)
+			{
+				return int.MaxValue;
+			}
+		}
+		return Math.Max(1, (int)price);
 	}
 }
