@@ -208,6 +208,9 @@ public static class Il
 		return null;
 	}
 
+	/// <summary>A constant ends at <paramref name="i"/>: it pushes one, and the next instruction doesn't take it as part of a bigger one (a decimal's parts).</summary>
+	public static bool IsConstEnd(List<Instr> b, int i) => ConstValue(b, i) != null && !(i + 1 < b.Count && ConstValue(b, i + 1) != null && ConstStart(b, i + 1) <= i);
+
 	/// <summary>The first instruction of the constant ending at <paramref name="at"/> (a decimal's parts come before it).</summary>
 	public static int ConstStart(List<Instr> b, int at)
 	{

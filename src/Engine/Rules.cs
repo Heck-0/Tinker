@@ -252,24 +252,6 @@ public static class Rules
 		return 0;
 	}
 
-	/// <summary>How much the game's own OnUpgrade moves a value (Strike: Damage +3), or 0.</summary>
-	public static decimal UpgradeStep(ItemCode item, string var)
-	{
-		foreach (MethodCode m in item.Methods.Where(x => x.Name == "OnUpgrade"))
-		{
-			List<Read> reads = Reads(new ItemCode { Methods = { m }, Vars = item.Vars }).ToList();
-			for (int i = 0; i < m.Body.Count; i++)
-			{
-				Read r = reads.LastOrDefault(x => x.End < i);
-				if (m.Body[i].IsCall && m.Body[i].Method == "UpgradeValueBy" && r?.Var == var)
-				{
-					return StepBefore(m.Body, r.End, i) ?? 0m;
-				}
-			}
-		}
-		return 0m;
-	}
-
 	/// <summary>The last constant between a value's read and its UpgradeValueBy call.</summary>
 	private static decimal? StepBefore(List<Instr> b, int from, int call)
 	{

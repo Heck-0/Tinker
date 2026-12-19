@@ -58,32 +58,26 @@ public static class Create
 		}
 	}
 
-	/// <summary>In place of OrbCmd.Channel&lt;T&gt;: more of the same orb.</summary>
-	public static async Task Channel<T>(PlayerChoiceContext choiceContext, Player player, object self, string key) where T : OrbModel
+	/// <summary>The call once, and once more per extra unit bought.</summary>
+	private static async Task Again(object self, string key, Func<Task> call)
 	{
 		for (int i = Math.Max(0, Extra(self, key)); i >= 0; i--)
 		{
-			await OrbCmd.Channel<T>(choiceContext, player);
+			await call();
 		}
 	}
+
+	/// <summary>In place of OrbCmd.Channel&lt;T&gt;: more of the same orb.</summary>
+	public static Task Channel<T>(PlayerChoiceContext choiceContext, Player player, object self, string key) where T : OrbModel =>
+		Again(self, key, () => OrbCmd.Channel<T>(choiceContext, player));
 
 	/// <summary>In place of OrbCmd.EvokeNext when it leaves the orb in place: evoke it again.</summary>
-	public static async Task Evoke(PlayerChoiceContext choiceContext, Player player, bool dequeue, object self, string key)
-	{
-		for (int i = Math.Max(0, Extra(self, key)); i >= 0; i--)
-		{
-			await OrbCmd.EvokeNext(choiceContext, player, dequeue);
-		}
-	}
+	public static Task Evoke(PlayerChoiceContext choiceContext, Player player, bool dequeue, object self, string key) =>
+		Again(self, key, () => OrbCmd.EvokeNext(choiceContext, player, dequeue));
 
 	/// <summary>In place of OrbCmd.Passive: trigger it again.</summary>
-	public static async Task Passive(PlayerChoiceContext choiceContext, OrbModel orb, Creature target, bool countAffectedByHooks, object self, string key)
-	{
-		for (int i = Math.Max(0, Extra(self, key)); i >= 0; i--)
-		{
-			await OrbCmd.Passive(choiceContext, orb, target, countAffectedByHooks);
-		}
-	}
+	public static Task Passive(PlayerChoiceContext choiceContext, OrbModel orb, Creature target, bool countAffectedByHooks, object self, string key) =>
+		Again(self, key, () => OrbCmd.Passive(choiceContext, orb, target, countAffectedByHooks));
 
 	/// <summary>In place of CardSelectCmd.FromHandForUpgrade: each pick but the last is upgraded here; the card upgrades the last.</summary>
 	public static async Task<CardModel> UpgradePick(PlayerChoiceContext context, Player player, AbstractModel source, object self, string key)

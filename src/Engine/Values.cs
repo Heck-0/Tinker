@@ -213,7 +213,7 @@ public static class Values
 			}
 		}
 		// Hard-coded numbers the directions table brings in (the rules can't tell what they feed), turns around or turns off.
-		foreach ((Site site, decimal number, string key) in directions == null ? Enumerable.Empty<(Site, decimal, string)>() : AllConstants(item).Concat(appliedCode.SelectMany(AllConstants)))
+		foreach ((Site site, decimal number, string key, _, _) in directions == null ? Enumerable.Empty<(Site, decimal, string, MethodCode, int)>() : AllConstants(item).Concat(appliedCode.SelectMany(AllConstants)))
 		{
 			if (!directions.TryGetValue(item.Name + "." + key, out Direction row))
 			{
@@ -403,31 +403,21 @@ public static class Values
 	}
 
 	/// <summary>Where a constant's site is: its method and the instruction that ends it.</summary>
-	private static (MethodCode, int)? ConstAt(ItemCode item, Site s)
-	{
-		MethodCode m = item.Methods.FirstOrDefault(x => x.Name == s.Method && x.Owner == s.Owner);
-		for (int i = 0, n = 0; m != null && i < m.Body.Count; i++)
-		{
-			if (Il.ConstValue(m.Body, i) != null && !(i + 1 < m.Body.Count && Il.ConstValue(m.Body, i + 1) != null && Il.ConstStart(m.Body, i + 1) <= i) && n++ == s.Index)
-			{
-				return (m, i);
-			}
-		}
-		return null;
-	}
+	private static (MethodCode, int)? ConstAt(ItemCode item, Site s) =>
+		AllConstants(item).Where(c => c.Site == s).Select(c => ((MethodCode, int)?)(c.Method, c.At)).FirstOrDefault();
 
-	/// <summary>Every constant in the item's play code, with its site and its value key.</summary>
-	public static IEnumerable<(Site Site, decimal Value, string Key)> AllConstants(ItemCode item)
+	/// <summary>Every constant in the item's play code: its site, value and value key, and its method and the instruction that ends it.</summary>
+	public static IEnumerable<(Site Site, decimal Value, string Key, MethodCode Method, int At)> AllConstants(ItemCode item)
 	{
 		foreach (MethodCode m in item.Methods.Where(m => !Skipped(m)))
 		{
 			int index = 0;
 			for (int i = 0; i < m.Body.Count; i++)
 			{
-				if (Il.ConstValue(m.Body, i) is decimal d && !(i + 1 < m.Body.Count && Il.ConstValue(m.Body, i + 1) != null && Il.ConstStart(m.Body, i + 1) <= i))
+				if (Il.IsConstEnd(m.Body, i) && Il.ConstValue(m.Body, i) is decimal d)
 				{
 					int at = index++;
-					yield return (new Site(item.Name, m.Name, m.Owner, at), d, ConstKey(item.Name, m, at));
+					yield return (new Site(item.Name, m.Name, m.Owner, at), d, ConstKey(item.Name, m, at), m, i);
 				}
 			}
 		}
@@ -459,34 +449,19 @@ public static class Values
 
 	private static IEnumerable<ValueDef> ConstantsAt(ItemCode item, string owner, Func<string, int> powerType, Func<string, bool> amountMatters)
 	{
-		foreach (MethodCode m in item.Methods.Where(m => !Skipped(m)))
+		foreach ((Site site, decimal value, _, MethodCode m, int i) in AllConstants(item).Where(c => c.Value != 0 && Math.Abs(c.Value) <= 99))
 		{
-			List<Instr> b = m.Body;
-			int index = 0;
-			for (int i = 0; i < b.Count; i++)
+			(int sign, string feeds, string kind) = Meaning(item, m.Body, i, value, powerType, amountMatters);
+			string why = "constant (" + feeds + ")";
+			string counter = sign == 0 ? Counter(item, m.Body, i, value) : null;
+			if (counter != null)
 			{
-				decimal? value = Il.ConstValue(b, i);
-				if (value == null || (i + 1 < b.Count && Il.ConstValue(b, i + 1) != null && Il.ConstStart(b, i + 1) <= i))
-				{
-					continue;
-				}
-				int at = index++;
-				if (value.Value == 0 || Math.Abs(value.Value) > 99)
-				{
-					continue;
-				}
-				(int sign, string feeds, string kind) = Meaning(item, b, i, value.Value, powerType, amountMatters);
-				string why = "constant (" + feeds + ")";
-				string counter = sign == 0 ? Counter(item, b, i, value.Value) : null;
-				if (counter != null)
-				{
-					(sign, feeds, kind, why) = (-1, "threshold", "threshold", "constant (counter)");
-				}
-				if (sign != 0)
-				{
-					yield return new ValueDef { Key = ConstKey(owner, m, at), Sign = sign, Base = value.Value, Step = StepOf(value.Value),
-						Kind = kind, Sites = { new Site(owner, m.Name, m.Owner, at) }, Feeds = feeds, Why = why, PowerVar = counter == "" ? null : counter };
-				}
+				(sign, feeds, kind, why) = (-1, "threshold", "threshold", "constant (counter)");
+			}
+			if (sign != 0)
+			{
+				yield return new ValueDef { Key = ConstKey(owner, m, site.Index), Sign = sign, Base = value, Step = StepOf(value),
+					Kind = kind, Sites = { site with { Code = owner } }, Feeds = feeds, Why = why, PowerVar = counter == "" ? null : counter };
 			}
 		}
 	}

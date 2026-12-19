@@ -112,7 +112,7 @@ public static class Patch
 				int end = constEnds[e.Ordinal];
 				string method = list[end].opcode == OpCodes.Ldc_R4 ? nameof(Store.ConstF) : list[end].opcode == OpCodes.Ldc_R8 ? nameof(Store.ConstD)
 					: list[end].opcode.Name.StartsWith("ldc.i4") ? nameof(Store.ConstI) : nameof(Store.Const);
-				inserts.Add((end + 1, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), method))).ToList()));
+				inserts.Add((end + 1, StoreCall(__originalMethod, e.Key, method)));
 			}
 			else if (e.Kind == Kind.Call)
 			{
@@ -128,10 +128,10 @@ public static class Patch
 						// A number the call takes: the cost change, the HP lost, the discard count.
 						int arg = make switch { "cost" => 0, "selfDamage" => 2, _ => 1 };
 						(int s, int end) = Il.ArgSpan(body, at, arg);
-						string adjust = make switch { "cost" => nameof(Store.ScaleI), "selfDamage" => nameof(Store.Mul), _ => nameof(Store.LessI) };
+						string adjust = make switch { "cost" => nameof(Store.MulI), "selfDamage" => nameof(Store.Mul), _ => nameof(Store.LessI) };
 						if (end >= 0)
 						{
-							inserts.Add((end + 1, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), adjust))).ToList()));
+							inserts.Add((end + 1, StoreCall(__originalMethod, e.Key, adjust)));
 						}
 						continue;
 					}
@@ -162,7 +162,7 @@ public static class Patch
 				if (end >= 0 && body[e.Ordinal].ParamTypes[arg] is "Decimal" or "Int32")
 				{
 					string mul = body[e.Ordinal].ParamTypes[arg] == "Decimal" ? nameof(Store.Mul) : nameof(Store.MulI);
-					inserts.Add((end + 1, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), mul))).ToList()));
+					inserts.Add((end + 1, StoreCall(__originalMethod, e.Key, mul)));
 				}
 			}
 		}
@@ -179,9 +179,13 @@ public static class Patch
 		return list;
 	}
 
+	/// <summary>Loads the item and the key, then calls Store's method of that name (which takes the value on the stack and returns it changed).</summary>
+	private static List<CodeInstruction> StoreCall(MethodBase m, string key, string method) =>
+		Self(m).Append(new CodeInstruction(OpCodes.Ldstr, key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), method))).ToList();
+
 	/// <summary>The last instruction of every constant, in the order Values numbers them.</summary>
 	private static List<int> ConstantEnds(List<Instr> b) => Enumerable.Range(0, b.Count)
-		.Where(i => Il.ConstValue(b, i) != null && !(i + 1 < b.Count && Il.ConstValue(b, i + 1) != null && Il.ConstStart(b, i + 1) <= i)).ToList();
+		.Where(i => Il.IsConstEnd(b, i)).ToList();
 
 	/// <summary>Loads the item (or power) the code belongs to: `this`, a state machine's or closure's captured `this`, or null.</summary>
 	private static IEnumerable<CodeInstruction> Self(MethodBase m)

@@ -55,9 +55,12 @@ public static class Catalog
 		}
 	}
 
+	/// <summary>The item's DynamicVars (a card's, relic's, enchantment's or power's), or null.</summary>
+	public static DynamicVarSet DynamicVarsOf(AbstractModel model) => (model as CardModel)?.DynamicVars ?? (model as RelicModel)?.DynamicVars ?? (model as EnchantmentModel)?.DynamicVars ?? (model as PowerModel)?.DynamicVars;
+
 	private static IEnumerable<VarInfo> VarsOf(AbstractModel model)
 	{
-		DynamicVarSet vars = (model as CardModel)?.DynamicVars ?? (model as RelicModel)?.DynamicVars ?? (model as EnchantmentModel)?.DynamicVars ?? (model as PowerModel)?.DynamicVars;
+		DynamicVarSet vars = DynamicVarsOf(model);
 		foreach (string key in vars?.Keys ?? Enumerable.Empty<string>())
 		{
 			Type t = vars[key].GetType();

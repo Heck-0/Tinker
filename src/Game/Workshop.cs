@@ -219,7 +219,6 @@ public sealed class Workshop
 	/// <summary>A plain tooltip shows the game's text tags ([blue]0[/blue]) as written, so drop them.</summary>
 	private static string Untagged(string text) => System.Text.RegularExpressions.Regex.Replace(text ?? "", @"\[/?[a-z_]+(?:=[^\]]*)?\]", "");
 
-	/// <summary>The number the player sees: a paired value in its display units (25%), else the value itself.</summary>
 	/// <summary>The units to buy after pressing ← (-1) or → (1): fewer / more, and a two-way value goes past 1 to the other way.</summary>
 	private int Stepped(int delta)
 	{
@@ -249,6 +248,7 @@ public sealed class Workshop
 		return back > 0 ? -Math.Max(1, Math.Min(-units, back)) : 1;
 	}
 
+	/// <summary>The number the player sees: a paired value in its display units (25%), else the value itself.</summary>
 	private static decimal Shown(ValueDef v, int units) => v.PairMode == -100 ? (v.After(units) - 1) * 100 : v.PairMode == 100 ? v.After(units) * 100 : v.After(units);
 
 	private void Buy()
@@ -466,22 +466,19 @@ void fragment() {
 		button.Position = button.IsEnabled ? at : hidden;
 	}
 
-	[HarmonyPatch(typeof(NConfirmButton), "OnWindowChange")]
-	private static class ConfirmPositionPatch
+	/// <summary>On this page the game's confirm and back buttons keep their canvas position when the window changes.</summary>
+	[HarmonyPatch]
+	private static class PositionPatch
 	{
-		private static bool Prefix(NConfirmButton __instance) => !__instance.HasMeta("tinker_local_position") || Skip(__instance);
-	}
+		private static IEnumerable<System.Reflection.MethodBase> TargetMethods() => new[] { AccessTools.Method(typeof(NConfirmButton), "OnWindowChange"), AccessTools.Method(typeof(NBackButton), "OnWindowChange") };
 
-	[HarmonyPatch(typeof(NBackButton), "OnWindowChange")]
-	private static class BackPositionPatch
-	{
-		private static bool Prefix(NBackButton __instance) => !__instance.HasMeta("tinker_local_position") || Skip(__instance);
-	}
+		private static bool Prefix(NButton __instance) => !__instance.HasMeta("tinker_local_position") || Skip(__instance);
 
-	private static bool Skip(NButton button)
-	{
-		Refresh(button);
-		return false;
+		private static bool Skip(NButton button)
+		{
+			Refresh(button);
+			return false;
+		}
 	}
 
 	// ---------------------------------------------------------------- the Tinker button on the inspect screens

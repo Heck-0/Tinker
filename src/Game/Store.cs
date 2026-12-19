@@ -109,7 +109,7 @@ public static class Store
 			}
 			return;
 		}
-		DynamicVarSet vars = (model as CardModel)?.DynamicVars ?? (model as RelicModel)?.DynamicVars ?? (model as EnchantmentModel)?.DynamicVars;
+		DynamicVarSet vars = Catalog.DynamicVarsOf(model);
 		if (vars == null)
 		{
 			return;
@@ -119,13 +119,10 @@ public static class Store
 		{
 			own.BaseValue += delta;
 		}
-		if (v.PairedVar != null && v.PairedVar != v.Key && vars.TryGetValue(v.PairedVar, out DynamicVar shown))
+		// The display var that shows it (for a constant, its own var may be that display).
+		if (v.PairedVar != null && (v.PairedVar != v.Key || v.Sites.Count > 0) && vars.TryGetValue(v.PairedVar, out DynamicVar shown))
 		{
 			shown.BaseValue += v.PairMode == 1 ? delta : delta * 100;
-		}
-		else if (v.PairedVar == v.Key && v.Sites.Count > 0 && vars.TryGetValue(v.Key, out DynamicVar display))
-		{
-			display.BaseValue += v.PairMode == 1 ? delta : delta * 100;
 		}
 		vars.RecalculateForUpgradeOrEnchant();
 		if (v.Refresh)
@@ -193,10 +190,8 @@ public static class Store
 	/// <summary>A multiplier row's argument times the bought multiplier (×1 + 0.25 per unit); also self HP loss (×1 → ×0).</summary>
 	public static decimal Mul(decimal amount, object self, string key) => amount * Const(1m, self, key);
 
+	/// <summary>The same for an int; also a card's change to its own cost (a discount ×2, ×3..., a surcharge ×0).</summary>
 	public static int MulI(int amount, object self, string key) => (int)Math.Round(amount * Const(1m, self, key));
-
-	/// <summary>A card's change to its own cost, scaled: a discount ×2, ×3..., a surcharge ×0.</summary>
-	public static int ScaleI(int amount, object self, string key) => (int)Math.Round(amount * Const(1m, self, key));
 
 	/// <summary>A count lowered by the units bought (Prepared's discard), not below 0.</summary>
 	public static int LessI(int count, object self, string key) => Math.Max(0, count - (int)Math.Round(1m - Const(1m, self, key)));
