@@ -55,6 +55,19 @@
     <None Include="content/balance.jsonc" Link="balance.jsonc" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!--
+    Formats the C# (src/, tools/) with CSharpier before every build; settings in .csharpierrc.json.
+    The tool comes from .config/dotnet-tools.json. Skip it with -p:Format=false.
+  -->
+  <Target Name="Format" BeforeTargets="CoreCompile" Condition="'$(Format)' != 'false'">
+    <PropertyGroup>
+      <_Dotnet>$(DOTNET_HOST_PATH)</_Dotnet>
+      <_Dotnet Condition="'$(_Dotnet)' == ''">dotnet</_Dotnet>
+    </PropertyGroup>
+    <Exec Command="&quot;$(_Dotnet)&quot; tool restore --verbosity quiet" WorkingDirectory="$(MSBuildProjectDirectory)" StandardOutputImportance="low" />
+    <Exec Command="&quot;$(_Dotnet)&quot; csharpier format src tools --log-level Warning" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
   <Target Name="Install" DependsOnTargets="Build">
     <ItemGroup>
       <_ModFiles Include="$(OutDir)**\*" />

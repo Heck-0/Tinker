@@ -21,13 +21,20 @@ public sealed class Balance
 	public Dictionary<string, ShopEnchantment> Enchantments = new Dictionary<string, ShopEnchantment>();
 	public Dictionary<string, string> Exceptions = new Dictionary<string, string>();
 
-	public Curve For(string kind) => Kinds.TryGetValue(kind, out Curve c) ? c : Kinds.TryGetValue("generic", out c) ? c : new Curve(1.05, 1.1, 3);
+	public Curve For(string kind) =>
+		Kinds.TryGetValue(kind, out Curve c) ? c
+		: Kinds.TryGetValue("generic", out c) ? c
+		: new Curve(1.05, 1.1, 3);
 
 	/// <summary>Reads balance.jsonc text; <paramref name="over"/> (the copy next to the DLL) replaces any entry it has.</summary>
 	public static Balance Parse(string text, Balance over = null)
 	{
 		Balance b = over ?? new Balance();
-		JsonNode root = JsonNode.Parse(text, null, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
+		JsonNode root = JsonNode.Parse(
+			text,
+			null,
+			new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip }
+		);
 		if (root?["strainFactor"] is JsonNode s)
 		{
 			b.StrainFactor = (double)s;
@@ -70,14 +77,17 @@ public static class Price
 		return fraction ? ((double)size * 100, (double)v.Step * 100) : ((double)size, (double)v.Step);
 	}
 
-	public static double Risk(Curve c, double amount, double baseValue) => c.Weight * Math.Pow(amount / Math.Max(Math.Abs(baseValue), c.Floor), c.CurveExp);
+	public static double Risk(Curve c, double amount, double baseValue) =>
+		c.Weight * Math.Pow(amount / Math.Max(Math.Abs(baseValue), c.Floor), c.CurveExp);
 
 	private static double RiskOf(ValueDef v, int units, int hits, Balance b)
 	{
 		(double baseValue, double unit) = Scale(v);
 		// A two-way value bought the other way (units below 0) is priced by its size the same way.
 		units = Math.Abs(units);
-		return units == 0 ? 0 : Risk(b.For(v.Kind), units * unit * Math.Max(1, v.Kind == "damage" ? hits : 1), baseValue);
+		return units == 0
+			? 0
+			: Risk(b.For(v.Kind), units * unit * Math.Max(1, v.Kind == "damage" ? hits : 1), baseValue);
 	}
 
 	/// <summary>Total gold for an exponent; int.MaxValue when it overflows.</summary>
@@ -93,7 +103,15 @@ public static class Price
 	/// <paramref name="buy"/> can be below 0 (the other way): going back toward 0 costs the minimum (1 gold, no
 	/// refund), and past 0 it's priced from 0.
 	/// </summary>
-	public static int Of(ValueDef value, int buy, IReadOnlyList<ValueDef> all, IReadOnlyDictionary<string, int> owned, int hits, Balance b, int rate)
+	public static int Of(
+		ValueDef value,
+		int buy,
+		IReadOnlyList<ValueDef> all,
+		IReadOnlyDictionary<string, int> owned,
+		int hits,
+		Balance b,
+		int rate
+	)
 	{
 		int have = owned.TryGetValue(value.Key, out int h) ? h : 0;
 		int to = have + buy;
@@ -102,7 +120,9 @@ public static class Price
 		{
 			return 1;
 		}
-		double strain = all.Where(o => o.Key != value.Key && owned.ContainsKey(o.Key)).Sum(o => RiskOf(o, owned[o.Key], hits, b)) * b.StrainFactor;
+		double strain =
+			all.Where(o => o.Key != value.Key && owned.ContainsKey(o.Key)).Sum(o => RiskOf(o, owned[o.Key], hits, b))
+			* b.StrainFactor;
 		int Total(int units) => units == 0 ? 0 : Gold(RiskOf(value, units, hits, b) + strain, rate);
 		// Unit k costs Total(k) − Total(k − 1), at least what unit k − 1 cost: from the first unit on, that floor is Total(1).
 		int first = Total(1);
@@ -111,7 +131,8 @@ public static class Price
 			return int.MaxValue;
 		}
 		long price = 0;
-		int floor = first, before = first;
+		int floor = first,
+			before = first;
 		for (int k = 2; k <= Math.Abs(from); k++)
 		{
 			int total = Total(k);

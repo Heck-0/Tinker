@@ -21,26 +21,39 @@ namespace Tinker.Game;
 /// </summary>
 public static class Store
 {
-	private static readonly ConditionalWeakTable<AbstractModel, Dictionary<string, int>> Units = new ConditionalWeakTable<AbstractModel, Dictionary<string, int>>();
+	private static readonly ConditionalWeakTable<AbstractModel, Dictionary<string, int>> Units =
+		new ConditionalWeakTable<AbstractModel, Dictionary<string, int>>();
+
 	/// <summary>The card that last applied each power: its upgrades decide the power's constants.</summary>
-	private static readonly ConditionalWeakTable<PowerModel, CardModel> Sources = new ConditionalWeakTable<PowerModel, CardModel>();
+	private static readonly ConditionalWeakTable<PowerModel, CardModel> Sources =
+		new ConditionalWeakTable<PowerModel, CardModel>();
 
 	public const string SaveKey = "tinker";
 
 	/// <summary>The key of a card's energy cost value (each unit lowers the cost by 1, down to 0).</summary>
 	public const string CostKey = "cost";
 
-	public static IReadOnlyDictionary<string, int> Of(AbstractModel model) => Units.TryGetValue(model, out Dictionary<string, int> u) ? u : new Dictionary<string, int>();
+	public static IReadOnlyDictionary<string, int> Of(AbstractModel model) =>
+		Units.TryGetValue(model, out Dictionary<string, int> u) ? u : new Dictionary<string, int>();
 
 	/// <summary>The card's energy cost before this turn's or this combat's changes; null for an X cost.</summary>
-	public static int? CostOf(CardModel card) => card == null || card.EnergyCost.CostsX ? null : card.EnergyCost.GetWithModifiers(CostModifiers.None);
+	public static int? CostOf(CardModel card) =>
+		card == null || card.EnergyCost.CostsX ? null : card.EnergyCost.GetWithModifiers(CostModifiers.None);
 
 	/// <summary>
 	/// How many more units the item can take of <paramref name="v"/>, the usual way or (<paramref name="direction"/> -1,
 	/// two-way values only) the other way: the energy cost stops at 0, any other value at its limits.
 	/// </summary>
-	public static int Room(AbstractModel model, ValueDef v, int direction = 1) => v.Key == CostKey ? (direction > 0 && CostOf(model as CardModel) is int cost ? Math.Max(0, cost) : 0)
-		: v.Room(Of(model).TryGetValue(v.Key, out int have) ? have : 0, direction);
+	public static int Room(AbstractModel model, ValueDef v, int direction = 1)
+	{
+		if (v.Key == CostKey)
+		{
+			// The cost goes down one unit at a time, to 0.
+			return direction > 0 && CostOf(model as CardModel) is int cost ? Math.Max(0, cost) : 0;
+		}
+		int have = Of(model).TryGetValue(v.Key, out int units) ? units : 0;
+		return v.Room(have, direction);
+	}
 
 	private static void Set(AbstractModel model, string key, int units)
 	{
@@ -59,7 +72,8 @@ public static class Store
 	{
 		Action<string, PacketWriter> write = (s, w) => w.WriteString(s);
 		Func<PacketReader, string> read = r => r.ReadString();
-		bool ok = ExtendedSaveTypes.RegisterSavedValue<CardModel, string>(SaveKey, Save, Load, write, read)
+		bool ok =
+			ExtendedSaveTypes.RegisterSavedValue<CardModel, string>(SaveKey, Save, Load, write, read)
 			& ExtendedSaveTypes.RegisterSavedValue<RelicModel, string>(SaveKey, Save, Load, write, read)
 			& ExtendedSaveTypes.RegisterSavedValue<EnchantmentModel, string>(SaveKey, Save, Load, write, read);
 		if (!ok)
@@ -69,7 +83,10 @@ public static class Store
 	}
 
 	/// <summary>Saved as "key:units"; a two-way value bought the other way has negative units.</summary>
-	private static string Save(AbstractModel model) => Units.TryGetValue(model, out Dictionary<string, int> u) && u.Count > 0 ? string.Join(",", u.Select(p => p.Key + ":" + p.Value)) : null;
+	private static string Save(AbstractModel model) =>
+		Units.TryGetValue(model, out Dictionary<string, int> u) && u.Count > 0
+			? string.Join(",", u.Select(p => p.Key + ":" + p.Value))
+			: null;
 
 	/// <summary>Restores what was bought; anything the engine no longer offers is dropped.</summary>
 	private static void Load(AbstractModel model, string saved)
@@ -79,7 +96,12 @@ public static class Store
 		foreach (string part in (saved ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
 		{
 			int colon = part.LastIndexOf(':');
-			if (colon > 0 && int.TryParse(part.Substring(colon + 1), out int units) && units != 0 && values.TryGetValue(part.Substring(0, colon), out ValueDef v))
+			if (
+				colon > 0
+				&& int.TryParse(part.Substring(colon + 1), out int units)
+				&& units != 0
+				&& values.TryGetValue(part.Substring(0, colon), out ValueDef v)
+			)
 			{
 				Add(model, v, units);
 			}
@@ -120,7 +142,11 @@ public static class Store
 			own.BaseValue += delta;
 		}
 		// The display var that shows it (for a constant, its own var may be that display).
-		if (v.PairedVar != null && (v.PairedVar != v.Key || v.Sites.Count > 0) && vars.TryGetValue(v.PairedVar, out DynamicVar shown))
+		if (
+			v.PairedVar != null
+			&& (v.PairedVar != v.Key || v.Sites.Count > 0)
+			&& vars.TryGetValue(v.PairedVar, out DynamicVar shown)
+		)
 		{
 			shown.BaseValue += v.PairMode == 1 ? delta : delta * 100;
 		}
@@ -136,8 +162,14 @@ public static class Store
 	{
 		foreach (Site s in v.Sites)
 		{
-			if (Catalog.Bodies.TryGetValue((s.Code, s.Method, s.Owner), out MethodBase m) && m is MethodInfo method && !method.IsStatic
-				&& method.GetParameters().Length == 0 && method.DeclaringType != null && method.DeclaringType.IsInstanceOfType(model))
+			if (
+				Catalog.Bodies.TryGetValue((s.Code, s.Method, s.Owner), out MethodBase m)
+				&& m is MethodInfo method
+				&& !method.IsStatic
+				&& method.GetParameters().Length == 0
+				&& method.DeclaringType != null
+				&& method.DeclaringType.IsInstanceOfType(model)
+			)
 			{
 				try
 				{
@@ -145,7 +177,9 @@ public static class Store
 				}
 				catch (Exception ex)
 				{
-					Log.Warn($"Could not refresh {model.GetType().Name}.{method.Name}: {ex.GetBaseException().Message}");
+					Log.Warn(
+						$"Could not refresh {model.GetType().Name}.{method.Name}: {ex.GetBaseException().Message}"
+					);
 				}
 			}
 		}
@@ -184,8 +218,11 @@ public static class Store
 	}
 
 	public static int ConstI(int original, object self, string key) => (int)Math.Round(Const(original, self, key));
+
 	public static float ConstF(float original, object self, string key) => (float)Const((decimal)original, self, key);
-	public static double ConstD(double original, object self, string key) => (double)Const((decimal)original, self, key);
+
+	public static double ConstD(double original, object self, string key) =>
+		(double)Const((decimal)original, self, key);
 
 	/// <summary>A multiplier row's argument times the bought multiplier (×1 + 0.25 per unit); also self HP loss (×1 → ×0).</summary>
 	public static decimal Mul(decimal amount, object self, string key) => amount * Const(1m, self, key);
@@ -194,12 +231,19 @@ public static class Store
 	public static int MulI(int amount, object self, string key) => (int)Math.Round(amount * Const(1m, self, key));
 
 	/// <summary>A count lowered by the units bought (Prepared's discard), not below 0.</summary>
-	public static int LessI(int count, object self, string key) => Math.Max(0, count - (int)Math.Round(1m - Const(1m, self, key)));
+	public static int LessI(int count, object self, string key) =>
+		Math.Max(0, count - (int)Math.Round(1m - Const(1m, self, key)));
 
 	/// <summary>A power the card applies for the first time takes the card's bought values for its own vars (a counter's start).</summary>
 	private static void StartVars(PowerModel power, CardModel card)
 	{
-		foreach (ValueDef v in Catalog.ValuesOf(card).Where(v => v.PowerVar != null && v.PowerVar.StartsWith(power.GetType().Name + ".", StringComparison.Ordinal)))
+		foreach (
+			ValueDef v in Catalog
+				.ValuesOf(card)
+				.Where(v =>
+					v.PowerVar != null && v.PowerVar.StartsWith(power.GetType().Name + ".", StringComparison.Ordinal)
+				)
+		)
 		{
 			if (!Of(card).TryGetValue(v.Key, out int units) || units == 0)
 			{
@@ -262,7 +306,10 @@ public static class Store
 	}
 
 	/// <summary>Remembers which card applied each power.</summary>
-	[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Hooks.Hook), nameof(MegaCrit.Sts2.Core.Hooks.Hook.BeforePowerAmountChanged))]
+	[HarmonyPatch(
+		typeof(MegaCrit.Sts2.Core.Hooks.Hook),
+		nameof(MegaCrit.Sts2.Core.Hooks.Hook.BeforePowerAmountChanged)
+	)]
 	private static class SourcePatch
 	{
 		private static void Prefix(PowerModel power, CardModel cardSource)

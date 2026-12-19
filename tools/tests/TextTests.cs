@@ -16,6 +16,7 @@ namespace Tinker.Tests;
 public class TextTests
 {
 	private readonly ITestOutputHelper _out;
+
 	public TextTests(ITestOutputHelper output) => _out = output;
 
 	/// <summary>A file from the game's Godot package, or null.</summary>
@@ -33,7 +34,8 @@ public class TextTests
 		for (int i = 0; i < count; i++)
 		{
 			string path = Encoding.UTF8.GetString(r.ReadBytes((int)r.ReadUInt32())).TrimEnd('\0');
-			ulong offset = r.ReadUInt64(), size = r.ReadUInt64();
+			ulong offset = r.ReadUInt64(),
+				size = r.ReadUInt64();
 			r.ReadBytes(20);
 			if (path == name)
 			{
@@ -44,12 +46,20 @@ public class TextTests
 		return null;
 	}
 
-	private static JsonNode Text(string lang) => JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "content", $"text.{lang}.jsonc")), null,
-		new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+	private static JsonNode Text(string lang) =>
+		JsonNode.Parse(
+			File.ReadAllText(Path.Combine(Repo.Root, "content", $"text.{lang}.jsonc")),
+			null,
+			new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }
+		);
 
-	private static List<Phrase> Phrases(string lang) => (Text(lang)["phrases"] as JsonArray).Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"])).ToList();
+	private static List<Phrase> Phrases(string lang) =>
+		(Text(lang)["phrases"] as JsonArray)
+			.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"]))
+			.ToList();
 
-	private static string Snake(string n) => Regex.Replace(n, "(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_").ToUpperInvariant();
+	private static string Snake(string n) =>
+		Regex.Replace(n, "(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_").ToUpperInvariant();
 
 	[SkippableTheory]
 	[InlineData("eng")]
@@ -61,13 +71,21 @@ public class TextTests
 		List<Phrase> phrases = Phrases(lang);
 		JsonObject anchors = Text(lang)["anchors"].AsObject();
 		GameDll dll = new GameDll(Repo.GameDll);
-		int placed = 0, total = 0;
-		List<string> missed = new List<string>(), broken = new List<string>();
-		List<MultiplierRow> rows = new List<MultiplierRow> { new("Fisticuffs", "Fisticuffs", "CreatureCmd.GainBlock", "amount", 1, "") };
+		int placed = 0,
+			total = 0;
+		List<string> missed = new List<string>(),
+			broken = new List<string>();
+		List<MultiplierRow> rows = new List<MultiplierRow>
+		{
+			new("Fisticuffs", "Fisticuffs", "CreatureCmd.GainBlock", "amount", 1, ""),
+		};
 		foreach ((string kind, var type) in dll.Items(false).Where(i => i.Kind == "card"))
 		{
 			string raw = (string)cards[Snake(type.Name) + ".description"];
-			List<ValueDef> values = Values.Discover(dll.ItemFor(type), dll.PowerType, dll.PowerCode, null, rows).Where(v => v.Sites.Count > 0 && v.PairedVar == null || v.Row != null).ToList();
+			List<ValueDef> values = Values
+				.Discover(dll.ItemFor(type), dll.PowerType, dll.PowerCode, null, rows)
+				.Where(v => v.Sites.Count > 0 && v.PairedVar == null || v.Row != null)
+				.ToList();
 			if (raw == null || values.Count == 0)
 			{
 				continue;
@@ -75,7 +93,14 @@ public class TextTests
 			foreach (ValueDef v in values)
 			{
 				total++;
-				(string text, List<ValueDef> unplaced) = TextEdit.Apply(raw, new[] { (v, v.After(1)) }, phrases, x => (anchors[x.Feeds] as JsonArray)?.Select(a => (string)a) ?? new[] { x.Feeds.Replace("Power", "") });
+				(string text, List<ValueDef> unplaced) = TextEdit.Apply(
+					raw,
+					new[] { (v, v.After(1)) },
+					phrases,
+					x =>
+						(anchors[x.Feeds] as JsonArray)?.Select(a => (string)a)
+						?? new[] { x.Feeds.Replace("Power", "") }
+				);
 				if (unplaced.Count == 0)
 				{
 					placed++;
@@ -90,7 +115,9 @@ public class TextTests
 				}
 			}
 		}
-		_out.WriteLine($"{lang}: {placed} of {total} hard-coded numbers edited in place; the rest get a line under the description.");
+		_out.WriteLine(
+			$"{lang}: {placed} of {total} hard-coded numbers edited in place; the rest get a line under the description."
+		);
 		missed.Take(40).ToList().ForEach(_out.WriteLine);
 		Assert.True(broken.Count == 0, string.Join("\n", broken));
 	}

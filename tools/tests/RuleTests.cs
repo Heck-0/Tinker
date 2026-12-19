@@ -14,7 +14,8 @@ namespace Tinker.Tests;
 /// </summary>
 public class RuleTests
 {
-	public static Dictionary<string, Direction> Directions() => Direction.Table(File.ReadAllText(Path.Combine(Repo.Root, "content", "directions.jsonc")));
+	public static Dictionary<string, Direction> Directions() =>
+		Direction.Table(File.ReadAllText(Path.Combine(Repo.Root, "content", "directions.jsonc")));
 
 	public static List<string> Table(GameDll dll, bool mods)
 	{
@@ -22,9 +23,21 @@ public class RuleTests
 		foreach ((string kind, var type) in dll.Items(mods))
 		{
 			ItemCode item = dll.ItemFor(type);
-			foreach (ValueDef v in Values.Discover(item, dll.PowerType, dll.PowerCode, null, null, Directions(), dll.CardType))
+			foreach (
+				ValueDef v in Values.Discover(
+					item,
+					dll.PowerType,
+					dll.PowerCode,
+					null,
+					null,
+					Directions(),
+					dll.CardType
+				)
+			)
 			{
-				rows.Add($"{kind}\t{type.Name}\t{v.Key}\t{v.Sign}\t{v.Base}\t{v.Step}\t{v.Kind}\t{v.Feeds}\t{v.PairedVar}\t{v.Why}\t{(v.TwoWay ? "both" : "")}");
+				rows.Add(
+					$"{kind}\t{type.Name}\t{v.Key}\t{v.Sign}\t{v.Base}\t{v.Step}\t{v.Kind}\t{v.Feeds}\t{v.PairedVar}\t{v.Why}\t{(v.TwoWay ? "both" : "")}"
+				);
 			}
 		}
 		return rows;
@@ -38,8 +51,12 @@ public class RuleTests
 			File.WriteAllText(path, string.Join("\n", rows) + "\n");
 			return;
 		}
-		HashSet<string> was = new HashSet<string>(File.ReadAllLines(path)), now = new HashSet<string>(rows);
-		string diff = string.Join("\n", was.Except(now).Select(l => "- " + l).Concat(now.Except(was).Select(l => "+ " + l)).Take(200));
+		HashSet<string> was = new HashSet<string>(File.ReadAllLines(path)),
+			now = new HashSet<string>(rows);
+		string diff = string.Join(
+			"\n",
+			was.Except(now).Select(l => "- " + l).Concat(now.Except(was).Select(l => "+ " + l)).Take(200)
+		);
 		Assert.True(diff.Length == 0, file + " changed (TINKER_UPDATE_BASELINE=1 to accept):\n" + diff);
 	}
 
@@ -68,19 +85,28 @@ public class RuleTests
 		GameDll dll = Repo.HextechDll == null ? new GameDll(Repo.GameDll) : new GameDll(Repo.GameDll, Repo.HextechDll);
 		Dictionary<string, (ItemCode Item, VarInfo Var)> all = new Dictionary<string, (ItemCode, VarInfo)>();
 		Dictionary<string, (ItemCode Item, string Key)> constants = new Dictionary<string, (ItemCode, string)>();
-		foreach ((string kind, var type) in dll.Items(false).Concat(Repo.HextechDll == null ? Enumerable.Empty<(string, Mono.Cecil.TypeDefinition)>() : dll.Items(true)))
+		foreach (
+			(string kind, var type) in dll.Items(false)
+				.Concat(
+					Repo.HextechDll == null ? Enumerable.Empty<(string, Mono.Cecil.TypeDefinition)>() : dll.Items(true)
+				)
+		)
 		{
 			ItemCode item = dll.ItemFor(type);
 			item.Vars.ForEach(v => all[type.Name + "." + v.Name] = (item, v));
 			// The item's own constants, and those of the powers it applies (Hellraiser's lives in HellraiserPower).
-			IEnumerable<ItemCode> powers = item.Methods.SelectMany(m => m.Body).Where(x => x.IsCall && Rules.IsApplyPower(x) && x.GenericArgs.Length == 1)
-				.Select(x => dll.PowerCode(x.GenericArgs[0])).Where(p => p != null);
+			IEnumerable<ItemCode> powers = item
+				.Methods.SelectMany(m => m.Body)
+				.Where(x => x.IsCall && Rules.IsApplyPower(x) && x.GenericArgs.Length == 1)
+				.Select(x => dll.PowerCode(x.GenericArgs[0]))
+				.Where(p => p != null);
 			foreach (var c in new[] { item }.Concat(powers).SelectMany(Values.AllConstants))
 			{
 				constants[type.Name + "." + c.Key] = (item, c.Key);
 			}
 		}
-		bool Extra(Direction d) => d.Min != null || d.Max != null || d.Neutral != null || d.Label != null || d.Shows != null || d.Refresh;
+		bool Extra(Direction d) =>
+			d.Min != null || d.Max != null || d.Neutral != null || d.Label != null || d.Shows != null || d.Refresh;
 		bool Needed(KeyValuePair<string, Direction> d)
 		{
 			if (all.TryGetValue(d.Key, out var x))
@@ -89,7 +115,9 @@ public class RuleTests
 			}
 			if (constants.TryGetValue(d.Key, out var c))
 			{
-				int now = Values.Discover(c.Item, dll.PowerType, dll.PowerCode).FirstOrDefault(v => v.Key == c.Key)?.Sign ?? 0;
+				int now =
+					Values.Discover(c.Item, dll.PowerType, dll.PowerCode).FirstOrDefault(v => v.Key == c.Key)?.Sign
+					?? 0;
 				return Extra(d.Value) || now != d.Value.Sign;
 			}
 			return false;
@@ -106,7 +134,11 @@ public class RuleTests
 	{
 		Skip.If(Repo.GameDll == null || (mods && Repo.HextechDll == null), "game or mod not installed");
 		GameDll dll = mods ? new GameDll(Repo.GameDll, Repo.HextechDll) : new GameDll(Repo.GameDll);
-		Dictionary<(string, string), string[]> legacy = File.ReadAllLines(Repo.Data(file)).Skip(1).Select(l => l.Split('\t')).Where(r => r.Length > 5).ToDictionary(r => (r[1], r[2]));
+		Dictionary<(string, string), string[]> legacy = File.ReadAllLines(Repo.Data(file))
+			.Skip(1)
+			.Select(l => l.Split('\t'))
+			.Where(r => r.Length > 5)
+			.ToDictionary(r => (r[1], r[2]));
 		StringBuilder diff = new StringBuilder();
 		foreach ((string kind, var type) in dll.Items(mods))
 		{
@@ -114,7 +146,10 @@ public class RuleTests
 			foreach (VarInfo v in item.Vars)
 			{
 				Verdict now = Rules.Decide(item, v, dll.PowerType);
-				if (legacy.TryGetValue((type.Name, v.Name), out string[] r) && (r[4] != now.Sign.ToString() || r[5] != now.Why))
+				if (
+					legacy.TryGetValue((type.Name, v.Name), out string[] r)
+					&& (r[4] != now.Sign.ToString() || r[5] != now.Why)
+				)
 				{
 					diff.AppendLine($"{type.Name}.{v.Name}: was {r[4]} {r[5]}, now {now.Sign} {now.Why}");
 				}

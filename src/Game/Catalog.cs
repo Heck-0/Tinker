@@ -17,11 +17,14 @@ public static class Catalog
 	private static readonly Dictionary<Type, ItemCode> Items = new Dictionary<Type, ItemCode>();
 	private static readonly Dictionary<Type, List<ValueDef>> ValueCache = new Dictionary<Type, List<ValueDef>>();
 	private static readonly Dictionary<string, PowerModel> Powers = new Dictionary<string, PowerModel>();
+
 	/// <summary>Where each method body read came from, for the constant patch: (class name, method name, owner) → method.</summary>
-	public static readonly Dictionary<(string, string, string), MethodBase> Bodies = new Dictionary<(string, string, string), MethodBase>();
+	public static readonly Dictionary<(string, string, string), MethodBase> Bodies =
+		new Dictionary<(string, string, string), MethodBase>();
 
 	public static Engine.Balance Balance = new Engine.Balance();
 	public static List<MultiplierRow> Multipliers = new List<MultiplierRow>();
+
 	/// <summary>directions.jsonc: "Item.value" → direction (and limits...), where the rules get it wrong or can't tell.</summary>
 	public static Dictionary<string, Direction> Directions = new Dictionary<string, Direction>();
 
@@ -35,13 +38,36 @@ public static class Catalog
 			{
 				try
 				{
-					values = Values.Discover(ItemFor(type, VarsOf(model)), PowerType, PowerCode, Balance.Exceptions, Multipliers, Directions, CardType);
+					values = Values.Discover(
+						ItemFor(type, VarsOf(model)),
+						PowerType,
+						PowerCode,
+						Balance.Exceptions,
+						Multipliers,
+						Directions,
+						CardType
+					);
 					// Only a card can tell a power it applied which upgrades to use (see Store.SourceOf).
 					values.RemoveAll(v => v.Sites.Count > 0 && v.Sites[0].Code != type.Name && model is not CardModel);
 					// Energy cost: any card whose cost isn't X or 0 (measured on the unupgraded card) can lower it.
-					if (model is CardModel card && Store.CostOf(ModelDb.AllCards.FirstOrDefault(c => c.GetType() == type) ?? card) is int cost && cost > 0)
+					if (
+						model is CardModel card
+						&& Store.CostOf(ModelDb.AllCards.FirstOrDefault(c => c.GetType() == type) ?? card) is int cost
+						&& cost > 0
+					)
 					{
-						values.Add(new ValueDef { Key = Store.CostKey, Sign = -1, Base = cost, Step = 1m, Kind = "cost", Feeds = "cost", Why = "energy cost" });
+						values.Add(
+							new ValueDef
+							{
+								Key = Store.CostKey,
+								Sign = -1,
+								Base = cost,
+								Step = 1m,
+								Kind = "cost",
+								Feeds = "cost",
+								Why = "energy cost",
+							}
+						);
 					}
 				}
 				catch (Exception ex)
@@ -56,7 +82,11 @@ public static class Catalog
 	}
 
 	/// <summary>The item's DynamicVars (a card's, relic's, enchantment's or power's), or null.</summary>
-	public static DynamicVarSet DynamicVarsOf(AbstractModel model) => (model as CardModel)?.DynamicVars ?? (model as RelicModel)?.DynamicVars ?? (model as EnchantmentModel)?.DynamicVars ?? (model as PowerModel)?.DynamicVars;
+	public static DynamicVarSet DynamicVarsOf(AbstractModel model) =>
+		(model as CardModel)?.DynamicVars
+		?? (model as RelicModel)?.DynamicVars
+		?? (model as EnchantmentModel)?.DynamicVars
+		?? (model as PowerModel)?.DynamicVars;
 
 	private static IEnumerable<VarInfo> VarsOf(AbstractModel model)
 	{
@@ -68,8 +98,13 @@ public static class Catalog
 			{
 				continue;
 			}
-			yield return new VarInfo { Name = key, Class = Clean(t.Name), Base = vars[key].BaseValue,
-				Power = t.IsGenericType && Clean(t.Name) == "PowerVar" ? t.GetGenericArguments()[0].Name : null };
+			yield return new VarInfo
+			{
+				Name = key,
+				Class = Clean(t.Name),
+				Base = vars[key].BaseValue,
+				Power = t.IsGenericType && Clean(t.Name) == "PowerVar" ? t.GetGenericArguments()[0].Name : null,
+			};
 		}
 	}
 
@@ -106,12 +141,18 @@ public static class Catalog
 	}
 
 	/// <summary>A card class's CardType number (4 status, 5 curse...), 0 if it isn't a card.</summary>
-	public static int CardType(string name) => (int?)ModelDb.AllCards.FirstOrDefault(c => c.GetType().Name == name)?.Type ?? 0;
+	public static int CardType(string name) =>
+		(int?)ModelDb.AllCards.FirstOrDefault(c => c.GetType().Name == name)?.Type ?? 0;
 
 	public static int PowerType(string name)
 	{
 		PowerModel p = PowerCode(name) == null ? null : Powers[name];
-		return p?.Type switch { MegaCrit.Sts2.Core.Entities.Powers.PowerType.Buff => 1, MegaCrit.Sts2.Core.Entities.Powers.PowerType.Debuff => -1, _ => 0 };
+		return p?.Type switch
+		{
+			MegaCrit.Sts2.Core.Entities.Powers.PowerType.Buff => 1,
+			MegaCrit.Sts2.Core.Entities.Powers.PowerType.Debuff => -1,
+			_ => 0,
+		};
 	}
 
 	private static string Clean(string name) => name.IndexOf('`') is int i && i >= 0 ? name.Substring(0, i) : name;
@@ -119,13 +160,30 @@ public static class Catalog
 	/// <param name="ownClass">For a nested class of its own (a power's Data): its constructor is owned by the class, as in the tests' reader.</param>
 	private static void AddMethods(Type type, string code, string owner, List<MethodCode> into, string ownClass = null)
 	{
-		const BindingFlags all = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
-		foreach (MethodBase m in type.GetMethods(all).Cast<MethodBase>().Concat(type.GetConstructors(all)).Where(m => !m.IsAbstract && m.GetMethodBody() != null))
+		const BindingFlags all =
+			BindingFlags.Instance
+			| BindingFlags.Static
+			| BindingFlags.Public
+			| BindingFlags.NonPublic
+			| BindingFlags.DeclaredOnly;
+		foreach (
+			MethodBase m in type.GetMethods(all)
+				.Cast<MethodBase>()
+				.Concat(type.GetConstructors(all))
+				.Where(m => !m.IsAbstract && m.GetMethodBody() != null)
+		)
 		{
 			try
 			{
 				string by = ownClass != null && m.IsConstructor ? ownClass : owner ?? m.Name;
-				into.Add(new MethodCode { Name = m.Name, Owner = by, Body = Convert(m) });
+				into.Add(
+					new MethodCode
+					{
+						Name = m.Name,
+						Owner = by,
+						Body = Convert(m),
+					}
+				);
 				Bodies[(code, m.Name, by)] = m;
 			}
 			catch (Exception)
@@ -136,7 +194,13 @@ public static class Catalog
 		foreach (Type nested in type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic))
 		{
 			Match om = Regex.Match(nested.Name, @"^<(\w+)>");
-			AddMethods(nested, code, om.Success ? om.Groups[1].Value : owner, into, nested.Name.StartsWith("<", StringComparison.Ordinal) ? null : nested.Name);
+			AddMethods(
+				nested,
+				code,
+				om.Success ? om.Groups[1].Value : owner,
+				into,
+				nested.Name.StartsWith("<", StringComparison.Ordinal) ? null : nested.Name
+			);
 		}
 	}
 
@@ -156,19 +220,37 @@ public static class Catalog
 			Instr x = new Instr { Op = op.Name };
 			switch (ci.operand)
 			{
-				case string s: x.Str = s; break;
-				case sbyte or byte or short or int or long or float or double: x.Num = System.Convert.ToDouble(ci.operand); break;
-				case ParameterInfo pi: x.Str = pi.Name; break;
-				case Label l: x.Target = labels.TryGetValue(l, out int t) ? t : null; break;
-				case Label[] ls: x.Target = ls.Length > 0 && labels.TryGetValue(ls[0], out int t2) ? t2 : null; break;
-				case LocalBuilder lb: x.Local = lb.LocalIndex; break;
-				case FieldInfo f: x.Str = f.Name; x.Type = Clean(f.DeclaringType?.Name ?? ""); break;
+				case string s:
+					x.Str = s;
+					break;
+				case sbyte or byte or short or int or long or float or double:
+					x.Num = System.Convert.ToDouble(ci.operand);
+					break;
+				case ParameterInfo pi:
+					x.Str = pi.Name;
+					break;
+				case Label l:
+					x.Target = labels.TryGetValue(l, out int t) ? t : null;
+					break;
+				case Label[] ls:
+					x.Target = ls.Length > 0 && labels.TryGetValue(ls[0], out int t2) ? t2 : null;
+					break;
+				case LocalBuilder lb:
+					x.Local = lb.LocalIndex;
+					break;
+				case FieldInfo f:
+					x.Str = f.Name;
+					x.Type = Clean(f.DeclaringType?.Name ?? "");
+					break;
 				case MethodBase mb:
 					x.Type = Clean(mb.DeclaringType?.Name ?? "");
 					x.Method = mb.Name;
 					x.ParamTypes = mb.GetParameters().Select(p => Clean(p.ParameterType.Name)).ToArray();
 					x.ParamNames = mb.GetParameters().Select(p => p.Name ?? "").ToArray();
-					x.GenericArgs = mb is MethodInfo mi && mi.IsGenericMethod ? mi.GetGenericArguments().Select(a => Clean(a.Name)).ToArray() : Array.Empty<string>();
+					x.GenericArgs =
+						mb is MethodInfo mi && mi.IsGenericMethod
+							? mi.GetGenericArguments().Select(a => Clean(a.Name)).ToArray()
+							: Array.Empty<string>();
 					break;
 			}
 			Match lc = Regex.Match(op.Name, @"^ldc\.i4\.(m1|\d)$");
@@ -189,20 +271,33 @@ public static class Catalog
 			Match la = Regex.Match(op.Name, @"^ldarg(?:\.s)?\.?(\d*)$");
 			if (op.Name.StartsWith("ldarg") && ci.operand is not ParameterInfo && x.Str == null)
 			{
-				int arg = la.Success && la.Groups[1].Value != "" ? int.Parse(la.Groups[1].Value) : x.Num.HasValue ? (int)x.Num.Value : -1;
+				int arg =
+					la.Success && la.Groups[1].Value != "" ? int.Parse(la.Groups[1].Value)
+					: x.Num.HasValue ? (int)x.Num.Value
+					: -1;
 				x.Num = null;
 				int index = arg - (method.IsStatic ? 0 : 1);
 				x.Str = index >= 0 && index < parameters.Length ? parameters[index].Name : null;
 			}
-			int pops = Il.StackCount(op.StackBehaviourPop.ToString()), pushes = Il.StackCount(op.StackBehaviourPush.ToString());
+			int pops = Il.StackCount(op.StackBehaviourPop.ToString()),
+				pushes = Il.StackCount(op.StackBehaviourPush.ToString());
 			if (ci.operand is MethodBase sig)
 			{
 				int count = sig.GetParameters().Length;
 				bool ctor = op == OpCodes.Newobj;
-				pops = ctor ? count : pops < 0 ? count + (sig.IsStatic ? 0 : 1) : pops;
-				pushes = ctor ? 1 : pushes < 0 ? (sig is MethodInfo r && r.ReturnType != typeof(void) ? 1 : 0) : pushes;
+				pops =
+					ctor ? count
+					: pops < 0 ? count + (sig.IsStatic ? 0 : 1)
+					: pops;
+				pushes =
+					ctor ? 1
+					: pushes < 0 ? (sig is MethodInfo r && r.ReturnType != typeof(void) ? 1 : 0)
+					: pushes;
 			}
-			x.Pops = pops < 0 ? (op == OpCodes.Ret && method is MethodInfo rm && rm.ReturnType != typeof(void) ? 1 : 0) : pops;
+			x.Pops =
+				pops < 0
+					? (op == OpCodes.Ret && method is MethodInfo rm && rm.ReturnType != typeof(void) ? 1 : 0)
+					: pops;
 			x.Pushes = Math.Max(0, pushes);
 			list.Add(x);
 		}

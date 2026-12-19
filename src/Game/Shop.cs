@@ -39,10 +39,18 @@ public static class Shop
 		{
 			return new List<(EnchantmentModel, ShopEnchantment)>();
 		}
-		return AllEnchantments.GroupBy(e => e.GetType().Name).Select(g => g.First())
-			.Where(e => Catalog.Balance.Enchantments.TryGetValue(e.GetType().Name, out ShopEnchantment o) && o.Price > 0 && CanEnchant(e, card))
+		return AllEnchantments
+			.GroupBy(e => e.GetType().Name)
+			.Select(g => g.First())
+			.Where(e =>
+				Catalog.Balance.Enchantments.TryGetValue(e.GetType().Name, out ShopEnchantment o)
+				&& o.Price > 0
+				&& CanEnchant(e, card)
+			)
 			.Select(e => (e, Catalog.Balance.Enchantments[e.GetType().Name]))
-			.OrderByDescending(x => x.Item2.Price).ThenBy(x => x.e.Title.GetFormattedText(), StringComparer.CurrentCulture).ToList();
+			.OrderByDescending(x => x.Item2.Price)
+			.ThenBy(x => x.e.Title.GetFormattedText(), StringComparer.CurrentCulture)
+			.ToList();
 	}
 
 	private static bool CanEnchant(EnchantmentModel e, CardModel card)
@@ -58,33 +66,57 @@ public static class Shop
 	}
 
 	/// <summary>The attack's hit count (damage upgrades are priced per hit).</summary>
-	private static int Hits(AbstractModel model) => model is CardModel c && (c.DynamicVars.TryGetValue("HitCount", out var h) || c.DynamicVars.TryGetValue("Repeat", out h)) ? Math.Max(1, h.IntValue) : 1;
+	private static int Hits(AbstractModel model)
+	{
+		if (model is not CardModel card)
+		{
+			return 1;
+		}
+		bool hasHits =
+			card.DynamicVars.TryGetValue("HitCount", out var hits) || card.DynamicVars.TryGetValue("Repeat", out hits);
+		return hasHits ? Math.Max(1, hits.IntValue) : 1;
+	}
 
-	public static int PriceOf(AbstractModel model, ValueDef v, int units, IReadOnlyDictionary<string, int> owned = null) =>
-		Price.Of(v, units, Catalog.ValuesOf(model), owned ?? Store.Of(model), Hits(model), Catalog.Balance, Rate);
+	public static int PriceOf(
+		AbstractModel model,
+		ValueDef v,
+		int units,
+		IReadOnlyDictionary<string, int> owned = null
+	) => Price.Of(v, units, Catalog.ValuesOf(model), owned ?? Store.Of(model), Hits(model), Catalog.Balance, Rate);
 
 	/// <summary>The item a purchase names: a deck card, an owned relic, or the enchantment on a deck card.</summary>
-	private static AbstractModel Find(Player player, string target, int index) => target switch
-	{
-		"card" or "enchant" => index >= 0 && index < player.Deck.Cards.Count ? player.Deck.Cards[index] : null,
-		"cardenchant" => index >= 0 && index < player.Deck.Cards.Count ? player.Deck.Cards[index].Enchantment : null,
-		"relic" => index >= 0 && index < player.Relics.Count ? player.Relics[index] : null,
-		_ => null
-	};
+	private static AbstractModel Find(Player player, string target, int index) =>
+		target switch
+		{
+			"card" or "enchant" => index >= 0 && index < player.Deck.Cards.Count ? player.Deck.Cards[index] : null,
+			"cardenchant" => index >= 0 && index < player.Deck.Cards.Count
+				? player.Deck.Cards[index].Enchantment
+				: null,
+			"relic" => index >= 0 && index < player.Relics.Count ? player.Relics[index] : null,
+			_ => null,
+		};
 
 	/// <summary>Asks for a purchase: the game runs it on every player's game at the same point (held until your turn in combat).</summary>
 	public static void Request(Player player, AbstractModel item, string key, int units)
 	{
 		CardModel card = item as CardModel ?? player.Deck.Cards.FirstOrDefault(c => c.Enchantment == item);
-		(string target, int index) = item is RelicModel r ? ("relic", player.Relics.ToList().IndexOf(r))
+		(string target, int index) =
+			item is RelicModel r ? ("relic", player.Relics.ToList().IndexOf(r))
 			: item is EnchantmentModel ? ("cardenchant", player.Deck.Cards.ToList().IndexOf(card))
-			: key.StartsWith("+") ? ("enchant", player.Deck.Cards.ToList().IndexOf(card)) : ("card", player.Deck.Cards.ToList().IndexOf(card));
+			: key.StartsWith("+") ? ("enchant", player.Deck.Cards.ToList().IndexOf(card))
+			: ("card", player.Deck.Cards.ToList().IndexOf(card));
 		if (index < 0)
 		{
 			Log.Warn("Workshop: that item isn't yours any more; nothing bought.");
 			return;
 		}
-		RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(new ConsoleCmdGameAction(player, $"{BuyCmd.Name} {target} {index} {key} {units}", CombatManager.Instance.IsInProgress));
+		RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(
+			new ConsoleCmdGameAction(
+				player,
+				$"{BuyCmd.Name} {target} {index} {key} {units}",
+				CombatManager.Instance.IsInProgress
+			)
+		);
 	}
 
 	/// <summary>Runs a purchase on this game. Another player's purchase was checked by their game, so it goes through even if this game counts less gold.</summary>
@@ -100,16 +132,26 @@ public static class Shop
 		ValueDef value = Catalog.ValuesOf(item).FirstOrDefault(v => v.Key == key);
 		if (value != null && Math.Abs(units) > Store.Room(item, value, Math.Sign(units)))
 		{
-			Log.Warn($"Workshop purchase {item.Id.Entry} {key} {units:+0;-0}: goes past the limit ({Store.Room(item, value, Math.Sign(units))} left); ignored.");
+			Log.Warn(
+				$"Workshop purchase {item.Id.Entry} {key} {units:+0;-0}: goes past the limit ({Store.Room(item, value, Math.Sign(units))} left); ignored."
+			);
 			return;
 		}
 		if (units < 0 && (value == null || !value.TwoWay))
 		{
-			Log.Warn($"Workshop purchase {item.Id.Entry} {key} {units}: only a two-way value can be bought the other way; ignored.");
+			Log.Warn(
+				$"Workshop purchase {item.Id.Entry} {key} {units}: only a two-way value can be bought the other way; ignored."
+			);
 			return;
 		}
-		(EnchantmentModel Model, ShopEnchantment Offer) offer = target == "enchant" ? EnchantmentsFor((CardModel)item).FirstOrDefault(e => "+" + e.Model.GetType().Name == key) : default;
-		int price = value != null ? PriceOf(item, value, units) : offer.Model != null ? offer.Offer.Price : -1;
+		(EnchantmentModel Model, ShopEnchantment Offer) offer =
+			target == "enchant"
+				? EnchantmentsFor((CardModel)item).FirstOrDefault(e => "+" + e.Model.GetType().Name == key)
+				: default;
+		int price =
+			value != null ? PriceOf(item, value, units)
+			: offer.Model != null ? offer.Offer.Price
+			: -1;
 		if (price < 0 || price == int.MaxValue || (!remote && player.Gold < price))
 		{
 			Log.Warn($"Workshop purchase {item.Id.Entry} {key}: can't buy (price {price}, gold {player.Gold}).");
@@ -117,8 +159,10 @@ public static class Shop
 		}
 		await PlayerCmd.LoseGold(Math.Min(price, player.Gold), player, GoldLossType.Spent);
 		// In combat, the fight's copies of a deck card change too.
-		IEnumerable<CardModel> copies = item is CardModel deck && CombatManager.Instance.IsInProgress && player.PlayerCombatState != null
-			? player.PlayerCombatState.AllCards.Where(c => c != deck && c.DeckVersion == deck && c.Id == deck.Id) : Enumerable.Empty<CardModel>();
+		IEnumerable<CardModel> copies =
+			item is CardModel deck && CombatManager.Instance.IsInProgress && player.PlayerCombatState != null
+				? player.PlayerCombatState.AllCards.Where(c => c != deck && c.DeckVersion == deck && c.Id == deck.Id)
+				: Enumerable.Empty<CardModel>();
 		foreach (CardModel c in copies.Prepend(item as CardModel).Where(c => c != null).ToList())
 		{
 			if (offer.Model != null && c.Enchantment == null)
@@ -129,7 +173,9 @@ public static class Shop
 		if (value != null)
 		{
 			Store.Add(item, value, units);
-			foreach (AbstractModel c in item is EnchantmentModel ? copies.Select(x => (AbstractModel)x.Enchantment) : copies)
+			foreach (
+				AbstractModel c in item is EnchantmentModel ? copies.Select(x => (AbstractModel)x.Enchantment) : copies
+			)
 			{
 				if (c != null)
 				{
@@ -151,13 +197,19 @@ public static class Shop
 		public override string CmdName => Name;
 		public override string Args => "<card|relic|cardenchant|enchant> <index:int> <key> <units:int>";
 		public override string Description => "Tinker: applies a Workshop purchase.";
+
 		// Networked (or co-op games apply it at different times and desync), not debug-only (or the run is marked as using debug tools).
 		public override bool IsNetworked => true;
 		public override bool DebugOnly => false;
 
 		public override CmdResult Process(Player issuingPlayer, string[] args)
 		{
-			if (issuingPlayer == null || args.Length != 4 || !int.TryParse(args[1], out int index) || !int.TryParse(args[3], out int units))
+			if (
+				issuingPlayer == null
+				|| args.Length != 4
+				|| !int.TryParse(args[1], out int index)
+				|| !int.TryParse(args[3], out int units)
+			)
 			{
 				return new CmdResult(success: false, "Usage: " + Name + " " + Args);
 			}
@@ -220,7 +272,15 @@ public sealed class Settings : SimpleModConfig
 
 	private static bool IsHost => RunManager.Instance?.NetService?.Type == NetGameType.Host;
 
-	private static void Send() => CustomMessageWrapper.Send(new HostMessage { Rate = GoldRate, Enchantments = EnchantmentsEnabled, Balance = Entry.OverrideBalance ?? "{}" });
+	private static void Send() =>
+		CustomMessageWrapper.Send(
+			new HostMessage
+			{
+				Rate = GoldRate,
+				Enchantments = EnchantmentsEnabled,
+				Balance = Entry.OverrideBalance ?? "{}",
+			}
+		);
 
 	[HarmonyPatch(typeof(RunManager), "InitializeShared")]
 	private static class StartPatch

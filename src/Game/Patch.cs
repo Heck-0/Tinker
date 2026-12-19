@@ -17,7 +17,12 @@ namespace Tinker.Game;
 [HarmonyPatch(typeof(ModelDb), nameof(ModelDb.Preload))]
 public static class Patch
 {
-	private enum Kind { Const, Mul, Call }
+	private enum Kind
+	{
+		Const,
+		Mul,
+		Call,
+	}
 
 	private sealed record Edit(Kind Kind, int Ordinal, string Key, string Arg);
 
@@ -59,24 +64,37 @@ public static class Patch
 
 	private static void Collect()
 	{
-		IEnumerable<AbstractModel> models = ModelDb.AllCards.Cast<AbstractModel>().Concat(ModelDb.AllRelics).Concat(Shop.AllEnchantments);
+		IEnumerable<AbstractModel> models = ModelDb
+			.AllCards.Cast<AbstractModel>()
+			.Concat(ModelDb.AllRelics)
+			.Concat(Shop.AllEnchantments);
 		foreach (AbstractModel model in models.GroupBy(m => m.GetType()).Select(g => g.First()))
 		{
 			foreach (ValueDef v in Catalog.ValuesOf(model))
 			{
 				foreach (Site s in v.Sites)
 				{
-					Add(Catalog.Bodies.GetValueOrDefault((s.Code, s.Method, s.Owner)), new Edit(Kind.Const, s.Index, v.Key, null));
+					Add(
+						Catalog.Bodies.GetValueOrDefault((s.Code, s.Method, s.Owner)),
+						new Edit(Kind.Const, s.Index, v.Key, null)
+					);
 				}
 				foreach (Site call in v.Calls)
 				{
-					Add(Catalog.Bodies.GetValueOrDefault((call.Code, call.Method, call.Owner)), new Edit(Kind.Call, 0, v.Key, v.Make));
+					Add(
+						Catalog.Bodies.GetValueOrDefault((call.Code, call.Method, call.Owner)),
+						new Edit(Kind.Call, 0, v.Key, v.Make)
+					);
 				}
 				if (v.Row != null)
 				{
 					// The Nth matching call across the class's bodies, in the order they were read.
 					int seen = 0;
-					foreach (var (key, m) in Catalog.Bodies.Where(b => b.Key.Item1 == v.Row.In || (v.Row.In != model.GetType().Name && b.Key.Item1 == v.Row.In)))
+					foreach (
+						var (key, m) in Catalog.Bodies.Where(b =>
+							b.Key.Item1 == v.Row.In || (v.Row.In != model.GetType().Name && b.Key.Item1 == v.Row.In)
+						)
+					)
 					{
 						List<Instr> body = Catalog.Convert(m);
 						for (int i = 0; i < body.Count; i++)
@@ -94,7 +112,10 @@ public static class Patch
 
 	private static bool IsCall(Instr x, string call) => x.IsCall && x.Type + "." + x.Method == call;
 
-	private static IEnumerable<CodeInstruction> Transpile(IEnumerable<CodeInstruction> instructions, MethodBase __originalMethod)
+	private static IEnumerable<CodeInstruction> Transpile(
+		IEnumerable<CodeInstruction> instructions,
+		MethodBase __originalMethod
+	)
 	{
 		List<CodeInstruction> list = instructions.ToList();
 		List<Instr> body = Catalog.Convert(__originalMethod);
@@ -107,11 +128,18 @@ public static class Patch
 		List<int> constEnds = ConstantEnds(body);
 		foreach (Edit e in edits)
 		{
-			if (e.Kind == Kind.Const && e.Ordinal < constEnds.Count && list[constEnds[e.Ordinal]].opcode != OpCodes.Ldc_I8)
+			if (
+				e.Kind == Kind.Const
+				&& e.Ordinal < constEnds.Count
+				&& list[constEnds[e.Ordinal]].opcode != OpCodes.Ldc_I8
+			)
 			{
 				int end = constEnds[e.Ordinal];
-				string method = list[end].opcode == OpCodes.Ldc_R4 ? nameof(Store.ConstF) : list[end].opcode == OpCodes.Ldc_R8 ? nameof(Store.ConstD)
-					: list[end].opcode.Name.StartsWith("ldc.i4") ? nameof(Store.ConstI) : nameof(Store.Const);
+				string method =
+					list[end].opcode == OpCodes.Ldc_R4 ? nameof(Store.ConstF)
+					: list[end].opcode == OpCodes.Ldc_R8 ? nameof(Store.ConstD)
+					: list[end].opcode.Name.StartsWith("ldc.i4") ? nameof(Store.ConstI)
+					: nameof(Store.Const);
 				inserts.Add((end + 1, StoreCall(__originalMethod, e.Key, method)));
 			}
 			else if (e.Kind == Kind.Call)
@@ -126,9 +154,19 @@ public static class Patch
 					if (make is "cost" or "selfDamage" or "lessDiscard")
 					{
 						// A number the call takes: the cost change, the HP lost, the discard count.
-						int arg = make switch { "cost" => 0, "selfDamage" => 2, _ => 1 };
+						int arg = make switch
+						{
+							"cost" => 0,
+							"selfDamage" => 2,
+							_ => 1,
+						};
 						(int s, int end) = Il.ArgSpan(body, at, arg);
-						string adjust = make switch { "cost" => nameof(Store.MulI), "selfDamage" => nameof(Store.Mul), _ => nameof(Store.LessI) };
+						string adjust = make switch
+						{
+							"cost" => nameof(Store.MulI),
+							"selfDamage" => nameof(Store.Mul),
+							_ => nameof(Store.LessI),
+						};
 						if (end >= 0)
 						{
 							inserts.Add((end + 1, StoreCall(__originalMethod, e.Key, adjust)));
@@ -136,11 +174,20 @@ public static class Patch
 						continue;
 					}
 					// The call's own arguments stay on the stack; the item and the key go after them, then Tinker's version runs.
-					MethodInfo wrapper = AccessTools.Method(typeof(Create), make switch
-					{
-						"copy" or "random" or "status" => nameof(Create.Card), "potion" => nameof(Create.Potion), "autoplay" => nameof(Create.Play), "channel" => nameof(Create.Channel),
-						"evoke" => nameof(Create.Evoke), "passive" => nameof(Create.Passive), "upgradePick" => nameof(Create.UpgradePick), _ => nameof(Create.Exhaust)
-					});
+					MethodInfo wrapper = AccessTools.Method(
+						typeof(Create),
+						make switch
+						{
+							"copy" or "random" or "status" => nameof(Create.Card),
+							"potion" => nameof(Create.Potion),
+							"autoplay" => nameof(Create.Play),
+							"channel" => nameof(Create.Channel),
+							"evoke" => nameof(Create.Evoke),
+							"passive" => nameof(Create.Passive),
+							"upgradePick" => nameof(Create.UpgradePick),
+							_ => nameof(Create.Exhaust),
+						}
+					);
 					if (wrapper.IsGenericMethodDefinition)
 					{
 						if (list[at].operand is not MethodInfo { IsGenericMethod: true } original)
@@ -151,14 +198,20 @@ public static class Patch
 					}
 					list[at].opcode = OpCodes.Call;
 					list[at].operand = wrapper;
-					inserts.Add((at, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).ToList()));
+					inserts.Add(
+						(at, Self(__originalMethod).Append(new CodeInstruction(OpCodes.Ldstr, e.Key)).ToList())
+					);
 				}
 			}
 			else if (e.Kind == Kind.Mul)
 			{
 				// The argument by name, or by position ("#1") for a call whose parameters have none (Decimal's operators).
-				int arg = e.Arg.StartsWith("#", StringComparison.Ordinal) && int.TryParse(e.Arg.Substring(1), out int n) ? n : Array.IndexOf(body[e.Ordinal].ParamNames, e.Arg);
-				(int s, int end) = arg < 0 || arg >= body[e.Ordinal].ParamTypes.Length ? (-1, -1) : Il.ArgSpan(body, e.Ordinal, arg);
+				int arg =
+					e.Arg.StartsWith("#", StringComparison.Ordinal) && int.TryParse(e.Arg.Substring(1), out int n)
+						? n
+						: Array.IndexOf(body[e.Ordinal].ParamNames, e.Arg);
+				(int s, int end) =
+					arg < 0 || arg >= body[e.Ordinal].ParamTypes.Length ? (-1, -1) : Il.ArgSpan(body, e.Ordinal, arg);
 				if (end >= 0 && body[e.Ordinal].ParamTypes[arg] is "Decimal" or "Int32")
 				{
 					string mul = body[e.Ordinal].ParamTypes[arg] == "Decimal" ? nameof(Store.Mul) : nameof(Store.MulI);
@@ -181,11 +234,14 @@ public static class Patch
 
 	/// <summary>Loads the item and the key, then calls Store's method of that name (which takes the value on the stack and returns it changed).</summary>
 	private static List<CodeInstruction> StoreCall(MethodBase m, string key, string method) =>
-		Self(m).Append(new CodeInstruction(OpCodes.Ldstr, key)).Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), method))).ToList();
+		Self(m)
+			.Append(new CodeInstruction(OpCodes.Ldstr, key))
+			.Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Store), method)))
+			.ToList();
 
 	/// <summary>The last instruction of every constant, in the order Values numbers them.</summary>
-	private static List<int> ConstantEnds(List<Instr> b) => Enumerable.Range(0, b.Count)
-		.Where(i => Il.IsConstEnd(b, i)).ToList();
+	private static List<int> ConstantEnds(List<Instr> body) =>
+		Enumerable.Range(0, body.Count).Where(i => Il.IsConstEnd(body, i)).ToList();
 
 	/// <summary>Loads the item (or power) the code belongs to: `this`, a state machine's or closure's captured `this`, or null.</summary>
 	private static IEnumerable<CodeInstruction> Self(MethodBase m)
@@ -198,7 +254,11 @@ public static class Patch
 		{
 			return new[] { new CodeInstruction(OpCodes.Ldarg_0) };
 		}
-		FieldInfo captured = m.DeclaringType?.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).FirstOrDefault(f => f.Name == "<>4__this");
-		return captured == null ? new[] { new CodeInstruction(OpCodes.Ldnull) } : new[] { new CodeInstruction(OpCodes.Ldarg_0), new CodeInstruction(OpCodes.Ldfld, captured) };
+		FieldInfo captured = m
+			.DeclaringType?.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+			.FirstOrDefault(f => f.Name == "<>4__this");
+		return captured == null
+			? new[] { new CodeInstruction(OpCodes.Ldnull) }
+			: new[] { new CodeInstruction(OpCodes.Ldarg_0), new CodeInstruction(OpCodes.Ldfld, captured) };
 	}
 }

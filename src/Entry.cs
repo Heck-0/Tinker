@@ -25,7 +25,8 @@ public static class Entry
 	public static string DefaultBalance => Text.File("balance.jsonc")?.ToJsonString() ?? "{}";
 
 	/// <summary>The copy next to the DLL, whose entries override the built-in ones, or null.</summary>
-	public static string OverrideBalance => File.Exists(Path.Combine(Dir, "balance.jsonc")) ? File.ReadAllText(Path.Combine(Dir, "balance.jsonc")) : null;
+	public static string OverrideBalance =>
+		File.Exists(Path.Combine(Dir, "balance.jsonc")) ? File.ReadAllText(Path.Combine(Dir, "balance.jsonc")) : null;
 
 	public static Balance LocalBalance()
 	{
@@ -45,10 +46,22 @@ public static class Entry
 	{
 		Catalog.Balance = LocalBalance();
 		Catalog.Multipliers = (Text.File("multipliers.jsonc") as JsonArray ?? new JsonArray())
-			.Select(r => new MultiplierRow((string)r["item"], (string)r["in"], (string)r["call"], (string)r["arg"], (int)r["nth"], (string)r["phrase"])).ToList();
+			.Select(r => new MultiplierRow(
+				(string)r["item"],
+				(string)r["in"],
+				(string)r["call"],
+				(string)r["arg"],
+				(int)r["nth"],
+				(string)r["phrase"]
+			))
+			.ToList();
 		Catalog.Directions = Direction.Table(Text.File("directions.jsonc")?.ToJsonString());
 		Store.Register();
-		foreach (Type t in AccessTools.GetTypesFromAssembly(typeof(Entry).Assembly).Where(t => t.GetCustomAttributes(typeof(HarmonyPatch), true).Length > 0))
+		foreach (
+			Type t in AccessTools
+				.GetTypesFromAssembly(typeof(Entry).Assembly)
+				.Where(t => t.GetCustomAttributes(typeof(HarmonyPatch), true).Length > 0)
+		)
 		{
 			try
 			{
@@ -67,6 +80,8 @@ public static class Entry
 public static class Log
 {
 	public static void Info(string m) => GD.Print("[Tinker] " + m);
+
 	public static void Warn(string m) => GD.PushWarning("[Tinker] " + m);
+
 	public static void Error(string m) => GD.PushError("[Tinker] " + m);
 }

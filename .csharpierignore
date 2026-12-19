@@ -1,0 +1,5 @@
+# Old engine, kept for reference only.
+legacy/
+bin/
+obj/
+**/*.csproj

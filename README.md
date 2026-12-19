@@ -17,6 +17,9 @@ Needs the .NET 8 SDK, the game, and BaseLib (Workshop). Paths are set at the top
     dotnet build -c Release -t:Install   # also copies to <game>\mods\tinker\ (close the game first)
     dotnet test tools/tests              # the engine on the installed game's and Hextech Runes' code
 
+Every build first formats the C# with CSharpier (a local tool, `.config/dotnet-tools.json`; settings in
+`.csharpierrc.json`); skip it with `-p:Format=false`.
+
 Tests compare everything the engine finds against `tools/tests/data/values*.tsv`; accept an intended change with
 `TINKER_UPDATE_BASELINE=1 dotnet test tools/tests`. Tests marked `Legacy` compare with the pre-rewrite code in
 `legacy/` and are deleted with that folder.

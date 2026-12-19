@@ -26,10 +26,20 @@ public static class Create
 	/// <summary>Extra times bought (value after − 1; −1 when a "1" was bought down to 0).</summary>
 	private static int Extra(object self, string key) => (int)Math.Round(Store.Const(1m, self, key)) - 1;
 
-	private static ValueDef Value(object self, string key) => self is AbstractModel m ? Catalog.ValuesOf(m).FirstOrDefault(v => v.Key == key) : null;
+	private static ValueDef Value(object self, string key) =>
+		self is AbstractModel m ? Catalog.ValuesOf(m).FirstOrDefault(v => v.Key == key) : null;
 
 	/// <summary>In place of CardCmd.AutoPlay: the card is played again, or for a random pick, another card is picked the same way.</summary>
-	public static async Task Play(PlayerChoiceContext choiceContext, CardModel card, Creature target, AutoPlayType type, bool skipXCapture, bool skipCardPileVisuals, object self, string key)
+	public static async Task Play(
+		PlayerChoiceContext choiceContext,
+		CardModel card,
+		Creature target,
+		AutoPlayType type,
+		bool skipXCapture,
+		bool skipCardPileVisuals,
+		object self,
+		string key
+	)
 	{
 		await CardCmd.AutoPlay(choiceContext, card, target, type, skipXCapture, skipCardPileVisuals);
 		int extra = Extra(self, key);
@@ -45,7 +55,14 @@ public static class Create
 				{
 					break;
 				}
-				await CardCmd.AutoPlay(choiceContext, owner.RunState.Rng.CombatCardSelection.NextItem(options), target, type, skipXCapture, skipCardPileVisuals);
+				await CardCmd.AutoPlay(
+					choiceContext,
+					owner.RunState.Rng.CombatCardSelection.NextItem(options),
+					target,
+					type,
+					skipXCapture,
+					skipCardPileVisuals
+				);
 			}
 			else
 			{
@@ -68,19 +85,31 @@ public static class Create
 	}
 
 	/// <summary>In place of OrbCmd.Channel&lt;T&gt;: more of the same orb.</summary>
-	public static Task Channel<T>(PlayerChoiceContext choiceContext, Player player, object self, string key) where T : OrbModel =>
-		Again(self, key, () => OrbCmd.Channel<T>(choiceContext, player));
+	public static Task Channel<T>(PlayerChoiceContext choiceContext, Player player, object self, string key)
+		where T : OrbModel => Again(self, key, () => OrbCmd.Channel<T>(choiceContext, player));
 
 	/// <summary>In place of OrbCmd.EvokeNext when it leaves the orb in place: evoke it again.</summary>
 	public static Task Evoke(PlayerChoiceContext choiceContext, Player player, bool dequeue, object self, string key) =>
 		Again(self, key, () => OrbCmd.EvokeNext(choiceContext, player, dequeue));
 
 	/// <summary>In place of OrbCmd.Passive: trigger it again.</summary>
-	public static Task Passive(PlayerChoiceContext choiceContext, OrbModel orb, Creature target, bool countAffectedByHooks, object self, string key) =>
-		Again(self, key, () => OrbCmd.Passive(choiceContext, orb, target, countAffectedByHooks));
+	public static Task Passive(
+		PlayerChoiceContext choiceContext,
+		OrbModel orb,
+		Creature target,
+		bool countAffectedByHooks,
+		object self,
+		string key
+	) => Again(self, key, () => OrbCmd.Passive(choiceContext, orb, target, countAffectedByHooks));
 
 	/// <summary>In place of CardSelectCmd.FromHandForUpgrade: each pick but the last is upgraded here; the card upgrades the last.</summary>
-	public static async Task<CardModel> UpgradePick(PlayerChoiceContext context, Player player, AbstractModel source, object self, string key)
+	public static async Task<CardModel> UpgradePick(
+		PlayerChoiceContext context,
+		Player player,
+		AbstractModel source,
+		object self,
+		string key
+	)
 	{
 		CardModel picked = await CardSelectCmd.FromHandForUpgrade(context, player, source);
 		for (int i = Extra(self, key); i > 0 && picked != null; i--)
@@ -92,8 +121,17 @@ public static class Create
 	}
 
 	/// <summary>In place of a random CardCmd.Exhaust: none when bought down to 0.</summary>
-	public static Task<CardPileAddResult?> Exhaust(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal, bool skipVisuals, object self, string key) =>
-		Extra(self, key) < 0 ? Task.FromResult<CardPileAddResult?>(null) : CardCmd.Exhaust(choiceContext, card, causedByEthereal, skipVisuals);
+	public static Task<CardPileAddResult?> Exhaust(
+		PlayerChoiceContext choiceContext,
+		CardModel card,
+		bool causedByEthereal,
+		bool skipVisuals,
+		object self,
+		string key
+	) =>
+		Extra(self, key) < 0
+			? Task.FromResult<CardPileAddResult?>(null)
+			: CardCmd.Exhaust(choiceContext, card, causedByEthereal, skipVisuals);
 
 	private static (ValueDef Value, int Units) Bought(object self, string key)
 	{
@@ -106,7 +144,14 @@ public static class Create
 	}
 
 	/// <summary>In place of CardPileCmd.AddGeneratedCardToCombat.</summary>
-	public static async Task<CardPileAddResult> Card(CardModel card, PileType newPileType, Player creator, CardPilePosition position, object self, string key)
+	public static async Task<CardPileAddResult> Card(
+		CardModel card,
+		PileType newPileType,
+		Player creator,
+		CardPilePosition position,
+		object self,
+		string key
+	)
 	{
 		(ValueDef v, int units) = Bought(self, key);
 		if (v != null && v.Make == "status")
@@ -146,9 +191,14 @@ public static class Create
 			return Enumerable.Range(0, units).Select(_ => made.CreateClone()).ToList();
 		}
 		Player owner = made.Owner ?? creator;
-		Func<CardModel, bool> filter = v.FilterMethod == null ? _ => true : Filter(self, v) ?? (c => c.Type == made.Type);
-		IEnumerable<CardModel> pool = made.Pool.GetUnlockedCards(owner.UnlockState, owner.RunState.CardMultiplayerConstraint).Where(c => c.Id != made.Id && filter(c));
-		List<CardModel> extras = CardFactory.GetDistinctForCombat(owner, pool, units, owner.RunState.Rng.CombatCardGeneration).ToList();
+		Func<CardModel, bool> filter =
+			v.FilterMethod == null ? _ => true : Filter(self, v) ?? (c => c.Type == made.Type);
+		IEnumerable<CardModel> pool = made
+			.Pool.GetUnlockedCards(owner.UnlockState, owner.RunState.CardMultiplayerConstraint)
+			.Where(c => c.Id != made.Id && filter(c));
+		List<CardModel> extras = CardFactory
+			.GetDistinctForCombat(owner, pool, units, owner.RunState.Rng.CombatCardGeneration)
+			.ToList();
 		foreach (CardModel c in extras)
 		{
 			if (made.IsUpgraded && c.IsUpgradable)
@@ -167,7 +217,8 @@ public static class Create
 		return extras;
 	}
 
-	private static readonly Dictionary<(Type, string, string), Func<CardModel, bool>> Filters = new Dictionary<(Type, string, string), Func<CardModel, bool>>();
+	private static readonly Dictionary<(Type, string, string), Func<CardModel, bool>> Filters =
+		new Dictionary<(Type, string, string), Func<CardModel, bool>>();
 
 	/// <summary>
 	/// The card's own filter (a lambda in a compiler-made "&lt;&gt;c" class, which captures nothing), or null if it isn't
@@ -182,7 +233,8 @@ public static class Create
 		(Type, string, string) key = (self.GetType(), v.FilterClass, v.FilterMethod);
 		if (!Filters.TryGetValue(key, out Func<CardModel, bool> filter))
 		{
-			const BindingFlags any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+			const BindingFlags any =
+				BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 			Type holder = null;
 			for (Type t = self.GetType(); t != null && holder == null; t = t.BaseType)
 			{
@@ -206,7 +258,9 @@ public static class Create
 			}
 			else
 			{
-				Log.Warn($"{self.GetType().Name}: its card filter {v.FilterClass}.{v.FilterMethod} can't be used; extras are of the same type.");
+				Log.Warn(
+					$"{self.GetType().Name}: its card filter {v.FilterClass}.{v.FilterMethod} can't be used; extras are of the same type."
+				);
 			}
 			Filters[key] = filter;
 		}
@@ -214,7 +268,13 @@ public static class Create
 	}
 
 	/// <summary>In place of PotionCmd.TryToProcure(potion, player, slotIndex): more random potions, while there's room.</summary>
-	public static async Task<PotionProcureResult> Potion(PotionModel potion, Player player, int slotIndex, object self, string key)
+	public static async Task<PotionProcureResult> Potion(
+		PotionModel potion,
+		Player player,
+		int slotIndex,
+		object self,
+		string key
+	)
 	{
 		PotionProcureResult first = await PotionCmd.TryToProcure(potion, player, slotIndex);
 		(ValueDef v, int units) = Bought(self, key);
@@ -224,8 +284,10 @@ public static class Create
 		}
 		for (int i = 0; i < units; i++)
 		{
-			PotionModel extra = v.Make == "potion:out" ? PotionFactory.CreateRandomPotionOutOfCombat(player, player.PlayerRng.NonCombatGeneration)
-				: PotionFactory.CreateRandomPotionInCombat(player, player.RunState.Rng.CombatPotionGeneration);
+			PotionModel extra =
+				v.Make == "potion:out"
+					? PotionFactory.CreateRandomPotionOutOfCombat(player, player.PlayerRng.NonCombatGeneration)
+					: PotionFactory.CreateRandomPotionInCombat(player, player.RunState.Rng.CombatPotionGeneration);
 			if (!(await PotionCmd.TryToProcure(extra.ToMutable(), player)).success)
 			{
 				break;

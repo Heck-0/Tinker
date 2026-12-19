@@ -4,7 +4,7 @@ How Tinker decides what can be upgraded, what it costs, and how the change shows
 same way to the game's own cards, relics and enchantments and to any mod's: there is no code that names a mod.
 
 > Status: rewrite on the `rewrite` branch; builds, tests pass, not yet played in game.
-> Size: 2,644 lines of C# plus data under `src/` and `content/` (before: 13,523; budget was 2,400).
+> Size: 5,929 lines of C# plus data under `src/` and `content/`, formatted by CSharpier (before: 13,523; budget was 2,400).
 
 ## Items
 
