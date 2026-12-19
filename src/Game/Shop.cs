@@ -32,7 +32,7 @@ public static class Shop
 
 	private static bool EnchantmentsOn => Settings.Host?.Enchantments ?? Settings.EnchantmentsEnabled;
 
-	/// <summary>The enchantments this card can take now (none if it has one).</summary>
+	/// <summary>The enchantments this card can take now (none if it has one), most expensive first, then by name.</summary>
 	public static List<(EnchantmentModel Model, ShopEnchantment Offer)> EnchantmentsFor(CardModel card)
 	{
 		if (card?.Enchantment != null || !EnchantmentsOn)
@@ -41,7 +41,8 @@ public static class Shop
 		}
 		return AllEnchantments.GroupBy(e => e.GetType().Name).Select(g => g.First())
 			.Where(e => Catalog.Balance.Enchantments.TryGetValue(e.GetType().Name, out ShopEnchantment o) && o.Price > 0 && CanEnchant(e, card))
-			.Select(e => (e, Catalog.Balance.Enchantments[e.GetType().Name])).ToList();
+			.Select(e => (e, Catalog.Balance.Enchantments[e.GetType().Name]))
+			.OrderByDescending(x => x.Item2.Price).ThenBy(x => x.e.Title.GetFormattedText(), StringComparer.CurrentCulture).ToList();
 	}
 
 	private static bool CanEnchant(EnchantmentModel e, CardModel card)

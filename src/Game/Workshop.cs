@@ -200,7 +200,7 @@ public sealed class Workshop
 		foreach ((EnchantmentModel model, ShopEnchantment offer) in Shop.EnchantmentsFor(card))
 		{
 			Button row = new Button { Text = $"{model.Title.GetFormattedText()}   {offer.Price}", Alignment = HorizontalAlignment.Left, CustomMinimumSize = new Vector2(370, 44),
-				FocusMode = Control.FocusModeEnum.None, Disabled = offer.Price > _player.Gold, TooltipText = model.DynamicDescription.GetFormattedText() };
+				FocusMode = Control.FocusModeEnum.None, Disabled = offer.Price > _player.Gold, TooltipText = Untagged(model.DynamicDescription.GetFormattedText()) };
 			row.AddThemeFontOverride("font", ResourceLoader.Load<Font>(Font));
 			row.AddThemeFontSizeOverride("font_size", 22);
 			row.AddThemeColorOverride("font_color", Ink);
@@ -215,6 +215,9 @@ public sealed class Workshop
 			_enchantments.AddChild(row);
 		}
 	}
+
+	/// <summary>A plain tooltip shows the game's text tags ([blue]0[/blue]) as written, so drop them.</summary>
+	private static string Untagged(string text) => System.Text.RegularExpressions.Regex.Replace(text ?? "", @"\[/?[a-z_]+(?:=[^\]]*)?\]", "");
 
 	/// <summary>The number the player sees: a paired value in its display units (25%), else the value itself.</summary>
 	/// <summary>The units to buy after pressing ← (-1) or → (1): fewer / more, and a two-way value goes past 1 to the other way.</summary>
