@@ -3,7 +3,7 @@
   "name": "Tinker",
   "author": "Heck-0",
   "description": "Upgrade your cards and relics with gold, and buy the game's enchantments, in the Workshop (click Tinkerer's Dial, in or out of combat).",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "has_dll": true,
   "has_pck": false,
   "affects_gameplay": true,

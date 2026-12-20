@@ -15,7 +15,7 @@ namespace Tinker;
 [ModInitializer("Initialize")]
 public static class Entry
 {
-	public const string Version = "2.0.0";
+	public const string Version = "2.0.1";
 
 	public static readonly Harmony Harmony = new Harmony("tinker");
 
