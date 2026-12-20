@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens;
 using MegaCrit.Sts2.Core.Nodes.Screens.InspectScreens;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using Tinker.Engine;
 using TextEdit = Tinker.Engine.TextEdit;
 
@@ -188,6 +189,13 @@ public sealed class Workshop
 		};
 		Shop.Changed += refresh;
 		_root.TreeExiting += () => Shop.Changed -= refresh;
+		Action<Player, AbstractModel> bought = (player, item) =>
+		{
+			if (GodotObject.IsInstanceValid(_root))
+				Sparks(player, item);
+		};
+		Shop.Bought += bought;
+		_root.TreeExiting += () => Shop.Bought -= bought;
 		_root.Modulate = new Color(1, 1, 1, 0);
 		_root.CreateTween().TweenProperty(_root, "modulate:a", 1f, 0.25);
 		SfxCmd.Play("event:/sfx/ui/map/map_open");
@@ -367,6 +375,22 @@ public sealed class Workshop
 		Tween tween = _root.CreateTween();
 		tween.TweenProperty(_root, "modulate:a", 0f, 0.2);
 		tween.TweenCallback(Callable.From(() => _root.QueueFree()));
+	}
+
+	/// <summary>The game's smith sparks and sound on the Before slot (now showing the upgraded item) when this page's purchase goes through.</summary>
+	private void Sparks(Player player, AbstractModel item)
+	{
+		if (player != _player || (item != _item && item != (_item as CardModel)?.Enchantment))
+		{
+			return;
+		}
+		NCardSmithVfx sparks = NCardSmithVfx.Create(Array.Empty<CardModel>());
+		if (sparks != null)
+		{
+			sparks.Position = Left;
+			sparks.Scale = new Vector2(0.7f, 0.7f);
+			_canvas.AddChild(sparks);
+		}
 	}
 
 	// ---------------------------------------------------------------- the Before / After slots

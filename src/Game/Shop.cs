@@ -192,10 +192,15 @@ public static class Shop
 		}
 		Log.Info($"Workshop: {item.Id.Entry} {key} {units:+0;-0} for {price} gold.");
 		Changed?.Invoke();
+		Effects.Bought(player, item);
+		Bought?.Invoke(player, item);
 	}
 
 	/// <summary>Raised after any purchase is applied, so open screens refresh.</summary>
 	public static event Action Changed;
+
+	/// <summary>Raised after <see cref="Changed"/> with the buyer and the card, relic or enchantment bought on (for the Workshop's sparks).</summary>
+	public static event Action<Player, AbstractModel> Bought;
 
 	/// <summary>The synced action: networked console commands run as game actions in order on every player's game.</summary>
 	public sealed class BuyCmd : AbstractConsoleCmd
