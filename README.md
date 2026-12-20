@@ -46,4 +46,5 @@ Entries the engine no longer offers are dropped on load.
 
 - **2.0.0** - Rewritten from scratch around one engine (see docs/ENGINE.md). No Dial: a Tinker button on the
   game's inspect screens. Energy cost can be lowered on every card that doesn't cost X or 0. The paper relics, Bowler Hat, Undying Sigil, Genetic Algorithm and The Scythe are back, with 1.9's limits. Card counts you discard, Exhaust or put back can be bought either way, found from the code. Hidden power amounts ("your next Skill is free") can be raised. Cards that create one card or potion can create more; statuses they add can be removed. Also from the code: cost discounts per trigger, auto-plays, orbs channeled, evokes and passives, self HP loss, choice counts, power counters and a few multipliers (1.9's "double" cards are in the multiplier table). Hard-coded numbers and display-only values are found from the code instead of
-  hand-written per card. Not released yet.
+  hand-written per card. Upgraded card text is written by one writer (labels, lines, "equal to twice your
+  Block"), in English and Chinese. Upgrades bought in 1.x runs don't carry over.
