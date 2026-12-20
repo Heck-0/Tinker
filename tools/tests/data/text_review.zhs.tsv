@@ -107,7 +107,7 @@ Bludgeon	Damage	Placeholder	造成[green]33[/green]点伤害。
 Blur	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。 / 你的下一回合开始时[gold]格挡[/gold]不会消失。
 Blur	Blur	Line	获得5点[gold]格挡[/gold]。 / 你的下一回合开始时[gold]格挡[/gold]不会消失。 / [green]残影：你的下2个回合开始时[gold]格挡[/gold]不会消失。[/green]
 BodySlam	CalculationBase	Calculation	造成你当前[gold]格挡[/gold]值的伤害。{InCombat: / （造成0点伤害）|} / [green]基础伤害: 1[/green]
-BodySlam	ExtraDamage	Line	造成你当前[gold]格挡[/gold]值的伤害。{InCombat: / （造成0点伤害）|} / [green]倍率：×2[/green]
+BodySlam	ExtraDamage	Edited	造成你当前[gold]格挡[/gold][green]值2倍的伤害[/green]。{InCombat: / （造成0点伤害）|}
 Bodyguard	Summon	Placeholder	[gold]召唤[/gold][green]6[/green]。
 Bolas	Damage	Placeholder	造成[green]4[/green]点伤害。 / 在你的下个回合开始时，将此卡返回你的[gold]手牌[/gold]。
 Bombardment	Damage	Placeholder	造成[green]19[/green]点伤害。 / 你的回合开始时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。
@@ -516,7 +516,7 @@ GoForTheEyes	Damage	Placeholder	造成[green]4[/green]点伤害。 / 如果敌�
 GoForTheEyes	WeakPower	Placeholder	造成3点伤害。 / 如果敌人的意图是攻击，则给予[green]2[/green]层[gold]虚弱[/gold]。
 GodByrd	Damage	Placeholder	在你的下个回合开始时，对所有敌人造成[green]31[/green]点伤害。
 GoldAxe	CalculationBase	Calculation	造成本场战斗中所打出牌数的伤害。{InCombat: / （造成0点伤害）|} / [green]基础伤害: 1[/green]
-GoldAxe	ExtraDamage	Line	造成本场战斗中所打出牌数的伤害。{InCombat: / （造成0点伤害）|} / [green]倍率：×2[/green]
+GoldAxe	ExtraDamage	Edited	造成本场战斗中所打出牌[green]数2倍的伤害[/green]。{InCombat: / （造成0点伤害）|}
 Gorget	PlatingPower	Placeholder	在每场战斗开始时，获得[blue][green]5[/green][/blue]层[gold]覆甲[/gold]。
 GrandFinale	Damage	Placeholder	只有当你的[gold]抽牌堆[/gold]中没有牌时才能打出。对所有敌人造成[green]63[/green]点伤害。
 GraveWarden	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 将一张[gold]灵魂[/gold]放入你的[gold]抽牌堆[/gold]中。
@@ -748,7 +748,7 @@ MightyWings	StrengthPower	Placeholder	每当你单次命中造成[blue]30[/blue]
 Mimic	CalculationBase	Calculation	获得等同于另一位玩家[gold]格挡[/gold]值的[gold]格挡[/gold]。 / [green]基础格挡: 1[/green]
 Mimic	CalculationExtra	Calculation	获得等同于另一位玩家[gold]格挡[/gold]值的[gold]格挡[/gold]。 / [green]每次计数格挡: 2[/green]
 MindBlast	CalculationBase	Calculation	造成你[gold]抽牌堆[/gold]中剩余牌数的伤害。{InCombat: / （造成0点伤害）|} / [green]基础伤害: 1[/green]
-MindBlast	ExtraDamage	Line	造成你[gold]抽牌堆[/gold]中剩余牌数的伤害。{InCombat: / （造成0点伤害）|} / [green]倍率：×2[/green]
+MindBlast	ExtraDamage	Edited	造成你[gold]抽牌堆[/gold]中剩余牌[green]数2倍的伤害[/green]。{InCombat: / （造成0点伤害）|}
 MindRot	MindRotPower	Placeholder	每回合少抽[green]0[/green]张牌。
 MiniRegent	StrengthPower	Placeholder	每回合你第一次花费{singleStarIcon}时，获得[blue][green]2[/green][/blue]点[gold]力量[/gold]。
 MiniatureCannon	ExtraDamage	Placeholder	[gold]升级[/gold]的攻击牌额外造成[blue][green]4[/green][/blue]点伤害。
@@ -1239,7 +1239,7 @@ Thunderclap	VulnerablePower	Placeholder	对所有敌人造成4点伤害，给予
 Timber	Damage	Placeholder	造成[green]23[/green]点伤害。 / 如果这张牌杀死一个敌人，则对所有敌人造成30点伤害。
 Timber	OnKillDamage	Placeholder	造成22点伤害。 / 如果这张牌杀死一个敌人，则对所有敌人造成[green]31[/green]点伤害。
 TimesUp	CalculationBase	Calculation	造成等量于该敌人身上的[gold]灾厄[/gold]层数的伤害。{IsTargeting: / （造成0点伤害）|} / [green]基础伤害: 1[/green]
-TimesUp	ExtraDamage	Edited	造成[green]相当于200%[/green]该敌人身上的[gold]灾厄[/gold]层数的伤害。{IsTargeting: / （造成0点伤害）|}
+TimesUp	ExtraDamage	Edited	造成等量于该敌人身上的[gold]灾厄[/gold]层[green]数2倍的伤害[/green]。{IsTargeting: / （造成0点伤害）|}
 Tingsha	Damage	Placeholder	你每在你的回合丢弃一张牌，就对一名随机敌人造成[blue][green]4[/green][/blue]点伤害。
 ToastyMittens	StrengthPower	Placeholder	在你的回合开始时，[gold]消耗[/gold]你[gold]手牌[/gold]中的[blue]1[/blue]张牌并获得[blue][green]2[/green][/blue]点[gold]力量[/gold]。
 ToastyMittens	c:ToastyMittens.AfterPlayerTurnStart:0	Edited	在你的回合开始时，[gold]消耗[/gold]你[gold]手牌[/gold]中的[blue][green]2[/green][/blue]张牌并获得[blue]1[/blue]点[gold]力量[/gold]。
@@ -1284,7 +1284,7 @@ Undeath	g:Undeath.OnPlay	Edited	获得7点[gold]格挡[/gold]。 / 在[gold]弃�
 Underworld	c:Underworld.OnPlay:3	Line	每当其他玩家在本回合造成攻击伤害时，给予敌人相等的[gold]灾厄[/gold]。 / [green]幽冥之界 +1[/green]
 UndyingSigil	DamageDecrease	Line	当敌人的[gold]灾厄[/gold]层数大于等于其生命值时，它造成的伤害降低[blue]50%[/blue]。 / [green]灾厄敌人造成的伤害 −10%[/green]
 Unleash	CalculationBase	Calculation	[gold]奥斯提[/gold]造成0点伤害。 / 这张牌额外造成等量于[gold]奥斯提[/gold]当前生命值的伤害。 / [green]基础伤害: 7[/green]
-Unleash	ExtraDamage	Edited	[gold]奥斯提[/gold]造成0点伤害。 / 这张牌额外造成[green]相当于200%[/green][gold]奥斯提[/gold]当前生命值的伤害。
+Unleash	ExtraDamage	Edited	[gold]奥斯提[/gold]造成0点伤害。 / 这张牌额外造成等量于[gold]奥斯提[/gold]当前生命[green]值2倍的伤害[/green]。
 Unmovable	c:Unmovable.OnPlay:3	Line	翻倍你每回合第一次从卡牌中获得的[gold]格挡[/gold]。 / [green]不动：每个回合你前2次从卡牌中获得[gold]格挡[/gold]时，将数值翻倍。[/green]
 Unrelenting	Damage	Placeholder	造成[green]15[/green]点伤害。 / 你打出的下一张攻击牌耗能变为0{energyPrefix:energyIcons(1)}。
 Unrelenting	c:Unrelenting.OnPlay:3	Edited	造成14点伤害。 / 你打出的下[green]2张[/green]攻击牌耗能变为0{energyPrefix:energyIcons(1)}。

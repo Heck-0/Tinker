@@ -28,8 +28,10 @@
     { "find": "second", "value": 2, "replace": "#{n}" },
     { "find": "third", "value": 3, "replace": "#{n}" },
     { "find": "fourth", "value": 4, "replace": "#{n}" },
+    // A whole factor in words ({times}: "equal to twice your Block"), else a percent.
+    { "find": "equal to", "value": 1, "replace": "equal to {times}" },
     { "find": "equal to", "value": 1, "replace": "equal to {p}% of" },
-    // Multipliers ({p}: percent, {t}: the new total, "Double" at +25% → "2.25×", {x}: the factor).
+    // Multipliers ({p}: percent, {t}: the new total, "Double" at +25% → "2.25×", {x}: the factor, {w}: a whole factor).
     { "find": "Double", "value": 1, "replace": "{t}×" },
     { "find": "twice as effective", "value": 1, "replace": "{t}× as effective" },
     { "find": "any debuffs", "value": 1, "replace": "{p}% of any debuffs" },

@@ -107,7 +107,7 @@ Bludgeon	Damage	Placeholder	Deal [green]33[/green] damage.
 Blur	Block	Placeholder	Gain [green]6[/green] [gold]Block[/gold]. / [gold]Block[/gold] is not removed at the start of your next turn.
 Blur	Blur	Line	Gain 5 [gold]Block[/gold]. / [gold]Block[/gold] is not removed at the start of your next turn. / [green]Blur: [gold]Block[/gold] is not removed at the start of your next 2 turns.[/green]
 BodySlam	CalculationBase	Calculation	Deal damage equal to your [gold]Block[/gold].{InCombat: / (Deals 0 damage)|} / [green]Base Damage: 1[/green]
-BodySlam	ExtraDamage	Edited	Deal damage [green]equal to 200% of[/green] your [gold]Block[/gold].{InCombat: / (Deals 0 damage)|}
+BodySlam	ExtraDamage	Edited	Deal damage [green]equal to twice[/green] your [gold]Block[/gold].{InCombat: / (Deals 0 damage)|}
 Bodyguard	Summon	Placeholder	[gold]Summon[/gold] [green]6[/green].
 Bolas	Damage	Placeholder	Deal [green]4[/green] damage. / At the start of your next turn, return this to your [gold]Hand[/gold].
 Bombardment	Damage	Placeholder	Deal [green]19[/green] damage. / At the start of your turn, if this is in your [gold]Exhaust Pile[/gold], play it.
@@ -517,7 +517,7 @@ GoForTheEyes	Damage	Placeholder	Deal [green]4[/green] damage. / If the enemy int
 GoForTheEyes	WeakPower	Placeholder	Deal 3 damage. / If the enemy intends to attack, apply [green]2[/green] [gold]Weak[/gold].
 GodByrd	Damage	Placeholder	At the start of your next turn, deal [green]31[/green] damage to ALL enemies.
 GoldAxe	CalculationBase	Calculation	Deal damage equal to the number of cards played this combat.{InCombat: / (Deals 0 damage)|} / [green]Base Damage: 1[/green]
-GoldAxe	ExtraDamage	Edited	Deal damage [green]equal to 200% of[/green] the number of cards played this combat.{InCombat: / (Deals 0 damage)|}
+GoldAxe	ExtraDamage	Edited	Deal damage [green]equal to twice[/green] the number of cards played this combat.{InCombat: / (Deals 0 damage)|}
 Gorget	PlatingPower	Placeholder	At the start of each combat, gain [blue][green]5[/green][/blue] [gold]Plating[/gold].
 GrandFinale	Damage	Placeholder	Can only be played if there are no cards in your [gold]Draw Pile[/gold]. Deal [green]63[/green] damage to ALL enemies.
 GraveWarden	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Add a [gold]Soul[/gold] into your [gold]Draw Pile[/gold].
@@ -749,7 +749,7 @@ MightyWings	StrengthPower	Placeholder	Whenever you deal [blue]30[/blue] or more 
 Mimic	CalculationBase	Calculation	Gain [gold]Block[/gold] equal to the [gold]Block[/gold] on another player. / [green]Base Block: 1[/green]
 Mimic	CalculationExtra	Calculation	Gain [gold]Block[/gold] equal to the [gold]Block[/gold] on another player. / [green]Block per count: 2[/green]
 MindBlast	CalculationBase	Calculation	Deal damage equal to the number of cards in your [gold]Draw Pile[/gold].{InCombat: / (Deals 0 damage)|} / [green]Base Damage: 1[/green]
-MindBlast	ExtraDamage	Edited	Deal damage [green]equal to 200% of[/green] the number of cards in your [gold]Draw Pile[/gold].{InCombat: / (Deals 0 damage)|}
+MindBlast	ExtraDamage	Edited	Deal damage [green]equal to twice[/green] the number of cards in your [gold]Draw Pile[/gold].{InCombat: / (Deals 0 damage)|}
 MindRot	MindRotPower	Placeholder	Draw [green]0[/green] fewer {MindRotPower:plural:card|cards} each turn.
 MiniRegent	StrengthPower	Placeholder	The first time you spend {singleStarIcon} each turn, gain [blue][green]2[/green][/blue] [gold]Strength[/gold].
 MiniatureCannon	ExtraDamage	Placeholder	[gold]Upgraded[/gold] Attacks deal [blue][green]4[/green][/blue] additional damage.
@@ -910,7 +910,7 @@ Production	Energy	Placeholder	Gain {Energy:energyIcons()}.
 Prolong	m:PowerCmd.Apply#1	Edited	Next turn, gain [gold]Block[/gold] [green]equal to 125% of[/green] your current [gold]Block[/gold].
 Prophesize	Cards	Placeholder	Draw [green]7[/green] {Cards:plural:card|cards}.
 Protector	CalculationBase	Calculation	[gold]Osty[/gold] deals 0 damage. / Deals additional damage equal to [gold]Osty's[/gold] [gold]Max HP[/gold]. / [green]Base Damage: 11[/green]
-Protector	ExtraDamage	Edited	[gold]Osty[/gold] deals 0 damage. / Deals additional damage [green]equal to 200% of[/green] [gold]Osty's[/gold] [gold]Max HP[/gold].
+Protector	ExtraDamage	Edited	[gold]Osty[/gold] deals 0 damage. / Deals additional damage [green]equal to twice[/green] [gold]Osty's[/gold] [gold]Max HP[/gold].
 Prowess	StrengthPower	Placeholder	Gain [green]2[/green] [gold]Strength[/gold]. / Gain 1 [gold]Dexterity[/gold].
 Prowess	DexterityPower	Placeholder	Gain 1 [gold]Strength[/gold]. / Gain [green]2[/green] [gold]Dexterity[/gold].
 PullAggro	Summon	Placeholder	[gold]Summon[/gold] [green]5[/green]. / Gain 7 [gold]Block[/gold].
@@ -1240,7 +1240,7 @@ Thunderclap	VulnerablePower	Placeholder	Deal 4 damage and apply [green]2[/green]
 Timber	Damage	Placeholder	Deal [green]23[/green] damage. / If this kills an enemy, deal 30 damage to ALL enemies.
 Timber	OnKillDamage	Placeholder	Deal 22 damage. / If this kills an enemy, deal [green]31[/green] damage to ALL enemies.
 TimesUp	CalculationBase	Calculation	Deal damage equal to the enemy's [gold]Doom[/gold].{IsTargeting: / (Deals 0 damage)|} / [green]Base Damage: 1[/green]
-TimesUp	ExtraDamage	Edited	Deal damage [green]equal to 200% of[/green] the enemy's [gold]Doom[/gold].{IsTargeting: / (Deals 0 damage)|}
+TimesUp	ExtraDamage	Edited	Deal damage [green]equal to twice[/green] the enemy's [gold]Doom[/gold].{IsTargeting: / (Deals 0 damage)|}
 Tingsha	Damage	Placeholder	Whenever you discard a card during your turn, deal [blue][green]4[/green][/blue] damage to a random enemy for each card discarded.
 ToastyMittens	StrengthPower	Placeholder	At the start of your turn, [gold]Exhaust[/gold] [blue]1[/blue] card from your [gold]Hand[/gold] and gain [blue][green]2[/green][/blue] [gold]Strength[/gold].
 ToastyMittens	c:ToastyMittens.AfterPlayerTurnStart:0	Edited	At the start of your turn, [gold]Exhaust[/gold] [blue][green]2[/green][/blue] card from your [gold]Hand[/gold] and gain [blue]1[/blue] [gold]Strength[/gold].
@@ -1285,7 +1285,7 @@ Undeath	g:Undeath.OnPlay	Edited	Gain 7 [gold]Block[/gold]. / Add [green]2 copies
 Underworld	c:Underworld.OnPlay:3	Line	Whenever other players deal attack damage this turn, apply that much [gold]Doom[/gold]. / [green]Underworld: Whenever other players deal attack damage this turn, apply 2 times that much [gold]Doom[/gold].[/green]
 UndyingSigil	DamageDecrease	Line	Enemies with at least as much [gold]Doom[/gold] as HP deal [blue]50%[/blue] less damage. / [green]Damage from Doomed enemies −10%[/green]
 Unleash	CalculationBase	Calculation	[gold]Osty[/gold] deals 0 damage. / Deals additional damage equal to [gold]Osty's[/gold] current HP. / [green]Base Damage: 7[/green]
-Unleash	ExtraDamage	Edited	[gold]Osty[/gold] deals 0 damage. / Deals additional damage [green]equal to 200% of[/green] [gold]Osty's[/gold] current HP.
+Unleash	ExtraDamage	Edited	[gold]Osty[/gold] deals 0 damage. / Deals additional damage [green]equal to twice[/green] [gold]Osty's[/gold] current HP.
 Unmovable	c:Unmovable.OnPlay:3	Edited	The first time you gain [gold]Block[/gold] from [green]2 cards[/green] each turn, double the amount gained.
 Unrelenting	Damage	Placeholder	Deal [green]15[/green] damage. / The next Attack you play costs 0 {energyPrefix:energyIcons(1)}.
 Unrelenting	c:Unrelenting.OnPlay:3	Line	Deal 14 damage. / The next Attack you play costs 0 {energyPrefix:energyIcons(1)}. / [green]Free Attack: Your next 2 Attacks cost 0 {energyPrefix:energyIcons(1)}.[/green]

@@ -134,18 +134,36 @@ public static class TextEdit
 	}
 
 	/// <summary>A phrase for a multiplier (a row, or a value of kind multiplier): a percent, a total times or a factor, not a count.</summary>
-	private static bool ForMultiplier(Phrase p) =>
-		p.Replace.Contains("{p}") || p.Replace.Contains("{t}") || p.Replace.Contains("{x}");
+	private static bool ForMultiplier(Phrase p) => Regex.IsMatch(p.Replace, @"\{(p|t|x|w|times)\}");
+
+	/// <summary>English for a whole factor: "twice", "three times"... ("{times}" in a phrase).</summary>
+	private static string Times(decimal n) =>
+		n switch
+		{
+			1 => "once",
+			2 => "twice",
+			>= 3 and <= 10 => new[] { "three", "four", "five", "six", "seven", "eight", "nine", "ten" }[(int)n - 3]
+				+ " times",
+			_ => Format(n) + " times",
+		};
 
 	private static string Phrased(string text, IEnumerable<Phrase> candidates, decimal now)
 	{
 		foreach (Phrase p in candidates)
 		{
+			// {w} and {times} need a whole factor (×2, not ×1.25): otherwise a later phrase writes it as a percent.
+			bool whole = now == Math.Truncate(now);
+			if (!whole && (p.Replace.Contains("{w}") || p.Replace.Contains("{times}")))
+			{
+				continue;
+			}
 			string with = p
 				.Replace.Replace("{n}", Format(now))
 				.Replace("{p}", Format(now * 100))
 				.Replace("{t}", Format(1 + now))
-				.Replace("{x}", Format(now));
+				.Replace("{x}", Format(now))
+				.Replace("{w}", Format(now))
+				.Replace("{times}", whole ? Times(now) : "");
 			string done = ReplaceOnce(text, Regex.Escape(p.Find), with, null);
 			if (done != null)
 			{
