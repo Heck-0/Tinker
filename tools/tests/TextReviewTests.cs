@@ -45,7 +45,7 @@ public class TextReviewTests
 			PowerText = feeds => (string)powers[Snake(feeds) + ".smartDescription"],
 			AnchorsFor = feeds => (text["anchors"]?[feeds] as JsonArray)?.Select(a => (string)a),
 			Phrases = (text["phrases"] as JsonArray)
-				.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"]))
+				.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"], (string)p["for"]))
 				.ToList(),
 		};
 	}

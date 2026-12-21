@@ -185,15 +185,39 @@ public static class Shop
 				}
 			}
 		}
-		// The game redraws a card on the table only after its own changes (upgrade, keyword, cost): redraw the fight's copies.
-		foreach (CardModel c in copies.Where(c => c.Pile != null))
-		{
-			NCard.FindOnTable(c, null)?.UpdateVisuals(c.Pile.Type, CardPreviewMode.Normal);
-		}
+		CardModel bought =
+			item is EnchantmentModel ? player.Deck.Cards.FirstOrDefault(c => c.Enchantment == item) : item as CardModel;
+		Redraw(copies.Prepend(bought).Where(c => c != null).ToHashSet());
 		Log.Info($"Workshop: {item.Id.Entry} {key} {units:+0;-0} for {price} gold.");
 		Changed?.Invoke();
 		Effects.Bought(player, item);
 		Bought?.Invoke(player, item);
+	}
+
+	/// <summary>
+	/// The game redraws a card only after its own changes (upgrade, keyword, cost): redraw every card node showing the
+	/// bought card or the fight's copies of it, in the hand, the deck screen and the pile screens.
+	/// </summary>
+	private static void Redraw(HashSet<CardModel> cards)
+	{
+		if (cards.Count == 0 || (Godot.Engine.GetMainLoop() as Godot.SceneTree)?.Root is not Godot.Node root)
+		{
+			return;
+		}
+		Stack<Godot.Node> nodes = new Stack<Godot.Node>();
+		nodes.Push(root);
+		while (nodes.Count > 0)
+		{
+			Godot.Node node = nodes.Pop();
+			if (node is NCard { Model: CardModel model } card && cards.Contains(model))
+			{
+				card.UpdateVisuals(model.Pile?.Type ?? PileType.None, CardPreviewMode.Normal);
+			}
+			foreach (Godot.Node child in node.GetChildren())
+			{
+				nodes.Push(child);
+			}
+		}
 	}
 
 	/// <summary>Raised after any purchase is applied, so open screens refresh.</summary>

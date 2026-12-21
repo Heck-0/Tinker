@@ -27,7 +27,7 @@
   "Monologue.Power": 1,                         // Strength per card played
   "NoEscape.DoomThreshold": -1,                 // Doom divisor; minimum 1
   "PactsEnd.Cards": -1,                         // Exhausts required to attack
-  "PaleBlueDot.CardPlay": -1,                   // the power's effective threshold; minimum 1
+  "PaleBlueDot.c:PaleBlueDotPower.AfterCardPlayed:1": { "sign": -1, "min": 1, "shows": "CardPlay" }, // cards to play; at least 1
   "PhotonCut.PutBack": -1,                      // required put-backs, separate from the draw and damage
   "RightHandHand.Energy": -1,                   // cost threshold for retrieving the card
   "RollingBoulder.IncrementAmount": 1,          // sets the created power's DamageVar
@@ -93,5 +93,6 @@
   "Normality.CalculationBase": 0,               // only the "(N cards left)" count; follows the limit below
   "Normality.CalculationExtra": 0,
   "Normality.c:Normality.get_ShouldPreventCardPlay:0": { "sign": 1, "shows": "CalculationBase" }, // a curse's limit: more cards is better
-  "Hellraiser.c:HellraiserPower.AfterCardDrawnEarly:2": 0  // a cap on endless auto-plays, not a count the card shows
+  "Hellraiser.c:HellraiserPower.AfterCardDrawnEarly:2": 0, // a cap on endless auto-plays, not a count the card shows
+  "PenNib.c:PenNib.get_DisplayAmount:0": { "sign": -1, "min": 1, "counter": true } // every Nth Attack: the 10s and the 9s (N-1) it counts to
 }

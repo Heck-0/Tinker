@@ -36,9 +36,38 @@ public static class Store
 	public static IReadOnlyDictionary<string, int> Of(AbstractModel model) =>
 		Units.TryGetValue(model, out Dictionary<string, int> u) ? u : new Dictionary<string, int>();
 
+	/// <summary>The key of a card's star cost value (each unit lowers it by 1, down to 0, like the energy cost).</summary>
+	public const string StarCostKey = "stars";
+
+	/// <summary>The energy or star cost value.</summary>
+	public static bool IsCost(string key) => key is CostKey or StarCostKey;
+
 	/// <summary>The card's energy cost before this turn's or this combat's changes; null for an X cost.</summary>
 	public static int? CostOf(CardModel card) =>
 		card == null || card.EnergyCost.CostsX ? null : card.EnergyCost.GetWithModifiers(CostModifiers.None);
+
+	/// <summary>The card's star cost before this turn's or this combat's changes; null for an X cost or none.</summary>
+	public static int? StarCostOf(CardModel card) =>
+		card == null || card.HasStarCostX || card.BaseStarCost < 0 ? null : card.BaseStarCost;
+
+	/// <summary>The card's energy (<see cref="CostKey"/>) or star (<see cref="StarCostKey"/>) cost.</summary>
+	public static int? CostOf(CardModel card, string key) => key == StarCostKey ? StarCostOf(card) : CostOf(card);
+
+	private static void SetCost(CardModel card, string key, int cost)
+	{
+		if (key == StarCostKey)
+		{
+			SetStarCost(card, Math.Max(0, cost));
+		}
+		else
+		{
+			card.EnergyCost.SetCustomBaseCost(Math.Max(0, cost));
+		}
+	}
+
+	private static readonly Action<CardModel, int> SetStarCost = AccessTools.MethodDelegate<Action<CardModel, int>>(
+		AccessTools.PropertySetter(typeof(CardModel), nameof(CardModel.BaseStarCost))
+	);
 
 	/// <summary>
 	/// How many more units the item can take of <paramref name="v"/>, the usual way or (<paramref name="direction"/> -1,
@@ -46,10 +75,10 @@ public static class Store
 	/// </summary>
 	public static int Room(AbstractModel model, ValueDef v, int direction = 1)
 	{
-		if (v.Key == CostKey)
+		if (IsCost(v.Key))
 		{
 			// The cost goes down one unit at a time, to 0.
-			return direction > 0 && CostOf(model as CardModel) is int cost ? Math.Max(0, cost) : 0;
+			return direction > 0 && CostOf(model as CardModel, v.Key) is int cost ? Math.Max(0, cost) : 0;
 		}
 		int have = Of(model).TryGetValue(v.Key, out int units) ? units : 0;
 		return v.Room(have, direction);
@@ -139,11 +168,11 @@ public static class Store
 	/// <summary>Moves a named value (and the display value that shows it) by <paramref name="units"/>.</summary>
 	private static void Write(AbstractModel model, ValueDef v, int units)
 	{
-		if (v.Key == CostKey)
+		if (IsCost(v.Key))
 		{
-			if (model is CardModel card && CostOf(card) is int cost)
+			if (model is CardModel card && CostOf(card, v.Key) is int cost)
 			{
-				card.EnergyCost.SetCustomBaseCost(Math.Max(0, cost - units));
+				SetCost(card, v.Key, cost - units);
 			}
 			return;
 		}
@@ -207,7 +236,7 @@ public static class Store
 		foreach (ValueDef v in Catalog.ValuesOf(model).Where(v => Of(model).ContainsKey(v.Key)).ToList())
 		{
 			int units = Of(model)[v.Key];
-			if (v.Key == CostKey)
+			if (IsCost(v.Key))
 			{
 				// The rebuilt cost may be lower than the discount bought on it.
 				units = Math.Min(units, Room(model, v));
@@ -230,7 +259,12 @@ public static class Store
 			return original;
 		}
 		ValueDef v = Catalog.ValuesOf(model).FirstOrDefault(x => x.Key == key);
-		return v == null ? original : v.After(units);
+		if (v == null)
+		{
+			return original;
+		}
+		// A counter's other copies keep their distance from its size (Pen Nib checks 9 of 10: N-1 of N).
+		return v.Kind == "threshold" && original != v.Base ? original + v.After(units) - v.Base : v.After(units);
 	}
 
 	public static int ConstI(int original, object self, string key) => (int)Math.Round(Const(original, self, key));
@@ -274,6 +308,62 @@ public static class Store
 				Log.Warn($"Could not set {v.PowerVar} from {card.Id.Entry}: {ex.GetBaseException().Message}");
 			}
 		}
+		foreach (ValueDef v in Catalog.ValuesOf(card).Where(v => v.Sites.Count > 0))
+		{
+			if (Of(card).TryGetValue(v.Key, out int units) && units != 0)
+			{
+				StartCounter(power, card, v, v.After(units));
+			}
+		}
+	}
+
+	private static readonly AccessTools.FieldRef<PowerModel, object> InternalData = AccessTools.FieldRefAccess<
+		PowerModel,
+		object
+	>("_internalData");
+
+	/// <summary>
+	/// What the patched code can't reach, because the power doesn't run it: a field its private data sets in its
+	/// constructor (Automation's cardsLeft = 10), and the vars its tooltip reads, copied from the unbought original and
+	/// holding the same number (Automation's BaseCards, Orbit's Energy, Pale Blue Dot's CardPlay). Both take the card's
+	/// bought value.
+	/// </summary>
+	private static void StartCounter(PowerModel power, CardModel card, ValueDef v, decimal after)
+	{
+		if (!v.Sites.Any(s => s.Code == power.GetType().Name))
+		{
+			return;
+		}
+		try
+		{
+			object data = InternalData(power);
+			foreach (Site s in v.Sites.Where(s => s.Code == power.GetType().Name))
+			{
+				if (
+					Catalog.Bodies.GetValueOrDefault((s.Code, s.Method, s.Owner)) is not ConstructorInfo ctor
+					|| data == null
+					|| ctor.DeclaringType != data.GetType()
+				)
+				{
+					continue;
+				}
+				List<Instr> body = Catalog.Convert(ctor);
+				List<int> ends = Enumerable.Range(0, body.Count).Where(i => Il.IsConstEnd(body, i)).ToList();
+				if (s.Index < ends.Count && ends[s.Index] + 1 < body.Count && body[ends[s.Index] + 1].Op == "stfld")
+				{
+					FieldInfo f = AccessTools.Field(data.GetType(), body[ends[s.Index] + 1].Str);
+					f?.SetValue(data, System.Convert.ChangeType(after, f.FieldType));
+				}
+			}
+			foreach (DynamicVar shown in power.DynamicVars.Values.Where(x => x.BaseValue == v.Base))
+			{
+				shown.BaseValue = after;
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Warn($"Could not start {power.GetType().Name} from {card.Id.Entry}: {ex.GetBaseException().Message}");
+		}
 	}
 
 	[HarmonyPatch(typeof(AbstractModel), nameof(AbstractModel.MutableClone))]
@@ -296,22 +386,30 @@ public static class Store
 	[HarmonyPatch(typeof(CardModel), "UpgradeInternal")]
 	private static class UpgradeCostPatch
 	{
-		private static void Prefix(CardModel __instance, out int __state)
+		private static readonly string[] Keys = { CostKey, StarCostKey };
+
+		private static void Prefix(CardModel __instance, out int[] __state)
 		{
-			__state = Of(__instance).TryGetValue(CostKey, out int units) ? units : 0;
-			if (__state > 0 && CostOf(__instance) is int cost)
+			__state = Keys.Select(k => Of(__instance).TryGetValue(k, out int units) ? units : 0).ToArray();
+			for (int i = 0; i < Keys.Length; i++)
 			{
-				__instance.EnergyCost.SetCustomBaseCost(cost + __state);
+				if (__state[i] > 0 && CostOf(__instance, Keys[i]) is int cost)
+				{
+					SetCost(__instance, Keys[i], cost + __state[i]);
+				}
 			}
 		}
 
-		private static void Postfix(CardModel __instance, int __state)
+		private static void Postfix(CardModel __instance, int[] __state)
 		{
-			if (__state > 0 && CostOf(__instance) is int cost)
+			for (int i = 0; i < Keys.Length; i++)
 			{
-				int units = Math.Min(__state, cost);
-				Set(__instance, CostKey, units);
-				__instance.EnergyCost.SetCustomBaseCost(cost - units);
+				if (__state[i] > 0 && CostOf(__instance, Keys[i]) is int cost)
+				{
+					int units = Math.Min(__state[i], cost);
+					Set(__instance, Keys[i], units);
+					SetCost(__instance, Keys[i], cost - units);
+				}
 			}
 		}
 	}

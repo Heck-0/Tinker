@@ -119,7 +119,8 @@ public sealed class ValueDef
 /// A directions.jsonc row. A number is just the direction (+1, -1, or 0 for never). An object can also give limits
 /// (min, max), the value with no effect for prices (neutral), the Tinker word that labels it (label: also shown as a
 /// line under the description when the text has no placeholder for it), the named value that shows a hard-coded
-/// number (shows), and whether to run the method that holds the number again after a purchase (refresh). A row
+/// number (shows), whether to run the method that holds the number again after a purchase (refresh), and whether a
+/// hard-coded number is a counter's size the rules can't see (counter: Pen Nib's 10; its copies move with it). A row
 /// whose key is a constant's ("Item.c:...") brings in, turns around or turns off a hard-coded number.
 /// </summary>
 public sealed record Direction(
@@ -129,7 +130,8 @@ public sealed record Direction(
 	decimal? Neutral = null,
 	string Label = null,
 	string Shows = null,
-	bool Refresh = false
+	bool Refresh = false,
+	bool Counter = false
 )
 {
 	public static Dictionary<string, Direction> Table(string jsonc)
@@ -156,7 +158,8 @@ public sealed record Direction(
 			(decimal?)o["neutral"],
 			(string)o["label"],
 			(string)o["shows"],
-			(bool?)o["refresh"] ?? false
+			(bool?)o["refresh"] ?? false,
+			(bool?)o["counter"] ?? false
 		);
 	}
 
@@ -342,6 +345,8 @@ public static class Values
 				Step = StepOf(v.Base),
 				Why = verdict.Why,
 				Feeds = v.Power ?? v.Class,
+				// "Every N turns / cards": the game divides by N (Happy Flower: turns % N), so N stops at 1.
+				Min = verdict.Why == "every N / threshold" && v.Base > 0 ? 1m : null,
 			};
 			values.Add(WithRow(value, row));
 		}
@@ -485,6 +490,13 @@ public static class Values
 				};
 			d.Sign = row.Sign;
 			d.Why = "directions table";
+			if (row.Counter)
+			{
+				d.Kind = "threshold";
+				d.Feeds = "threshold";
+				d.Sites = Copies(item, site.Code, number, true) ?? d.Sites;
+				constants.RemoveAll(c => c != d && c.Sites.Any(d.Sites.Contains));
+			}
 			if (row.Shows != null)
 			{
 				d.PairedVar = row.Shows;
@@ -748,8 +760,9 @@ public static class Values
 
 	/// <summary>
 	/// Hard-coded numbers in an item's (or power's) code that feed something the player sees. A counter's size (a
-	/// divisor, or a countdown's start) also takes the other copies of that number in the class: the display and the
-	/// start (Orbit's 4s, Automation's 10s), when there are few and the number is distinctive.
+	/// divisor, or a countdown's start) or a power's threshold also takes the other copies of that number in the class:
+	/// the display and the start (Orbit's 4s, Automation's 10s, Pale Blue Dot's 5s), when there are few and the number
+	/// is distinctive.
 	/// </summary>
 	public static IEnumerable<ValueDef> Constants(
 		ItemCode item,
@@ -759,18 +772,33 @@ public static class Values
 	)
 	{
 		List<ValueDef> found = ConstantsAt(item, owner, powerType, amountMatters).ToList();
-		foreach (ValueDef c in found.Where(c => c.Why == "constant (counter)"))
+		bool inPower = item.Name.EndsWith("Power", StringComparison.Ordinal);
+		foreach (
+			ValueDef c in found.Where(c => c.Why == "constant (counter)" || inPower && c.Why == "constant (threshold)")
+		)
 		{
-			List<Site> same = AllConstants(item)
-				.Where(k => k.Value == c.Base)
-				.Select(k => k.Site with { Code = owner })
-				.ToList();
-			if (same.Count <= 3 && !IsCommonNumber(c.Base))
-			{
-				c.Sites = same;
-			}
+			c.Sites = Copies(item, owner, c.Base, false) ?? c.Sites;
 		}
 		return found;
+	}
+
+	/// <summary>
+	/// Every copy of a counter's or threshold's number in the class, when there are few (at most 3) and it's
+	/// distinctive. A counter that runs 0..N-1 also checks N-1, the count right before it triggers (Pen Nib's 9 of
+	/// 10): with <paramref name="withBefore"/> (a directions-table counter, where someone checked) those move with it
+	/// too (Store.Const keeps each copy's distance from the size). Null when the number is too common to tell apart.
+	/// </summary>
+	private static List<Site> Copies(ItemCode item, string owner, decimal value, bool withBefore)
+	{
+		List<Site> Of(decimal n) =>
+			AllConstants(item).Where(k => k.Value == n).Select(k => k.Site with { Code = owner }).ToList();
+		List<Site> same = Of(value);
+		if (same.Count > 3 || IsCommonNumber(value))
+		{
+			return null;
+		}
+		List<Site> before = withBefore && !IsCommonNumber(value - 1) ? Of(value - 1) : new List<Site>();
+		return before.Count <= 2 ? same.Union(before).ToList() : same;
 	}
 
 	private static IEnumerable<ValueDef> ConstantsAt(
@@ -789,6 +817,7 @@ public static class Values
 			if (counter != null)
 			{
 				(sign, feeds, kind, why) = (-1, "threshold", "threshold", "constant (counter)");
+				// Every N: the game divides or counts down by it (Orbit's energySpent / 4), so N stops at 1.
 			}
 			if (sign == 0)
 			{
@@ -805,6 +834,7 @@ public static class Values
 				Feeds = feeds,
 				Why = why,
 				PowerVar = counter == "" ? null : counter,
+				Min = counter != null ? 1m : null,
 			};
 		}
 	}

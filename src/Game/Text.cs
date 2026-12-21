@@ -8,6 +8,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -85,60 +86,64 @@ public static class Text
 
 	private static List<Phrase> Phrases =>
 		(Lang(Language)?["phrases"] as JsonArray)
-			?.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"]))
+			?.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"], (string)p["for"]))
 			.ToList() ?? new List<Phrase>();
 
-	/// <summary>The description template with the item's upgraded values written in (see Writer.Write).</summary>
-	public static string Edit(AbstractModel model, string raw) =>
-		Writer.Write(raw, Catalog.ValuesOf(model), Store.Of(model), Vars(model), Words).Text;
+	/// <summary>
+	/// The description template with the item's upgraded values written in (see Writer.Write). As in the game, numbers
+	/// are green only in an upgrade preview: the Workshop's After copy, for the value it previews.
+	/// </summary>
+	public static string Edit(AbstractModel model, string raw)
+	{
+		string previewed = Previews.TryGetValue(model, out string key) ? key : null;
+		return Writer
+			.Write(raw, Catalog.ValuesOf(model), Store.Of(model), Vars(model), Words, v => v.Key == previewed)
+			.Text;
+	}
+
+	private static readonly ConditionalWeakTable<AbstractModel, string> Previews = new();
+
+	private static readonly Action<CardEnergyCost, bool> CostJustUpgraded = AccessTools.MethodDelegate<
+		Action<CardEnergyCost, bool>
+	>(AccessTools.PropertySetter(typeof(CardEnergyCost), nameof(CardEnergyCost.WasJustUpgraded)));
+
+	private static readonly AccessTools.FieldRef<CardModel, bool> StarCostJustUpgraded = AccessTools.FieldRefAccess<
+		CardModel,
+		bool
+	>("_wasStarCostJustUpgraded");
+
+	/// <summary>
+	/// Marks a copy of <paramref name="item"/> with <paramref name="key"/> just bought on it as an upgrade preview: the
+	/// game's own "just upgraded" mark on the numbers that changed (they show green), and green in Tinker's edits.
+	/// </summary>
+	public static void Preview(AbstractModel copy, AbstractModel item, string key)
+	{
+		Previews.AddOrUpdate(copy, key);
+		DynamicVarSet before = Catalog.DynamicVarsOf(item);
+		foreach (DynamicVar v in Catalog.DynamicVarsOf(copy)?.Values ?? Enumerable.Empty<DynamicVar>())
+		{
+			if (before != null && before.TryGetValue(v.Name, out DynamicVar was) && was.BaseValue != v.BaseValue)
+			{
+				v.UpgradeValueBy(0);
+			}
+		}
+		if (copy is CardModel card && item is CardModel original)
+		{
+			if (Store.CostOf(card) != Store.CostOf(original))
+			{
+				CostJustUpgraded(card.EnergyCost, true);
+			}
+			if (Store.StarCostOf(card) != Store.StarCostOf(original))
+			{
+				StarCostJustUpgraded(card) = true;
+			}
+		}
+	}
 
 	private static readonly AccessTools.FieldRef<DynamicVar, AbstractModel> Owner = AccessTools.FieldRefAccess<
 		DynamicVar,
 		AbstractModel
 	>("_owner");
-
-	/// <summary>The var shows a value Tinker upgraded on its item (the value itself, or the display var paired with it).</summary>
-	private static bool UpgradedByTinker(DynamicVar var)
-	{
-		AbstractModel owner = Owner(var);
-		IReadOnlyDictionary<string, int> units = owner == null ? null : Store.Of(owner);
-		if (units == null || units.Count == 0)
-		{
-			return false;
-		}
-		return Catalog
-			.ValuesOf(owner)
-			.Any(v =>
-				units.TryGetValue(v.Key, out int bought)
-				&& bought != 0
-				&& ((v.Key == var.Name && v.Sites.Count == 0) || v.PairedVar == var.Name)
-			);
-	}
-
-	/// <summary>
-	/// The game makes a number green only right after an upgrade (WasJustUpgraded) or when combat changes it. A number
-	/// Tinker upgraded stays green whenever combat leaves it alone, like Tinker's edits to written-out numbers.
-	/// </summary>
-	[HarmonyPatch(typeof(DynamicVar), nameof(DynamicVar.ToHighlightedString))]
-	private static class UpgradedGreenPatch
-	{
-		/// <summary>The number the var shows (not public in the game).</summary>
-		private static readonly Func<DynamicVar, int> Shown = AccessTools.MethodDelegate<Func<DynamicVar, int>>(
-			AccessTools.PropertyGetter(typeof(DynamicVar), "ShownValue")
-		);
-
-		private static bool Prefix(DynamicVar __instance, ref string __result)
-		{
-			bool unchangedByCombat = Shown(__instance) == (int)__instance.EnchantedValue;
-			if (__instance.WasJustUpgraded || !unchangedByCombat || !UpgradedByTinker(__instance))
-			{
-				return true;
-			}
-			string shown = Shown(__instance).ToString(CultureInfo.InvariantCulture);
-			__result = StsTextUtilities.HighlightChangeText(shown, 1);
-			return false;
-		}
-	}
 
 	[HarmonyPatch(typeof(DynamicVarSet), nameof(DynamicVarSet.AddTo))]
 	private static class OwnerPatch

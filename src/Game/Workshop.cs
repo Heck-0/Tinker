@@ -41,7 +41,8 @@ public sealed class Workshop
 
 	private readonly Player _player;
 	private readonly AbstractModel _item;
-	private readonly Control _root,
+	private readonly Control _screen,
+		_root,
 		_canvas;
 	private readonly Label _type,
 		_change,
@@ -65,6 +66,7 @@ public sealed class Workshop
 	{
 		_item = item;
 		_player = player;
+		_screen = screen;
 		_root = new Control { Name = "TinkerWorkshop", MouseFilter = Control.MouseFilterEnum.Stop };
 		screen.AddChild(_root);
 		_root.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
@@ -252,7 +254,7 @@ public sealed class Workshop
 			_type.Text = Text.Label(v, target);
 			// The energy cost shows the card's own cost now (an upgrade may have changed it), not the unupgraded one.
 			_change.Text =
-				v.Key == Store.CostKey && Store.CostOf(target as CardModel) is int now
+				Store.IsCost(v.Key) && Store.CostOf(target as CardModel, v.Key) is int now
 					? $"{now} → {now - _units}"
 					: $"{TextEdit.Format(Shown(v, have))} → {TextEdit.Format(Shown(v, have + _units))}";
 			_size.Text = (v.Sign * _units < 0 ? "−" : "+") + Math.Abs(_units);
@@ -370,11 +372,35 @@ public sealed class Workshop
 
 	private void Close()
 	{
+		Redraw(_screen);
 		SfxCmd.Play("event:/sfx/ui/map/map_close");
 		_root.MouseFilter = Control.MouseFilterEnum.Ignore;
 		Tween tween = _root.CreateTween();
 		tween.TweenProperty(_root, "modulate:a", 0f, 0.2);
 		tween.TweenCallback(Callable.From(() => _root.QueueFree()));
+	}
+
+	/// <summary>The inspect screen under the Workshop draws its card or relic once, when it's shown: draw it again with what was bought.</summary>
+	private static void Redraw(Control screen)
+	{
+		string method = screen switch
+		{
+			NInspectCardScreen => "UpdateCardDisplay",
+			NInspectRelicScreen => "UpdateRelicDisplay",
+			_ => null,
+		};
+		if (method == null || !GodotObject.IsInstanceValid(screen))
+		{
+			return;
+		}
+		try
+		{
+			AccessTools.Method(screen.GetType(), method)?.Invoke(screen, null);
+		}
+		catch (Exception ex)
+		{
+			Log.Warn($"Could not redraw {screen.GetType().Name}: {ex.GetBaseException().Message}");
+		}
 	}
 
 	/// <summary>The game's smith sparks and sound on the Before slot (now showing the upgraded item) when this page's purchase goes through.</summary>
@@ -409,6 +435,7 @@ public sealed class Workshop
 			{
 				shown = item.MutableClone();
 				Store.Add(shown, buy.Value, buy.Units);
+				Text.Preview(shown, item, buy.Value.Key);
 			}
 			catch (Exception ex)
 			{

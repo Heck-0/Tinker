@@ -49,25 +49,28 @@ public static class Catalog
 					);
 					// Only a card can tell a power it applied which upgrades to use (see Store.SourceOf).
 					values.RemoveAll(v => v.Sites.Count > 0 && v.Sites[0].Code != type.Name && model is not CardModel);
-					// Energy cost: any card whose cost isn't X or 0 (measured on the unupgraded card) can lower it.
-					if (
-						model is CardModel card
-						&& Store.CostOf(ModelDb.AllCards.FirstOrDefault(c => c.GetType() == type) ?? card) is int cost
-						&& cost > 0
-					)
+					// Energy and star cost: any card whose cost isn't X or 0 (measured on the unupgraded card) can lower it.
+					if (model is CardModel card)
 					{
-						values.Add(
-							new ValueDef
+						CardModel canonical = ModelDb.AllCards.FirstOrDefault(c => c.GetType() == type) ?? card;
+						foreach (string key in new[] { Store.CostKey, Store.StarCostKey })
+						{
+							if (Store.CostOf(canonical, key) is int cost && cost > 0)
 							{
-								Key = Store.CostKey,
-								Sign = -1,
-								Base = cost,
-								Step = 1m,
-								Kind = "cost",
-								Feeds = "cost",
-								Why = "energy cost",
+								values.Add(
+									new ValueDef
+									{
+										Key = key,
+										Sign = -1,
+										Base = cost,
+										Step = 1m,
+										Kind = "cost",
+										Feeds = key,
+										Why = key == Store.CostKey ? "energy cost" : "star cost",
+									}
+								);
 							}
-						);
+						}
 					}
 				}
 				catch (Exception ex)

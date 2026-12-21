@@ -7,7 +7,11 @@ using System.Text.RegularExpressions;
 namespace Tinker.Engine;
 
 /// <summary>A phrase that stands for a number (text.&lt;lang&gt;.jsonc): Find means Value; Replace writes the new one ({n}, or {p} for percent).</summary>
-public sealed record Phrase(string Find, decimal Value, string Replace);
+/// <summary>
+/// Words that stand for a number. <paramref name="For"/> names what a value feeds (autoPlays) when the phrase is only for
+/// those values: such a value is written only through its own phrases, never as a bare number or a general phrase.
+/// </summary>
+public sealed record Phrase(string Find, decimal Value, string Replace, string For = null);
 
 /// <summary>
 /// Edits an item's description template for its upgraded hard-coded numbers: a digit is swapped in place (any
@@ -50,25 +54,33 @@ public static class TextEdit
 
 	/// <summary>
 	/// Applies every change to <paramref name="raw"/>. <paramref name="anchors"/> gives each value words that sit next to
-	/// its number (a power's name), to pick between several of the same number. Returns the edited text and the
-	/// changes it couldn't place.
+	/// its number (a power's name), to pick between several of the same number. <paramref name="green"/> says which
+	/// values' new numbers are green (null: all). Returns the edited text and the changes it couldn't place.
 	/// </summary>
 	public static (string Text, List<ValueDef> Unplaced) Apply(
 		string raw,
 		IEnumerable<(ValueDef Value, decimal Now)> changes,
 		IReadOnlyList<Phrase> phrases,
-		Func<ValueDef, IEnumerable<string>> anchors
+		Func<ValueDef, IEnumerable<string>> anchors,
+		Func<ValueDef, bool> green = null
 	)
 	{
 		string text = raw ?? "";
 		List<ValueDef> unplaced = new List<ValueDef>();
 		foreach ((ValueDef v, decimal now) in changes)
 		{
+			bool g = green?.Invoke(v) ?? true;
 			string replaced;
-			if (v.Row != null)
+			List<Phrase> own = phrases.Where(p => p.For != null && p.For == v.Feeds).ToList();
+			if (own.Count > 0)
+			{
+				// Plays per automatic play: "play it" → "play it twice", never a digit that counts something else.
+				replaced = Phrased(text, own.Where(p => p.Value == v.Base + v.Shift), now, g);
+			}
+			else if (v.Row != null)
 			{
 				// A multiplier row: a phrase for ×1 that takes the new percent ({p}) or the new total times ({t}: "Double" → "2.25×").
-				replaced = Phrased(text, phrases.Where(p => p.Value == 1 && ForMultiplier(p)), now);
+				replaced = Phrased(text, phrases.Where(p => p.For == null && p.Value == 1 && ForMultiplier(p)), now, g);
 			}
 			else
 			{
@@ -82,15 +94,18 @@ public static class TextEdit
 				string ordinal =
 					NotInWord + Regex.Escape(Format(v.Base + v.Shift)) + "(?:st|nd|rd|th)" + NotInWordAfter;
 				replaced =
-					ReplaceOnce(text, number, Format(now), anchors(v))
+					ReplaceOnce(text, number, Format(now), anchors(v), g)
 					?? Phrased(
 						text,
-						phrases.Where(p => p.Value == v.Base + v.Shift && (v.Kind == "multiplier") == ForMultiplier(p)),
-						now
+						phrases.Where(p =>
+							p.For == null && p.Value == v.Base + v.Shift && (v.Kind == "multiplier") == ForMultiplier(p)
+						),
+						now,
+						g
 					)
 					?? (
 						now == Math.Truncate(now) && now > 0
-							? ReplaceOnce(text, ordinal, Ordinal(now), anchors(v))
+							? ReplaceOnce(text, ordinal, Ordinal(now), anchors(v), g)
 							: null
 					);
 			}
@@ -107,7 +122,7 @@ public static class TextEdit
 	}
 
 	/// <summary>Replaces the one match of <paramref name="pattern"/> in plain text, or the one nearest before an anchor word; null if neither is clear.</summary>
-	private static string ReplaceOnce(string text, string pattern, string with, IEnumerable<string> anchors)
+	private static string ReplaceOnce(string text, string pattern, string with, IEnumerable<string> anchors, bool green)
 	{
 		HashSet<int> inside = new HashSet<int>(
 			Protected.Matches(text).SelectMany(m => Enumerable.Range(m.Index, m.Length))
@@ -130,14 +145,17 @@ public static class TextEdit
 		}
 		return pick == null
 			? null
-			: text.Substring(0, pick.Index) + "[green]" + with + "[/green]" + text.Substring(pick.Index + pick.Length);
+			: text.Substring(0, pick.Index) + Green(with, green) + text.Substring(pick.Index + pick.Length);
 	}
+
+	/// <summary>The text in the game's upgrade green, or as it is.</summary>
+	public static string Green(string text, bool green) => green ? "[green]" + text + "[/green]" : text;
 
 	/// <summary>A phrase for a multiplier (a row, or a value of kind multiplier): a percent, a total times or a factor, not a count.</summary>
 	private static bool ForMultiplier(Phrase p) => Regex.IsMatch(p.Replace, @"\{(p|t|x|w|times)\}");
 
 	/// <summary>English for a whole factor: "twice", "three times"... ("{times}" in a phrase).</summary>
-	private static string Times(decimal n) =>
+	public static string Times(decimal n) =>
 		n switch
 		{
 			1 => "once",
@@ -147,7 +165,7 @@ public static class TextEdit
 			_ => Format(n) + " times",
 		};
 
-	private static string Phrased(string text, IEnumerable<Phrase> candidates, decimal now)
+	private static string Phrased(string text, IEnumerable<Phrase> candidates, decimal now, bool green)
 	{
 		foreach (Phrase p in candidates)
 		{
@@ -164,7 +182,7 @@ public static class TextEdit
 				.Replace("{x}", Format(now))
 				.Replace("{w}", Format(now))
 				.Replace("{times}", whole ? Times(now) : "");
-			string done = ReplaceOnce(text, Regex.Escape(p.Find), with, null);
+			string done = ReplaceOnce(text, Regex.Escape(p.Find), with, null, green);
 			if (done != null)
 			{
 				return done;

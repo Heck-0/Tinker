@@ -839,8 +839,7 @@ relic	PaelsTears	Energy	1	2	1	triggerTurn	EnergyVar		type
 relic	PaelsWing	Sacrifices	-1	2	1	drawback	DynamicVar		every N / threshold	
 card	Pagestorm	Cards	1	1	1	draw	CardsVar		type	
 card	PaleBlueDot	Cards	1	1	1	draw	CardsVar		upgrade	
-card	PaleBlueDot	CardPlay	-1	5	1	drawback	DynamicVar		directions table	
-card	PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	-1	5	1	threshold	threshold		constant (threshold)	
+card	PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	-1	5	1	threshold	threshold	CardPlay	directions table	
 card	Panache	PanacheDamage	1	10	1	generic	DynamicVar		upgrade	
 card	Panache	c:PanachePower.AfterSideTurnEnd:0	-1	5	1	threshold	threshold		constant (counter)	
 card	PanicButton	Block	1	30	1	block	BlockVar		upgrade	
@@ -857,7 +856,7 @@ card	Patter	Block	1	8	1	block	BlockVar		upgrade
 card	Patter	VigorPower	1	2	1	triggerConstant	VigorPower		upgrade	
 card	Peck	Damage	1	2	1	damage	DamageVar		type	
 card	Peck	HitCount	1	3	1	repeat	HitCountVar		upgrade	
-relic	PenNib	c:PenNib.UpdateDisplay:1	-1	9	1	threshold	threshold		constant (threshold)	
+relic	PenNib	c:PenNib.get_DisplayAmount:0	-1	10	1	threshold	threshold		directions table	
 relic	Pendulum	Cards	1	1	1	triggerCombat	CardsVar		type	
 relic	Pendulum	Turns	-1	3	1	drawback	DynamicVar		every N / threshold	
 card	PerfectedStrike	CalculationBase	1	6	1	generic	CalculationBaseVar		type	

@@ -153,7 +153,8 @@ public static class Writer
 	/// <summary>
 	/// The line under the text for a value it couldn't write in: the power's own description at the new amount
 	/// ("Echo Form: The first 2 cards you play each turn are played an extra time."), else Tinker's sentence for what
-	/// it feeds or its kind ("line:autoPlays": {0} the new value, {1} the change, {2} the label, {3} the change's size),
+	/// it feeds or its kind ("line:autoPlays": {0} the new value, {1} the change, {2} the label, {3} the change's size,
+	/// {4} the new value in English words: "twice"),
 	/// else "Label +1".
 	/// </summary>
 	public static string Line(ValueDef v, int units, string raw, IEnumerable<string> varNames, Words w)
@@ -173,7 +174,7 @@ public static class Writer
 		string template =
 			v.Step >= 1 || v.Row != null ? w.Tinker("line:" + v.Feeds) ?? w.Tinker("line:" + v.Kind) : null;
 		return template != null
-			? string.Format(template, TextEdit.Format(now), change, label, size)
+			? string.Format(template, TextEdit.Format(now), change, label, size, TextEdit.Times(now))
 			: $"{label} {change}";
 	}
 
@@ -201,16 +202,19 @@ public static class Writer
 	/// <summary>
 	/// The description template with the item's upgraded values written in: hard-coded numbers edited in place (named
 	/// values show through the game's own placeholders), the rest as green lines under it. Also says how each upgraded
-	/// value is shown. <paramref name="vars"/>: the item's DynamicVars and their base values.
+	/// value is shown. <paramref name="vars"/>: the item's DynamicVars and their base values. <paramref name="green"/>:
+	/// which values show in the game's upgrade green (null: all); the game shows green only in an upgrade preview.
 	/// </summary>
 	public static (string Text, List<(ValueDef Value, Shown How)> Shown) Write(
 		string raw,
 		IReadOnlyList<ValueDef> values,
 		IReadOnlyDictionary<string, int> units,
 		IReadOnlyDictionary<string, decimal> vars,
-		Words w
+		Words w,
+		Func<ValueDef, bool> green = null
 	)
 	{
+		bool G(ValueDef v) => green?.Invoke(v) ?? true;
 		List<ValueDef> upgraded = values.Where(v => units.ContainsKey(v.Key)).ToList();
 		bool IsCalculation(ValueDef v) =>
 			v.Key is "CalculationBase" or "CalculationExtra"
@@ -229,22 +233,22 @@ public static class Writer
 		(string text, List<ValueDef> unplaced) =
 			changes.Count == 0
 				? (raw, new List<ValueDef>())
-				: TextEdit.Apply(raw, changes, w.Phrases, v => Anchors(v, w));
+				: TextEdit.Apply(raw, changes, w.Phrases, v => Anchors(v, w), green);
 		// A constant whose number the text shows through a var of its own (an enchantment's strength never is).
 		foreach (ValueDef v in unplaced.Where(v => v.Feeds != "Enchant").ToList())
 		{
 			if (SameNumberVar(text, v, vars, values) is string name)
 			{
 				string now = TextEdit.Format(v.After(units[v.Key]) + v.Shift);
-				text = Regex.Replace(text, @"\{" + Regex.Escape(name) + @"(:diff\(\))?\}", $"[green]{now}[/green]");
+				text = Regex.Replace(text, @"\{" + Regex.Escape(name) + @"(:diff\(\))?\}", TextEdit.Green(now, G(v)));
 				unplaced.Remove(v);
 			}
 		}
 		text +=
-			string.Concat(unplaced.Select(v => $"\n[green]{Line(v, units[v.Key], raw, vars.Keys, w)}[/green]"))
+			string.Concat(unplaced.Select(v => "\n" + TextEdit.Green(Line(v, units[v.Key], raw, vars.Keys, w), G(v))))
 			+ string.Concat(
 				calculations.Select(v =>
-					$"\n[green]{Label(v, vars.Keys, w)}: {TextEdit.Format(v.After(units[v.Key]))}[/green]"
+					"\n" + TextEdit.Green($"{Label(v, vars.Keys, w)}: {TextEdit.Format(v.After(units[v.Key]))}", G(v))
 				)
 			);
 		Shown HowShown(ValueDef v)

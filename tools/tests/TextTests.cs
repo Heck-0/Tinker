@@ -55,7 +55,7 @@ public class TextTests
 
 	private static List<Phrase> Phrases(string lang) =>
 		(Text(lang)["phrases"] as JsonArray)
-			.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"]))
+			.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"], (string)p["for"]))
 			.ToList();
 
 	private static string Snake(string n) =>

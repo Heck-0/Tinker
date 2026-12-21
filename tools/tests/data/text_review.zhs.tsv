@@ -111,7 +111,7 @@ BodySlam	ExtraDamage	Edited	造成你当前[gold]格挡[/gold][green]值2倍的�
 Bodyguard	Summon	Placeholder	[gold]召唤[/gold][green]6[/green]。
 Bolas	Damage	Placeholder	造成[green]4[/green]点伤害。 / 在你的下个回合开始时，将此卡返回你的[gold]手牌[/gold]。
 Bombardment	Damage	Placeholder	造成[green]19[/green]点伤害。 / 你的回合开始时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。
-Bombardment	a:Bombardment	Line	造成18点伤害。 / 你的回合开始时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。 / [green]以此方式打出的牌会打出2次[/green]
+Bombardment	a:Bombardment	Edited	造成18点伤害。 / 你的回合开始时，如果这张牌在你的[gold]消耗牌堆[/gold]中，[green]则将其打出2次[/green]。
 BoneFlute	Block	Placeholder	每当[gold]奥斯提[/gold]攻击时，获得[blue][green]3[/green][/blue]点[gold]格挡[/gold]。
 BoneShards	OstyDamage	Placeholder	如果[gold]奥斯提[/gold]存活，则他对所有敌人造成[green]10[/green]点伤害并且你获得9点[gold]格挡[/gold]。 / 然后[gold]奥斯提[/gold]死去。
 BoneShards	Block	Placeholder	如果[gold]奥斯提[/gold]存活，则他对所有敌人造成9点伤害并且你获得[green]10[/green]点[gold]格挡[/gold]。 / 然后[gold]奥斯提[/gold]死去。
@@ -305,7 +305,7 @@ Decay	Damage	Placeholder	在你的回合结束时，如果这张牌在你的[gol
 DecisionsDecisions	Cards	Placeholder	抽[green]4[/green]张牌。 / 选择你[gold]手牌[/gold]中的一张技能牌，并将其打出3次。
 DecisionsDecisions	Repeat	Placeholder	抽3张牌。 / 选择你[gold]手牌[/gold]中的一张技能牌，并将其打出[green]4[/green]次。
 DecisionsDecisions	c:DecisionsDecisions.OnPlay:5	Edited	抽3张牌。 / 选择你[gold]手牌[/gold]中的[green]2张[/green]技能牌，并将其打出3次。
-DecisionsDecisions	a:DecisionsDecisions	Edited	抽3张牌。 / 选择你[gold]手牌[/gold]中的[green]2张[/green]技能牌，并将其打出3次。
+DecisionsDecisions	a:DecisionsDecisions	Line	抽3张牌。 / 选择你[gold]手牌[/gold]中的一张技能牌，并将其打出3次。 / [green]以此方式打出的牌会打出2次[/green]
 DeepStretch	Cards	Placeholder	获得7点[gold]拉伸[/gold]。 / 抽[green]2[/green]张牌。
 DeepStretch	StretchPower	Placeholder	获得[green]8[/green]点[gold]拉伸[/gold]。 / 抽1张牌。
 DefendDefect	Block	Placeholder	获得[green]6[/green]点[gold]格挡[/gold]。
@@ -578,7 +578,7 @@ HiddenGem	Replay	Placeholder	你[gold]抽牌堆[/gold]中的一张没有[gold]�
 HiddenRoots	HiddenRootsPower	Placeholder	在你的回合开始时，获得[green]4[/green]点[gold]拉伸[/gold]。
 HighFive	OstyDamage	Placeholder	[gold]奥斯提[/gold]对所有敌人 / 造成[green]12[/green]点伤害并给予它们 / 2层[gold]易伤[/gold]。
 HighFive	VulnerablePower	Placeholder	[gold]奥斯提[/gold]对所有敌人 / 造成11点伤害并给予它们 / [green]3[/green]层[gold]易伤[/gold]。
-HistoryCourse	a:HistoryCourse	Edited	在你的回合开始时，打出[green]2张[/green]你上一回合最后打出的攻击牌的复制品。
+HistoryCourse	a:HistoryCourse	Line	在你的回合开始时，打出一张你上一回合最后打出的攻击牌的复制品。 / [green]以此方式打出的牌会打出2次[/green]
 HobblingShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]13[/green]点伤害并施加1层[gold]虚弱[/gold]和[gold]易伤[/gold]。
 HobblingShot	Power	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成12点伤害并施加[green]2[/green]层[gold]虚弱[/gold]和[gold]易伤[/gold]。
 Hologram	Block	Placeholder	获得[green]4[/green]点[gold]格挡[/gold]。 / 将[gold]弃牌堆[/gold]中的一张牌放入你的[gold]手牌[/gold]。
@@ -588,7 +588,7 @@ HornCleat	Block	Placeholder	在你的[blue]第二[/blue]回合开始时，获得
 HornCleat	c:HornCleat.AfterBlockCleared:0	Line	在你的[blue]第二[/blue]回合开始时，获得[blue]14[/blue]点[gold]格挡[/gold]。 / [green]提前1次触发[/green]
 Hotfix	FocusPower	Placeholder	在本回合获得[green]3[/green]点[gold]集中[/gold]。
 HowlFromBeyond	Damage	Placeholder	对所有敌人造成[green]19[/green]点伤害。 / 在你的回合结束时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。
-HowlFromBeyond	a:HowlFromBeyond	Line	对所有敌人造成18点伤害。 / 在你的回合结束时，如果这张牌在你的[gold]消耗牌堆[/gold]中，则将其打出。 / [green]以此方式打出的牌会打出2次[/green]
+HowlFromBeyond	a:HowlFromBeyond	Edited	对所有敌人造成18点伤害。 / 在你的回合结束时，如果这张牌在你的[gold]消耗牌堆[/gold]中，[green]则将其打出2次[/green]。
 HuddleUp	Cards	Placeholder	所有玩家抽[green]3[/green]张牌。
 Hyperbeam	Damage	Placeholder	对所有敌人造成[green]25[/green]点伤害。 / 在本回合失去3点[gold]集中[/gold]。
 Hyperbeam	FocusPower	Placeholder	对所有敌人造成24点伤害。 / 在本回合失去[green]4[/green]点[gold]集中[/gold]。
@@ -597,7 +597,7 @@ IAmInvincible	c:IAmInvincible.AfterAutoPostPlayPhaseEntered:1	Line	获得10点[g
 IceLance	Damage	Placeholder	造成[green]20[/green]点伤害。 / [gold]生成[/gold]3个[gold]冰霜[/gold]充能球。
 IceLance	Repeat	Placeholder	造成19点伤害。 / [gold]生成[/gold][green]4[/green]个[gold]冰霜[/gold]充能球。
 Ignition	o:Ignition	Edited	使另[green]2名[/green]玩家[gold]生成[/gold][gold]等离子[/gold]充能球。
-Imbued	a:Imbued	Line	这张牌在每场战斗开始时自动打出。 / [green]以此方式打出的牌会打出2次[/green]
+Imbued	a:Imbued	Edited	这张牌在每场战斗开始时[green]自动打出2次[/green]。
 ImitationLearning	ImitationLearningPower	Placeholder	选择另一名玩家。 / 该玩家下[green]3[/green]次打出能力牌时，你打出一张该牌的复制品。
 Impatience	Cards	Placeholder	如果你的[gold]手牌[/gold]中没有攻击牌，抽[green]3[/green]张牌。
 Impervious	Block	Placeholder	获得[green]31[/green]点[gold]格挡[/gold]。
@@ -650,7 +650,7 @@ KinglyKick	Damage	Placeholder	造成[green]28[/green]点伤害。 / 每当你抽
 KinglyKick	e:KinglyKick	Edited	造成27点伤害。 / 每当你抽到这张牌时，这张牌的耗能减少[green]2[/green]。
 KinglyPunch	Damage	Placeholder	造成[green]9[/green]点伤害。 / 每当你抽到这张牌时，在这场战斗中其伤害增加4。
 KinglyPunch	Increase	Placeholder	造成8点伤害。 / 每当你抽到这张牌时，在这场战斗中其伤害增加[green]5[/green]。
-KnifeTrap	a:KnifeTrap	Edited	将你[gold]消耗牌堆[/gold]中的所有[gold]小刀[/gold]{IfUpgraded:show:[gold]升级[/gold]然后|}对[green]2名[/green]敌人打出。{InCombat: / （打出0张[gold]小刀[/gold]）|}
+KnifeTrap	a:KnifeTrap	Line	将你[gold]消耗牌堆[/gold]中的所有[gold]小刀[/gold]{IfUpgraded:show:[gold]升级[/gold]然后|}对一名敌人打出。{InCombat: / （打出0张[gold]小刀[/gold]）|} / [green]以此方式打出的牌会打出2次[/green]
 Knockdown	Damage	Placeholder	造成[green]11[/green]点伤害。 / 该敌人在本回合受到的来自其他玩家的伤害变为{IfUpgraded:show:三倍|两倍}。
 Knockdown	KnockdownPower	Line	造成10点伤害。 / 该敌人在本回合受到的来自其他玩家的伤害变为{IfUpgraded:show:三倍|两倍}。 / [green]击倒：其他盟友在本回合对这名敌人造成的伤害变为3倍。[/green]
 KnockoutBlow	Damage	Placeholder	造成[green]31[/green]点伤害。 / 如果此牌击杀了敌人，获得{Stars:starIcons()}。
@@ -848,8 +848,7 @@ PaelsTears	Energy	Placeholder	如果你在拥有未花费的{energyPrefix:energy
 PaelsWing	Sacrifices	Placeholder	你可以将你的卡牌奖励献祭给佩尔。每献祭[blue][green]1[/green][/blue]次，就能获得一件[gold]遗物[/gold]。
 Pagestorm	Cards	Placeholder	每当你抽到一张[gold]虚无[/gold]牌时, 抽[green]2[/green]张牌。
 PaleBlueDot	Cards	Placeholder	如果你在一回合内打出了大于等于5张牌，在下个回合开始时抽[green]2[/green]张牌。
-PaleBlueDot	CardPlay	Placeholder	如果你在一回合内打出了大于等于[green]4[/green]张牌，在下个回合开始时抽1张牌。
-PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	Line	如果你在一回合内打出了大于等于5张牌，在下个回合开始时抽1张牌。 / [green]提前1次触发[/green]
+PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	Placeholder	如果你在一回合内打出了大于等于[green]{CardPlay}[/green]张牌，在下个回合开始时抽1张牌。
 Panache	PanacheDamage	Placeholder	每当你在一回合内打出五张牌时，对所有敌人造成[green]11[/green]点伤害。
 Panache	c:PanachePower.AfterSideTurnEnd:0	Line	每当你在一回合内打出五张牌时，对所有敌人造成10点伤害。 / [green]提前1次触发[/green]
 PanicButton	Block	Placeholder	获得[green]31[/green]点[gold]格挡[/gold]。 / 你在接下来的2回合内无法再从卡牌中获得[gold]格挡[/gold]。
@@ -866,7 +865,7 @@ Patter	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 获�
 Patter	VigorPower	Placeholder	获得8点[gold]格挡[/gold]。 / 获得[green]3[/green]点[gold]活力[/gold]。
 Peck	Damage	Placeholder	造成[green]3[/green]点伤害3次。
 Peck	HitCount	Placeholder	造成2点伤害[green]4[/green]次。
-PenNib	c:PenNib.UpdateDisplay:1	Line	你每打出的第[blue]10[/blue]张攻击牌将会造成双倍伤害。 / [green]提前1次触发[/green]
+PenNib	c:PenNib.get_DisplayAmount:0	Edited	你每打出的第[blue][green]9[/green][/blue]张攻击牌将会造成双倍伤害。
 Pendulum	Cards	Placeholder	每[blue]3[/blue]个回合，抽[blue][green]2[/green][/blue]张牌
 Pendulum	Turns	Placeholder	每[blue][green]2[/green][/blue]个回合，抽[blue]1[/blue]张牌
 PerfectedStrike	CalculationBase	Calculation	造成0点伤害。 / 你每有一张名字中含有“打击”的牌，伤害+2。 / [green]基础伤害: 7[/green]
@@ -1295,7 +1294,7 @@ Uppercut	Damage	Placeholder	造成[green]14[/green]点伤害。 / 给予1层[gol
 Uppercut	Power	Placeholder	造成13点伤害。 / 给予[green]2[/green]层[gold]虚弱[/gold]。 / 给予[green]2[/green]层[gold]易伤[/gold]。
 Uproar	Damage	Placeholder	造成[green]7[/green]点伤害{HitCount:choose(2):两次|2次}。 / 随机打出你的[gold]抽牌堆[/gold]中的1张攻击牌。
 Uproar	HitCount	Placeholder	造成6点伤害{HitCount:choose(2):两次|[green]3[/green]次}。 / 随机打出你的[gold]抽牌堆[/gold]中的1张攻击牌。
-Uproar	a:Uproar	Edited	造成6点伤害{HitCount:choose(2):两次|2次}。 / 随机打出你的[gold]抽牌堆[/gold]中的[green]2[/green]张攻击牌。
+Uproar	a:Uproar	Line	造成6点伤害{HitCount:choose(2):两次|2次}。 / 随机打出你的[gold]抽牌堆[/gold]中的1张攻击牌。 / [green]以此方式打出的牌会打出2次[/green]
 Uproot	VulnerablePower	Placeholder	如果敌人处于[gold]扎穿[/gold]状态，则[gold]松脱[/gold]并给予[green]4[/green]层[gold]易伤[/gold]。
 Vajra	StrengthPower	Placeholder	在每场战斗开始时，获得[blue][green]2[/green][/blue]点[gold]力量[/gold]。
 Veilpiercer	Damage	Placeholder	造成[green]11[/green]点伤害。 / 你打出的下一张[gold]虚无[/gold]牌耗能变为0{energyPrefix:energyIcons(1)}。
