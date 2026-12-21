@@ -21,8 +21,7 @@ Every build first formats the C# with CSharpier (a local tool, `.config/dotnet-t
 `.csharpierrc.json`); skip it with `-p:Format=false`.
 
 Tests compare everything the engine finds against `tools/tests/data/values*.tsv`; accept an intended change with
-`TINKER_UPDATE_BASELINE=1 dotnet test tools/tests`. Tests marked `Legacy` compare with the pre-rewrite code in
-`legacy/` and are deleted with that folder.
+`TINKER_UPDATE_BASELINE=1 dotnet test tools/tests`.
 
 Steam Workshop upload: see [workshop/README.md](workshop/README.md).
 

@@ -26,13 +26,6 @@
       "args": ["test", "tools/tests", "-nologo"],
       "group": "test",
       "problemMatcher": "$msCompile"
-    },
-    {
-      "label": "Coverage report",
-      "type": "process",
-      "command": "powershell",
-      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/tools/coverage.ps1"],
-      "problemMatcher": []
     }
   ]
 }

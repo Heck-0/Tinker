@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using Tinker.Engine;
 using Xunit;
 
@@ -139,37 +138,5 @@ public class RuleTests
 		}
 		List<string> bad = Directions().Where(d => !Needed(d)).Select(d => d.Key).ToList();
 		Assert.True(bad.Count == 0, "Not needed or not found: " + string.Join(", ", bad));
-	}
-
-	/// <summary>[Legacy] Named values keep the old engine's direction (legacy rules*.tsv: sign, why). Delete at cutover.</summary>
-	[SkippableTheory, Trait("Legacy", "cutover")]
-	[InlineData("rules.tsv", false)]
-	[InlineData("rules_hextech.tsv", true)]
-	public void NamedValuesMatchLegacy(string file, bool mods)
-	{
-		Skip.If(Repo.GameDll == null || (mods && Repo.HextechDll == null), "game or mod not installed");
-		GameDll dll = mods ? new GameDll(Repo.GameDll, Repo.HextechDll) : new GameDll(Repo.GameDll);
-		Dictionary<(string, string), string[]> legacy = File.ReadAllLines(Repo.Data(file))
-			.Skip(1)
-			.Select(l => l.Split('\t'))
-			.Where(r => r.Length > 5)
-			.ToDictionary(r => (r[1], r[2]));
-		StringBuilder diff = new StringBuilder();
-		foreach ((string kind, var type) in dll.Items(mods))
-		{
-			ItemCode item = dll.ItemFor(type);
-			foreach (VarInfo v in item.Vars)
-			{
-				Verdict now = Rules.Decide(item, v, dll.PowerType);
-				if (
-					legacy.TryGetValue((type.Name, v.Name), out string[] r)
-					&& (r[4] != now.Sign.ToString() || r[5] != now.Why)
-				)
-				{
-					diff.AppendLine($"{type.Name}.{v.Name}: was {r[4]} {r[5]}, now {now.Sign} {now.Why}");
-				}
-			}
-		}
-		Assert.True(diff.Length == 0, diff.ToString());
 	}
 }

@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- Runs the mod's RuleEngine on the game's compiled code (Mono.Cecil), for looking into what it decides.
-       Usage: see the top of Program.cs. -->
-  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Mono.Cecil" Version="0.11.5" />
-    <Compile Include="../../src/Common/Rules/RuleEngine.cs" />
-  </ItemGroup>
-</Project>

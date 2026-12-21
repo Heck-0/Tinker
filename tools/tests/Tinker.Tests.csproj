@@ -2,8 +2,7 @@
   <!--
     Tinker's tests: dotnet test tools/tests
     They compile the game-independent engine (src/Engine) and run it on the installed game's compiled code (and the
-    Hextech Runes mod's), read with Mono.Cecil. Tests marked [Trait("Legacy", ...)] compare with the pre-rewrite code
-    in legacy/ and are deleted at cutover, with that folder.
+    Hextech Runes mod's), read with Mono.Cecil.
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
