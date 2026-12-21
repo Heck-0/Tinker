@@ -161,7 +161,14 @@ public static class Catalog
 	private static string Clean(string name) => name.IndexOf('`') is int i && i >= 0 ? name.Substring(0, i) : name;
 
 	/// <param name="ownClass">For a nested class of its own (a power's Data): its constructor is owned by the class, as in the tests' reader.</param>
-	private static void AddMethods(Type type, string code, string owner, List<MethodCode> into, string ownClass = null)
+	private static void AddMethods(
+		Type type,
+		string code,
+		string owner,
+		List<MethodCode> into,
+		string ownClass = null,
+		string reach = Reach.This
+	)
 	{
 		const BindingFlags all =
 			BindingFlags.Instance
@@ -185,6 +192,7 @@ public static class Catalog
 						Name = m.Name,
 						Owner = by,
 						Body = Convert(m),
+						Reach = m.IsStatic ? Reach.None : reach,
 					}
 				);
 				Bodies[(code, m.Name, by)] = m;
@@ -197,12 +205,17 @@ public static class Catalog
 		foreach (Type nested in type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic))
 		{
 			Match om = Regex.Match(nested.Name, @"^<(\w+)>");
+			bool compilerMade = nested.Name.StartsWith("<", StringComparison.Ordinal);
+			bool capturesThis = nested
+				.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+				.Any(f => f.Name == "<>4__this");
 			AddMethods(
 				nested,
 				code,
 				om.Success ? om.Groups[1].Value : owner,
 				into,
-				nested.Name.StartsWith("<", StringComparison.Ordinal) ? null : nested.Name
+				compilerMade ? null : nested.Name,
+				Reach.Nested(reach, compilerMade, capturesThis)
 			);
 		}
 	}

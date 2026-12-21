@@ -263,8 +263,9 @@ public static class Store
 		{
 			return original;
 		}
-		// A counter's other copies keep their distance from its size (Pen Nib checks 9 of 10: N-1 of N).
-		return v.Kind == "threshold" && original != v.Base ? original + v.After(units) - v.Base : v.After(units);
+		// Each place keeps its distance from the value's size (Pen Nib checks 9 of 10: N-1 of N; Pael's Growth
+		// previews 1 of Clone 4). Multiplier rows and call values pass 1 and have no places: they take the value.
+		return v.Sites.Count > 0 ? original + v.After(units) - v.Base : v.After(units);
 	}
 
 	public static int ConstI(int original, object self, string key) => (int)Math.Round(Const(original, self, key));
@@ -324,9 +325,8 @@ public static class Store
 
 	/// <summary>
 	/// What the patched code can't reach, because the power doesn't run it: a field its private data sets in its
-	/// constructor (Automation's cardsLeft = 10), and the vars its tooltip reads, copied from the unbought original and
-	/// holding the same number (Automation's BaseCards, Orbit's Energy, Pale Blue Dot's CardPlay). Both take the card's
-	/// bought value.
+	/// constructor (Automation's cardsLeft = 10), and the vars only its tooltip reads (the quantity's ShownVars:
+	/// Automation's BaseCards, Orbit's Energy, Pale Blue Dot's CardPlay). Both take the card's bought value.
 	/// </summary>
 	private static void StartCounter(PowerModel power, CardModel card, ValueDef v, decimal after)
 	{
@@ -351,13 +351,18 @@ public static class Store
 				List<int> ends = Enumerable.Range(0, body.Count).Where(i => Il.IsConstEnd(body, i)).ToList();
 				if (s.Index < ends.Count && ends[s.Index] + 1 < body.Count && body[ends[s.Index] + 1].Op == "stfld")
 				{
+					// The place keeps its distance from the quantity's size, like the patched ones (Store.Const).
+					decimal original = Il.ConstValue(body, ends[s.Index]) ?? v.Base;
 					FieldInfo f = AccessTools.Field(data.GetType(), body[ends[s.Index] + 1].Str);
-					f?.SetValue(data, System.Convert.ChangeType(after, f.FieldType));
+					f?.SetValue(data, System.Convert.ChangeType(original + after - v.Base, f.FieldType));
 				}
 			}
-			foreach (DynamicVar shown in power.DynamicVars.Values.Where(x => x.BaseValue == v.Base))
+			foreach (string name in v.ShownVars)
 			{
-				shown.BaseValue = after;
+				if (power.DynamicVars.TryGetValue(name, out DynamicVar shown))
+				{
+					shown.BaseValue = after;
+				}
 			}
 		}
 		catch (Exception ex)

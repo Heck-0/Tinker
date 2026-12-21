@@ -326,7 +326,13 @@ public sealed class GameDll
 
 	/// <param name="ownClass">For a nested class of its own (a power's Data): its constructor is owned by the class, so it
 	/// isn't taken for the outer class's (and holds a counter's start).</param>
-	private static void AddMethods(TypeDefinition t, string owner, List<MethodCode> into, string ownClass = null)
+	private static void AddMethods(
+		TypeDefinition t,
+		string owner,
+		List<MethodCode> into,
+		string ownClass = null,
+		string reach = Reach.This
+	)
 	{
 		foreach (MethodDefinition m in t.Methods.Where(m => m.HasBody))
 		{
@@ -336,6 +342,7 @@ public sealed class GameDll
 					Name = m.Name,
 					Owner = ownClass != null && m.IsConstructor ? ownClass : owner ?? m.Name,
 					Body = Convert(m),
+					Reach = m.IsStatic ? Reach.None : reach,
 				}
 			);
 		}
@@ -344,11 +351,13 @@ public sealed class GameDll
 			// A compiler-made class belongs to the method it was made for; a nested class of its own (a power's Data,
 			// which holds a counter's start) is its own owner.
 			Match om = Regex.Match(n.Name, @"^<(\w+)>");
+			bool compilerMade = n.Name.StartsWith("<", StringComparison.Ordinal);
 			AddMethods(
 				n,
 				om.Success ? om.Groups[1].Value : owner,
 				into,
-				n.Name.StartsWith("<", StringComparison.Ordinal) ? null : n.Name
+				compilerMade ? null : n.Name,
+				Reach.Nested(reach, compilerMade, n.Fields.Any(f => f.Name == "<>4__this"))
 			);
 		}
 	}

@@ -371,7 +371,6 @@ Ecstasy	Cards	Placeholder	At the start of your turn, [gold]Transform[/gold] [gre
 Ectoplasm	Energy	Placeholder	You can no longer gain [gold]Gold[/gold]. Gain {Energy:energyIcons()} at the start of each turn.
 Eidolon	a:Eidolon	Line	Play ALL [gold]Ethereal[/gold] cards in your [gold]Exhaust Pile[/gold]. / [green]Cards played this way are played twice[/green]
 ElectricShrymp	c:ElectricShrymp.AfterObtained:0	Line	Upon pickup, [gold]Enchant[/gold] a Skill with [purple]Imbued[/purple]. / [green]Cards to choose +1[/green]
-ElectricShrymp	c:ElectricShrymp.AfterObtained:1	Line	Upon pickup, [gold]Enchant[/gold] a Skill with [purple]Imbued[/purple]. / [green]Cards to enchant +1[/green]
 ElectricShrymp	c:ElectricShrymp.AfterObtained:4	Line	Upon pickup, [gold]Enchant[/gold] a Skill with [purple]Imbued[/purple]. / [green]Enchantment amount +1[/green]
 EmberTea	StrengthPower	Placeholder	At the start of the next {Combats:plural:combat|[blue]{}[/blue] combats}, gain [blue][green]3[/green][/blue] [gold]Strength[/gold].
 EmotionChip	p:EmotionChip	Line	If you lost HP during the previous turn, trigger the passive ability of all Orbs at the start of your turn. / [green]Passive triggers +1[/green]
@@ -529,7 +528,7 @@ GremlinHorn	Cards	Placeholder	Whenever an enemy dies, gain {Energy:energyIcons()
 Growth	Block	Placeholder	Gain [green]10[/green] [gold]Block[/gold]. / [gold]Transform[/gold] 1 random [gold]Sadness[/gold] in your [gold]Hand[/gold] into a copy of this card.
 GuidingStar	Damage	Placeholder	Deal [green]13[/green] damage. / Next turn, draw 2 {Cards:plural:card|cards}.
 GuidingStar	Cards	Placeholder	Deal 12 damage. / Next turn, draw [green]3[/green] {Cards:plural:card|cards}.
-Guilty	c:Guilty.AfterCombatEnd:4	Edited	Removed from your [gold]Deck[/gold] after [green]4[/green] {Combats:plural:combat|combats}.
+Guilty	c:Guilty.AfterCombatEnd:4	Placeholder	Removed from your [gold]Deck[/gold] after [green]{Combats}[/green] {Combats:plural:combat|combats}.
 GunkUp	Damage	Placeholder	Deal [green]5[/green] damage 3 {HitCount:plural:time|times}. / Add a [gold]Slimed[/gold] into your [gold]Discard Pile[/gold].
 GunkUp	HitCount	Placeholder	Deal 4 damage [green]4[/green] {HitCount:plural:time|times}. / Add a [gold]Slimed[/gold] into your [gold]Discard Pile[/gold].
 GunkUp	g:GunkUp.OnPlay	Line	Deal 4 damage 3 {HitCount:plural:time|times}. / Add a [gold]Slimed[/gold] into your [gold]Discard Pile[/gold]. / [green]Statuses added −1[/green]
@@ -645,7 +644,6 @@ KiRest	c:KiRest.OnPlay:8	Line	Next turn, gain {Energy:energyIcons()}. / If you h
 KiVerse	KiVersePower	Placeholder	The next{KiVersePower:plural:| {:diff()}} “Wah” or “Cho” {KiVersePower:plural:card|cards} you play {KiVersePower:plural:is|are} played an additional time.
 KiWhip	Damage	Placeholder	Deal [green]6[/green] damage. / Next turn, gain {Energy:energyIcons()}.
 KiWhip	Energy	Placeholder	Deal 5 damage. / Next turn, gain {Energy:energyIcons()}.
-Kifuda	c:Kifuda.AfterObtained:3	Edited	Upon pickup, [gold]Enchant[/gold] up to [blue][green]4[/green][/blue] {Cards:plural:card|cards} with [purple]Adroit[/purple].
 Kifuda	c:Kifuda.AfterObtained:6	Line	Upon pickup, [gold]Enchant[/gold] up to [blue]3[/blue] {Cards:plural:card|cards} with [purple]Adroit[/purple]. / [green]Enchantment amount +1[/green]
 KinglyKick	Damage	Placeholder	Deal [green]28[/green] damage. / Whenever you draw this card, reduce its cost by 1.
 KinglyKick	e:KinglyKick	Edited	Deal 27 damage. / Whenever you draw this card, reduce its cost by [green]2[/green].
@@ -841,7 +839,6 @@ PaelsClaw	c:PaelsClaw.AfterObtained:1	Line	Upon pickup, [gold]Enchant[/gold] all
 PaelsFlesh	Energy	Placeholder	Gain an additional {Energy:energyIcons()} at the start of your [blue]3rd[/blue] turn, and every turn after that.
 PaelsFlesh	c:PaelsFlesh.ModifyMaxEnergy:0	Edited	Gain an additional {Energy:energyIcons()} at the start of your [blue][green]2nd[/green][/blue] turn, and every turn after that.
 PaelsGrowth	c:PaelsGrowth.AfterObtained:0	Edited	Upon pickup, [gold]Enchant[/gold] [green]2 cards[/green] with [purple]{EnchantmentName}[/purple].
-PaelsGrowth	c:PaelsGrowth.AfterObtained:1	Edited	Upon pickup, [gold]Enchant[/gold] [green]2 cards[/green] with [purple]{EnchantmentName}[/purple].
 PaelsGrowth	c:PaelsGrowth.AfterObtained:4	Line	Upon pickup, [gold]Enchant[/gold] a card with [purple]{EnchantmentName}[/purple]. / [green]Enchantment amount +1[/green]
 PaelsHorn	c:PaelsHorn.AfterObtained:7	Edited	Upon pickup, add [blue][green]3[/green][/blue] [gold]Relax[/gold] to your [gold]Deck[/gold].
 PaelsLegion	Turns	Placeholder	Doubles [gold]Block[/gold] gained from a card, then goes to sleep for [blue][green]1[/green][/blue] {Turns:plural:turn|turns}.
@@ -849,7 +846,7 @@ PaelsTears	Energy	Placeholder	If you end your turn with unspent {energyPrefix:en
 PaelsWing	Sacrifices	Placeholder	You may sacrifice card rewards to Pael. Every {Sacrifices:plural:sacrifice|[blue]{}[/blue] sacrifices}, obtain a [gold]Relic[/gold].
 Pagestorm	Cards	Placeholder	Whenever you draw an [gold]Ethereal[/gold] card, draw [green]2[/green] {Cards:plural:card|cards}.
 PaleBlueDot	Cards	Placeholder	If you play 5 or more cards in a turn, draw [green]2[/green] {Cards:plural:card|cards} at the start of your next turn.
-PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	Placeholder	If you play [green]{CardPlay}[/green] or more cards in a turn, draw 1 {Cards:plural:card|cards} at the start of your next turn.
+PaleBlueDot	CardPlay	Placeholder	If you play [green]4[/green] or more cards in a turn, draw 1 {Cards:plural:card|cards} at the start of your next turn.
 Panache	PanacheDamage	Placeholder	Every time you play 5 cards in a single turn, deal [green]11[/green] damage to ALL enemies.
 Panache	c:PanachePower.AfterSideTurnEnd:0	Edited	Every time you play [green]4[/green] cards in a single turn, deal 10 damage to ALL enemies.
 PanicButton	Block	Placeholder	Gain [green]31[/green] [gold]Block[/gold]. / You cannot gain [gold]Block[/gold] from cards for 2 {Turns:plural:turn|turns}.
@@ -866,7 +863,7 @@ Patter	Block	Placeholder	Gain [green]9[/green] [gold]Block[/gold]. / Gain 2 [gol
 Patter	VigorPower	Placeholder	Gain 8 [gold]Block[/gold]. / Gain [green]3[/green] [gold]Vigor[/gold].
 Peck	Damage	Placeholder	Deal [green]3[/green] damage 3 times.
 Peck	HitCount	Placeholder	Deal 2 damage [green]4[/green] times.
-PenNib	c:PenNib.get_DisplayAmount:0	Edited	Every [blue][green]9th[/green][/blue] Attack you play deals double damage.
+PenNib	c:PenNib.UpdateDisplay:1	Edited	Every [blue][green]9th[/green][/blue] Attack you play deals double damage.
 Pendulum	Cards	Placeholder	Every [blue]3[/blue] {Turns:plural:turn|turns}, draw [blue][green]2[/green][/blue] {Cards:plural:card|cards}.
 Pendulum	Turns	Placeholder	Every [blue][green]2[/green][/blue] {Turns:plural:turn|turns}, draw [blue]1[/blue] {Cards:plural:card|cards}.
 PerfectedStrike	CalculationBase	Calculation	Deal 0 damage. / Deals 2 additional damage for ALL your cards containing “Strike”. / [green]Base Damage: 7[/green]
@@ -1256,7 +1253,6 @@ Transfigure	Energy	Placeholder	Add [gold]Replay[/gold] to a card in your [gold]H
 Transfigure	c:Transfigure.OnPlay:1	Edited	Add [gold]Replay[/gold] to [green]2 cards[/green] in your [gold]Hand[/gold]. / It costs an extra {Energy:energyIcons()}.
 TrashToTreasure	c:TrashToTreasure.OnPlay:3	Edited	Whenever you create a Status, [gold]Channel[/gold] [green]2[/green] random Orb.
 Tremble	VulnerablePower	Placeholder	Apply [green]4[/green] [gold]Vulnerable[/gold].
-TriBoomerang	c:TriBoomerang.AfterObtained:0	Line	Choose [blue]3[/blue] {Cards:plural:Attack|Attacks} in your [gold]Deck[/gold]. [gold]Enchant[/gold] them with [purple]Instinct[/purple]. / [green]Cards to enchant +1[/green]
 TriBoomerang	c:TriBoomerang.AfterObtained:3	Line	Choose [blue]3[/blue] {Cards:plural:Attack|Attacks} in your [gold]Deck[/gold]. [gold]Enchant[/gold] them with [purple]Instinct[/purple]. / [green]Enchantment amount +1[/green]
 TrickShot	Damage	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal [green]14[/green] damage and draw 2 {Cards:plural:card|cards}.
 TrickShot	Cards	Placeholder	[gold]Shoot[/gold] an [gold]Arrow[/gold] to deal 13 damage and draw [green]3[/green] {Cards:plural:card|cards}.

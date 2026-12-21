@@ -179,27 +179,6 @@ public static class Writer
 	}
 
 	/// <summary>
-	/// The item's one simple placeholder ({Rooms}, {Combats:diff()}) for a number the code also writes as a constant:
-	/// the var shows the same number but only for the text (Winged Boots's 3 rooms). Null when it isn't exactly one.
-	/// </summary>
-	private static string SameNumberVar(
-		string raw,
-		ValueDef v,
-		IReadOnlyDictionary<string, decimal> vars,
-		IReadOnlyList<ValueDef> values
-	)
-	{
-		List<string> names = vars.Where(x =>
-				x.Value == v.Base + v.Shift
-				&& Regex.IsMatch(raw, @"\{" + Regex.Escape(x.Key) + @"(:diff\(\))?\}")
-				&& !values.Any(o => o.Key == x.Key || o.PairedVar == x.Key)
-			)
-			.Select(x => x.Key)
-			.ToList();
-		return names.Count == 1 ? names[0] : null;
-	}
-
-	/// <summary>
 	/// The description template with the item's upgraded values written in: hard-coded numbers edited in place (named
 	/// values show through the game's own placeholders), the rest as green lines under it. Also says how each upgraded
 	/// value is shown. <paramref name="vars"/>: the item's DynamicVars and their base values. <paramref name="green"/>:
@@ -234,16 +213,6 @@ public static class Writer
 			changes.Count == 0
 				? (raw, new List<ValueDef>())
 				: TextEdit.Apply(raw, changes, w.Phrases, v => Anchors(v, w), green);
-		// A constant whose number the text shows through a var of its own (an enchantment's strength never is).
-		foreach (ValueDef v in unplaced.Where(v => v.Feeds != "Enchant").ToList())
-		{
-			if (SameNumberVar(text, v, vars, values) is string name)
-			{
-				string now = TextEdit.Format(v.After(units[v.Key]) + v.Shift);
-				text = Regex.Replace(text, @"\{" + Regex.Escape(name) + @"(:diff\(\))?\}", TextEdit.Green(now, G(v)));
-				unplaced.Remove(v);
-			}
-		}
 		text +=
 			string.Concat(unplaced.Select(v => "\n" + TextEdit.Green(Line(v, units[v.Key], raw, vars.Keys, w), G(v))))
 			+ string.Concat(

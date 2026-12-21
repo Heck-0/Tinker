@@ -17,12 +17,16 @@ public class RuleTests
 	public static Dictionary<string, Direction> Directions() =>
 		Direction.Table(File.ReadAllText(Path.Combine(Repo.Root, "content", "directions.jsonc")));
 
-	public static List<string> Table(GameDll dll, bool mods)
+	public static List<string> Table(GameDll dll, bool mods, List<string> rejected = null)
 	{
-		List<string> rows = new List<string> { "kind\titem\tkey\tsign\tbase\tstep\tkind\tfeeds\tpaired\twhy\ttwoWay" };
+		List<string> rows = new List<string>
+		{
+			"kind\titem\tkey\tsign\tbase\tstep\tkind\tfeeds\tpaired\twhy\ttwoWay\tsubject\tplaces",
+		};
 		foreach ((string kind, var type) in dll.Items(mods))
 		{
 			ItemCode item = dll.ItemFor(type);
+			List<string> notOffered = new List<string>();
 			foreach (
 				ValueDef v in Values.Discover(
 					item,
@@ -31,13 +35,20 @@ public class RuleTests
 					null,
 					null,
 					Directions(),
-					dll.CardType
+					dll.CardType,
+					notOffered
 				)
 			)
 			{
+				// Where a hard-coded number is changed: each place's class, method and index among its constants.
+				string places = string.Join(" ", v.Sites.Select(s => $"{s.Code}.{s.Owner}:{s.Index}"));
 				rows.Add(
-					$"{kind}\t{type.Name}\t{v.Key}\t{v.Sign}\t{v.Base}\t{v.Step}\t{v.Kind}\t{v.Feeds}\t{v.PairedVar}\t{v.Why}\t{(v.TwoWay ? "both" : "")}"
+					$"{kind}\t{type.Name}\t{v.Key}\t{v.Sign}\t{v.Base}\t{v.Step}\t{v.Kind}\t{v.Feeds}\t{v.PairedVar}\t{v.Why}\t{(v.TwoWay ? "both" : "")}\t{v.Subject}\t{places}"
 				);
+			}
+			foreach (string r in notOffered.Distinct())
+			{
+				rejected?.Add($"{kind}\t{type.Name}\t{r}");
 			}
 		}
 		return rows;
@@ -64,14 +75,18 @@ public class RuleTests
 	public void GameValues()
 	{
 		Skip.If(Repo.GameDll == null, "game not installed");
-		Check("values.tsv", Table(new GameDll(Repo.GameDll), false));
+		List<string> rejected = new List<string> { "kind\titem\tkey\tbase\twhy not offered" };
+		Check("values.tsv", Table(new GameDll(Repo.GameDll), false, rejected));
+		Check("rejected.tsv", rejected);
 	}
 
 	[SkippableFact]
 	public void HextechValues()
 	{
 		Skip.If(Repo.GameDll == null || Repo.HextechDll == null, "game or Hextech Runes not installed");
-		Check("values_hextech.tsv", Table(new GameDll(Repo.GameDll, Repo.HextechDll), true));
+		List<string> rejected = new List<string> { "kind\titem\tkey\tbase\twhy not offered" };
+		Check("values_hextech.tsv", Table(new GameDll(Repo.GameDll, Repo.HextechDll), true, rejected));
+		Check("rejected_hextech.tsv", rejected);
 	}
 
 	/// <summary>

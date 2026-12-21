@@ -7,7 +7,7 @@
     "GoldRate": "Gold per upgrade", "EnchantmentsOn": "Sell enchantments", "Settings": "Workshop",
     "draw": "Cards drawn", "choose": "Cards to choose", "discard": "Cards discarded", "repeat": "Times", "hits": "Hits",
     "threshold": "Needed", "damage": "Damage", "block": "Block", "energy": "Energy", "cost": "Energy cost", "stars": "Star cost", "cardsMade": "Cards created", "costCut": "Cost reduction per trigger", "costRise": "Cost increase per play", "targetCost": "Cost set to", "autoPlays": "Plays per automatic play", "orbs": "Orbs channeled", "evokes": "Evokes per orb", "passives": "Passive triggers", "hpLoss": "HP lost", "upgrades": "Cards upgraded", "randomExhaust": "Random Exhausts", "discardLess": "Cards discarded", "options": "Cards to choose from", "share": "Share given", "DamageDecrease": "Damage taken", "potions": "Potions created", "statuses": "Statuses added", "vulnerableBonus": "Vulnerable bonus", "weakReduction": "Weak reduction", "damageTaken": "Damage from Doomed enemies", "amount": "Amount", "count": "Count",
-    "Enchant": "Enchantment amount", "FromDeckForEnchantment": "Cards to enchant",
+    "Enchant": "Enchantment amount",
     // Lines under the text for a value it can't write in: {0} the new value, {1} the change, {2} the label, {3} the change's size, {4} the new value in words ("twice").
     "line:autoPlays": "Cards played this way are played {4}", "powerLine": "{0}: {1}", "line:multiplier": "{2}: ×{0}", "line:threshold": "Triggers {3} sooner",
     "multiplier": "Multiplier",

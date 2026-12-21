@@ -370,7 +370,6 @@ Ecstasy	Cards	Placeholder	在你的回合开始时，将你[gold]手牌[/gold]�
 Ectoplasm	Energy	Placeholder	你不能再获得任何[gold]金币[/gold]。在回合开始时获得{Energy:energyIcons()}
 Eidolon	a:Eidolon	Line	打出你[gold]消耗牌堆[/gold]中的所有[gold]虚无[/gold]牌。 / [green]以此方式打出的牌会打出2次[/green]
 ElectricShrymp	c:ElectricShrymp.AfterObtained:0	Edited	拾起时，选择[green]2张[/green]技能牌为它[gold]附魔[/gold]：[purple]注能[/purple]。
-ElectricShrymp	c:ElectricShrymp.AfterObtained:1	Edited	拾起时，选择[green]2张[/green]技能牌为它[gold]附魔[/gold]：[purple]注能[/purple]。
 ElectricShrymp	c:ElectricShrymp.AfterObtained:4	Edited	拾起时，选择[green]2张[/green]技能牌为它[gold]附魔[/gold]：[purple]注能[/purple]。
 EmberTea	StrengthPower	Placeholder	在接下来的[blue]0[/blue]场战斗开始时，获得[blue][green]3[/green][/blue]点[gold]力量[/gold]。
 EmotionChip	p:EmotionChip	Line	在每回合开始时，如果你在之前回合受到过伤害，则触发所有充能球的被动效果。 / [green]被动触发次数 +1[/green]
@@ -528,7 +527,7 @@ GremlinHorn	Cards	Placeholder	每当有一名敌人死亡时，获得{Energy:ene
 Growth	Block	Placeholder	获得[green]10[/green]点[gold]格挡[/gold]。 / 将你[gold]手牌[/gold]中的一张随机[gold]悲伤[/gold][gold]变化[/gold]为这张牌。
 GuidingStar	Damage	Placeholder	造成[green]13[/green]点伤害。 / 在下个回合抽2张牌。
 GuidingStar	Cards	Placeholder	造成12点伤害。 / 在下个回合抽[green]3[/green]张牌。
-Guilty	c:Guilty.AfterCombatEnd:4	Edited	在[green]4[/green]场战斗后从你的[gold]牌组[/gold]中移除。
+Guilty	c:Guilty.AfterCombatEnd:4	Placeholder	在[green]{Combats}[/green]场战斗后从你的[gold]牌组[/gold]中移除。
 GunkUp	Damage	Placeholder	造成[green]5[/green]点伤害3次。 / 在你的[gold]弃牌堆[/gold]中加入一张[gold]黏液[/gold]。
 GunkUp	HitCount	Placeholder	造成4点伤害[green]4[/green]次。 / 在你的[gold]弃牌堆[/gold]中加入一张[gold]黏液[/gold]。
 GunkUp	g:GunkUp.OnPlay	Edited	造成4点伤害3次。 / 在你的[gold]弃牌堆[/gold]中加入[green]0张[/green][gold]黏液[/gold]。
@@ -644,7 +643,6 @@ KiRest	c:KiRest.OnPlay:8	Line	下回合获得{Energy:energyIcons()}。 / 如果�
 KiVerse	KiVersePower	Placeholder	你打出的下{KiVersePower:choose(1):一|{:diff()}}张“哇”或“啾”牌会被额外打出一次。
 KiWhip	Damage	Placeholder	造成[green]6[/green]点伤害。 / 下回合获得{Energy:energyIcons()}。
 KiWhip	Energy	Placeholder	造成5点伤害。 / 下回合获得{Energy:energyIcons()}。
-Kifuda	c:Kifuda.AfterObtained:3	Edited	拾起时，从你的[gold]牌组[/gold]中选择至多[blue][green]4[/green][/blue]张牌，[gold]附魔[/gold]：[purple]伶俐[/purple]。
 Kifuda	c:Kifuda.AfterObtained:6	Line	拾起时，从你的[gold]牌组[/gold]中选择至多[blue]3[/blue]张牌，[gold]附魔[/gold]：[purple]伶俐[/purple]。 / [green]附魔层数 +1[/green]
 KinglyKick	Damage	Placeholder	造成[green]28[/green]点伤害。 / 每当你抽到这张牌时，这张牌的耗能减少1。
 KinglyKick	e:KinglyKick	Edited	造成27点伤害。 / 每当你抽到这张牌时，这张牌的耗能减少[green]2[/green]。
@@ -840,7 +838,6 @@ PaelsClaw	c:PaelsClaw.AfterObtained:1	Line	拾起时，为所有的“[gold]防�
 PaelsFlesh	Energy	Placeholder	从你的第[blue]3[/blue]回合开始，在回合开始时额外获得{Energy:energyIcons()}。
 PaelsFlesh	c:PaelsFlesh.ModifyMaxEnergy:0	Edited	从你的第[blue][green]2[/green][/blue]回合开始，在回合开始时额外获得{Energy:energyIcons()}。
 PaelsGrowth	c:PaelsGrowth.AfterObtained:0	Edited	拾起时，从[gold]牌组[/gold]中选择[green]2张[/green]牌，为其[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。
-PaelsGrowth	c:PaelsGrowth.AfterObtained:1	Edited	拾起时，从[gold]牌组[/gold]中选择[green]2张[/green]牌，为其[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。
 PaelsGrowth	c:PaelsGrowth.AfterObtained:4	Line	拾起时，从[gold]牌组[/gold]中选择一张牌，为其[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。 / [green]附魔层数 +1[/green]
 PaelsHorn	c:PaelsHorn.AfterObtained:7	Edited	拾起时，将[blue][green]3[/green][/blue]张[gold]放松[/gold]加入你的[gold]牌组[/gold]。
 PaelsLegion	Turns	Placeholder	将你从一张卡牌中获得的[gold]格挡[/gold]翻倍，然后此遗物会休眠[blue][green]1[/green][/blue]回合。
@@ -848,7 +845,7 @@ PaelsTears	Energy	Placeholder	如果你在拥有未花费的{energyPrefix:energy
 PaelsWing	Sacrifices	Placeholder	你可以将你的卡牌奖励献祭给佩尔。每献祭[blue][green]1[/green][/blue]次，就能获得一件[gold]遗物[/gold]。
 Pagestorm	Cards	Placeholder	每当你抽到一张[gold]虚无[/gold]牌时, 抽[green]2[/green]张牌。
 PaleBlueDot	Cards	Placeholder	如果你在一回合内打出了大于等于5张牌，在下个回合开始时抽[green]2[/green]张牌。
-PaleBlueDot	c:PaleBlueDotPower.AfterCardPlayed:1	Placeholder	如果你在一回合内打出了大于等于[green]{CardPlay}[/green]张牌，在下个回合开始时抽1张牌。
+PaleBlueDot	CardPlay	Placeholder	如果你在一回合内打出了大于等于[green]4[/green]张牌，在下个回合开始时抽1张牌。
 Panache	PanacheDamage	Placeholder	每当你在一回合内打出五张牌时，对所有敌人造成[green]11[/green]点伤害。
 Panache	c:PanachePower.AfterSideTurnEnd:0	Line	每当你在一回合内打出五张牌时，对所有敌人造成10点伤害。 / [green]提前1次触发[/green]
 PanicButton	Block	Placeholder	获得[green]31[/green]点[gold]格挡[/gold]。 / 你在接下来的2回合内无法再从卡牌中获得[gold]格挡[/gold]。
@@ -865,7 +862,7 @@ Patter	Block	Placeholder	获得[green]9[/green]点[gold]格挡[/gold]。 / 获�
 Patter	VigorPower	Placeholder	获得8点[gold]格挡[/gold]。 / 获得[green]3[/green]点[gold]活力[/gold]。
 Peck	Damage	Placeholder	造成[green]3[/green]点伤害3次。
 Peck	HitCount	Placeholder	造成2点伤害[green]4[/green]次。
-PenNib	c:PenNib.get_DisplayAmount:0	Edited	你每打出的第[blue][green]9[/green][/blue]张攻击牌将会造成双倍伤害。
+PenNib	c:PenNib.UpdateDisplay:1	Edited	你每打出的第[blue][green]9[/green][/blue]张攻击牌将会造成双倍伤害。
 Pendulum	Cards	Placeholder	每[blue]3[/blue]个回合，抽[blue][green]2[/green][/blue]张牌
 Pendulum	Turns	Placeholder	每[blue][green]2[/green][/blue]个回合，抽[blue]1[/blue]张牌
 PerfectedStrike	CalculationBase	Calculation	造成0点伤害。 / 你每有一张名字中含有“打击”的牌，伤害+2。 / [green]基础伤害: 7[/green]
@@ -1255,7 +1252,6 @@ Transfigure	Energy	Placeholder	给一张[gold]手牌[/gold]添加[gold]重放[/g
 Transfigure	c:Transfigure.OnPlay:1	Edited	给[green]2张[/green][gold]手牌[/gold]添加[gold]重放[/gold]。 / 其耗能增加1{Energy:energyIcons()}。
 TrashToTreasure	c:TrashToTreasure.OnPlay:3	Edited	每当你生成状态牌的时候，随机[gold]生成[/gold][green]2个[/green]充能球。
 Tremble	VulnerablePower	Placeholder	给予[green]4[/green]层[gold]易伤[/gold]。
-TriBoomerang	c:TriBoomerang.AfterObtained:0	Line	从你的[gold]牌组[/gold]中选择[blue]3[/blue]张攻击牌。为这些牌[gold]附魔[/gold]：[purple]本能[/purple]。 / [green]附魔的牌数 +1[/green]
 TriBoomerang	c:TriBoomerang.AfterObtained:3	Line	从你的[gold]牌组[/gold]中选择[blue]3[/blue]张攻击牌。为这些牌[gold]附魔[/gold]：[purple]本能[/purple]。 / [green]附魔层数 +1[/green]
 TrickShot	Damage	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成[green]14[/green]点伤害并抽2张牌。
 TrickShot	Cards	Placeholder	[gold]发射[/gold]一支[gold]箭矢[/gold]造成13点伤害并抽[green]3[/green]张牌。

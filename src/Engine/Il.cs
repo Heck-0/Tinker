@@ -43,6 +43,26 @@ public sealed class MethodCode
 	public string Name = "",
 		Owner = "";
 	public List<Instr> Body = new List<Instr>();
+
+	/// <summary>How the running code reaches the item (or power) it belongs to: see <see cref="Reach"/>.</summary>
+	public string Reach = Engine.Reach.This;
+}
+
+/// <summary>
+/// How a method's code reaches the item it belongs to, which decides whether a patched number can find its upgrades:
+/// the item's own method (`this`), a state machine's or closure's captured `this`, the constructor of a nested class
+/// of its own (a power's private Data, reached only through the power that holds it), or not at all.
+/// </summary>
+public static class Reach
+{
+	public const string This = "this",
+		Captured = "captured",
+		Data = "data",
+		None = "none";
+
+	/// <summary>The reach of a nested class's methods, from its parent's: compiler-made or a class of its own.</summary>
+	public static string Nested(string parent, bool compilerMade, bool capturesThis) =>
+		compilerMade ? (parent is This or Captured && capturesThis ? Captured : None) : Data;
 }
 
 /// <summary>A value as the item's CanonicalVars declare it.</summary>
