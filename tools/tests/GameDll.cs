@@ -67,9 +67,18 @@ public sealed class GameDll
 	public GameDll(string sts2Dll, params string[] modDlls)
 	{
 		_types = ModuleDefinition.ReadModule(sts2Dll).GetTypes().ToDictionary(t => t.FullName);
+		// A mod's calls into the game are references without argument names; resolving them against the game's code
+		// gives the names the game's reflection gives the mod at run time.
+		DefaultAssemblyResolver resolver = new DefaultAssemblyResolver();
+		resolver.AddSearchDirectory(Path.GetDirectoryName(sts2Dll));
 		foreach (string dll in modDlls)
 		{
-			foreach (TypeDefinition t in ModuleDefinition.ReadModule(dll).GetTypes())
+			resolver.AddSearchDirectory(Path.GetDirectoryName(dll));
+		}
+		foreach (string dll in modDlls)
+		{
+			ReaderParameters read = new ReaderParameters { AssemblyResolver = resolver };
+			foreach (TypeDefinition t in ModuleDefinition.ReadModule(dll, read).GetTypes())
 			{
 				_modTypes.TryAdd(t.Name, t);
 			}
@@ -320,7 +329,7 @@ public sealed class GameDll
 		{
 			yield return d;
 			TypeReference b = d.BaseType is GenericInstanceType g ? g.ElementType : d.BaseType;
-			d = b == null ? null : (b as TypeDefinition) ?? Type(b.FullName);
+			d = b == null ? null : (b as TypeDefinition) ?? Type(b.FullName) ?? ResolvedType(b);
 		}
 	}
 
@@ -417,6 +426,10 @@ public sealed class GameDll
 					x.Method = mr.Name;
 					x.ParamTypes = mr.Parameters.Select(p => Clean(p.ParameterType.Name)).ToArray();
 					x.ParamNames = mr.Parameters.Select(p => p.Name).ToArray();
+					if (x.ParamNames.Any(string.IsNullOrEmpty) && Resolved(mr) is MethodDefinition md)
+					{
+						x.ParamNames = md.Parameters.Select(p => p.Name).ToArray();
+					}
 					if (mr is GenericInstanceMethod g)
 					{
 						x.GenericArgs = g.GenericArguments.Select(a => Clean(a.Name)).ToArray();
@@ -465,5 +478,30 @@ public sealed class GameDll
 			list.Add(x);
 		}
 		return list;
+	}
+
+	/// <summary>A base class in another mod (BaseLib's CustomCardModel), read from that mod's file.</summary>
+	private static TypeDefinition ResolvedType(TypeReference t)
+	{
+		try
+		{
+			return t.Resolve();
+		}
+		catch (AssemblyResolutionException)
+		{
+			return null;
+		}
+	}
+
+	private static MethodDefinition Resolved(MethodReference mr)
+	{
+		try
+		{
+			return mr.Resolve();
+		}
+		catch (AssemblyResolutionException)
+		{
+			return null;
+		}
 	}
 }

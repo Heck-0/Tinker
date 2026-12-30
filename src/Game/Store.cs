@@ -84,6 +84,10 @@ public static class Store
 		return v.Room(have, direction);
 	}
 
+	/// <summary>The card as it is now runs the code the value is in (True Grit's random Exhaust is gone once upgraded).</summary>
+	public static bool InUse(AbstractModel model, ValueDef v) =>
+		v.Form == Form.Both || (v.Form == Form.Upgraded) == ((model as CardModel)?.IsUpgraded ?? false);
+
 	/// <summary>Which item a DynamicVarSet belongs to, for items with upgrades (an empty set can't say).</summary>
 	private static readonly ConditionalWeakTable<DynamicVarSet, AbstractModel> VarSets =
 		new ConditionalWeakTable<DynamicVarSet, AbstractModel>();

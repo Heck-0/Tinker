@@ -89,6 +89,100 @@ public class RuleTests
 	}
 
 	/// <summary>
+	/// Cards that use only the first card you pick (Headbutt): the patch can repeat what they do with it, in each of them,
+	/// so "choose 2 cards" uses both.
+	/// </summary>
+	[SkippableFact]
+	public void EveryPickCanBeUsed()
+	{
+		Skip.If(Repo.GameDll == null, "game not installed");
+		GameDll dll = new GameDll(Repo.GameDll);
+		int found = 0;
+		List<string> wrong = new List<string>();
+		foreach ((_, var type) in dll.Items(false))
+		{
+			foreach (MethodCode m in dll.ItemFor(type).Methods)
+			{
+				for (int i = 0; i < m.Body.Count; i++)
+				{
+					if (m.Body[i].Type != "CardSelectCmd" || PickBlock.After(m.Body, i) is not (true, var block))
+					{
+						continue;
+					}
+					found++;
+					if (block == null || block.End <= block.Restart || !m.Body[block.Store].Op.StartsWith("st"))
+					{
+						wrong.Add(type.Name + ": " + block);
+					}
+				}
+			}
+		}
+		Assert.Empty(wrong);
+		Assert.InRange(found, 28, 60);
+	}
+
+	/// <summary>
+	/// A value only one form of the card uses is known as such (True Grit chooses once upgraded, and is random before),
+	/// and a power's "1 for each of its amount" is sold once (Subroutine).
+	/// </summary>
+	[SkippableFact]
+	public void FormsAndStacks()
+	{
+		Skip.If(Repo.GameDll == null, "game not installed");
+		GameDll dll = new GameDll(Repo.GameDll);
+		List<ValueDef> Of(string name) =>
+			Values.Discover(
+				dll.ItemFor(dll.Items(false).First(i => i.Type.Name == name).Type),
+				dll.PowerType,
+				dll.PowerCode,
+				null,
+				null,
+				Directions(),
+				dll.CardType
+			);
+		List<ValueDef> grit = Of("TrueGrit");
+		Assert.Equal(Form.Unupgraded, grit.Single(v => v.Key == "x:TrueGrit").Form);
+		Assert.Equal(Form.Upgraded, grit.Single(v => v.Feeds == "choose").Form);
+		Assert.Equal(Form.Both, grit.Single(v => v.Key == "Block").Form);
+		Assert.Equal(Form.Upgraded, Of("Spinner").Single(v => v.Key == "o:Spinner").Form);
+		Assert.Single(Of("Subroutine"));
+		Assert.Contains(Of("KinglyPunch"), v => v.Key == "Damage");
+	}
+
+	/// <summary>A count the code divides by or waits to equal stops at 1: at 0 it would throw, or never trigger.</summary>
+	[SkippableFact]
+	public void CountsStopAtOne()
+	{
+		Skip.If(Repo.GameDll == null, "game not installed");
+		GameDll dll = new GameDll(Repo.GameDll);
+		Dictionary<string, Direction> directions = Direction.Table(
+			File.ReadAllText(Path.Combine(Repo.Root, "content", "directions.jsonc"))
+		);
+		string[] counts =
+		{
+			"Metronome.OrbCount",
+			"StoneCalendar.DamageTurn",
+			"BrilliantScarf.Cards",
+			"HappyFlower.Turns",
+		};
+		List<string> found = new List<string>();
+		foreach ((_, var type) in dll.Items(false))
+		{
+			foreach (
+				ValueDef v in Values.Discover(dll.ItemFor(type), dll.PowerType, dll.PowerCode, null, null, directions)
+			)
+			{
+				if (counts.Contains(type.Name + "." + v.Key))
+				{
+					found.Add(type.Name + "." + v.Key);
+					Assert.Equal(1m, v.After(v.Room(0)));
+				}
+			}
+		}
+		Assert.Equal(counts.OrderBy(c => c), found.OrderBy(c => c));
+	}
+
+	/// <summary>
 	/// Every row of directions.jsonc names a real value (a named value, or a constant "Item.c:...") and is needed: it
 	/// changes the rules' direction, or it adds something the rules can't (limits, a label...).
 	/// </summary>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -118,6 +119,39 @@ public static class Create
 			picked = await CardSelectCmd.FromHandForUpgrade(context, player, source);
 		}
 		return picked;
+	}
+
+	/// <summary>The cards picked for each item's running code that it hasn't used yet (<see cref="PickBlock"/>).</summary>
+	private static readonly ConditionalWeakTable<object, Queue<CardModel>> Picked =
+		new ConditionalWeakTable<object, Queue<CardModel>>();
+
+	/// <summary>In place of FirstOrDefault on the cards picked: the first, keeping the rest for <see cref="NextPick"/>.</summary>
+	public static CardModel FirstPick(IEnumerable<CardModel> cards, object self)
+	{
+		Queue<CardModel> rest = new Queue<CardModel>(cards);
+		CardModel first = rest.Count > 0 ? rest.Dequeue() : null;
+		if (self != null)
+		{
+			Picked.AddOrUpdate(self, rest);
+		}
+		return first;
+	}
+
+	/// <summary>The next card picked, or null: one that left the fight or the deck meanwhile is passed over.</summary>
+	public static CardModel NextPick(object self)
+	{
+		if (self != null && Picked.TryGetValue(self, out Queue<CardModel> rest))
+		{
+			while (rest.Count > 0)
+			{
+				CardModel next = rest.Dequeue();
+				if (next?.Pile != null)
+				{
+					return next;
+				}
+			}
+		}
+		return null;
 	}
 
 	/// <summary>In place of a random CardCmd.Exhaust: none when bought down to 0.</summary>

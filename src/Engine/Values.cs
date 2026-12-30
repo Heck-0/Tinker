@@ -52,6 +52,9 @@ public sealed class ValueDef
 	public string Feeds = "";
 	public string Why = "";
 
+	/// <summary>The power a plain named value is the amount of (Loop's "Loop"), or null.</summary>
+	public string Applies;
+
 	/// <summary>Limits from the directions table: the value never goes below Min or above Max.</summary>
 	public decimal? Min,
 		Max;
@@ -81,6 +84,12 @@ public sealed class ValueDef
 
 	/// <summary>The method bodies holding the calls a call value works on (creation, and <see cref="Hooks"/>).</summary>
 	public List<Site> Calls = new List<Site>();
+
+	/// <summary>The card form whose code uses the value (True Grit's random Exhaust: only before the game's upgrade).</summary>
+	public Form Form;
+
+	/// <summary>How many cards you pick, where the code uses only the first (see <see cref="PickBlock"/>): the patch makes it use them all.</summary>
+	public bool FirstPickOnly;
 
 	/// <summary>For "autoplay:pick": the PileType number the extra cards are picked from.</summary>
 	public int Pile;
@@ -241,7 +250,15 @@ public static partial class Values
 		List<ValueDef> values = NamedValues(item, powerType, directions);
 
 		// Hard-coded numbers, in the item and in the powers it applies (when both are the game's, or both a mod's).
-		bool AmountMatters(string power) => Rules.AmountMatters(powerCode(power));
+		bool AmountMatters(string power) => Rules.AmountMatters(powerCode(power), powerCode);
+		// More of a power that has no amount (Corruption's is on or off) does nothing; none of a bad one does.
+		values.RemoveAll(v =>
+			v.Sign > 0
+			&& Writer.PowerOf(v) is string power
+			&& powerCode(power) is ItemCode applied
+			&& Rules.OnOrOff(applied)
+			&& !AmountMatters(power)
+		);
 		List<ValueDef> constants = Constants(item, item.Name, powerType, AmountMatters, rejected).ToList();
 		List<ItemCode> appliedCode = new List<ItemCode>();
 		IEnumerable<string> appliedPowers = item
@@ -255,7 +272,12 @@ public static partial class Values
 			if (code != null && code.Modded == item.Modded)
 			{
 				appliedCode.Add(code);
-				constants.AddRange(Constants(code, power, powerType, AmountMatters, rejected));
+				// A power's multiplier is offered where the card uses the power the good way (see Returned).
+				string goodTarget = powerType(power) == 1 ? "self" : "enemy";
+				bool usedWell = Rules.PowerTarget(item, power) == goodTarget;
+				constants.AddRange(
+					Constants(code, power, powerType, AmountMatters, rejected).Where(c => usedWell || !IsMultiplier(c))
+				);
 			}
 		}
 		constants = MergeSameConstants(constants);
@@ -308,7 +330,29 @@ public static partial class Values
 		}
 
 		values.AddRange(PowerVars(item, appliedCode, values, powerType, directions));
+		values.RemoveAll(v => IsPerStack(v, values, appliedCode));
 		Kinds.Assign(item, values, powerCode, exceptions);
+
+		foreach (ValueDef v in values.ToList())
+		{
+			List<(MethodCode Method, int At)> places = Places(item, reads, v).ToList();
+			v.Form = Forms.Of(places.Select(p => Forms.Of(p.Method.Body, p.At)));
+			// "Choose 2 cards" where the code takes only the first: offered when the patch can use the others too.
+			foreach ((MethodCode method, int at) in places)
+			{
+				int use = Il.Consumer(method.Body, at);
+				if (use < 0 || method.Body[use].Type != "CardSelectorPrefs")
+				{
+					continue;
+				}
+				(bool firstOnly, PickBlock block) = PickBlock.After(method.Body, use);
+				v.FirstPickOnly |= firstOnly;
+				if (firstOnly && block == null && values.Remove(v))
+				{
+					rejected?.Add(v.Key + "\t" + v.Base + "\tonly the first card picked is used");
+				}
+			}
+		}
 
 		// Two-way: a count of cards you pick that are then discarded, Exhausted or put on your draw pile.
 		foreach (ValueDef v in values)
@@ -329,6 +373,83 @@ public static partial class Values
 		return values;
 	}
 
+	/// <summary>Where the item's own code uses the value: its constants, its calls, or the reads of a named value.</summary>
+	private static IEnumerable<(MethodCode Method, int At)> Places(ItemCode item, List<Read> reads, ValueDef v)
+	{
+		if (v.Sites.Count > 0)
+		{
+			return v
+				.Sites.Select(s => s.Code == item.Name ? ConstAt(item, s) : null)
+				.Where(p => p != null)
+				.Select(p => p.Value);
+		}
+		if (v.Calls.Count > 0)
+		{
+			return item
+				.Methods.Where(m => v.Calls.Any(c => c.Code == item.Name && c.Method == m.Name && c.Owner == m.Owner))
+				.SelectMany(m =>
+					Enumerable.Range(0, m.Body.Count).Where(i => Hooks.Matches(m.Body, i, v.Make)).Select(i => (m, i))
+				);
+		}
+		return reads.Where(r => r.Var == v.Key && !Skipped(r.Method) && v.Row == null).Select(r => (r.Method, r.End));
+	}
+
+	/// <summary>
+	/// A power that gives one thing for each of its amount (Subroutine: 1 energy, Amount times): one more of either is
+	/// the same upgrade, so only the amount is sold.
+	/// </summary>
+	private static bool IsPerStack(ValueDef v, List<ValueDef> values, List<ItemCode> applied)
+	{
+		if (v.Base != 1 || v.Kind == "threshold" || v.Sites.Count == 0)
+		{
+			return false;
+		}
+		ItemCode power = applied.FirstOrDefault(p => v.Sites.All(s => s.Code == p.Name));
+		return power != null
+			&& values.Any(o => o != v && o.Base == 1 && Writer.PowerOf(o) == power.Name)
+			&& power.Methods.Any(m => m.Body.Any(x => x.Calls("get_Amount")))
+			&& v.Sites.All(s => ConstAt(power, s) is (MethodCode m, int at) && Hooks.InCountedLoop(m.Body, at));
+	}
+
+	/// <summary>
+	/// Body Slam's damage is all your Block: it has no base of its own, and +1 on top isn't worth offering. A base for
+	/// how many times or how many cards (Barrage's hits) is, and so is one the game's own upgrade gives (Stack).
+	/// </summary>
+	private static bool IsEmptyBase(ItemCode item, VarInfo v) =>
+		v.Name == "CalculationBase"
+		&& v.Base == 0
+		&& item.Vars.Any(x => x.Name is "CalculatedDamage" or "CalculatedBlock");
+
+	/// <summary>
+	/// The item's code works the value out from its other values and writes it over (Flying Kick's ExecutePercent = its
+	/// base + a share of your max HP): what's added to it is gone the next time.
+	/// </summary>
+	private static bool IsTotal(ItemCode item, string var)
+	{
+		bool FromOthers(List<Instr> body, int set)
+		{
+			bool readsOther = Enumerable
+				.Range(0, set)
+				.Any(i => VarName(body, i, "get_BaseValue") is string other && other != var);
+			// "+=" takes the old value from the var it has just loaded (Kingly Punch's Damage grows).
+			bool addsTo = Enumerable
+				.Range(Math.Max(1, set - 12), Math.Min(12, set - 1))
+				.Any(i => body[i].Calls("get_BaseValue") && body[i - 1].Op == "dup");
+			return readsOther && !addsTo && !AnyVarCall(body, "get_BaseValue", var);
+		}
+		return item
+			.Methods.Where(m => !Skipped(m))
+			.Any(m =>
+				Enumerable
+					.Range(0, m.Body.Count)
+					.Any(i => VarCall(m.Body, i, "set_BaseValue", var) && FromOthers(m.Body, i))
+			);
+	}
+
+	/// <summary>The DynamicVar the instruction at <paramref name="i"/> calls <paramref name="method"/> on, or null.</summary>
+	private static string VarName(List<Instr> body, int i, string method) =>
+		body[i].Calls(method) ? VarName(body, i) : null;
+
 	/// <summary>The item's named values (its CanonicalVars) that the rules or the directions table give a direction.</summary>
 	private static List<ValueDef> NamedValues(
 		ItemCode item,
@@ -342,7 +463,8 @@ public static partial class Values
 			Direction row = RowFor(directions, item, v.Name);
 			Verdict verdict =
 				row != null ? new Verdict(row.Sign, "directions table") : Rules.Decide(item, v, powerType);
-			if (verdict.Sign == 0)
+			bool pointless = verdict.Why != "upgrade" && IsEmptyBase(item, v) || IsTotal(item, v.Name);
+			if (verdict.Sign == 0 || row == null && pointless)
 			{
 				continue;
 			}
@@ -357,7 +479,12 @@ public static partial class Values
 				// "Every N turns / cards": the game divides by N (Happy Flower: turns % N), so N stops at 1.
 				Min = verdict.Why == "every N / threshold" && v.Base > 0 ? 1m : null,
 			};
-			values.Add(WithRow(value, row));
+			value = WithRow(value, row);
+			if (value.Sign < 0 && value.Min == null && v.Base >= 1 && Rules.StopsAtOne(item, v.Name))
+			{
+				value.Min = 1;
+			}
+			values.Add(value);
 		}
 		return values;
 	}
@@ -366,8 +493,9 @@ public static partial class Values
 	/// The same number with the same meaning in one class (a display and its logic, or one quantity found from two of
 	/// its places) is one value.
 	/// </summary>
-	private static List<ValueDef> MergeSameConstants(List<ValueDef> constants) =>
-		constants
+	private static List<ValueDef> MergeSameConstants(List<ValueDef> constants)
+	{
+		List<ValueDef> merged = constants
 			.GroupBy(c => (c.Sites[0].Code, c.Base, c.Feeds, c.Sign, c.Subject))
 			.Select(group =>
 			{
@@ -376,6 +504,21 @@ public static partial class Values
 				return first;
 			})
 			.ToList();
+		// "Did the loop run all 13 times?" (Whispering Earring) asks about the loop's own limit: they move together.
+		foreach (ValueDef asked in merged.Where(c => c.Kind == "threshold").ToList())
+		{
+			bool SameMethod(Site a) => asked.Sites.All(b => (a.Code, a.Method, a.Owner) == (b.Code, b.Method, b.Owner));
+			ValueDef limit = merged.FirstOrDefault(c =>
+				c.Kind == "repeat" && c.Base == asked.Base && c.Sites.All(SameMethod)
+			);
+			if (limit != null)
+			{
+				limit.Sites.AddRange(asked.Sites);
+				merged.Remove(asked);
+			}
+		}
+		return merged;
+	}
 
 	/// <summary>
 	/// A display-only var (never read) and the constant(s) it shows (c = X, X / 100 or 1 + X / 100) move together.
@@ -412,8 +555,13 @@ public static partial class Values
 					break;
 				}
 				// Constants that feed an effect pair alone; otherwise only a distinctive number, written at most 3 times.
+				// A percent's multiplier found by its hook isn't alone: every place with that number moves (All For You's 1.25s).
 				List<Site> sites = constants
-					.Where(c => c.Base == want && (c.Sites[0].Code == item.Name || (mode == 1 && c.Subject != null)))
+					.Where(c =>
+						c.Base == want
+						&& !IsMultiplier(c)
+						&& (c.Sites[0].Code == item.Name || (mode == 1 && c.Subject != null))
+					)
 					.SelectMany(c => c.Sites)
 					.ToList();
 				// A power's counter the card shows (Cacophony's "every {Cards} cards"): the counter's direction, and its start.
@@ -533,6 +681,28 @@ public static partial class Values
 			return;
 		}
 		Site call = made.Calls[0];
+		// Made in a loop over one of the item's named values (Funerary Mask's Souls): that value is how many. In a loop
+		// until something is full (Delicate Frond's potion slots) one more each time changes nothing.
+		MethodCode method = item.Methods.First(m => m.Name == call.Method && m.Owner == call.Owner);
+		int at = method.Body.FindIndex(IsCreation);
+		if (Hooks.InLoop(method.Body, at) && !ConstantLoop(item, values, call))
+		{
+			ValueDef count = values.FirstOrDefault(v =>
+				v.Sites.Count == 0
+				&& Rules.Reads(item).Any(r => r.Var == v.Key && r.Method == method && LoopBound(method.Body, r.End, at))
+			);
+			if (count != null && made.Make == "status" && RowFor(directions, item, count.Key) == null)
+			{
+				count.Sign = -1;
+				count.Kind = "drawback";
+				count.Feeds = "statuses";
+				count.Why = "statuses made in a loop";
+			}
+			if (count != null || made.Feeds == "potions")
+			{
+				return;
+			}
+		}
 		ValueDef loop = values.FirstOrDefault(c =>
 			c.Kind == "repeat"
 			&& c.Sites.Any(s => s.Code == item.Name && s.Method == call.Method && s.Owner == call.Owner)
@@ -553,6 +723,17 @@ public static partial class Values
 			loop.Why = "constant (statuses made in a loop)";
 		}
 	}
+
+	/// <summary>The loop around the creation call counts to a hard-coded number that is already a value.</summary>
+	private static bool ConstantLoop(ItemCode item, List<ValueDef> values, Site call) =>
+		values.Any(c =>
+			c.Kind == "repeat"
+			&& c.Sites.Any(s => s.Code == item.Name && s.Method == call.Method && s.Owner == call.Owner)
+		);
+
+	/// <summary>The value read at <paramref name="at"/> is compared to go back over the instruction at <paramref name="over"/>.</summary>
+	private static bool LoopBound(List<Instr> body, int at, int over) =>
+		at > over && body.Skip(at + 1).Take(6).Any(y => y.Target is int back && back <= over);
 
 	/// <summary>The game's CardType numbers for a status and a curse.</summary>
 	private const int StatusCard = 4,
@@ -804,7 +985,10 @@ public static partial class Values
 		var candidates = AllConstants(item).Where(c => c.Value != 0 && Math.Abs(c.Value) <= 99);
 		foreach ((Site site, decimal value, _, MethodCode m, int i) in candidates)
 		{
-			(int sign, string feeds, string kind) = Meaning(item, m.Body, i, value, powerType, amountMatters);
+			(int sign, string feeds, string kind) =
+				Returned(item, m, i, value, powerType)
+				?? CostChange(m, i)
+				?? Meaning(item, m.Body, i, value, powerType, amountMatters);
 			string why = "constant (" + feeds + ")";
 			string counter = sign == 0 ? Counter(item, m.Body, i, value) : null;
 			if (counter != null)
@@ -821,7 +1005,8 @@ public static partial class Values
 				Key = ConstKey(owner, m, site.Index),
 				Sign = sign,
 				Base = value,
-				Step = StepOf(value),
+				// A multiplier moves by tenths, a whole one too (×2 → ×2.1).
+				Step = Multipliers.ContainsValue(feeds) ? Math.Min(0.1m, StepOf(value)) : StepOf(value),
 				Kind = kind,
 				Sites = { site with { Code = owner } },
 				Feeds = feeds,
@@ -831,6 +1016,92 @@ public static partial class Values
 			};
 			yield return (v, m, i);
 		}
+	}
+
+	/// <summary>The hooks that return what an amount is multiplied by, and what their number feeds.</summary>
+	private static readonly Dictionary<string, string> Multipliers = new Dictionary<string, string>
+	{
+		["ModifyDamageMultiplicative"] = "damageMultiplier",
+		["ModifyBlockMultiplicative"] = "blockMultiplier",
+		["ModifyHealingMultiplicative"] = "healingMultiplier",
+		["ModifyPowerAmountGivenMultiplicative"] = "powerMultiplier",
+	};
+
+	/// <summary>A number the player reads as "times": what a multiplier hook returns.</summary>
+	public static bool IsMultiplier(ValueDef v) => Multipliers.ContainsValue(v.Feeds);
+
+	/// <summary>
+	/// A number a multiplier hook returns as it is (Pen Nib's 2, Overflow's 2): damage, Block, healing or power amounts
+	/// times it. More is better, except for damage enemies deal. In a power, further from ×1 is better: a buff on you
+	/// or a debuff on an enemy gets stronger. Null when it isn't one, or whose damage it is can't be told.
+	/// </summary>
+	private static (int, string, string)? Returned(
+		ItemCode item,
+		MethodCode m,
+		int at,
+		decimal value,
+		Func<string, int> powerType
+	)
+	{
+		int next = at + 1;
+		if (
+			value <= 0
+			|| value == 1
+			|| next >= m.Body.Count
+			|| m.Body[next].Op != "ret"
+			|| !Multipliers.TryGetValue(Rules.Hook(m.Owner), out string feeds)
+		)
+		{
+			return null;
+		}
+		if (item.Name.EndsWith("Power", StringComparison.Ordinal))
+		{
+			return powerType(item.Name) == 0 ? null : (value > 1 ? 1 : -1, feeds, "generic");
+		}
+		if (feeds != "damageMultiplier")
+		{
+			return (1, feeds, "generic");
+		}
+		if (
+			Rules.IsDamageTaken(
+				item,
+				new Read
+				{
+					Method = m,
+					Start = Il.ConstStart(m.Body, at),
+					End = at,
+				}
+			)
+		)
+		{
+			return (-1, feeds, "generic");
+		}
+		// Damage you deal: the hook looks at who dealt it, or with which card.
+		bool dealt = m.Body.Any(x =>
+			x.Op.StartsWith("ldarg", StringComparison.Ordinal) && x.Str is "dealer" or "cardSource"
+		);
+		return dealt ? (1, feeds, "generic") : null;
+	}
+
+	/// <summary>
+	/// What a relic adds to your cards' costs (Spiked Gauntlets' "cost 1 more", Overflow's "+1", passed to a helper as
+	/// its "increase"): lower is better, priced as energy every turn. Null when it isn't one.
+	/// </summary>
+	private static (int, string, string)? CostChange(MethodCode m, int at)
+	{
+		int use = Il.Consumer(m.Body, at);
+		if (use < 0 || !Rules.Hook(m.Owner).StartsWith("TryModifyEnergyCostInCombat", StringComparison.Ordinal))
+		{
+			return null;
+		}
+		Instr x = m.Body[use];
+		int arg = x.IsCall ? ArgHolding(m.Body, use, at) : -1;
+		bool added =
+			x.Calls("op_Addition", "Decimal")
+			&& Il.ArgSpan(m.Body, use, 0) is var cost
+			&& Il.Slice(m.Body, cost.Start, cost.End).Any(y => y.Str == "originalCost");
+		bool increase = arg >= 0 && arg < x.ParamNames.Length && x.ParamNames[arg] == "increase";
+		return added || increase ? (-1, "costMore", "persistentEnergy") : null;
 	}
 
 	/// <summary>A constant that means nothing the player sees.</summary>
@@ -858,7 +1129,10 @@ public static partial class Values
 		// A loop bound around an effect: how many times it repeats (Tesla Coil's "twice").
 		if (Il.CompareOps.Contains(x.Op) && x.Target is int back && back <= use && value >= 2)
 		{
-			return body.Skip(back).Take(use - back).Any(IsEffect) ? (1, "repeat", "repeat") : Nothing;
+			List<Instr> repeated = body.Skip(back).Take(use - back).ToList();
+			return !repeated.Any(IsEffect) ? Nothing
+				: repeated.Any(y => y.Calls("AutoPlay", "CardCmd")) ? (1, "plays", "repeat")
+				: (1, "repeat", "repeat");
 		}
 		// A count compared against a threshold (Juggling's "third Attack"): fewer is better.
 		bool decimalCompare = x.IsCall && x.Type == "Decimal" && Il.CompareMethods.Contains(x.Method);
@@ -904,6 +1178,10 @@ public static partial class Values
 			string power = x.GenericArgs[0];
 			int type = powerType(power);
 			string target = Rules.ApplyTarget(body, use);
+			if (target == "enemy" && Rules.AimsAtAlly(item))
+			{
+				target = "self";
+			}
 			if (type == 0 || target == "?" || !amountMatters(power))
 			{
 				return Nothing;
@@ -938,7 +1216,11 @@ public static partial class Values
 			"AutoPlayFromDrawPile" => "repeat",
 			_ => "generic",
 		};
-		return (1, kind == "generic" ? x.Method : kind, kind);
+		string what =
+			kind == "generic" ? x.Method
+			: x.Method == "AutoPlayFromDrawPile" ? "plays"
+			: kind;
+		return (1, what, kind);
 	}
 
 	/// <summary>Which argument of the call at <paramref name="use"/> the constant ending at <paramref name="at"/> is part of, or -1.</summary>

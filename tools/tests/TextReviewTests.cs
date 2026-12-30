@@ -14,7 +14,7 @@ namespace Tinker.Tests;
 /// <summary>
 /// The text a player reads after one upgrade of each value of every game card, relic and enchantment, in English and
 /// Chinese (data/text_review.&lt;lang&gt;.tsv): one file to read for bad or missing text. How: Placeholder (the game
-/// prints the number), Edited (Tinker rewrote it), Line / Calculation (a line under the text), Hidden (nowhere).
+/// prints the number), Edited (Tinker rewrote it), Line (a line under the text), Hidden (nowhere).
 /// Placeholders of the item's other values show their numbers; the upgraded one shows its new number in [green].
 /// </summary>
 public class TextReviewTests
@@ -33,21 +33,12 @@ public class TextReviewTests
 	private static string Snake(string n) =>
 		Regex.Replace(n, "(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_").ToUpperInvariant();
 
-	private static Words WordsFor(string lang)
+	public static Words WordsFor(string lang)
 	{
 		JsonNode text = Jsonc($"text.{lang}.jsonc"),
 			eng = Jsonc("text.eng.jsonc");
 		JsonObject powers = JsonNode.Parse(TextTests.PckFile($"localization/{lang}/powers.json")).AsObject();
-		return new Words
-		{
-			Tinker = key => (string)text["strings"]?[key] ?? (string)eng["strings"]?[key],
-			PowerTitle = feeds => (string)powers[Snake(feeds) + ".title"],
-			PowerText = feeds => (string)powers[Snake(feeds) + ".smartDescription"],
-			AnchorsFor = feeds => (text["anchors"]?[feeds] as JsonArray)?.Select(a => (string)a),
-			Phrases = (text["phrases"] as JsonArray)
-				.Select(p => new Phrase((string)p["find"], (decimal)p["value"], (string)p["replace"], (string)p["for"]))
-				.ToList(),
-		};
+		return Words.Read(text, eng, key => (string)powers[key]);
 	}
 
 	private static List<MultiplierRow> Multipliers() =>
@@ -74,6 +65,14 @@ public class TextReviewTests
 				if (name == upgraded.Key)
 				{
 					return $"[green]{TextEdit.Format(after)}[/green]";
+				}
+				if (name.StartsWith("Calculated", StringComparison.Ordinal))
+				{
+					// Out of combat a calculated number is its base.
+					decimal start = item.Vars.FirstOrDefault(x => x.Name == "CalculationBase")?.Base ?? 0;
+					return upgraded.Key == "CalculationBase"
+						? $"[green]{TextEdit.Format(after)}[/green]"
+						: TextEdit.Format(start);
 				}
 				if (name == upgraded.PairedVar)
 				{
@@ -119,23 +118,108 @@ public class TextReviewTests
 			{
 				continue;
 			}
-			foreach (ValueDef v in values)
+			Dictionary<string, decimal> vars = item
+				.Vars.GroupBy(x => x.Name)
+				.ToDictionary(g => g.Key, g => g.First().Base);
+			// Values that share a number in the text are sold together: one row, under all their keys.
+			List<List<ValueDef>> shared = Writer.Shared(raw, values, vars, words);
+			foreach (ValueDef v in values.Where(v => shared.All(g => g.IndexOf(v) <= 0)))
 			{
-				Dictionary<string, int> units = new Dictionary<string, int> { [v.Key] = 1 };
+				List<ValueDef> sold = shared.FirstOrDefault(g => g[0] == v) ?? new List<ValueDef> { v };
 				(string text, var shown) = Writer.Write(
 					raw,
 					values,
-					units,
-					item.Vars.GroupBy(x => x.Name).ToDictionary(g => g.Key, g => g.First().Base),
-					words
+					sold.ToDictionary(x => x.Key, _ => 1),
+					vars,
+					words,
+					null,
+					shared
 				);
-				Shown how = shown.Single().How;
+				Shown how = shown.Select(s => s.How).Distinct().Single();
 				counts[how]++;
 				string filled = Fill(text, item, v, v.After(1) + v.Shift);
-				rows.Add($"{type.Name}\t{v.Key}\t{how}\t{filled.Replace("\n", " / ")}");
+				rows.Add(
+					$"{type.Name}\t{string.Join(" + ", sold.Select(x => x.Key))}\t{how}\t{filled.Replace("\n", " / ")}"
+				);
 			}
 		}
 		_out.WriteLine(string.Join(", ", counts.Select(c => $"{c.Key} {c.Value}")));
 		RuleTests.Check($"text_review.{lang}.tsv", rows);
+	}
+
+	/// <summary>
+	/// Every upgrade of an item bought together, once and three times: the text still has its placeholders whole, and
+	/// nothing is said to be upgraded without showing it.
+	/// </summary>
+	[SkippableTheory]
+	[InlineData("eng")]
+	[InlineData("zhs")]
+	public void AllUpgradesTogether(string lang)
+	{
+		Skip.If(Repo.GameDll == null, "game not installed");
+		GameDll dll = new GameDll(Repo.GameDll);
+		Words words = WordsFor(lang);
+		Dictionary<string, Direction> directions = RuleTests.Directions();
+		List<MultiplierRow> multipliers = Multipliers();
+		List<string> wrong = new List<string>();
+		foreach (
+			IGrouping<string, (string Kind, Mono.Cecil.TypeDefinition Type)> table in dll.Items(false)
+				.GroupBy(i => i.Kind)
+		)
+		{
+			JsonObject texts = JsonNode.Parse(TextTests.PckFile($"localization/{lang}/{table.Key}s.json")).AsObject();
+			foreach ((string kind, var type) in table)
+			{
+				ItemCode item = dll.ItemFor(type);
+				List<ValueDef> values = Values.Discover(
+					item,
+					dll.PowerType,
+					dll.PowerCode,
+					null,
+					multipliers,
+					directions,
+					dll.CardType
+				);
+				values.RemoveAll(v => v.Sites.Count > 0 && v.Sites[0].Code != type.Name && kind != "card");
+				if ((string)texts[Snake(type.Name) + ".description"] is not string raw || values.Count == 0)
+				{
+					continue;
+				}
+				Dictionary<string, decimal> vars = item
+					.Vars.GroupBy(x => x.Name)
+					.ToDictionary(g => g.Key, g => g.First().Base);
+				foreach (int units in new[] { 1, 3 })
+				{
+					(string text, var shown) = Writer.Write(
+						raw,
+						values,
+						values.ToDictionary(v => v.Key, _ => units),
+						vars,
+						words,
+						units == 1 ? null : _ => false,
+						Writer.Shared(raw, values, vars, words)
+					);
+					int depth = 0;
+					bool whole =
+						text.All(c =>
+							(
+								depth +=
+									c == '{' ? 1
+									: c == '}' ? -1
+									: 0
+							) >= 0
+						)
+						&& depth == 0;
+					// As even as in the game's own text (Charge's has two closing tags for one opening).
+					int Uneven(string s) => Regex.Matches(s, @"\[\w+\]").Count - Regex.Matches(s, @"\[/\w+\]").Count;
+					bool tags = Uneven(text) == Uneven(raw);
+					if (!whole || !tags || shown.Any(s => s.How == Shown.Hidden))
+					{
+						wrong.Add($"{type.Name} x{units}: {text}");
+					}
+				}
+			}
+		}
+		Assert.True(wrong.Count == 0, string.Join("\n", wrong));
 	}
 }

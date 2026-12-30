@@ -22,6 +22,7 @@ public static class Patch
 		Const,
 		Mul,
 		Call,
+		Pick,
 	}
 
 	private sealed record Edit(Kind Kind, int Ordinal, string Key, string Arg);
@@ -72,6 +73,17 @@ public static class Patch
 		{
 			foreach (ValueDef v in Catalog.ValuesOf(model))
 			{
+				if (v.FirstPickOnly)
+				{
+					foreach (
+						var (key, m) in Catalog.Bodies.Where(b =>
+							b.Key.Item1 == model.GetType().Name && PickBlock.In(Catalog.Convert(b.Value)).Any()
+						)
+					)
+					{
+						Add(m, new Edit(Kind.Pick, 0, null, null));
+					}
+				}
 				foreach (Site s in v.Sites)
 				{
 					Add(
@@ -114,7 +126,8 @@ public static class Patch
 
 	private static IEnumerable<CodeInstruction> Transpile(
 		IEnumerable<CodeInstruction> instructions,
-		MethodBase __originalMethod
+		MethodBase __originalMethod,
+		ILGenerator generator
 	)
 	{
 		List<CodeInstruction> list = instructions.ToList();
@@ -141,6 +154,13 @@ public static class Patch
 					: list[end].opcode.Name.StartsWith("ldc.i4") ? nameof(Store.ConstI)
 					: nameof(Store.Const);
 				inserts.Add((end + 1, StoreCall(__originalMethod, e.Key, method)));
+			}
+			else if (e.Kind == Kind.Pick)
+			{
+				foreach (PickBlock block in PickBlock.In(body))
+				{
+					inserts.AddRange(RepeatForPicks(list, block, __originalMethod, generator));
+				}
 			}
 			else if (e.Kind == Kind.Call)
 			{
@@ -230,6 +250,38 @@ public static class Patch
 			list.InsertRange(at, code);
 		}
 		return list;
+	}
+
+	/// <summary>
+	/// The block that uses the first card picked, run again for each other one: at its end, the next card goes where the
+	/// first was kept, and if there is one the code goes back to the block's start.
+	/// </summary>
+	private static IEnumerable<(int, List<CodeInstruction>)> RepeatForPicks(
+		List<CodeInstruction> list,
+		PickBlock block,
+		MethodBase m,
+		ILGenerator generator
+	)
+	{
+		Label again = generator.DefineLabel();
+		list[block.Restart].labels.Add(again);
+		CodeInstruction store = list[block.Store];
+		bool field = store.opcode == OpCodes.Stfld;
+		LocalBuilder next = generator.DeclareLocal(typeof(CardModel));
+		List<CodeInstruction> code = Self(m)
+			.Append(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Create), nameof(Create.NextPick))))
+			.Append(new CodeInstruction(OpCodes.Stloc, next))
+			.ToList();
+		if (field)
+		{
+			code.Add(new CodeInstruction(OpCodes.Ldarg_0));
+		}
+		code.Add(new CodeInstruction(OpCodes.Ldloc, next));
+		code.Add(new CodeInstruction(store.opcode, store.operand));
+		code.Add(new CodeInstruction(OpCodes.Ldloc, next));
+		code.Add(new CodeInstruction(OpCodes.Brtrue, again));
+		list[block.First].operand = AccessTools.Method(typeof(Create), nameof(Create.FirstPick));
+		return new[] { (block.First, Self(m).ToList()), (block.End, code) };
 	}
 
 	/// <summary>Loads the item and the key, then calls Store's method of that name (which takes the value on the stack and returns it changed).</summary>

@@ -143,11 +143,7 @@ public static class Kinds
 		{
 			return null;
 		}
-		if (hook.EndsWith("Compat", StringComparison.Ordinal) && !HookTiers.ContainsKey(hook))
-		{
-			hook = hook.Substring(0, hook.Length - "Compat".Length);
-		}
-		return HookTiers.TryGetValue(hook, out string tier) ? tier : null;
+		return HookTiers.TryGetValue(Rules.Hook(hook), out string tier) ? tier : null;
 	}
 
 	/// <summary>
@@ -280,6 +276,7 @@ public static class Kinds
 			if (power == null && info?.Class == "DynamicVar" && v.Sign > 0)
 			{
 				string applied = uses.Select(r => Rules.AppliedPower(r).Power).FirstOrDefault(p => p != null);
+				v.Applies = applied;
 				if (applied != null && PowerKind(powerCode(applied)) == "duration")
 				{
 					power = applied;
@@ -316,7 +313,7 @@ public static class Kinds
 	{
 		if (v.Sign < 0)
 		{
-			return v.Kind == "threshold" ? "threshold" : "drawback";
+			return v.Kind is "threshold" or "persistentEnergy" ? v.Kind : "drawback";
 		}
 		if (v.Kind is "threshold" or "repeat" or "selection" or "multiplier" or "generation" or "cost")
 		{

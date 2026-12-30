@@ -6,9 +6,10 @@
     "Gold": "{0}金币", "NotEnough": "金币不足", "NothingToUpgrade": "这里没有可以升级的东西。",
     "GoldRate": "每次升级的金币", "EnchantmentsOn": "出售附魔", "Settings": "工坊",
     "draw": "抽牌数", "choose": "可选牌数", "discard": "丢弃牌数", "repeat": "次数", "hits": "攻击次数",
-    "threshold": "所需数量", "damage": "伤害", "block": "格挡", "energy": "能量", "cost": "能量消耗", "stars": "辉星消耗", "cardsMade": "生成的牌", "costCut": "每次减少的耗能", "costRise": "每次打出增加的耗能", "targetCost": "耗能变为", "autoPlays": "每次自动打出的次数", "orbs": "生成的充能球", "evokes": "每个充能球的激发次数", "passives": "被动触发次数", "hpLoss": "失去的生命", "upgrades": "升级的牌", "randomExhaust": "随机消耗的牌", "discardLess": "丢弃的牌", "options": "可选的牌", "share": "给予的比例", "DamageDecrease": "受到的伤害", "potions": "获得的药水", "statuses": "加入的状态牌", "vulnerableBonus": "易伤加成", "weakReduction": "虚弱减伤", "damageTaken": "灾厄敌人造成的伤害", "amount": "数量", "count": "数量",
+    "threshold": "所需数量", "damage": "伤害", "block": "格挡", "energy": "能量", "cost": "能量消耗", "stars": "辉星消耗", "cardsMade": "生成的牌", "costCut": "每次减少的耗能", "costRise": "每次打出增加的耗能", "costMore": "额外的耗能", "targetCost": "耗能变为", "autoPlays": "每次自动打出的次数", "orbs": "生成的充能球", "evokes": "每个充能球的激发次数", "passives": "被动触发次数", "hpLoss": "失去的生命", "upgrades": "升级的牌", "randomExhaust": "随机消耗的牌", "discardLess": "丢弃的牌", "options": "可选的牌", "share": "给予的比例", "DamageDecrease": "受到的伤害", "potions": "获得的药水", "statuses": "加入的状态牌", "damageMultiplier": "造成的伤害", "blockMultiplier": "获得的格挡", "healingMultiplier": "受到的治疗", "powerMultiplier": "效果强度", "vulnerableBonus": "易伤加成", "weakReduction": "虚弱减伤", "damageTaken": "灾厄敌人造成的伤害", "amount": "数量", "count": "数量",
     "Enchant": "附魔层数",
     // 描述无法改写的数值，在描述下方另起一行：{0} 新数值，{1} 变化，{2} 名称，{3} 变化量。
+    "plays": "打出的牌", "line:plays": "以此方式最多打出{0}张牌",
     "line:autoPlays": "以此方式打出的牌会打出{0}次", "powerLine": "{0}：{1}", "line:multiplier": "{2}：×{0}", "line:threshold": "提前{3}次触发",
     "multiplier": "倍率",
     // 计算数值的两部分（基础 + 每次计数 × 计数），按计算的对象命名（CalculatedDamage……）。
@@ -18,18 +19,59 @@
     "CalculatedChannels": "闪电", "CalculatedBlockGains": "格挡次数"
   },
   // 数字旁边表明其用途的词，用于区分多个相同的数字。
-  "anchors": { "draw": ["抽"], "discard": ["丢弃"], "choose": ["选择", "消耗", "升级"], "repeat": ["次", "打出"], "block": ["格挡"], "damage": ["伤害"] },
+  "anchors": {
+    "draw": ["抽"], "discard": ["丢弃"], "discardLess": ["丢弃"], "repeat": ["次", "打出"], "block": ["格挡"], "damage": ["伤害"],
+    "choose": ["选择", "消耗", "升级", "中的"], "RepeatVar": ["复制品"], "plays": ["次", "打出"], "cardsMade": ["复制品", "将", "加入", "添加", "该牌的", "这张牌的", "攻击牌的"], "statuses": ["将", "加入"], "costRise": ["耗能"], "orbs": ["生成"],
+    "damageMultiplier": ["伤害"], "blockMultiplier": ["格挡"], "HealVar": ["回复", "回复自身", "治疗"]
+  },
+  // 中文如何把数字写进没有数字的句子（src/Engine/Sentences.cs）；只有句式，没有任何物品自己的词。
+  "grammar": {
+    "one": "(?<![第同下])(一)(?=[张个瓶种])",
+    "trigger": "(每(?!回合|场)|当(?!前)|如果|首次|第一次)[^，。]*",
+    "counts": "每|等量|等同|当前|数",
+    "less": "(降低|减少)#%|#%的?(降低|减少)",
+    "repeats": {
+      "autoPlays": { "in": "^(?!.*次)(?!.*[你所]打出).*打出", "add": "，每张打出{n}次" },
+      "passives": { "in": "触发", "add": "{n}次" }
+    },
+    "plus": "，再加{n}", "plusTimes": "，再加{n}次",
+    "also": "(和)\\[gold\\]{title}\\[/gold\\]", "alsoNumber": "{n}层"
+  },
   "phrases": [
-    // 自动打出的次数（"for"：只用于这类数值，也只经由这些短语）：这张牌被打出N次。
+    // "for"：只用于这类数值，并最先使用。
     { "find": "则将其打出", "value": 1, "replace": "则将其打出{n}次", "for": "autoPlays" },
+    { "find": "则将其打出", "value": 1, "replace": "则将其打出{n}次", "for": "plays" },
+    { "find": "打出。", "value": 1, "replace": "打出{n}次。", "for": "autoPlays" },
     { "find": "自动打出", "value": 1, "replace": "自动打出{n}次", "for": "autoPlays" },
+    // 持续的回合数。
+    { "find": "在本回合中", "value": 1, "replace": "在{n}回合内", "for": "duration" },
+    { "find": "在本回合", "value": 1, "replace": "在{n}回合内", "for": "duration" },
+    // 每次计数的数量。
+    { "find": "造成一次伤害", "value": 1, "replace": "造成{n}次伤害", "for": "perCount" },
+    { "find": "一次", "value": 1, "replace": "{n}次", "for": "perCount" },
+    { "find": "一张牌。", "value": 1, "replace": "{n}张牌。", "for": "perCount" },
+    { "find": "三倍", "value": 1, "replace": "{3n}倍", "for": "perCount" },
+    { "find": "点伤害。", "value": 1, "replace": "点伤害{n}次。", "for": "perCount" },
+    { "find": "种类数张", "value": 1, "replace": "种类数×{n}张", "for": "perCount" },
+    { "find": "值的", "value": 1, "replace": "值{n}倍的", "for": "perCount" },
+    { "find": "等量于", "value": 1, "replace": "相当于{p}%", "for": "perCount" },
+    { "find": "[gold]生成[/gold]", "value": 1, "replace": "[gold]生成[/gold]{n}个", "for": "orbs" },
+    { "find": "一张此牌的复制品", "value": 1, "replace": "{n}张此牌的复制品", "for": "cardsMade" },
+    { "find": "那张牌的复制品", "value": 1, "replace": "那张牌的{n}张复制品", "for": "cardsMade" },
     { "find": "顶部的牌", "value": 1, "replace": "顶部的{n}张牌" },
-    { "find": "一张", "value": 1, "replace": "{n}张" },
-    { "find": "一个", "value": 1, "replace": "{n}个" },
-    { "find": "一名", "value": 1, "replace": "{n}名" },
+    { "find": "顶的牌", "value": 1, "replace": "顶的{n}张牌" },
     { "find": "下一张牌", "value": 1, "replace": "下{n}张牌" },
+    { "find": "第二", "value": 2, "replace": "第{n}", "for": "threshold" },
+    { "find": "第三", "value": 3, "replace": "第{n}", "for": "threshold" },
+    { "find": "第一次", "value": 1, "replace": "前{n}次" },
+    { "find": "额外生效一次", "value": 1, "replace": "额外生效{n}次" },
+    { "find": "五张", "value": 5, "replace": "{n}张" },
+    { "find": "相应一半", "value": 0.5, "replace": "相当于{p}%" },
+    { "find": "三倍", "value": 3, "replace": "{n}倍" },
+    { "find": "两倍", "value": 2, "replace": "{n}倍" },
     { "find": "两次", "value": 2, "replace": "{n}次" },
     { "find": "翻倍", "value": 2, "replace": "变为{n}倍" },
+    { "find": "双倍", "value": 2, "replace": "{n}倍" },
     { "find": "第二张", "value": 2, "replace": "第{n}张" },
     { "find": "第三张", "value": 3, "replace": "第{n}张" },
     { "find": "第四张", "value": 4, "replace": "第{n}张" },

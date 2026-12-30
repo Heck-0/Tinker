@@ -1,6 +1,7 @@
 kind	item	key	sign	base	step	kind	feeds	paired	why	twoWay	subject	places
 relic	AdamantRune	Block	1	4	1	block	BlockVar		type			
 relic	AdaptiveCapacitorRune	OrbSlots	1	1	1	triggerTurn	DynamicVar		name			
+relic	AdroitForge	c:AdroitForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			AdroitForge.EnchantSelectedCardsAsync:0
 relic	AdvanceToRetreatRune	Block	1	3	1	triggerConstant	BlockVar		type			
 relic	AimForge	AimPower	1	2	1	triggerTurn	DynamicVar		power amount (AimPower on self)			
 relic	AllForYouRune	SustainPercent	1	1.25	0.01	generic	SustainPercent	SustainPercent	shown by SustainPercent			AllForYouRune.ModifyBlockMultiplicative:5 AllForYouRune.Pow:6
@@ -17,6 +18,9 @@ relic	AttackForge	DamageMultiplier	1	0	1	generic	DynamicVar		name
 relic	AutoPatrolRune	OstyHpPerCard	-1	10	1	drawback	DynamicVar		every N / threshold			
 relic	AutoPatrolRune	Cards	1	1	1	generation	CardsVar		type			
 relic	AutomationUpgradeRune	Cards	1	2	1	draw	CardsVar		type			
+relic	BackToBasicsRune	c:BackToBasicsRune.ModifyBlockMultiplicative:5	1	1.4	0.1	triggerConstant	blockMultiplier		constant (blockMultiplier)			BackToBasicsRune.ModifyBlockMultiplicative:5
+relic	BackToBasicsRune	c:BackToBasicsRune.ModifyDamageMultiplicativeCompat:5	1	1.4	0.1	triggerConstant	damageMultiplier		constant (damageMultiplier)			BackToBasicsRune.ModifyDamageMultiplicativeCompat:5
+relic	BackToBasicsRune	c:BackToBasicsRune.HextechRunes.IHextechHealingMultiplierProvider.ModifyHealingMultiplicative:5	1	1.4	0.1	generic	healingMultiplier		constant (healingMultiplier)			BackToBasicsRune.HextechRunes.IHextechHealingMultiplierProvider.ModifyHealingMultiplicative:5
 relic	BadTasteRune	Heal	1	2	1	resource	HealVar		type			
 relic	BadgeBrothersRune	FreeAttackPower	1	1	1	power	FreeAttackPower		power (buff on self)			
 relic	BadgeBrothersRune	FreeSkillPower	1	1	1	power	FreeSkillPower		power (buff on self)			
@@ -52,7 +56,7 @@ relic	BrutalityRune	Cards	1	2	1	draw	CardsVar		type
 relic	BrutalityRune	h:BrutalityRune	-1	1	1	drawback	hpLoss		calls (selfDamage)			
 relic	BufferForge	BufferPower	1	1	1	power	BufferPower		power (buff on self)			
 relic	BurningInterestRune	HextechBurnPower	1	1	1	power	HextechBurnPower		power (debuff on enemy)			
-relic	BurningInterestRune	CountPerDamage	1	2	1	triggerTurn	DynamicVar		name			
+relic	BurningInterestRune	CountPerDamage	1	2	1	generic	DynamicVar		name			
 relic	ByproductRune	Cards	1	1	1	triggerConstant	CardsVar		type			
 relic	CantTouchThisRune	MinCost	-1	2	1	drawback	DynamicVar		name			
 relic	CantTouchThisRune	BufferPower	1	1	1	power	BufferPower		power (buff on self)			
@@ -64,6 +68,7 @@ card	ChemtechDragonSoulCard	PotionCount	1	1	1	generic	DynamicVar		power amount (
 card	CloudDragonSoulCard	Cards	1	2	1	draw	CardsVar		type			
 relic	CollectorRune	ExecutePercent	1	10	1	triggerConstant	DynamicVar		name			
 relic	CollectorRune	CountPerExecute	1	20	1	generic	DynamicVar		name			
+relic	ColorDiscoveryRune	c:ColorDiscoveryRune.BeforeHandDraw:4	1	1	1	selection	choose		constant (choose)			ColorDiscoveryRune.BeforeHandDraw:4
 relic	CondensedRadianceRune	Stars	1	1	1	triggerConstant	StarsVar		type			
 relic	ConstitutionForge	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)			
 relic	ConstitutionForge	DexterityPower	1	1	1	triggerConstant	DexterityPower		power (buff on self)			
@@ -78,6 +83,7 @@ relic	DawnbringersResolveRune	ThresholdPercent	-1	0.5	0.01	drawback	ThresholdPer
 relic	DeadeyeRune	AimMultiplier	1	2	1	triggerConstant	DynamicVar		name			
 relic	DeathHarvestRune	HealPercent	1	25	1	triggerConstant	DynamicVar		name			
 relic	DeathWarrantRune	CardsNeeded	-1	8	1	drawback	DynamicVar		name			
+relic	DecisionsDecisionsUpgradeRune	c:DecisionsDecisionsUpgradeRune.PlayUpgraded:5	1	1	1	selection	choose		constant (choose)			DecisionsDecisionsUpgradeRune.PlayUpgraded:5
 relic	DecisionsDecisionsUpgradeRune	a:DecisionsDecisionsUpgradeRune	1	1	1	repeat	autoPlays		calls (autoplay)			
 relic	DevilsDanceRune	AttacksPerMaxHp	-1	3	1	drawback	DynamicVar		name			
 relic	DevilsDanceRune	MaxHp	1	1	1	permanentGrowth	MaxHpVar		type			
@@ -91,6 +97,7 @@ relic	DizzySpinningRune	Cards	1	2	1	persistentDraw	CardsVar		type
 relic	DoomsdayRune	DoomPercent	1	5	1	triggerTurn	DynamicVar		name			
 relic	DoubleExistenceRune	c:DoubleExistenceRune.BeforeTurnEnd:0	1	1	1	triggerConstant	EchoFormPower		constant (EchoFormPower)			DoubleExistenceRune.BeforeTurnEnd:0
 relic	DrawForge	Cards	1	1	1	persistentDraw	CardsVar		type			
+relic	DualWieldRune	c:DualWieldRune.ModifyDamageMultiplicativeCompat:5	1	0.6	0.1	triggerConstant	damageMultiplier		constant (damageMultiplier)			DualWieldRune.ModifyDamageMultiplicativeCompat:5
 relic	DuffsVintageRune	CostReduction	1	1	1	generic	DynamicVar		name			
 relic	EarthAwakensRune	CardsNeeded	-1	8	1	drawback	DynamicVar		name			
 relic	EarthAwakensRune	RollingBoulderPower	1	5	1	triggerTurn	RollingBoulderPower		power (buff on self)			
@@ -99,6 +106,7 @@ relic	EchoForge	EchoFormPower	1	1	1	triggerConstant	EchoFormPower		power (buff o
 relic	EightPennyGateRune	Replays	1	1	1	triggerConstant	DynamicVar		name			
 relic	ElectricSurgeRune	OrbCount	1	1	1	triggerTurn	DynamicVar		name			
 relic	ElectrodynamicsRune	OrbCount	1	1	1	triggerTurn	DynamicVar		name			
+relic	EmbersForge	c:EmbersForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			EmbersForge.EnchantSelectedCardsAsync:0
 relic	EmergenceRune	OrbCount	1	2	1	triggerCombat	DynamicVar		name			
 relic	EnergyForge	Energy	1	1	1	triggerTurn	EnergyVar		type			
 relic	EscapePlanRune	c:EscapePlanRune.AfterPlayerTurnStart:13	-1	1	1	drawback	ShrinkPower		constant (ShrinkPower)			EscapePlanRune.AfterPlayerTurnStart:13
@@ -114,6 +122,8 @@ relic	FinalFormRune	PlatingPercent	1	0.10	0.01	triggerConstant	DynamicVar	Platin
 relic	FinalFormRune	Cards	1	2	1	triggerConstant	CardsVar		type			
 relic	FirebrandRune	c:FirebrandRune.AfterDamageGiven:1	1	2	1	power	HextechBurnPower		constant (HextechBurnPower)			FirebrandRune.AfterDamageGiven:1
 relic	FireworksForge	Damage	1	6	1	triggerCombat	DamageVar		type			
+relic	FirstAidKitRune	c:FirstAidKitRune.ModifyBlockMultiplicative:5	1	1.25	0.01	triggerConstant	blockMultiplier		constant (blockMultiplier)			FirstAidKitRune.ModifyBlockMultiplicative:5
+relic	FirstAidKitRune	c:FirstAidKitRune.HextechRunes.IHextechHealingMultiplierProvider.ModifyHealingMultiplicative:5	1	1.25	0.01	generic	healingMultiplier		constant (healingMultiplier)			FirstAidKitRune.HextechRunes.IHextechHealingMultiplierProvider.ModifyHealingMultiplicative:5
 relic	FlawlessRune	Block	1	4	1	triggerConstant	BlockVar		type			
 relic	FleshAndBoneRune	HpLoss	-1	3	1	drawback	DynamicVar		name			
 relic	FleshAndBoneRune	Summon	1	15	1	triggerCombat	SummonVar		type			
@@ -122,7 +132,6 @@ relic	FleshAndBoneRune	OstyHeal	1	1	1	triggerCombat	DynamicVar		name
 relic	FleshForge	SleightOfFleshPower	1	4	1	triggerTurn	SleightOfFleshPower		power (buff on self)			
 relic	FlyingKickRune	BaseExecutePercent	1	10	1	generic	DynamicVar		name			
 relic	FlyingKickRune	OwnerMaxHpToExecutePercent	1	8	1	generic	DynamicVar		name			
-relic	FlyingKickRune	ExecutePercent	1	10	1	generic	DynamicVar		name			
 relic	FlyingKickRune	Heal	1	10	1	resource	HealVar		type			
 relic	FocusForge	FocusPower	1	2	1	triggerTurn	FocusPower		power (buff on self)			
 relic	ForbiddenGrimoireRune	ForbiddenGrimoirePower	1	1	1	triggerCombat	ForbiddenGrimoirePower		power (buff on self)			
@@ -139,6 +148,7 @@ relic	GiantSlayerRune	Cards	1	2	1	persistentDraw	CardsVar		type
 relic	GiantSlayerRune	EnemyMaxHpPerPercent	-1	8	1	drawback	DynamicVar		name			
 relic	GiantSlayerRune	DamagePerStepPercent	1	0.01	0.01	triggerConstant	DynamicVar	DamagePerStepDisplayPercent	name			
 relic	GiantSlayerRune	MaxBonusPercent	1	0.5	0.01	triggerConstant	DynamicVar	MaxBonusDisplayPercent	name			
+relic	GlamForge	c:GlamForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			GlamForge.EnchantSelectedCardsAsync:0
 relic	GlassCannonRune	DamageMultiplier	1	1.5	0.1	triggerConstant	DynamicVar		name			
 relic	GlassCannonRune	HealCapPercent	1	0.7	0.1	generic	DynamicVar		name			
 relic	GoldAttackForge	DamageMultiplier	1	0	1	generic	DynamicVar		name			
@@ -166,6 +176,7 @@ relic	HextechInfusedCorePlus	ExtraDamage	1	2	1	triggerTurn	DynamicVar		name
 relic	HextechPhylacteryUnboundPlus	StartOfCombat	1	10	1	triggerCombat	SummonVar		type			
 relic	HextechPhylacteryUnboundPlus	StartOfTurn	1	3	1	triggerTurn	SummonVar		type			
 relic	HextechRingOfTheDrakePlus	Cards	1	2	1	triggerCombat	CardsVar		type			
+relic	HomeguardRune	c:HomeguardRune.AfterPlayerTurnStart:0	1	2	1	triggerTurn	draw		constant (draw)			HomeguardRune.AfterPlayerTurnStart:0
 relic	HotfixUpgradeRune	c:HotfixUpgradeRune.AfterCardPlayed:0	1	1	1	triggerTurn	FocusPower		constant (FocusPower)			HotfixUpgradeRune.AfterCardPlayed:0
 relic	HourglassForge	Damage	1	5	1	damage	DamageVar		type			
 relic	HubrisRune	StacksPerBonus	-1	3	1	drawback	DynamicVar		every N / threshold			
@@ -173,18 +184,20 @@ relic	HubrisRune	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff 
 relic	HubrisRune	Cards	1	1	1	persistentDraw	CardsVar		type			
 relic	HundredRefinementsRune	BodyForges	-1	2	1	drawback	DynamicVar		every N / threshold			
 relic	HundredRefinementsRune	ForgeCount	1	1	1	generic	DynamicVar		name			
+relic	IcathiasFallQuestRune	BlockNeeded	-1	200	10	drawback	DynamicVar		name			
+relic	IcathiasFallQuestRune	DamageMultiplier	1	3	1	generic	DynamicVar		name			
 relic	ImmortalBoneRune	HealPercent	1	50	2	triggerTurn	DynamicVar		name			
 relic	InfernalConduitRune	c:InfernalConduitRune.AfterDamageGiven:1	1	2	1	power	HextechBurnPower		constant (HextechBurnPower)			InfernalConduitRune.AfterDamageGiven:1
 card	InfernalDragonSoulCard	BurnPower	1	8	1	power	DynamicVar		power amount (HextechInfernalDragonSoulPower on self)			
 relic	InfernalDragonSoulRune	Cards	1	1	1	draw	CardsVar		type			
 relic	InfiniteLoopRune	Energy	1	1	1	persistentEnergy	EnergyVar		type			
 relic	InfiniteLoopRune	StacksPerEnergy	-1	4	1	drawback	DynamicVar		every N / threshold			
+relic	InkshadowRune	c:InkshadowRune.TryApplyInkshadow:2	1	1	1	generic	Enchant		constant (Enchant)			InkshadowRune.TryApplyInkshadow:2
 relic	JinlianBoxRune	c:JinlianBoxRune.IsAvailableForPlayer:0	-1	4	1	threshold	threshold		constant (threshold)		p:CardPile.Cards	JinlianBoxRune.IsAvailableForPlayer:0
 relic	JudicatorRune	DamageMultiplier	1	1.25	0.01	triggerConstant	DynamicVar	DamageBonusPercent	name			
 relic	JuggernautForge	JuggernautPower	1	2	1	triggerConstant	JuggernautPower		power (buff on self)			
 relic	KakaRune	c:KakaRune.AfterPlayerTurnStart:1	-1	2	1	threshold	threshold		constant (threshold)		p:ICombatState.RoundNumber	KakaRune.AfterPlayerTurnStart:1
 relic	KeystoneHunterRune	ToolsOfTheTradePower	1	1	1	triggerTurn	ToolsOfTheTradePower		power (buff on self)			
-relic	KeystoneHunterRune	MasterPlannerPower	1	1	1	power	MasterPlannerPower		power (buff on self)			
 relic	KillerHunterRune	TemporaryStat	1	1	1	triggerConstant	DynamicVar		power amount (HextechKillerHunterTemporaryStrengthPower on self)			
 relic	KnowThyPlaceUpgradeRune	c:KnowThyPlaceUpgradeRune.AfterCardPlayed:1	-1	-1	1	drawback	StrengthPower		constant (StrengthPower)			KnowThyPlaceUpgradeRune.AfterCardPlayed:1
 relic	KnowThyPlaceUpgradeRune	c:KnowThyPlaceUpgradeRune.AfterCardPlayed:5	-1	-1	1	drawback	DexterityPower		constant (DexterityPower)			KnowThyPlaceUpgradeRune.AfterCardPlayed:5
@@ -202,6 +215,7 @@ relic	MindToMatterRune	MaxHp	1	2	1	permanentGrowth	MaxHpVar		type
 relic	MirageRune	Block	1	1	1	triggerTurn	BlockVar		type			
 relic	MiserableFateRune	Block	1	1	1	triggerTurn	BlockVar		type			
 relic	MixedFeelingsRune	Cards	1	1	1	triggerConstant	CardsVar		type			
+relic	MomentumForge	c:MomentumForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			MomentumForge.EnchantSelectedCardsAsync:0
 relic	MonarchsGazeRune	MonarchsGazePower	1	1	1	triggerConstant	MonarchsGazePower		power (buff on self)			
 relic	MoreTheMerrierRune	PercentPerRelic	1	1	1	generic	DynamicVar		name			
 relic	MoreUniversalScopeRune	ChancePercent	1	0	1	generic	DynamicVar		name			
@@ -227,6 +241,10 @@ relic	OrbSymbiosisRune	OrbCount	1	1	1	triggerTurn	DynamicVar		name
 card	OstyWishCard	Block	1	0	1	block	BlockVar		type			
 card	OstyWishCard	Damage	1	0	1	damage	DamageVar		type			
 relic	OverflowRune	Energy	1	1	1	persistentEnergy	EnergyVar		type			
+relic	OverflowRune	c:OverflowRune.TryModifyEnergyCostInCombat:4	-1	1	1	persistentEnergy	costMore		constant (costMore)			OverflowRune.TryModifyEnergyCostInCombat:4
+relic	OverflowRune	c:OverflowRune.ModifyBlockMultiplicative:1	1	2	0.1	triggerConstant	blockMultiplier		constant (blockMultiplier)			OverflowRune.ModifyBlockMultiplicative:1
+relic	OverflowRune	c:OverflowRune.ModifyDamageMultiplicativeCompat:1	1	2	0.1	triggerConstant	damageMultiplier		constant (damageMultiplier)			OverflowRune.ModifyDamageMultiplicativeCompat:1
+relic	OverflowRune	c:OverflowRune.HextechRunes.IHextechHealingMultiplierProvider.ModifyHealingMultiplicative:1	1	2	0.1	generic	healingMultiplier		constant (healingMultiplier)			OverflowRune.HextechRunes.IHextechHealingMultiplierProvider.ModifyHealingMultiplicative:1
 relic	OverlordBloodArmorRune	MaxHpPerStrength	-1	40	2	drawback	DynamicVar		every N / threshold			
 relic	OverlordBloodArmorRune	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)			
 relic	OvertoneRune	Energy	1	1	1	energy	EnergyVar		type			
@@ -277,6 +295,7 @@ relic	SkyDrillUpgradeRune	XThreshold	-1	6	1	drawback	DynamicVar		name
 relic	SkyDrillUpgradeRune	XMultiplier	1	3	1	triggerConstant	DynamicVar		name			
 relic	SlipperyForge	SlipperyPower	1	2	1	power	SlipperyPower		power (buff on self)			
 relic	SlowCookRune	BurnPercent	1	5	1	triggerTurn	DynamicVar		name			
+relic	SlumberingEssenceForge	c:SlumberingEssenceForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			SlumberingEssenceForge.EnchantSelectedCardsAsync:0
 relic	SnakebiteUpgradeRune	Replays	1	1	1	generic	DynamicVar		name			
 relic	SomethingForNothingRune	Cards	1	1	1	triggerConstant	CardsVar		type			
 relic	SomethingForNothingRune	Energy	1	1	1	triggerConstant	EnergyVar		type			
@@ -287,12 +306,17 @@ relic	SonataRune	Block	1	2	1	block	BlockVar		type
 relic	SoulCallingRune	Cards	1	1	1	draw	CardsVar		type			
 relic	SoulEaterRune	MaxHpGainPercent	1	0.05	0.01	triggerOccasional	DynamicVar	MaxHpGainDisplayPercent	name			
 relic	SoulUpgradeRune	Energy	1	1	1	triggerConstant	EnergyVar		type			
+relic	SoulsPowerForge	c:SoulsPowerForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			SoulsPowerForge.EnchantSelectedCardsAsync:0
+relic	SpeedDemonRune	c:SpeedDemonRune.AfterDamageGiven:2	1	2	1	triggerConstant	draw		constant (draw)			SpeedDemonRune.AfterDamageGiven:2
+relic	SpiralForge	c:SpiralForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			SpiralForge.EnchantSelectedCardsAsync:0
 relic	StarlightSplendorRune	Stars	1	2	1	triggerCombat	StarsVar		type			
 relic	StarsForge	Stars	1	1	1	resource	StarsVar		type			
 relic	StartupRoutineRune	Block	1	16	1	triggerCombat	BlockVar		type			
 relic	StatsOnStatsOnStatsRune	ForgeCount	1	0	1	generic	DynamicVar		name			
 relic	StatsOnStatsRune	ForgeCount	1	0	1	generic	DynamicVar		name			
 relic	StatsRune	ForgeCount	1	0	1	generic	DynamicVar		name			
+relic	SteadyForge	c:SteadyForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			SteadyForge.EnchantSelectedCardsAsync:0
+relic	SteelYourHeartQuestRune	MaxHpNeeded	-1	20	1	drawback	DynamicVar		name			
 relic	StrengthForge	StrengthPower	1	1	1	triggerConstant	StrengthPower		power (buff on self)			
 relic	StretchForge	StretchPower	1	2	1	triggerTurn	DynamicVar		power amount (StretchPower on self)			
 relic	SturdyRune	HealPercent	1	2	1	triggerTurn	DynamicVar		name			
@@ -302,12 +326,14 @@ relic	SummonForthRune	ForgeAmount	1	5	1	triggerCombat	ForgeVar		type
 relic	SureShotRune	Cards	1	2	1	triggerTurn	CardsVar		type			
 relic	SwiftAndSafeRune	CardsNeeded	-1	10	1	drawback	DynamicVar		name			
 relic	SwiftAndSafeRune	ArtifactPower	1	1	1	power	ArtifactPower		power (buff on self)			
+relic	SwiftForge	c:SwiftForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			SwiftForge.EnchantSelectedCardsAsync:0
 relic	SwordsmanshipRune	ParryPower	1	12	1	power	ParryPower		power (buff on self)			
 relic	SymphonyOfWarRune	SerpentFormPower	1	4	1	triggerConstant	SerpentFormPower		power (buff on self)			
 relic	SymphonyOfWarRune	DemonFormPower	1	1	1	triggerTurn	DemonFormPower		power (buff on self)			
 relic	TankEngineRune	HpGainPercent	1	0.06	0.01	generic	DynamicVar		name			
 relic	TankEngineRune	MaxHpGainDisplayPercent	1	6.00	1	generic	MaxHpGainDisplayPercent	MaxHpGainDisplayPercent	shown by MaxHpGainDisplayPercent			TankEngineRune.AddCardCopiesToDeckOrHand:11
 relic	TanksShieldRune	Block	1	3	1	triggerConstant	BlockVar		type			
+relic	TapDanceRune	c:TapDanceRune.AfterCardPlayed:0	1	1	1	triggerConstant	draw		constant (draw)			TapDanceRune.AfterCardPlayed:0
 relic	TarotClothRune	Cards	1	3	1	triggerCombat	CardsVar		type			
 relic	TarotClothRune	Replays	1	1	1	triggerConstant	DynamicVar		name			
 relic	TauntRune	Cards	1	1	1	triggerTurn	CardsVar		type			
@@ -315,6 +341,8 @@ relic	TezcatarasMercyRune	CombatInterval	-1	3	1	drawback	DynamicVar		name
 relic	ThornmailRune	MaxHpPerThorns	1	20	1	triggerRun	DynamicVar		name			
 relic	ThornsForge	ThornsPower	1	4	1	triggerTurn	ThornsPower		power (buff on self)			
 relic	ThoughtOverwriteRune	Replays	1	1	1	triggerConstant	DynamicVar		name			
+relic	ThreeSacredTreasuresQuestRune	CardsNeeded	-1	2	1	drawback	DynamicVar		name			
+relic	ThreeSacredTreasuresQuestRune	Replays	1	1	1	triggerConstant	DynamicVar		name			
 relic	TranscendentEvilRune	StacksPerBonus	-1	4	1	drawback	DynamicVar		every N / threshold			
 relic	TranscendentEvilRune	FocusPower	1	1	1	triggerTurn	FocusPower		power (buff on self)			
 relic	TranscendentEvilRune	OrbSlots	1	1	1	triggerCombat	DynamicVar		name			
@@ -327,11 +355,11 @@ relic	TrioRune	Replays	1	1	1	triggerConstant	DynamicVar		name
 relic	UltimateUnstoppableRune	MinCost	-1	2	1	drawback	DynamicVar		name			
 relic	UltimateUnstoppableRune	ArtifactPower	1	2	1	power	ArtifactPower		power (buff on self)			
 relic	UniversalScopeRune	ChancePercent	1	0	1	generic	DynamicVar		name			
-relic	UnmovableMountainRune	BarricadePower	1	1	1	power	BarricadePower		power (buff on self)			
 relic	UnmovableMountainRune	AfterimagePower	1	1	1	triggerConstant	AfterimagePower		power (buff on self)			
 relic	UnsealedThroneRune	Energy	1	1	1	energy	EnergyVar		type			
 relic	VenomForge	EnvenomPower	1	1	1	triggerConstant	EnvenomPower		power (buff on self)			
 relic	VigorForge	VigorPower	1	2	1	triggerConstant	VigorPower		power (buff on self)			
+relic	VigorousForge	c:VigorousForge.EnchantSelectedCardsAsync:0	1	1	1	selection	choose		constant (choose)			VigorousForge.EnchantSelectedCardsAsync:0
 relic	VitalitySurgeRune	HpPerCard	-1	50	2	drawback	DynamicVar		every N / threshold			
 relic	VitalitySurgeRune	HpPerEnergy	-1	100	5	drawback	DynamicVar		every N / threshold			
 relic	VoidForge	VoidFormPower	1	1	1	triggerConstant	VoidFormPower		power (buff on self)			
@@ -340,6 +368,9 @@ relic	WarmogsSpiritRune	CardsNeeded	-1	8	1	drawback	DynamicVar		name
 relic	WarmogsSpiritRune	PlatingPower	1	1	1	triggerTurn	PlatingPower		power (buff on self)			
 card	WhiteHoleCard	Energy	1	2	1	triggerConstant	EnergyVar		upgrade			
 card	WhiteHoleCard	Cards	1	2	1	draw	CardsVar		type			
+relic	WoogletsWitchcapQuestRune	CardsNeeded	-1	12	1	drawback	DynamicVar		name			
+relic	WoogletsWitchcapQuestRune	Energy	1	3	1	persistentEnergy	EnergyVar		type			
+relic	WoogletsWitchcapQuestRune	Cards	1	3	1	persistentDraw	CardsVar		type			
 relic	WraithRune	Cards	1	1	1	generation	CardsVar		type			
 relic	WraithRune	DamagePercentPerSoul	1	3	1	triggerConstant	DynamicVar		name			
 relic	ZealotRune	RelicsNeeded	-1	5	1	drawback	DynamicVar		every N / threshold			

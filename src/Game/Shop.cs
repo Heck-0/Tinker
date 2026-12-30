@@ -86,6 +86,23 @@ public static class Shop
 		IReadOnlyDictionary<string, int> owned = null
 	) => Price.Of(v, units, Catalog.ValuesOf(model), owned ?? Store.Of(model), Hits(model), Catalog.Balance, Rate);
 
+	/// <summary>The price of values sold together: each one's.</summary>
+	public static int PriceOf(AbstractModel model, List<ValueDef> group, int units)
+	{
+		long price = group.Sum(v => (long)PriceOf(model, v, units));
+		return price >= int.MaxValue ? int.MaxValue : (int)price;
+	}
+
+	/// <summary>How many more units every one of them has room for.</summary>
+	public static int Room(AbstractModel model, List<ValueDef> group, int direction = 1) =>
+		group.Min(v => Store.Room(model, v, direction));
+
+	/// <summary>Between the keys of values bought together, in a purchase.</summary>
+	private const char And = '&';
+
+	public static void Request(Player player, AbstractModel item, List<ValueDef> group, int units) =>
+		Request(player, item, string.Join(And, group.Select(v => v.Key)), units);
+
 	/// <summary>The item a purchase names: a deck card, an owned relic, or the enchantment on a deck card.</summary>
 	private static AbstractModel Find(Player player, string target, int index) =>
 		target switch
@@ -131,15 +148,19 @@ public static class Shop
 			Log.Warn($"Workshop purchase {target} #{index} {key}: item not found; ignored.");
 			return;
 		}
-		ValueDef value = Catalog.ValuesOf(item).FirstOrDefault(v => v.Key == key);
-		if (value != null && Math.Abs(units) > Store.Room(item, value, Math.Sign(units)))
+		// Values sold together come with all their keys, so every game changes the same ones whatever its language.
+		List<ValueDef> group = key.Split(And)
+			.Select(k => Catalog.ValuesOf(item).FirstOrDefault(v => v.Key == k && Store.InUse(item, v)))
+			.ToList();
+		bool isValue = group.All(v => v != null);
+		if (isValue && Math.Abs(units) > Room(item, group, Math.Sign(units)))
 		{
 			Log.Warn(
-				$"Workshop purchase {item.Id.Entry} {key} {units:+0;-0}: goes past the limit ({Store.Room(item, value, Math.Sign(units))} left); ignored."
+				$"Workshop purchase {item.Id.Entry} {key} {units:+0;-0}: goes past the limit ({Room(item, group, Math.Sign(units))} left); ignored."
 			);
 			return;
 		}
-		if (units < 0 && (value == null || !value.TwoWay))
+		if (units < 0 && !(isValue && group.All(v => v.TwoWay)))
 		{
 			Log.Warn(
 				$"Workshop purchase {item.Id.Entry} {key} {units}: only a two-way value can be bought the other way; ignored."
@@ -151,7 +172,7 @@ public static class Shop
 				? EnchantmentsFor((CardModel)item).FirstOrDefault(e => "+" + e.Model.GetType().Name == key)
 				: default;
 		int price =
-			value != null ? PriceOf(item, value, units)
+			isValue ? PriceOf(item, group, units)
 			: offer.Model != null ? offer.Offer.Price
 			: -1;
 		if (price < 0 || price == int.MaxValue || (!remote && player.Gold < price))
@@ -172,17 +193,13 @@ public static class Shop
 				CardCmd.Enchant(offer.Model.ToMutable(), c, offer.Offer.Amount);
 			}
 		}
-		if (value != null)
+		if (isValue)
 		{
-			Store.Add(item, value, units);
-			foreach (
-				AbstractModel c in item is EnchantmentModel ? copies.Select(x => (AbstractModel)x.Enchantment) : copies
-			)
+			IEnumerable<AbstractModel> sameItem =
+				item is EnchantmentModel ? copies.Select(x => (AbstractModel)x.Enchantment) : copies;
+			foreach (AbstractModel c in sameItem.Where(c => c != null).Prepend(item).ToList())
 			{
-				if (c != null)
-				{
-					Store.Add(c, value, units);
-				}
+				group.ForEach(v => Store.Add(c, v, units));
 			}
 		}
 		CardModel bought =

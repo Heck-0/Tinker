@@ -168,21 +168,145 @@ public static class Rules
 		return null;
 	}
 
+	/// <summary>The power doesn't stack: it's on or off (Corruption).</summary>
+	public static bool OnOrOff(ItemCode power) =>
+		power.Methods.Any(m =>
+			m.Name == "get_StackType" && m.Body.Count > 0 && Il.ConstValue(m.Body, m.Body.Count - 2) == SingleStack
+		);
+
+	/// <summary>The game's PowerStackType number for a power that is only on or off.</summary>
+	private const int SingleStack = 2;
+
 	/// <summary>
 	/// A power's amount does something: its code reads it (Amount, AmountOnTurnStart) or counts it down
 	/// (PowerCmd.Decrement: uses or turns left, as for "your next Skill is free" or "Retain your hand this turn").
 	/// </summary>
-	public static bool AmountMatters(ItemCode power) =>
-		power?.Methods.Any(m =>
-			!m.Name.StartsWith("get_", StringComparison.Ordinal)
-			&& m.Body.Any(x =>
-				x.IsCall
-				&& (
-					x.Method is "get_Amount" or "get_AmountOnTurnStart"
-					|| x.Type == "PowerCmd" && x.Method == "Decrement"
-				)
-			)
-		) == true;
+	public static bool AmountMatters(ItemCode power, Func<string, ItemCode> powerCode, int hops = 3)
+	{
+		// Tank only hands its amount to Guarded, which doesn't read it.
+		bool HandedOn(MethodCode m, int at) =>
+			AppliedPower(
+				new Read
+				{
+					Method = m,
+					Var = "",
+					Start = at,
+					End = at,
+				}
+			).Power
+				is string next
+			&& hops > 0
+			&& powerCode(next) is ItemCode code
+			&& !AmountMatters(code, powerCode, hops - 1);
+		return power?.Methods.Any(m =>
+				!m.Name.StartsWith("get_", StringComparison.Ordinal)
+				&& Enumerable
+					.Range(0, m.Body.Count)
+					.Any(i =>
+						m.Body[i].IsCall
+						&& (
+							m.Body[i].Method is "get_Amount" or "get_AmountOnTurnStart" && !HandedOn(m, i)
+							|| m.Body[i].Type == "PowerCmd" && m.Body[i].Method == "Decrement"
+						)
+					)
+			) == true;
+	}
+
+	/// <summary>The game's TargetType numbers for a player other than you.</summary>
+	private const int AnyAlly = 6,
+		AllAllies = 7;
+
+	/// <summary>The card is played on a teammate (Soulbound): what it targets is a friend, not an enemy.</summary>
+	public static bool AimsAtAlly(ItemCode item) =>
+		item
+			.Methods.Where(m => m.Owner == ".ctor")
+			.Any(m =>
+				Enumerable
+					.Range(0, m.Body.Count)
+					.Any(i =>
+						m.Body[i].Method == ".ctor"
+						&& Array.IndexOf(m.Body[i].ParamTypes, "TargetType") is int arg and >= 0
+						&& Il.ArgSpan(m.Body, i, arg) is { Start: >= 0 } span
+						&& Il.ConstValue(m.Body, span.End) is AnyAlly or AllAllies
+					)
+			);
+
+	// ---------------------------------------------------------------- a count that must stay at 1 or more
+
+	private static readonly string[] CountWords = { "Needed", "Required", "Interval" };
+
+	/// <summary>
+	/// A lowered count that breaks at 0: the code divides by it (Chain in Sleeve's plays % ShivsNeeded would throw), or
+	/// waits for a count to equal it (Metronome's OrbsChanneled == OrbCount would never happen), or its name says it's
+	/// how many are needed.
+	/// </summary>
+	public static bool StopsAtOne(ItemCode item, string var) =>
+		CountWords.Any(w => var.Contains(w))
+		|| Reads(item).Any(r => r.Var == var && r.Method.Name != "OnUpgrade" && BreaksAtZero(item, r.Method, r.End, 5));
+
+	/// <summary>
+	/// Whether the value pushed at <paramref name="at"/> ends up as a divisor or one side of an equality, followed
+	/// through locals, fields, adding or subtracting, and the item's own properties and helpers.
+	/// </summary>
+	private static bool BreaksAtZero(ItemCode item, MethodCode m, int at, int hops)
+	{
+		List<Instr> body = m.Body;
+		int use = hops > 0 ? Il.Consumer(body, at) : -1;
+		if (use < 0)
+		{
+			return false;
+		}
+		Instr x = body[use];
+		bool IsPart(int start, int end) => start >= 0 && start <= at && at <= end;
+		if (Il.IsDivide(x))
+		{
+			(int start, int end) = Il.OperandSpan(body, use, 1, 2);
+			return IsPart(start, end);
+		}
+		bool equality =
+			x.Op is "ceq"
+			|| x.Op.StartsWith("beq", StringComparison.Ordinal)
+			|| x.Op.StartsWith("bne", StringComparison.Ordinal)
+			|| x.IsCall && x.Type == "Decimal" && x.Method is "op_Equality" or "op_Inequality";
+		if (equality)
+		{
+			return true;
+		}
+		bool Follow(MethodCode where, Func<Instr, bool> reads) =>
+			Enumerable
+				.Range(0, where.Body.Count)
+				.Any(i => reads(where.Body[i]) && BreaksAtZero(item, where, i, hops - 1));
+		if (x.Op.StartsWith("stloc", StringComparison.Ordinal))
+		{
+			return Follow(m, y => y.Op.StartsWith("ldloc", StringComparison.Ordinal) && y.Local == x.Local);
+		}
+		// Math.Max(1, count): the code keeps it at 1 itself, so a step to 0 would change nothing.
+		bool clamped = x.Calls("Max", "Math") || x.Calls("Min", "Math");
+		if (Il.IsSubtract(x) || x.Op == "add" || x.Calls("op_Addition", "Decimal") || clamped)
+		{
+			return BreaksAtZero(item, m, use, hops - 1);
+		}
+		if (x.Op == "ret")
+		{
+			return item.Methods.Any(caller =>
+				Follow(caller, y => y.IsCall && y.Method == m.Name && y.Type == item.Name)
+			);
+		}
+		if (!x.IsCall || x.Method == null)
+		{
+			return false;
+		}
+		// Passed to one of the item's own methods (or a base class's): what it does with that argument.
+		int arg = Enumerable
+			.Range(0, x.ParamTypes.Length)
+			.FirstOrDefault(k => Il.ArgSpan(body, use, k) is var s && IsPart(s.Start, s.End), -1);
+		string param = arg >= 0 && arg < x.ParamNames.Length ? x.ParamNames[arg] : null;
+		return !string.IsNullOrEmpty(param)
+			&& item.Methods.Any(callee =>
+				callee.Name == x.Method
+				&& Follow(callee, y => y.Op.StartsWith("ldarg", StringComparison.Ordinal) && y.Str == param)
+			);
+	}
 
 	// ---------------------------------------------------------------- a plain value's name (mods)
 
@@ -634,13 +758,20 @@ public static class Rules
 
 	// ---------------------------------------------------------------- damage you take (mods)
 
-	private static bool IsDamageTaken(ItemCode item, Read r)
+	/// <summary>
+	/// The game hook a method is: its name without an interface's in front (a mod's own hooks are often explicit
+	/// implementations: "IHealing.ModifyHealingMultiplicative") or a mod wrapper's "Compat" behind.
+	/// </summary>
+	public static string Hook(string method)
 	{
-		string hook = r.Method.Owner ?? r.Method.Name;
-		if (hook.EndsWith("Compat", StringComparison.Ordinal))
-		{
-			hook = hook.Substring(0, hook.Length - 6);
-		}
+		string hook = method.Substring(method.LastIndexOf('.') + 1);
+		return hook.EndsWith("Compat", StringComparison.Ordinal) ? hook.Substring(0, hook.Length - 6) : hook;
+	}
+
+	/// <summary>The value read is what a damage hook returns for damage an enemy deals.</summary>
+	public static bool IsDamageTaken(ItemCode item, Read r)
+	{
+		string hook = Hook(r.Method.Owner ?? r.Method.Name);
 		List<Instr> body = r.Method.Body;
 		int next = Il.SkipCasts(body, r.End + 1);
 		if (

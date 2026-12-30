@@ -218,6 +218,28 @@ public static class Il
 		return -1;
 	}
 
+	/// <summary>The instruction pushes the item itself: `this`, a state machine's captured one, or a local filled from it.</summary>
+	public static bool IsThis(List<Instr> body, int at)
+	{
+		bool Direct(int k) => body[k].Op == "ldarg.0" || (body[k].Op == "ldfld" && body[k].Str == "<>4__this");
+		int? local = LocalOf(body[at], "ldloc");
+		return Direct(at)
+			|| local != null
+				&& Enumerable.Range(1, body.Count - 1).Any(k => LocalOf(body[k], "stloc") == local && Direct(k - 1));
+	}
+
+	/// <summary>The local an ldloc / stloc (<paramref name="op"/>) works on; null for anything else, ldloca included.</summary>
+	private static int? LocalOf(Instr x, string op)
+	{
+		if (!x.Op.StartsWith(op, StringComparison.Ordinal) || x.Op.StartsWith(op + "a", StringComparison.Ordinal))
+		{
+			return null;
+		}
+		// The short forms carry the local in their name: ldloc.0 ... ldloc.3.
+		bool shortForm = x.Op.Length == op.Length + 2 && char.IsDigit(x.Op[^1]);
+		return x.Local ?? (shortForm ? x.Op[^1] - '0' : null);
+	}
+
 	public static bool IsConversion(Instr x) =>
 		x.Op.StartsWith("conv.", StringComparison.Ordinal)
 		|| (

@@ -50,7 +50,11 @@ public static class Hooks
 				return x.Calls("AddGeneratedCardToCombat", "CardPileCmd")
 					|| (x.Calls("TryToProcure", "PotionCmd") && x.ParamTypes.Length == 3);
 			case "cost":
-				return x.Type == "CardEnergyCost" && CostAdds.Contains(x.Method) && OwnCost(body, i);
+				// Not an amount that is a named value already (Banshee's Cry's Energy).
+				return x.Type == "CardEnergyCost"
+					&& CostAdds.Contains(x.Method)
+					&& OwnCost(body, i)
+					&& !ReadsVar(body, i, 0);
 			case "autoplay":
 				return x.Calls("AutoPlay", "CardCmd");
 			case "channel":
@@ -91,31 +95,21 @@ public static class Hooks
 		{
 			return false;
 		}
-		bool IsThis(int k) => body[k].Op == "ldarg.0" || (body[k].Op == "ldfld" && body[k].Str == "<>4__this");
-		if (IsThis(start) || (start + 1 <= end && IsThis(start + 1)))
-		{
-			return true;
-		}
-		// A local that the state machine filled from its captured `this`.
-		int? local = LocalOf(body[start], "ldloc");
-		return local != null
-			&& Enumerable.Range(1, body.Count - 1).Any(k => LocalOf(body[k], "stloc") == local && IsThis(k - 1));
+		return Il.IsThis(body, start) || (start + 1 <= end && Il.IsThis(body, start + 1));
 	}
 
-	/// <summary>The local an ldloc / stloc (<paramref name="op"/>) works on; null for anything else, ldloca included.</summary>
-	private static int? LocalOf(Instr x, string op)
-	{
-		if (!x.Op.StartsWith(op, StringComparison.Ordinal) || x.Op.StartsWith(op + "a", StringComparison.Ordinal))
-		{
-			return null;
-		}
-		// The short forms carry the local in their name: ldloc.0 ... ldloc.3.
-		bool shortForm = x.Op.Length == op.Length + 2 && char.IsDigit(x.Op[^1]);
-		return x.Local ?? (shortForm ? x.Op[^1] - '0' : null);
-	}
+	/// <summary>Inside any loop but one over a list: the call runs a number of times, or until something is full.</summary>
+	public static bool InLoop(List<Instr> body, int i) =>
+		Enumerable
+			.Range(i + 1, body.Count - i - 1)
+			.Any(k =>
+				body[k].Target is int back
+				&& back <= i
+				&& !body.Skip(Math.Max(0, k - 4)).Take(4).Any(y => y.Calls("MoveNext"))
+			);
 
 	/// <summary>Inside a loop that counts up to a number (Tempest's X, Glacier's 2), not one over a list (Chill's enemies).</summary>
-	private static bool InCountedLoop(List<Instr> body, int i)
+	public static bool InCountedLoop(List<Instr> body, int i)
 	{
 		for (int k = i + 1; k < body.Count; k++)
 		{
@@ -137,7 +131,16 @@ public static class Hooks
 			return false;
 		}
 		List<Instr> target = Il.Slice(body, start, end).ToList();
-		bool owner = target.Any(y => y.Calls("get_Owner") || y.Calls("get_Creature", "Player"));
+		// Sleight of Flesh's `power.Owner` is the enemy that got the debuff: only the item's own owner is you.
+		bool IsAnothers(int k) =>
+			k > start
+			&& (
+				body[k - 1].Op == "ldfld" && body[k - 1].Str != "<>4__this"
+				|| body[k - 1].Op is "ldarg.1" or "ldarg.2" or "ldarg.3" or "ldarg.s"
+			);
+		bool owner = Enumerable
+			.Range(start, end - start + 1)
+			.Any(k => body[k].Calls("get_Owner") && !IsAnothers(k) || body[k].Calls("get_Creature", "Player"));
 		bool other = target.Any(y =>
 			(y.IsCall && (y.Method ?? "").Contains("Target")) || (y.Method ?? "").Contains("Enem")
 		);

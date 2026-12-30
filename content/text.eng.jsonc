@@ -6,9 +6,10 @@
     "Gold": "{0} gold", "NotEnough": "Not enough gold", "NothingToUpgrade": "Nothing here can be upgraded.",
     "GoldRate": "Gold per upgrade", "EnchantmentsOn": "Sell enchantments", "Settings": "Workshop",
     "draw": "Cards drawn", "choose": "Cards to choose", "discard": "Cards discarded", "repeat": "Times", "hits": "Hits",
-    "threshold": "Needed", "damage": "Damage", "block": "Block", "energy": "Energy", "cost": "Energy cost", "stars": "Star cost", "cardsMade": "Cards created", "costCut": "Cost reduction per trigger", "costRise": "Cost increase per play", "targetCost": "Cost set to", "autoPlays": "Plays per automatic play", "orbs": "Orbs channeled", "evokes": "Evokes per orb", "passives": "Passive triggers", "hpLoss": "HP lost", "upgrades": "Cards upgraded", "randomExhaust": "Random Exhausts", "discardLess": "Cards discarded", "options": "Cards to choose from", "share": "Share given", "DamageDecrease": "Damage taken", "potions": "Potions created", "statuses": "Statuses added", "vulnerableBonus": "Vulnerable bonus", "weakReduction": "Weak reduction", "damageTaken": "Damage from Doomed enemies", "amount": "Amount", "count": "Count",
+    "threshold": "Needed", "damage": "Damage", "block": "Block", "energy": "Energy", "cost": "Energy cost", "stars": "Star cost", "cardsMade": "Cards created", "costCut": "Cost reduction per trigger", "costRise": "Cost increase per play", "costMore": "Extra card cost", "targetCost": "Cost set to", "autoPlays": "Plays per automatic play", "orbs": "Orbs channeled", "evokes": "Evokes per orb", "passives": "Passive triggers", "hpLoss": "HP lost", "upgrades": "Cards upgraded", "randomExhaust": "Random Exhausts", "discardLess": "Cards discarded", "options": "Cards to choose from", "share": "Share given", "DamageDecrease": "Damage taken", "potions": "Potions created", "statuses": "Statuses added", "damageMultiplier": "Damage dealt", "blockMultiplier": "Block gained", "healingMultiplier": "Healing received", "powerMultiplier": "Effect strength", "vulnerableBonus": "Vulnerable bonus", "weakReduction": "Weak reduction", "damageTaken": "Damage from Doomed enemies", "amount": "Amount", "count": "Count",
     "Enchant": "Enchantment amount",
     // Lines under the text for a value it can't write in: {0} the new value, {1} the change, {2} the label, {3} the change's size, {4} the new value in words ("twice").
+    "plays": "Cards played", "line:plays": "Up to {0} cards are played this way",
     "line:autoPlays": "Cards played this way are played {4}", "powerLine": "{0}: {1}", "line:multiplier": "{2}: ×{0}", "line:threshold": "Triggers {3} sooner",
     "multiplier": "Multiplier",
     // A calculated number's two parts (base + per count × count), named after what it calculates (CalculatedDamage...).
@@ -16,18 +17,54 @@
     "CalculatedHits": "Hits", "CalculatedChannels": "Lightning", "CalculatedBlockGains": "Block gains"
   },
   // Words next to a number that tell what it feeds, to pick between several of the same number.
-  "anchors": { "draw": ["Draw"], "discard": ["Discard"], "choose": ["Choose", "Exhaust", "Upgrade"], "repeat": ["times", "Play"], "block": ["Block"], "damage": ["damage"] },
+  "anchors": {
+    "draw": ["Draw"], "discard": ["Discard"], "discardLess": ["Discard"], "repeat": ["times", "Play"], "block": ["Block"], "damage": ["damage"],
+    "choose": ["card", "Choose", "Exhaust", "Upgrade", "Put", "Enchant"], "cardsMade": ["copy", "Add", "Create"], "RepeatVar": ["copy"], "plays": ["times", "Play"], "statuses": ["Add"], "costRise": ["cost"], "orbs": ["Channel"],
+    "damageMultiplier": ["damage"], "blockMultiplier": ["Block"], "HealVar": ["heal"]
+  },
+  // How English writes numbers into a sentence that has none (src/Engine/Sentences.cs); patterns, not any item's words.
+  "grammar": {
+    "one": "\\b([Aa]n?)(?= (?!ally|enemy|player|single|time))",
+    "trigger": "(?i)\\b(whenever|when|if|for each|for every|each|every|the first time)\\b[^,.]*",
+    "counts": "(?i)for each|for every|for ALL|equal to",
+    "less": "#%\\s*(less|fewer)",
+    "nounEnd": "in|into|from|with|of|to|at|on|and|that|is|are|you|each|for|this|their|your|its|it|if|containing|except",
+    "plurals": {
+      "card": "cards", "copy": "copies", "Attack": "Attacks", "Skill": "Skills", "Power": "Powers", "Potion": "Potions", "potion": "potions",
+      "Soul": "Souls", "Shiv": "Shivs", "Orb": "Orbs", "Slot": "Slots", "turn": "turns", "time": "times", "Burn": "Burns", "Void": "Voids", "Wound": "Wounds"
+    },
+    // The sentence does its thing N times. "before": where in it, else at its end.
+    "repeats": {
+      "autoPlays": { "in": "^(?!.*\\btimes\\b)(?!.*\\byou play\\b).*\\b[Pp]lay\\b", "add": " {times}" },
+      "passives": { "in": "\\b[Tt]rigger\\b", "before": " at the (start|end) of", "add": " {times}" }
+    },
+    "plus": ", plus {n}", "plusTimes": ", plus {times} more",
+    "also": "( and )\\[gold\\]{title}\\[/gold\\]"
+  },
   "phrases": [
-    // Plays per automatic play ("for": only those values, and only through these): the card itself is played N times.
+    // "for": only for values that feed this or are of this kind, before anything else.
     { "find": "play it.", "value": 1, "replace": "play it {times}.", "for": "autoPlays" },
+    { "find": "play it.", "value": 1, "replace": "play it {times}.", "for": "plays" },
     { "find": "played automatically", "value": 1, "replace": "played automatically {times}", "for": "autoPlays" },
+    // How long: the turns a power lasts.
+    { "find": "This turn, your", "value": 1, "replace": "For the next {n} turns, your", "for": "duration" },
+    { "find": "this turn", "value": 1, "replace": "for the next {n} turns", "for": "duration" },
+    { "find": "your next turn", "value": 1, "replace": "your next {n} turns", "for": "duration" },
+    // What each thing counted gives.
+    { "find": "1 card", "value": 1, "replace": "{n} cards", "for": "perCount" },
+    { "find": "an additional time", "value": 1, "replace": "{n} additional times", "for": "perCount" },
+    { "find": "triple", "value": 1, "replace": "{3n}×", "for": "perCount" },
+    { "find": "equal to", "value": 1, "replace": "equal to {times}", "for": "perCount" },
+    { "find": "for each", "value": 1, "replace": "{times} for each", "for": "perCount" },
+    { "find": "[gold]Channels[/gold]", "value": 1, "replace": "[gold]Channels[/gold] {n}", "for": "orbs" },
     { "find": "the top card", "value": 1, "replace": "the top {n} cards" },
     { "find": "the next card", "value": 1, "replace": "the next {n} cards" },
-    { "find": "a card", "value": 1, "replace": "{n} cards" },
-    { "find": "a copy", "value": 1, "replace": "{n} copies" },
-    { "find": "a random", "value": 1, "replace": "{n} random" },
+    { "find": "half", "value": 0.5, "replace": "{p}% of" },
     { "find": "twice", "value": 2, "replace": "{n} times" },
     { "find": "double", "value": 2, "replace": "{n}×" },
+    { "find": "Doubles", "value": 2, "replace": "Gives {n}× the" },
+    { "find": "doubled", "value": 2, "replace": "multiplied by {n}" },
+    { "find": "triple", "value": 3, "replace": "{n}×" },
     { "find": "second", "value": 2, "replace": "#{n}" },
     { "find": "third", "value": 3, "replace": "#{n}" },
     { "find": "fourth", "value": 4, "replace": "#{n}" },

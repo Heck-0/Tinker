@@ -58,7 +58,7 @@ public sealed class Workshop
 	private readonly NBackButton _back;
 	private readonly Control _before,
 		_after;
-	private List<(AbstractModel Target, ValueDef Value)> _values;
+	private List<(AbstractModel Target, List<ValueDef> Values)> _values;
 	private int _index,
 		_units = 1;
 
@@ -230,8 +230,16 @@ public sealed class Workshop
 	{
 		_values = new[] { _item, (_item as CardModel)?.Enchantment }
 			.Where(t => t != null)
-			.SelectMany(t => Catalog.ValuesOf(t).Select(v => (t, v)))
-			.Where(p => Store.Room(p.t, p.v) > 0 || Store.Room(p.t, p.v, -1) > 0)
+			.SelectMany(t =>
+				Catalog
+					.ValuesOf(t)
+					.Where(v => Store.InUse(t, v))
+					.Select(v => (Target: t, Value: v, Values: Text.SoldWith(t, v)))
+			)
+			// Values sold together are one entry, at the first one's place.
+			.Where(p => p.Values[0] == p.Value)
+			.Select(p => (p.Target, p.Values))
+			.Where(p => Shop.Room(p.Target, p.Values) > 0 || Shop.Room(p.Target, p.Values, -1) > 0)
 			.ToList();
 		_index = _values.Count == 0 ? 0 : Math.Min(_index, _values.Count - 1);
 		_gold.Text = _player.Gold.ToString();
@@ -247,23 +255,24 @@ public sealed class Workshop
 		}
 		else
 		{
-			(AbstractModel target, ValueDef v) = _values[_index];
+			(AbstractModel target, List<ValueDef> group) = _values[_index];
+			ValueDef v = group[0];
 			int have = Store.Of(target).TryGetValue(v.Key, out int h) ? h : 0;
-			_units = Clamp(target, v, _units);
-			int price = Shop.PriceOf(target, v, _units);
-			_type.Text = Text.Label(v, target);
+			_units = Clamp(target, group, _units);
+			int price = Shop.PriceOf(target, group, _units);
+			_type.Text = Text.Label(group, target);
 			// The energy cost shows the card's own cost now (an upgrade may have changed it), not the unupgraded one.
 			_change.Text =
 				Store.IsCost(v.Key) && Store.CostOf(target as CardModel, v.Key) is int now
 					? $"{now} → {now - _units}"
-					: $"{TextEdit.Format(Shown(v, have))} → {TextEdit.Format(Shown(v, have + _units))}";
+					: $"{ShownText(target, v, have)} → {ShownText(target, v, have + _units)}";
 			_size.Text = (v.Sign * _units < 0 ? "−" : "+") + Math.Abs(_units);
 			Light(_less, Stepped(-1) != _units);
 			Light(_more, Stepped(1) != _units);
 			bool affordable = price <= _player.Gold;
 			_cost.Text = price == int.MaxValue ? "—" : Text.T("Gold", price.ToString("N0"));
 			_cost.AddThemeColorOverride("font_color", affordable ? Affordable : Unaffordable);
-			Show(_after, _item, target == _item ? (v, _units) : default);
+			Show(_after, _item, target == _item ? (group, _units) : default);
 			if (affordable && price != int.MaxValue)
 			{
 				_confirm.Enable();
@@ -323,9 +332,9 @@ public sealed class Workshop
 	/// <summary>The units to buy after pressing ← (-1) or → (1): fewer / more, and a two-way value goes past 1 to the other way.</summary>
 	private int Stepped(int delta)
 	{
-		(AbstractModel target, ValueDef v) = _values[_index];
+		(AbstractModel target, List<ValueDef> group) = _values[_index];
 		int units = _units + delta;
-		return Clamp(target, v, units == 0 ? units + delta : units);
+		return Clamp(target, group, units == 0 ? units + delta : units);
 	}
 
 	/// <summary>Lights an arrow that would change something, dims one that wouldn't.</summary>
@@ -339,10 +348,10 @@ public sealed class Workshop
 	/// Units to buy, kept within what the value has room for: 1 to 999 the usual way, or -1 to -999 the other way (two-way
 	/// values only). 0 picks the usual way's first unit, or the other way's when the usual way is full.
 	/// </summary>
-	private static int Clamp(AbstractModel target, ValueDef v, int units)
+	private static int Clamp(AbstractModel target, List<ValueDef> group, int units)
 	{
-		int ahead = Math.Min(999, Store.Room(target, v)),
-			back = Math.Min(999, Store.Room(target, v, -1));
+		int ahead = Math.Min(999, Shop.Room(target, group)),
+			back = Math.Min(999, Shop.Room(target, group, -1));
 		if (units > 0 || units == 0 && ahead > 0)
 		{
 			return ahead > 0 ? Math.Max(1, Math.Min(units, ahead)) : -1;
@@ -356,17 +365,23 @@ public sealed class Workshop
 		: v.PairMode == 100 ? v.After(units) * 100
 		: v.After(units) + v.Shift;
 
+	/// <summary>The number as the page writes it: a percent where the item's text has one, a multiplier as "×2".</summary>
+	private static string ShownText(AbstractModel target, ValueDef v, int units) =>
+		Text.Percent(target, v, v.After(units)) is decimal percent
+			? TextEdit.Format(percent) + "%"
+			: (v.PairedVar == null && Values.IsMultiplier(v) ? "×" : "") + TextEdit.Format(Shown(v, units));
+
 	private void Buy()
 	{
 		if (_values.Count > 0)
 		{
 			SfxCmd.Play("event:/sfx/ui/clicks/ui_click");
-			(AbstractModel target, ValueDef v) = _values[_index];
+			(AbstractModel target, List<ValueDef> group) = _values[_index];
 			// Reset before the request: a purchase can apply (and refresh this page) inside Request, and a reset after it
 			// would leave 0 units to buy, which the next press would send and the shop would ignore.
-			int units = Clamp(target, v, _units);
+			int units = Clamp(target, group, _units);
 			_units = 0;
-			Shop.Request(_player, target, v.Key, units);
+			Shop.Request(_player, target, group, units);
 		}
 	}
 
@@ -422,20 +437,20 @@ public sealed class Workshop
 	// ---------------------------------------------------------------- the Before / After slots
 
 	/// <summary>Shows the item in a slot: a card as the game draws it, a relic as its icon, name and description; with <paramref name="buy"/> units added to a copy.</summary>
-	private void Show(Control slot, AbstractModel item, (ValueDef Value, int Units) buy)
+	private void Show(Control slot, AbstractModel item, (List<ValueDef> Values, int Units) buy)
 	{
 		foreach (Node child in slot.GetChildren())
 		{
 			child.QueueFree();
 		}
 		AbstractModel shown = item;
-		if (buy.Value != null)
+		if (buy.Values != null)
 		{
 			try
 			{
 				shown = item.MutableClone();
-				Store.Add(shown, buy.Value, buy.Units);
-				Text.Preview(shown, item, buy.Value.Key);
+				buy.Values.ForEach(v => Store.Add(shown, v, buy.Units));
+				Text.Preview(shown, item, buy.Values[0].Key);
 			}
 			catch (Exception ex)
 			{
@@ -448,7 +463,7 @@ public sealed class Workshop
 		{
 			NCard n = NCard.Create(card);
 			slot.AddChild(n);
-			n.UpdateVisuals(PileType.Deck, buy.Value != null ? CardPreviewMode.Upgrade : CardPreviewMode.Normal);
+			n.UpdateVisuals(PileType.Deck, buy.Values != null ? CardPreviewMode.Upgrade : CardPreviewMode.Normal);
 			n.Position = center;
 			n.Scale = new Vector2(0.7f, 0.7f);
 		}
