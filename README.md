@@ -43,6 +43,9 @@ Entries the engine no longer offers are dropped on load.
 
 ## History
 
+- **2.1.1** - Upgraded text is written by general rules instead of per-item labels, and a number that covers several
+  effects is one upgrade. New: star costs, damage / Block / healing multipliers, extra card costs, and choosing more
+  cards uses every card picked. Upgrades that did nothing or broke at 0 are gone or stop at 1.
 - **2.0.1** - Tinkering shows the game's smith sparks on the Workshop card and on the buyer's character (in
   combat and at rest sites); in co-op, teammates see the card or relic slide out of the buyer's portrait.
 - **2.0.0** - Rewritten from scratch around one engine (see docs/ENGINE.md). No Dial: a Tinker button on the
